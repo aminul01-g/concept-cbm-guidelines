@@ -1,0 +1,240 @@
+{
+  "created": "2026-10-10T14:24:13",
+  "python": "3.12.13",
+  "platform": "Linux-7.2.8-zen1-2-zen-x86_64-with-glibc2.44",
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "config": {
+    "seed": 0,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "boot_n": 2000,
+    "backbone": "resnet50",
+    "feat_dim": 2048,
+    "concept_levels": 3,
+    "n_pca": 128,
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "split_source": "official_train_valid",
+    "split_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "split_seed": 20261010,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 200,
+    "patience": 20,
+    "lambda_concept": 1.0,
+    "n_random_controls": 100,
+    "random_control_seed": 7,
+    "neutral_level": "typical_or_regular",
+    "gate_tolerance": null,
+    "use_busi": false,
+    "use_isic": false,
+    "use_cbis": false,
+    "agent_backend": "ollama",
+    "hf_model": "Qwen/Qwen2.5-72B-Instruct",
+    "agent_model": "gemini-2.0-flash",
+    "ollama_url": "http://localhost:11434",
+    "ollama_model": "local/qwen2.5:3b"
+  },
+  "schema_version": "1.0.0",
+  "n_concepts": 7,
+  "banks": {
+    "C1": [
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules",
+      "blue_whitish_veil",
+      "vascular_structures"
+    ],
+    "C2": [
+      "dots_and_globules",
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures"
+    ],
+    "C3": [
+      "pigment_network",
+      "dots_and_globules"
+    ],
+    "C4": [
+      "pigment_network",
+      "dots_and_globules",
+      "regression_structures"
+    ]
+  },
+  "agent": {
+    "constrained": {
+      "proposed": [
+        "pigment_network",
+        "dots_and_globules",
+        "regression_structures"
+      ],
+      "kept": [
+        "pigment_network",
+        "dots_and_globules"
+      ],
+      "pruned": {
+        "regression_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0860, at or below the predeclared threshold 0.01"
+      },
+      "source": "cache",
+      "model": "ollama:local/qwen2.5:3b",
+      "propose_status": "ok",
+      "review_status": "ok"
+    },
+    "unconstrained": {
+      "proposed": [
+        "dots_and_globules",
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures"
+      ],
+      "kept": [
+        "dots_and_globules",
+        "pigment_network",
+        "streaks"
+      ],
+      "guideline_used": false,
+      "source": "cache"
+    },
+    "edit_log": "/home/aminul/Development/research/concept-cbm-guidelines/concepts/edits.jsonl",
+    "human_audit": {
+      "reviewer": null,
+      "available": false,
+      "sample_size": 20,
+      "status": "not_performed",
+      "limitation": "No domain or clinician reviewer was available. LLM self-review is not clinical validation and no expert-validated clinical correctness is claimed."
+    }
+  },
+  "gate": {
+    "decision": {
+      "branch": "BOTTLENECK UNDERPERFORMS PUBLISHED RULE",
+      "detail": "The best learned bottleneck (C1_nn, 0.819) falls below the published seven-point rule (0.956) by more than the measured tolerance (0.050). A clinician applying the rule directly would do better than this model.",
+      "tolerance": 0.0503,
+      "measurements": {
+        "oracle_auroc": 0.9532,
+        "rule_auroc": 0.9562,
+        "label_only_auroc": 0.8538,
+        "best_bottleneck_auroc": 0.8188,
+        "best_bottleneck": "C1_nn"
+      }
+    },
+    "noise_floor": {
+      "comparison": "C-Rule minus C0",
+      "se": 0.0503,
+      "difference": 0.1023,
+      "ci": [
+        0.0083,
+        0.2061
+      ],
+      "rationale": "Gate tolerance is set to the measured paired-bootstrap standard error of the C-Rule versus C0 AUROC difference. A claim finer than this is not resolvable on this test split."
+    },
+    "branches": [
+      "CONCEPTS INSUFFICIENT vs GUIDELINE",
+      "BOTTLENECK UNDERPERFORMS PUBLISHED RULE",
+      "CONCEPTS INSUFFICIENT",
+      "IMPROVE CONCEPT PREDICTION",
+      "PROCEED"
+    ],
+    "retired_margin": 0.02,
+    "retired_margin_reason": "H1 non-inferiority was withdrawn (decision D2). A 0.02 AUROC margin is below the measured paired-bootstrap noise floor on this test split, so H1 is reported descriptively (Sec. 7.1 requires the margin be justified)."
+  },
+  "primary_comparisons": {
+    "H1 C3 vs C0": {
+      "mean_diff": -0.1173,
+      "se": 0.0588,
+      "ci_low": -0.2331,
+      "ci_high": 0.0018,
+      "n_resamples": 2000
+    },
+    "H2 C3 vs C2": {
+      "mean_diff": -0.0337,
+      "se": 0.0275,
+      "ci_low": -0.0903,
+      "ci_high": 0.0177,
+      "n_resamples": 2000
+    },
+    "H4 C3 vs C4": {
+      "mean_diff": -0.0219,
+      "se": 0.0187,
+      "ci_low": -0.0605,
+      "ci_high": 0.0132,
+      "n_resamples": 2000
+    },
+    "C-Rule vs C0": {
+      "comparison": "C-Rule minus C0",
+      "se": 0.0503,
+      "difference": 0.1023,
+      "ci": [
+        0.0083,
+        0.2061
+      ],
+      "rationale": "Gate tolerance is set to the measured paired-bootstrap standard error of the C-Rule versus C0 AUROC difference. A claim finer than this is not resolvable on this test split."
+    }
+  },
+  "splits": {
+    "rule": "official_train_valid",
+    "seed": 20261010,
+    "fractions": {
+      "train": 0.7,
+      "valid": 0.15,
+      "test": 0.15
+    },
+    "pool": "official train + valid only; official test held out for reporting",
+    "counts": {
+      "train": {
+        "n": 431,
+        "melanoma": 106
+      },
+      "valid": {
+        "n": 93,
+        "melanoma": 23
+      },
+      "test": {
+        "n": 91,
+        "melanoma": 22
+      }
+    },
+    "official_test_reporting": {
+      "n": 395,
+      "melanoma": 100
+    },
+    "disjoint": true,
+    "note": "The official test split was executed repeatedly during pipeline debugging and is therefore reporting-only. It is never used for model selection or pruning."
+  },
+  "deviations": [
+    "Backbone is frozen ImageNet ResNet-50, not a vision-language encoder (Sec. 6.3).",
+    "Official test split is reporting-only; it was executed repeatedly during debugging.",
+    "H1 non-inferiority withdrawn; reported descriptively with a measured noise floor.",
+    "C2 cannot contain invented concepts (no annotations exist), so it is implemented as pruning without guideline text.",
+    "No narrative rendering (decision D5); no localization (no annotations exist)."
+  ],
+  "outputs": [
+    "concepts/edits.jsonl",
+    "reports/concept_interventions.csv",
+    "reports/concept_quality.csv",
+    "reports/explanation_trace_audit.json",
+    "reports/explanation_traces.jsonl",
+    "reports/feasibility_gate.json",
+    "reports/primary_comparisons.json",
+    "reports/results_per_seed.csv",
+    "reports/results_test.csv"
+  ]
+}

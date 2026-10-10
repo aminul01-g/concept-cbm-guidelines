@@ -1,0 +1,7 @@
+{
+  "n_audited": 20,
+  "n_passed": 20,
+  "pass_rate": 1.0,
+  "failure_kinds": [],
+  "path": "/home/aminul/Development/research/concept-cbm-guidelines/reports/explanation_traces.jsonl"
+}

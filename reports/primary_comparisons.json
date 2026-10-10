@@ -1,0 +1,33 @@
+{
+  "H1 C3 vs C0": {
+    "mean_diff": -0.1173,
+    "se": 0.0588,
+    "ci_low": -0.2331,
+    "ci_high": 0.0018,
+    "n_resamples": 2000
+  },
+  "H2 C3 vs C2": {
+    "mean_diff": -0.0337,
+    "se": 0.0275,
+    "ci_low": -0.0903,
+    "ci_high": 0.0177,
+    "n_resamples": 2000
+  },
+  "H4 C3 vs C4": {
+    "mean_diff": -0.0219,
+    "se": 0.0187,
+    "ci_low": -0.0605,
+    "ci_high": 0.0132,
+    "n_resamples": 2000
+  },
+  "C-Rule vs C0": {
+    "comparison": "C-Rule minus C0",
+    "se": 0.0503,
+    "difference": 0.1023,
+    "ci": [
+      0.0083,
+      0.2061
+    ],
+    "rationale": "Gate tolerance is set to the measured paired-bootstrap standard error of the C-Rule versus C0 AUROC difference. A claim finer than this is not resolvable on this test split."
+  }
+}

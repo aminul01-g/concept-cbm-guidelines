@@ -1,0 +1,44 @@
+{
+  "created": "2026-10-10T03:13:12",
+  "python": "3.12.13",
+  "platform": "Linux-7.2.8-zen1-2-zen-x86_64-with-glibc2.44",
+  "torch": "2.14.1+cpu",
+  "device": "cpu",
+  "config": {
+    "seed": 0,
+    "backbone": "resnet50",
+    "n_pca": 128,
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "boot_n": 1000,
+    "use_busi": false,
+    "agent_backend": "auto",
+    "hf_model": "Qwen/Qwen2.5-72B-Instruct",
+    "agent_model": "gemini-2.0-flash",
+    "ollama_url": "http://localhost:11434",
+    "ollama_model": "ornith-1.5:9b"
+  },
+  "guideline_sha256": "5428bf5c38f2853abd1e7c71af8022fc587c167017cfd3e76348db478f7f3f5d",
+  "agent_backend": "auto",
+  "agent_source": "ollama",
+  "agent_model": "ornith-1.5:9b",
+  "agent_bank": [
+    "pigment_network",
+    "streaks",
+    "pigmentation",
+    "regression_structures",
+    "blue_whitish_veil",
+    "vascular_structures"
+  ],
+  "decision": "PROCEED: concepts are sufficient and the learned bottleneck matches the probe within the margin. Test the agent bank against the fixed bank.",
+  "outputs": [
+    "reports/feasibility_gate.json",
+    "reports/results_test.csv",
+    "reports/tti_v3.png",
+    "concepts/agent_log.jsonl"
+  ]
+}

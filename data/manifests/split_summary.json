@@ -1,0 +1,30 @@
+{
+  "rule": "official_train_valid",
+  "seed": 20261010,
+  "fractions": {
+    "train": 0.7,
+    "valid": 0.15,
+    "test": 0.15
+  },
+  "pool": "official train + valid only; official test held out for reporting",
+  "counts": {
+    "train": {
+      "n": 431,
+      "melanoma": 106
+    },
+    "valid": {
+      "n": 93,
+      "melanoma": 23
+    },
+    "test": {
+      "n": 91,
+      "melanoma": 22
+    }
+  },
+  "official_test_reporting": {
+    "n": 395,
+    "melanoma": 100
+  },
+  "disjoint": true,
+  "note": "The official test split was executed repeatedly during pipeline debugging and is therefore reporting-only. It is never used for model selection or pruning."
+}

@@ -1,0 +1,286 @@
+"""End-to-end study runner.
+
+One call to :func:`run_study` executes every stage the final proposal specifies and writes
+every artifact it names. The notebook is a thin driver over this module.
+
+Ordering constraint: the concept bank must be frozen before the test split is touched, and
+pruning may only use train/validation statistics (Sec. 6.8 E). That is enforced structurally
+here -- ``primary["test"]`` is not read until after the bank is written.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import platform
+import sys
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import torch
+
+from . import (agent, config as cfgmod, data, explain, experiments, features, faithfulness,
+               metrics, models, report)
+from .schema import load_schema, validate_schema, write_schema
+
+
+def run_study(force_backend: str | None = None) -> dict[str, Any]:
+    cfgmod.ensure_dirs()
+    cfgmod.set_seed(int(cfgmod.CFG["seed"]))
+    device = cfgmod.get_device()
+    cfgmod.write_config()
+    started = dt.datetime.now().isoformat(timespec="seconds")
+
+    run: dict[str, Any] = dict(started=started, device=str(device))
+
+    # ---------------------------------------------------------------- phase A: schema
+    records = load_schema()
+    validate_schema(records)
+    schema_path = write_schema(records, cfgmod.CONCEPTS / "schema")
+    concept_ids = data.concept_ids(records)
+    run["schema"] = dict(path=str(schema_path), n_concepts=len(records), version="1.0.0")
+    print(f"[A] concept schema: {len(records)} concepts -> {schema_path}")
+
+    # ---------------------------------------------------------------- splits
+    primary, reporting, meta = data.load_datasets()
+    run["splits"] = pd.concat([data.split_summary(primary), data.split_summary(reporting)], ignore_index=True)
+    print(f"[H] splits: " + ", ".join(
+        f"{name} n={len(ds)} (+{ds.melanoma} melanoma)" for name, ds in {**primary, **reporting}.items()))
+
+    # ---------------------------------------------------------------- features
+    backbone, feat_dim = features.build_backbone(cfgmod.CFG["backbone"], device)
+    all_datasets = {**primary, **reporting}
+    stored: dict[str, dict[str, np.ndarray]] = {}
+    for name, dataset in all_datasets.items():
+        digest = features.split_digest(dataset.frame["case_num"].tolist(), name)
+        stored[name] = features.extract(
+            dataset.paths, dataset.y, dataset.levels, backbone, device,
+            name, digest, cfgmod.CFG["backbone"], int(cfgmod.CFG["concept_levels"]),
+        )
+        print(f"[7] features {name}: {stored[name]['X'].shape}")
+
+    # ---------------------------------------------------------------- projection (train only)
+    train_split = primary["train"]
+    projection = models.fit_projection(stored["train"]["X"])
+    z = {name: projection(stored[name]["X"]) for name in ("train", "valid", "test")}
+    levels = {name: stored[name]["c"] for name in ("train", "valid", "test")}
+    y = {name: stored[name]["y"] for name in ("train", "valid", "test")}
+
+    # ---------------------------------------------------------------- phase B: curation
+    guideline, guideline_path = agent.load_guideline()
+    agent.set_training_statistics(levels["train"], concept_ids)
+    gain = agent.validation_accuracy_gain(
+        z["train"], levels["train"], z["valid"], levels["valid"], concept_ids
+    )
+    pruning_inputs = agent.compute_pruning_inputs(
+        levels["train"], levels["valid"], concept_ids, validation_accuracy_gain=gain
+    )
+
+    constrained = agent.curate_bank(records, guideline, force_backend, pruning_inputs=pruning_inputs,
+                                    bank_version="v1-constrained")
+    unconstrained = agent.curate_bank(records, None, force_backend, pruning_inputs=pruning_inputs,
+                                      bank_version="v1-unconstrained")
+
+    banks = {
+        "C1": concept_ids,                                  # fixed guideline bank
+        "C2": unconstrained.proposed or concept_ids,        # unconstrained LLM proposal
+        "C3": constrained.kept,                             # proposal + validation-driven pruning
+        "C4": constrained.proposed,                         # proposal, pruning omitted
+    }
+    banks = {name: (bank or concept_ids) for name, bank in banks.items()}
+
+    log = agent.build_edit_log(constrained, records, guideline_path)
+    edit_log_path = agent.write_edit_log(log, cfgmod.CONCEPTS / "edits.jsonl")
+    version_path = cfgmod.CONCEPTS / "versions" / "bank_v1.json"
+    version_path.parent.mkdir(parents=True, exist_ok=True)
+    version_path.write_text(json.dumps(
+        {name: bank for name, bank in banks.items()} | {"pruned": constrained.pruned}, indent=2))
+
+    run["banks"] = banks
+    run["agent"] = dict(
+        constrained=dict(proposed=constrained.proposed, kept=constrained.kept,
+                         pruned=constrained.pruned, source=constrained.source,
+                         model=constrained.model_version,
+                         propose_status=constrained.propose_status,
+                         review_status=constrained.review_status),
+        unconstrained=dict(proposed=unconstrained.proposed, kept=unconstrained.kept,
+                          guideline_used=unconstrained.guideline_used, source=unconstrained.source),
+        edit_log=str(edit_log_path),
+        human_audit=agent.audit_sample(records, sample_size=20),
+    )
+    print(f"[B] agent: proposed {constrained.proposed}, pruned {list(constrained.pruned)}, kept {constrained.kept}")
+    print(f"[B] C2 (unconstrained) proposed: {unconstrained.proposed}")
+
+    # ---------------------------------------------------------------- phase C/G: conditions
+    conditions: dict[str, experiments.ConditionResult] = {}
+
+    label_proba, label_hp = experiments.run_label_only(
+        z["train"], y["train"], z["valid"], y["valid"], z["test"])
+    conditions["C0"] = experiments.ConditionResult(
+        name="C0", bank=[], is_concept_based=False, test_proba=label_proba, hyperparams=label_hp,
+        notes=["direct image-to-label path; not concept-mediated (Sec. 6.3)"])
+
+    # C-Rule scores the TEST split. Using the training split here would evaluate the
+    # published rule on cases it was never applied to.
+    rule_score_test = primary["test"].frame["seven_point_score"].fillna(0).to_numpy(dtype=float)
+    rule_proba = experiments.run_rule_baseline(rule_score_test)
+    conditions["C-Rule"] = experiments.ConditionResult(
+        name="C-Rule", bank=[], is_concept_based=False, test_proba=rule_proba,
+        notes=["published seven-point score applied directly; no learning"])
+
+    oracle_proba, oracle_hp = experiments.run_oracle(
+        levels["train"], y["train"], levels["valid"], y["valid"], levels["test"])
+    conditions["oracle"] = experiments.ConditionResult(
+        name="oracle", bank=concept_ids, is_concept_based=True, test_proba=oracle_proba,
+        hyperparams=oracle_hp, notes=["ceiling for a perfect bottleneck; not an experimental condition"])
+
+    train_probabilities: dict[str, np.ndarray] = {}
+    for name in ("C1", "C2", "C3", "C4"):
+        result = experiments.run_linear_cbm(name, banks[name], concept_ids, levels, z, y)
+        indices = [concept_ids.index(cid) for cid in banks[name]]
+        heads = models.fit_concept_heads(
+            z["train"], levels["train"][:, indices], result.hyperparams["C_concept"])
+        train_probabilities[name] = models.predict_concepts(heads, z["train"])
+        conditions[name] = result
+    conditions["C3_nn"] = experiments.run_neural_cbm("C3_nn", banks["C3"], concept_ids, levels, z, y, device)
+    conditions["C1_nn"] = experiments.run_neural_cbm("C1_nn", banks["C1"], concept_ids, levels, z, y, device)
+
+    print(f"[C] banks: " + ", ".join(f"{k}={len(v)}" for k, v in banks.items()))
+
+    # ---------------------------------------------------------------- evaluate
+    n_random = int(cfgmod.CFG["n_random_controls"])
+    boot_n = int(cfgmod.CFG["boot_n"])
+    intervals: dict[str, tuple[float, float]] = {}
+    for name, result in conditions.items():
+        if result.n_seeds > 1:
+            # seeded conditions: seed SD is the training-variance summary
+            result.classification = metrics.classification_metrics(y["test"], result.test_proba)
+            continue
+        intervals[name] = metrics.bootstrap_ci(y["test"], result.test_proba, n=boot_n)
+        train_prob = train_probabilities.get(name)
+        experiments.evaluate_condition(
+            result, y["test"], levels["test"], concept_ids, train_prob, n_random, boot_n,
+            int(cfgmod.CFG["random_control_seed"]),
+        )
+
+    # neural concept metrics on the representative seed
+    for name in ("C3_nn", "C1_nn"):
+        result = conditions[name]
+        indices = [concept_ids.index(cid) for cid in result.bank]
+        truth = levels["test"][:, indices]
+        predicted = experiments.argmax_levels(result.concept_probabilities)
+        report_data = metrics.concept_metrics(predicted, truth, result.bank)
+        masking, _ = faithfulness.masking_effects(
+            result.head, y["test"], result.concept_probabilities, result.bank, len(result.bank))
+        report_data["masking"] = masking
+        report_data["faithfulness"] = faithfulness.faithfulness_test(
+            result.head, y["test"], result.concept_probabilities, predicted, truth, result.bank,
+            n_random=n_random, seed=int(cfgmod.CFG["random_control_seed"]), boot_n=boot_n).as_dict()
+        result.concept_report = report_data
+
+    # ---------------------------------------------------------------- phase G: gate
+    noise = report.measure_noise_floor(y["test"], rule_proba, label_proba, boot_n)
+    tolerance = float(noise["se"])
+    learned = {n: conditions[n].classification["auroc"] for n in ("C1", "C2", "C3", "C4", "C3_nn", "C1_nn")
+               if n in conditions}
+    best_name = max(learned, key=learned.get)
+    decision = report.evaluate_gate(
+        oracle_auroc=conditions["oracle"].classification["auroc"],
+        rule_auroc=conditions["C-Rule"].classification["auroc"],
+        label_only_auroc=conditions["C0"].classification["auroc"],
+        best_bottleneck_auroc=learned[best_name],
+        best_bottleneck_name=best_name,
+        tolerance=tolerance,
+    )
+    gate_payload = dict(decision=decision.as_dict(), noise_floor=noise,
+                        branches=list(report.GATE_BRANCHES),
+                        retired_margin=0.02,
+                        retired_margin_reason=(
+                            "H1 non-inferiority was withdrawn (decision D2). A 0.02 AUROC margin is "
+                            "below the measured paired-bootstrap noise floor on this test split, so "
+                            "H1 is reported descriptively (Sec. 7.1 requires the margin be justified)."
+                        ))
+    report.write_json(gate_payload, cfgmod.REPORTS / "feasibility_gate.json")
+    print(f"[G] gate: {decision.branch} (tolerance {tolerance:.4f} from measured SE)")
+
+    # ---------------------------------------------------------------- statistics (Sec. 7.1)
+    h1 = metrics.paired_difference(y["test"], conditions["C3"].test_proba, label_proba, n=boot_n)
+    h2 = metrics.paired_difference(y["test"], conditions["C3"].test_proba, conditions["C2"].test_proba, n=boot_n)
+    h4 = metrics.paired_difference(y["test"], conditions["C3"].test_proba, conditions["C4"].test_proba, n=boot_n)
+    comparisons = {
+        "H1 C3 vs C0": h1.as_dict(),
+        "H2 C3 vs C2": h2.as_dict(),
+        "H4 C3 vs C4": h4.as_dict(),
+        "C-Rule vs C0": noise,
+    }
+    report.write_json(comparisons, cfgmod.REPORTS / "primary_comparisons.json")
+    print(f"[H] H1 (descriptive): C3-C0 = {h1.mean:+.4f}  95% CI [{h1.ci_low:+.4f}, {h1.ci_high:+.4f}]")
+
+    # ---------------------------------------------------------------- phase E: tables
+    table = report.results_table(conditions, intervals)
+    table.to_csv(cfgmod.REPORTS / "results_test.csv", index=False)
+    report.per_seed_table(conditions).to_csv(cfgmod.REPORTS / "results_per_seed.csv", index=False)
+    concept_table = report.concept_quality_table(conditions)
+    concept_table.to_csv(cfgmod.REPORTS / "concept_quality.csv", index=False)
+    report.intervention_table(conditions).to_csv(
+        cfgmod.REPORTS / "concept_interventions.csv", index=False)
+    coverage = report.coverage_and_redundancy(records, levels["train"], concept_ids)
+    report.write_json(coverage, cfgmod.REPORTS / "guideline_coverage_and_redundancy.json")
+    print(table.to_string(index=False))
+
+    # ---------------------------------------------------------------- phase F: traces
+    c3 = conditions["C3"]
+    test_meta = primary["test"].frame
+    traces = [
+        explain.build_trace(
+            i, int(test_meta.case_num.iloc[i]), c3.head, c3.concept_probabilities, c3.bank,
+            records, int(y["test"][i]), levels["test"][i][
+                [concept_ids.index(cid) for cid in c3.bank]],
+            diagnosis=str(test_meta.diagnosis.iloc[i]),
+            run_metadata=dict(condition="C3", bank_version="v1-constrained"),
+        )
+        for i in range(len(y["test"]))
+    ]
+    trace_path = explain.write_traces(traces, cfgmod.REPORTS / "explanation_traces.jsonl")
+    audit = explain.audit_traces(
+        traces, c3.head, c3.concept_probabilities, c3.bank, y["test"],
+        sample_size=min(20, len(traces)), seed=0)
+    audit.pop("reports", None)
+    audit["path"] = str(trace_path)
+    report.write_json(audit, cfgmod.REPORTS / "explanation_trace_audit.json")
+    print(f"[F] traces: {len(traces)} written, audit pass rate {audit['pass_rate']:.2f}")
+
+    # ---------------------------------------------------------------- manifest
+    run["coverage"] = coverage
+    run["gate"] = gate_payload
+    run["primary_comparisons"] = comparisons
+    run["trace_audit"] = audit
+    run["finished"] = dt.datetime.now().isoformat(timespec="seconds")
+    manifest = dict(
+        created=run["finished"], python=sys.version.split()[0], platform=platform.platform(),
+        torch=torch.__version__, device=str(device), config=cfgmod.CFG,
+        schema_version="1.0.0", n_concepts=len(records), banks=banks,
+        agent=run["agent"], gate=gate_payload, primary_comparisons=comparisons,
+        splits=json.loads((cfgmod.MANIFESTS / "split_summary.json").read_text()),
+        deviations=[
+            "Backbone is frozen ImageNet ResNet-50, not a vision-language encoder (Sec. 6.3).",
+            "Official test split is reporting-only; it was executed repeatedly during debugging.",
+            "H1 non-inferiority withdrawn; reported descriptively with a measured noise floor.",
+            "C2 cannot contain invented concepts (no annotations exist), so it is implemented as "
+            "pruning without guideline text.",
+            "No narrative rendering (decision D5); no localization (no annotations exist).",
+        ],
+        outputs=sorted(str(p.relative_to(cfgmod.ROOT)) for p in [
+            cfgmod.REPORTS / "results_test.csv", cfgmod.REPORTS / "results_per_seed.csv",
+            cfgmod.REPORTS / "concept_quality.csv", cfgmod.REPORTS / "concept_interventions.csv",
+            cfgmod.REPORTS / "feasibility_gate.json",
+            cfgmod.REPORTS / "primary_comparisons.json", cfgmod.REPORTS / "explanation_traces.jsonl",
+            cfgmod.REPORTS / "explanation_trace_audit.json", cfgmod.CONCEPTS / "edits.jsonl",
+        ]),
+    )
+    report.write_json(manifest, cfgmod.EXPERIMENTS / "manifest.json")
+    print("[I] manifest written")
+    return run
+
