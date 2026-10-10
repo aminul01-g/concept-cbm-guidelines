@@ -1,10 +1,17 @@
 """Frozen image feature extraction with a cache keyed by split identity.
 
 The earlier cache was keyed by ``{dataset}_{split}_{backbone}.npz``, which silently reused a
-stale concept array when the encoding or the split membership changed. The key here includes
-the concept scheme *and* a digest of the split's case identifiers, so a changed split or a
-changed encoding always re-extracts. Loaded concept arrays are validated against the declared
-level set before use.
+stale concept array when the encoding or the split membership changed. The key now includes
+the concept scheme, a digest of the split's case identifiers, **and** a digest of the
+encoding mapping table, so a changed split or a changed encoding always re-extracts.
+
+``n_levels`` alone does not encode the *meaning* of a level. Changing what
+``data.encode_level`` maps a raw checklist value to leaves ``CFG['concept_levels']`` at 3, so
+without the encoding digest a corrected encoder would silently re-use concept arrays built
+under the old mapping and the whole study would re-run on stale labels while appearing to
+succeed. That failure mode is real: six orphaned pre-digest ``.npz`` files were present in
+``data/features/`` when this was found. Loaded concept arrays are additionally validated
+against the declared level set before use.
 """
 
 from __future__ import annotations
@@ -66,8 +73,30 @@ def split_digest(case_numbers: Sequence[int], name: str) -> str:
     return hashlib.sha256(payload.encode()).hexdigest()[:12]
 
 
-def cache_path(split_name: str, digest: str, backbone: str, levels: int) -> Path:
-    return FEAT_DIR / f"{split_name}_{digest}_{backbone}_lvl{levels}.npz"
+def encoding_digest(mapping: dict[str, int] | None = None) -> str:
+    """Digest of the raw-value -> level mapping, so an encoding change invalidates the cache.
+
+    ``mapping`` defaults to :data:`concept_cbm.data.ENCODING_TABLE`. The digest covers the
+    *semantics* of the encoding, which ``concept_levels`` cannot: both the shipped mapping
+    and a corrected one declare three levels.
+    """
+    from .data import ENCODING_TABLE
+
+    table = ENCODING_TABLE if mapping is None else mapping
+    payload = ";".join(f"{key}={table[key]}" for key in sorted(table))
+    return hashlib.sha256(payload.encode()).hexdigest()[:8]
+
+
+def cache_path(
+    split_name: str,
+    digest: str,
+    backbone: str,
+    levels: int,
+    encoding_version: str | None = None,
+) -> Path:
+    """Cache key. ``encoding_version`` defaults to the live encoding digest."""
+    version = encoding_digest() if encoding_version is None else encoding_version
+    return FEAT_DIR / f"{split_name}_{digest}_{backbone}_lvl{levels}_{version}.npz"
 
 
 def validate_levels(levels: np.ndarray, context: str, n_levels: int) -> None:
