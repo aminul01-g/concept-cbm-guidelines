@@ -9,155 +9,881 @@
     "real": {
       "variant": "real",
       "guideline_supplied": true,
-      "proposed": [
-        "blue_whitish_veil",
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks",
-        "vascular_structures"
+      "n_draws": 10,
+      "n_valid": 10,
+      "n_invalid": 0,
+      "schema_failure_rate": 0.0,
+      "distinct_selections": [
+        [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks",
+          "vascular_structures"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "regression_structures",
+          "streaks"
+        ]
       ],
-      "kept": [
-        "blue_whitish_veil",
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks",
-        "vascular_structures"
-      ],
-      "propose_status": "ok",
-      "review_status": "ok",
-      "model": "ollama:local/qwen2.5:3b",
-      "source": "ollama",
-      "n_proposed": 7,
-      "jaccard_vs_real": 1.0,
-      "identical_to_real": true
+      "size_distribution": {
+        "7": 7,
+        "4": 2,
+        "5": 1
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 1,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 2,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 3,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 4,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 4
+        },
+        {
+          "draw": 5,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 6,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 7,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 8,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 4
+        },
+        {
+          "draw": 9,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        }
+      ]
     },
     "none": {
       "variant": "none",
       "guideline_supplied": false,
-      "proposed": [
-        "blue_whitish_veil",
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks",
-        "vascular_structures"
+      "n_draws": 10,
+      "n_valid": 10,
+      "n_invalid": 0,
+      "schema_failure_rate": 0.0,
+      "distinct_selections": [
+        [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks",
+          "vascular_structures"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "regression_structures",
+          "streaks"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "vascular_structures"
+        ]
       ],
-      "kept": [
-        "blue_whitish_veil",
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks",
-        "vascular_structures"
-      ],
-      "propose_status": "ok",
-      "review_status": "ok",
-      "model": "ollama:local/qwen2.5:3b",
-      "source": "ollama",
-      "n_proposed": 7,
-      "jaccard_vs_real": 1.0,
-      "identical_to_real": true
+      "size_distribution": {
+        "5": 6,
+        "3": 2,
+        "4": 1,
+        "7": 1
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 1,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 2,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 3
+        },
+        {
+          "draw": 3,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 4
+        },
+        {
+          "draw": 4,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 5,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 3
+        },
+        {
+          "draw": 6,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 7,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 8,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 9,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        }
+      ]
     },
     "permuted": {
       "variant": "permuted",
       "guideline_supplied": true,
-      "proposed": [
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks"
+      "n_draws": 10,
+      "n_valid": 10,
+      "n_invalid": 0,
+      "schema_failure_rate": 0.0,
+      "distinct_selections": [
+        [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks",
+          "vascular_structures"
+        ],
+        [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigment_network",
+          "regression_structures",
+          "streaks"
+        ],
+        [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigmentation",
+          "regression_structures",
+          "streaks"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks"
+        ]
       ],
-      "kept": [
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks"
-      ],
-      "propose_status": "ok",
-      "review_status": "ok",
-      "model": "ollama:local/qwen2.5:3b",
-      "source": "ollama",
-      "n_proposed": 5,
-      "jaccard_vs_real": 0.7143,
-      "identical_to_real": false
+      "size_distribution": {
+        "5": 7,
+        "7": 3
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 1,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 2,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 3,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 4,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 5,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 6,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 7,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 8,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 9,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        }
+      ]
     },
     "distractor": {
       "variant": "distractor",
       "guideline_supplied": true,
-      "proposed": [
-        "blue_whitish_veil",
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks",
-        "vascular_structures"
+      "n_draws": 10,
+      "n_valid": 10,
+      "n_invalid": 0,
+      "schema_failure_rate": 0.0,
+      "distinct_selections": [
+        [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks",
+          "vascular_structures"
+        ],
+        [
+          "dots_and_globules"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks",
+          "vascular_structures"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "regression_structures"
+        ]
       ],
-      "kept": [
-        "blue_whitish_veil",
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks",
-        "vascular_structures"
-      ],
-      "propose_status": "not_a_partition",
-      "review_status": "ok",
-      "model": "ollama:local/qwen2.5:3b",
-      "source": "invalid_fallback",
-      "n_proposed": 7,
-      "jaccard_vs_real": 1.0,
-      "identical_to_real": true
+      "size_distribution": {
+        "6": 1,
+        "7": 6,
+        "1": 2,
+        "3": 1
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 6
+        },
+        {
+          "draw": 1,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 2,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 3,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 4,
+          "proposed": [
+            "dots_and_globules"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 1
+        },
+        {
+          "draw": 5,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 6,
+          "proposed": [
+            "dots_and_globules"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 1
+        },
+        {
+          "draw": 7,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 3
+        },
+        {
+          "draw": 8,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 9,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        }
+      ]
     },
     "criteria_only": {
       "variant": "criteria_only",
       "guideline_supplied": true,
-      "proposed": [
-        "blue_whitish_veil",
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks",
-        "vascular_structures"
+      "n_draws": 10,
+      "n_valid": 10,
+      "n_invalid": 0,
+      "schema_failure_rate": 0.0,
+      "distinct_selections": [
+        [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks",
+          "vascular_structures"
+        ],
+        [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigment_network",
+          "regression_structures",
+          "streaks"
+        ],
+        [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigment_network",
+          "regression_structures",
+          "streaks",
+          "vascular_structures"
+        ],
+        [
+          "dots_and_globules",
+          "pigment_network",
+          "pigmentation",
+          "regression_structures",
+          "streaks"
+        ]
       ],
-      "kept": [
-        "blue_whitish_veil",
-        "dots_and_globules",
-        "pigment_network",
-        "pigmentation",
-        "regression_structures",
-        "streaks",
-        "vascular_structures"
-      ],
-      "propose_status": "ok",
-      "review_status": "unknown_concept",
-      "model": "ollama:local/qwen2.5:3b",
-      "source": "ollama",
-      "n_proposed": 7,
-      "jaccard_vs_real": 1.0,
-      "identical_to_real": true
+      "size_distribution": {
+        "5": 5,
+        "6": 2,
+        "7": 3
+      },
+      "draws": [
+        {
+          "draw": 0,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 1,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 6
+        },
+        {
+          "draw": 2,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 3,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 4,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 5,
+          "proposed": [
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        },
+        {
+          "draw": 6,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 7,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "pigmentation",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 7
+        },
+        {
+          "draw": 8,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures",
+            "streaks",
+            "vascular_structures"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 6
+        },
+        {
+          "draw": 9,
+          "proposed": [
+            "blue_whitish_veil",
+            "dots_and_globules",
+            "pigment_network",
+            "regression_structures",
+            "streaks"
+          ],
+          "propose_status": "ok",
+          "n_proposed": 5
+        }
+      ]
     }
   },
   "findings": {
-    "invariant_across_all_variants": false,
-    "real_differs_from_distractor": false,
-    "pre_registered_verdict": "PARTIAL: the selection varies but real does not differ from the distractor.",
-    "added_post_hoc": true,
-    "deviation_from_preregistration": null,
-    "identical_content_differs_under_rotation": true,
-    "noncanonical_variants_collapse_to_one_selection": false,
-    "conclusion": "PARTIAL: the selection varies but no content-specific response is detectable.",
-    "h2_status": "NOT IDENTIFIABLE. Not because the two arms happened to coincide, but because the curation stage is not reliably responsive to guideline content: rotating the criterion order alone changes the bank, and every non-canonical guideline collapses to the same all-concepts selection. No claim about the value of guideline conditioning can be supported with this agent.",
+    "pre_registered_in": "configs/preregistration.md Sec. 13 A12",
+    "repeats_per_variant": 10,
+    "schema_failure_rate_by_variant": {
+      "real": 0.0,
+      "none": 0.0,
+      "permuted": 0.0,
+      "distractor": 0.0,
+      "criteria_only": 0.0
+    },
+    "distinct_selections_by_variant": {
+      "real": 3,
+      "none": 5,
+      "permuted": 4,
+      "distractor": 4,
+      "criteria_only": 4
+    },
+    "variants_unstable_against_themselves": true,
+    "p_real_same_as_none": 1.0,
+    "p_real_same_as_distractor": 0.7,
+    "p_real_same_as_permuted": 0.8,
+    "real_separates_from_none": false,
+    "real_separates_from_distractor": false,
+    "conclusion": "SAMPLING NOISE DOMINATES. A variant does not even reproduce its own selection across independent draws at temperature 0, and the guideline variants' outputs overlap. No guideline effect is detectable at this model scale.",
+    "h2_status": "NOT IDENTIFIABLE. The agent's output is dominated by sampling noise and by prompt position rather than by guideline content, so the constrained and unconstrained arms cannot be separated for a reason attributable to guidance. No claim about the value of guideline conditioning is supported by this pipeline.",
     "scope_limit": "This bounds what can be claimed from THIS pipeline at THIS model scale. It is not evidence that clinical guidelines do not help concept curation."
   }
 }
