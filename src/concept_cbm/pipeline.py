@@ -66,6 +66,25 @@ def evaluate_h2(
         predictions[name] = experiments.argmax_levels(result.concept_probabilities)
 
     def _compare(a: str, b: str) -> dict[str, Any]:
+        # Structural check first: if the banks are the same set, no amount of prediction
+        # data can make the contrast informative.
+        if set(banks[a]) == set(banks[b]):
+            # The two arms are the same bank, so their difference is identically zero by
+            # construction. Reporting 0.0000 would read as "no effect found" when the truth
+            # is that the comparison carries no information at all.
+            return {
+                "estimand": "concept_accuracy",
+                "available": False,
+                "identical_banks": True,
+                "bank": sorted(set(banks[a])),
+                "reason": (
+                    f"banks {a} and {b} are the same set of concepts, so the difference is "
+                    "identically zero by construction. This is not evidence of no effect: the "
+                    "agent proposed the same concepts with and without the guideline, and the "
+                    "pruning rules reduced both arms to the same bank, so this run cannot "
+                    "identify the guideline-conditioning effect."
+                ),
+            }
         if a not in predictions or b not in predictions:
             return {"estimand": "concept_accuracy", "available": False,
                     "reason": f"condition {a if a not in predictions else b} has no concept predictions"}
@@ -73,10 +92,9 @@ def evaluate_h2(
         if not shared:
             return {"estimand": "concept_accuracy", "available": False,
                     "reason": f"banks {a} and {b} share no concept; no common estimand"}
-        cols_a = [index[cid] for cid in shared]
-        cols_b = [index[cid] for cid in banks[b] if cid in set(shared)]
         truth = levels_test[:, [index[cid] for cid in shared]]
-        # truth columns follow `shared`; align b's columns to the same order
+        # Both prediction matrices are reindexed onto `shared`, so the comparison is made
+        # concept-by-concept on the overlap rather than position-by-position.
         order_b = [list(banks[b]).index(cid) for cid in shared]
         out = metrics.paired_concept_accuracy(
             predictions[a][:, [banks[a].index(cid) for cid in shared]],
@@ -90,6 +108,11 @@ def evaluate_h2(
         return payload
 
     coverage = report.bank_coverage(records, banks)
+    identical_arms = {
+        f"{a} vs {b}": sorted(set(banks[a]))
+        for a, b in (("C3", "C2"), ("C3", "C1"))
+        if set(banks[a]) == set(banks[b])
+    }
     return {
         "estimand": (
             "Sec. 2.4 H2: agent-edited bank outperforms the unconstrained bank on concept-level "
@@ -100,6 +123,13 @@ def evaluate_h2(
             "comparison_vs_c1": _compare("C3", "C1"),
         },
         "guideline_coverage": coverage,
+        "identical_bank_pairs": identical_arms or None,
+        "interpretation": (
+            "One or more bank pairs are identical, so those contrasts carry no information and "
+            "are reported as unavailable rather than as a measured difference of zero."
+            if identical_arms else
+            "All bank pairs differ, so each contrast identifies the effect of its own factor."
+        ),
         "redundancy_note": (
             "Redundancy is reported as evidence for review, not proof of interchangeability "
             "(Sec. 6.4 Step 4, Sec. 7). See reports/guideline_coverage_and_redundancy.json."
@@ -369,10 +399,14 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
     }
     report.write_json({**comparisons, "H2_detail": h2}, cfgmod.REPORTS / "primary_comparisons.json")
     print(f"[H] H1 (descriptive): C3-C0 = {h1.mean:+.4f}  95% CI [{h1.ci_low:+.4f}, {h1.ci_high:+.4f}]")
+    concept_result = h2["concept_accuracy"]["comparison"]
     print(f"[H] H2 concept accuracy C3-C2 = "
-          f"{h2['concept_accuracy']['comparison'].get('mean_diff', float('nan')):+.4f}  "
-          f"coverage C3 {h2['guideline_coverage']['C3']['coverage']:.3f} "
-          f"vs C2 {h2['guideline_coverage']['C2']['coverage']:.3f}")
+          f"{concept_result.get('mean_diff', float('nan')):+.4f}"
+          + ("  [NOT IDENTIFIABLE: identical banks]"
+             if concept_result.get("identical_banks") else ""))
+    print(f"[H] H2 guideline coverage: C3 {h2['guideline_coverage']['C3']['coverage']:.3f} "
+          f"| C2 {h2['guideline_coverage']['C2']['coverage']:.3f} "
+          f"| C1 {h2['guideline_coverage']['C1']['coverage']:.3f}")
     if holm:
         print(f"[H] Wilcoxon/Holm: " + ", ".join(
             f"{k} p_raw={v['p_raw']:.4f} p_holm={v['p_holm']:.4f}" for k, v in holm.items()))

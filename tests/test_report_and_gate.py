@@ -111,3 +111,75 @@ class TestResultsTable:
         }
         table = report.results_table(conditions, {})
         assert table["condition"].tolist() == ["C-Rule", "C0", "C3", "C4"]
+
+
+class TestIdenticalBanksAreNotMeasuredAsZero:
+    """A difference of zero between two identical banks is a tautology, not a result.
+
+    When the guideline-conditioned and unconstrained agents propose the same concepts and
+    pruning reduces both to the same bank, H2's contrast carries no information. Reporting
+    `mean_diff = 0.0000` would read as "no effect found".
+    """
+
+    @staticmethod
+    def _records():
+        return {
+            "pigment_network": _record("pigment_network", "atypical_pigment_network"),
+            "dots_and_globules": _record("dots_and_globules", "irregular_dots_and_globules"),
+            "streaks": _record("streaks", "irregular_streaks"),
+        }
+
+    def test_identical_banks_are_reported_as_not_identifiable(self):
+        from concept_cbm.pipeline import evaluate_h2
+
+        records = self._records()
+        bank = ["pigment_network", "dots_and_globules"]
+        banks = {"C1": list(records), "C2": bank, "C3": bank, "C4": list(records)}
+        h2 = evaluate_h2({}, banks, records, np.zeros(10),
+                         np.zeros((10, len(records)), dtype=int), list(records), 50)
+        comparison = h2["concept_accuracy"]["comparison"]
+        assert comparison["available"] is False
+        assert comparison["identical_banks"] is True
+        assert "not evidence of no effect" in comparison["reason"]
+
+    def test_identical_pairs_are_listed_at_the_top_level(self):
+        from concept_cbm.pipeline import evaluate_h2
+
+        records = self._records()
+        bank = ["pigment_network"]
+        banks = {"C1": list(records), "C2": bank, "C3": bank, "C4": list(records)}
+        h2 = evaluate_h2({}, banks, records, np.zeros(5),
+                         np.zeros((5, len(records)), dtype=int), list(records), 50)
+        assert h2["identical_bank_pairs"]
+        assert "C3 vs C2" in h2["identical_bank_pairs"]
+        assert "no information" in h2["interpretation"]
+
+    def test_distinct_banks_are_not_flagged(self):
+        from concept_cbm.pipeline import evaluate_h2
+
+        records = self._records()
+        banks = {
+            "C1": list(records),
+            "C2": ["pigment_network", "streaks"],
+            "C3": ["pigment_network", "dots_and_globules"],
+            "C4": ["dots_and_globules", "streaks", "pigment_network"],
+        }
+        h2 = evaluate_h2({}, banks, records, np.zeros(6),
+                         np.zeros((6, len(records)), dtype=int), list(records), 50)
+        assert h2["identical_bank_pairs"] is None
+        assert "All bank pairs differ" in h2["interpretation"]
+
+
+def _record(concept_id, criterion_id):
+    from concept_cbm.schema import ConceptRecord, GuidelineSource
+
+    return ConceptRecord(
+        concept_id=concept_id, name=concept_id, definition="d", allowed_values=["a", "b", "c"],
+        guideline_source=GuidelineSource(
+            guideline="g", edition="e", criterion_id=criterion_id,
+            criterion_name=criterion_id, source_section="s",
+        ),
+        visual_evidence="v", annotation_source="a",
+        evaluation_method="per-concept accuracy against the annotated level",
+        status="accepted",
+    )

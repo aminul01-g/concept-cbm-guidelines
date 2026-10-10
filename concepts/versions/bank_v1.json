@@ -10,10 +10,7 @@
   ],
   "C2": [
     "dots_and_globules",
-    "pigment_network",
-    "streaks",
-    "pigmentation",
-    "regression_structures"
+    "pigment_network"
   ],
   "C3": [
     "pigment_network",
@@ -21,10 +18,14 @@
   ],
   "C4": [
     "pigment_network",
-    "dots_and_globules",
-    "regression_structures"
+    "streaks",
+    "pigmentation",
+    "regression_structures",
+    "dots_and_globules"
   ],
   "pruned": {
-    "regression_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0860, at or below the predeclared threshold 0.01"
+    "streaks": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by 0.0000, at or below the predeclared threshold 0.01",
+    "pigmentation": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0886, at or below the predeclared threshold 0.01",
+    "regression_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0506, at or below the predeclared threshold 0.01"
   }
 }

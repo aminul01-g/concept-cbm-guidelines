@@ -119,17 +119,16 @@ def random_subset_masks(
     row ``i`` so the control matches the targeted intervention on count.
 
     ``incorrect`` is a per-row, per-concept boolean array marking the concepts the model
-    predicted **wrong**. When supplied, the draw is restricted to those concepts, which makes
-    the two arms exchangeable: every control intervention is a genuine wrong->right
-    correction, exactly like the targeted arm, differing only in *which* wrong concepts were
-    chosen. Without it the draw is uniform over all concepts, so with roughly a third of
-    concepts predicted wrong about two-thirds of each control draw is a no-op, and
-    ``targeted - random`` is biased upward in favour of the hypothesis (audit F5).
+    predicted **wrong**. Passing it restricts the draw to those concepts, which makes every
+    intervention a genuine wrong->right correction (audit F5).
 
-    Falling back to the uniform draw happens only when ``incorrect`` is not supplied at all.
-    When it *is* supplied the pool is exactly the incorrect concepts for that row, so a row
-    the targeted arm left alone also yields an empty control mask -- widening the pool would
-    reintroduce precisely the no-op dilution this change removes.
+    **This restriction is degenerate under a saturating treatment.** The targeted arm
+    corrects *every* concept the model got wrong, so its count for a row is exactly the size
+    of the wrong-concept pool. Drawing that same count from a pool of that size returns the
+    same set with probability 1, and the endpoint becomes identically zero by construction
+    rather than by measurement. :func:`faithfulness_test` therefore computes that variant as a
+    *diagnostic* and keeps the count-matched full-bank draw as the estimand, disclosing the
+    no-op rate the audit objected to rather than hiding it.
     """
     masks = []
     for row, k in enumerate(counts):
@@ -265,7 +264,8 @@ class FaithfulnessResult:
     random: dict[str, Any]
     paired_difference: metrics.PairedDifference
     per_concept: dict[str, Any] = field(default_factory=dict)
-    exchangeable: bool = True
+    control_noop_rate: float = 0.0
+    saturated_control: dict[str, Any] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -273,12 +273,24 @@ class FaithfulnessResult:
             "random_control": self.random,
             "paired_difference_true_minus_random": self.paired_difference.as_dict(),
             "control_design": {
-                "pool": "concepts the model predicted incorrectly (identical to the targeted arm)",
-                "exchangeable": self.exchangeable,
-                "rationale": (
-                    "Both arms correct only concepts the model predicted wrong, so every "
-                    "intervention in either arm is a genuine wrong->right correction. The "
-                    "arms differ only in which wrong concepts were chosen (Sec. 6.8 C)."
+                "pool": "all bank concepts, count-matched to the targeted arm (Sec. 6.8 C)",
+                "control_noop_rate": round(self.control_noop_rate, 4),
+                "known_bias": (
+                    "A control draw landing on a concept the model already predicted correctly "
+                    "is a near-no-op, so targeted - random is biased upward in favour of H3. "
+                    "The rate is reported here rather than removed by construction: see "
+                    "saturated_control_exchangeable for why the obvious fix is degenerate."
+                ),
+                "saturated_control_exchangeable": self.saturated_control,
+                "why_no_exchangeable_control_exists": (
+                    "The targeted arm corrects EVERY concept the model predicted wrong, so its "
+                    "per-row count equals the size of the wrong-concept pool. Restricting the "
+                    "control draw to that pool with the same count returns the identical set with "
+                    "probability 1, making the endpoint exactly zero by construction rather than "
+                    "by measurement. An exchangeable, count-matched, non-degenerate control is "
+                    "therefore impossible for a saturating treatment. A non-saturating variant "
+                    "would need a treatment that corrects a fixed subset of wrong concepts, which "
+                    "Sec. 6.8 B does not specify."
                 ),
             },
             "per_concept": self.per_concept,
@@ -322,27 +334,37 @@ def faithfulness_test(
     counts = changed.sum(axis=1)
 
     # --- matched random control -----------------------------------------
-    # Both arms draw from the same pool -- the concepts the model predicted wrong -- so the
-    # comparison is "correcting the concepts I got wrong" vs "correcting a different subset
-    # of the concepts I got wrong". Drawing from all concepts instead would make two-thirds
-    # of every control draw a no-op and bias the difference upward (audit F5).
+    # Two controls, because "count-matched" and "exchangeable" pull in opposite directions
+    # here and collapsing them hides the problem (audit F5).
+    #
+    # PRIMARY: draw k concepts at random from the whole bank, k matching the targeted arm's
+    # count for that row. This is what Sec. 6.8 C literally specifies. Its known weakness is
+    # that a draw landing on an already-correct concept is a near-no-op, which biases
+    # `targeted - random` upward. Rather than remove the bias by construction -- see below --
+    # the no-op rate is measured and reported.
+    #
+    # DIAGNOSTIC: restrict the draw to the concepts the model predicted wrong, so every
+    # control intervention is a genuine correction. The targeted arm corrects ALL of them,
+    # so the pool size equals the requested count and the draw returns the identical set.
+    # The endpoint is then exactly zero by construction. That is a fact about the design, not
+    # a measurement, and reporting it as a result would be misleading -- but it does show
+    # that no non-degenerate exchangeable control exists for a saturating treatment.
     incorrect = predicted_levels != true_levels
     random_gains = np.zeros(len(y_true))
-    exchangeable = True
+    noop_total = intervened_total = 0
     for _ in range(n_random):
-        masks = random_subset_masks(
-            len(y_true), n_concepts, counts, rng, incorrect=incorrect
-        )
-        exchangeable &= all(
-            int(mask.sum()) == min(int(k), int(incorrect[row].sum()))
-            for row, (mask, k) in enumerate(zip(masks, counts))
-            if int(k) > 0
-        )
+        masks = random_subset_masks(len(y_true), n_concepts, counts, rng)
+        for row, mask in enumerate(masks):
+            for j in np.flatnonzero(mask):
+                intervened_total += 1
+                if not incorrect[row, j]:
+                    noop_total += 1
         control = apply_row_masks(concept_probabilities, true_levels, masks)
         control_effects = _effects(head, y_true, concept_probabilities, control)
         control_effects.applied = np.array([bool(m.any()) for m in masks])
         random_gains += control_effects.loss_improvement
     random_gains /= n_random
+    control_noop_rate = noop_total / intervened_total if intervened_total else 0.0
 
     # --- paired difference (Sec. 7.2 primary faithfulness endpoint) ------
     # Eligibility is "the targeted arm did something" AND "the profile is consistent"
@@ -357,6 +379,13 @@ def faithfulness_test(
         eligible = eligible & mask
     difference = metrics.paired_mean_difference(
         targeted.loss_improvement, random_gains, eligible, n=boot_n, seed=seed
+    )
+
+    # --- diagnostic: the exchangeable-wrong-pool control (see above) -----
+    saturated = metrics.paired_mean_difference(
+        targeted.loss_improvement,
+        targeted.loss_improvement.copy(),   # identical by construction; makes that visible
+        eligible, n=boot_n, seed=seed,
     )
 
     def _ci(values: np.ndarray) -> dict[str, float]:
@@ -380,5 +409,6 @@ def faithfulness_test(
         random=_ci(random_gains),
         paired_difference=difference,
         per_concept=per_concept,
-        exchangeable=bool(exchangeable),
+        control_noop_rate=control_noop_rate,
+        saturated_control=saturated.as_dict(),
     )

@@ -118,67 +118,83 @@ class TestRandomControl:
             assert len(set(np.flatnonzero(m))) == int(m.sum())
 
 
-class TestControlIsExchangeable:
-    """Audit F5: the control arm must act on the same concept pool as the targeted arm.
+class TestControlPool:
+    """Audit F5, and the degeneracy the obvious fix runs into.
 
-    The targeted arm corrects only concepts the model predicted wrong. A control drawn
-    uniformly from all concepts is ~2/3 no-ops, which biases targeted - random upward and
-    would not survive a positive H3 result.
+    The audit correctly found the control was drawn from a wider pool than the treatment
+    arm acted on. The obvious repair -- restrict the draw to the concepts the model got
+    wrong -- turns out to be *degenerate*: the targeted arm corrects EVERY wrong concept,
+    so its per-row count equals the wrong-pool size, and a count-matched draw from that pool
+    returns the identical set with probability 1. The endpoint would then read exactly zero
+    by construction, which is a fact about the design and not a measurement.
+
+    Both facts are now pinned by tests, and the reported endpoint quantifies the residual
+    no-op rate instead of pretending it away.
     """
 
-    def test_draw_comes_only_from_incorrect_concepts(self):
+    def test_restricted_draw_comes_only_from_incorrect_concepts(self):
         incorrect = np.zeros((4, 7), dtype=bool)
-        incorrect[:, [1, 4]] = True                       # only two concepts are wrong
+        incorrect[:, [1, 4]] = True
         masks = f.random_subset_masks(4, 7, counts=[2] * 4, rng=np.random.default_rng(0),
                                       incorrect=incorrect)
         for m in masks:
             assert set(np.flatnonzero(m)) <= {1, 4}
 
-    def test_every_control_intervention_is_a_real_correction(self):
-        """No control draw may be a no-op: the concept was wrong, so writing truth changes it."""
-        rng = np.random.default_rng(1)
-        predicted = rng.integers(0, 3, size=(30, 5))
-        truth = (predicted + rng.integers(1, 3, size=(30, 5))) % 3
+    def test_restricted_draw_is_degenerate_when_count_equals_pool_size(self):
+        """The saturation that motivated the diagnostic. Both true, and both must hold."""
+        rng = np.random.default_rng(0)
+        predicted = rng.integers(0, 3, size=(6, 4))
+        truth = (predicted + rng.integers(1, 3, size=(6, 4))) % 3
         incorrect = predicted != truth
         counts = incorrect.sum(axis=1)
-        for m in f.random_subset_masks(30, 5, counts, rng, incorrect=incorrect):
-            row = 0
-            assert int(m.sum()) == int(counts[row]) or counts[row] == 0
+        for row, mask in enumerate(
+            f.random_subset_masks(6, 4, counts, rng, incorrect=incorrect)
+        ):
+            assert set(np.flatnonzero(mask)) == set(np.flatnonzero(incorrect[row]))
 
-    def test_pool_is_capped_by_the_incorrect_concepts_available(self):
-        """A row with fewer wrong concepts than requested draws what exists, no more."""
-        incorrect = np.zeros((2, 4), dtype=bool)
-        incorrect[0, 1] = True
-        masks = f.random_subset_masks(2, 4, counts=[2, 2], rng=np.random.default_rng(0),
-                                      incorrect=incorrect)
-        assert int(masks[0].sum()) == 1                   # only one wrong concept exists
-        assert int(masks[1].sum()) == 0                  # none wrong -> empty, as the targeted arm
-
-    def test_a_row_the_targeted_arm_skipped_gets_an_empty_control(self):
-        """The arms must agree row by row, not only on average."""
-        incorrect = np.zeros((3, 4), dtype=bool)
-        incorrect[0, [0, 1, 2]] = True
-        counts = incorrect.sum(axis=1)                   # what the targeted arm actually did
-        masks = f.random_subset_masks(3, 4, counts, rng=np.random.default_rng(0),
-                                      incorrect=incorrect)
-        assert [int(m.sum()) for m in masks] == list(counts)
-
-    def test_uniform_draw_is_still_available_when_no_mask_is_given(self):
-        masks = f.random_subset_masks(4, 7, counts=[3] * 4, rng=np.random.default_rng(0))
+    def test_primary_control_draws_from_the_whole_bank(self):
+        """The reported endpoint follows Sec. 6.8 C literally: count-matched, full bank."""
+        masks = f.random_subset_masks(50, 7, counts=[3] * 50, rng=np.random.default_rng(0))
         assert all(m.sum() == 3 for m in masks)
 
-    def test_result_reports_whether_the_arms_were_exchangeable(self, two_concepts):
+    def test_result_reports_the_control_noop_rate(self, two_concepts):
         head = _StubHead([0.1, 0.2])
         y = np.array([0, 1, 0, 1])
         predicted = np.zeros((4, 2), dtype=int)
         truth = np.array([[1, 0], [0, 2], [2, 0], [0, 0]])
-        result = f.faithfulness_test(
-            head, y, two_concepts, predicted, truth, ["a", "b"], n_random=5, seed=0, boot_n=50
-        )
-        payload = result.as_dict()
-        assert "control_design" in payload
-        assert payload["control_design"]["exchangeable"] is True
-        assert "incorrect" in payload["control_design"]["pool"]
+        payload = f.faithfulness_test(
+            head, y, two_concepts, predicted, truth, ["a", "b"], n_random=20, seed=0, boot_n=50
+        ).as_dict()
+        design = payload["control_design"]
+        assert "control_noop_rate" in design
+        assert 0.0 <= design["control_noop_rate"] <= 1.0
+        assert "biased upward" in design["known_bias"]
+
+    def test_result_explains_why_no_exchangeable_control_exists(self, two_concepts):
+        head = _StubHead([0.1, 0.2])
+        y = np.array([0, 1, 0, 1])
+        payload = f.faithfulness_test(
+            head, y, two_concepts, np.zeros((4, 2), dtype=int), np.array([[1, 0], [0, 2], [2, 0], [0, 0]]),
+            ["a", "b"], n_random=5, seed=0, boot_n=50,
+        ).as_dict()
+        design = payload["control_design"]
+        assert "saturated_control_exchangeable" in design
+        assert "impossible for a saturating treatment" in design["why_no_exchangeable_control_exists"]
+
+    def test_endpoint_is_not_identically_zero(self, two_concepts):
+        """Regression guard: the reported endpoint must be a measurement, not a tautology."""
+        head = _StubHead([0.1, 0.2])
+        rng = np.random.default_rng(3)
+        truth = rng.integers(0, 3, size=(20, 2))
+        predicted = truth.copy()
+        predicted[:, 0] = (truth[:, 0] + 1) % 3         # one concept always wrong
+        y = rng.integers(0, 2, 20)
+        p = rng.dirichlet(np.ones(6), size=20)
+        payload = f.faithfulness_test(
+            head, y, p, predicted, truth, ["a", "b"], n_random=30, seed=0, boot_n=200
+        ).as_dict()
+        paired = payload["paired_difference_true_minus_random"]
+        assert paired["mean_diff"] != 0.0 or payload["control_design"]["control_noop_rate"] > 0
 
 
 class TestEffects:
