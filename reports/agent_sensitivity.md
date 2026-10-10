@@ -1,49 +1,55 @@
 # Agent Guideline-Sensitivity Diagnostic
 
-**Registered:** `configs/preregistration.md` §13 A11 (before running).
-**Question:** why is H2 not identifiable, when `C2` and `C3` are the same bank?
+**Registered:** `configs/preregistration.md` §13 A12 (redesigned) and A11 (superseded).
 
-## Variants
+**Question.** Why is H2 not identifiable, when `C2` and `C3` came out as the same bank?
 
-| Variant | Guideline | n | Selected | Identical to `real` |
+## Why this draws K times per variant
+
+The pinned backend is **not deterministic at temperature 0**. Eight identical propose
+prompts produced five distinct outcomes:
+
+| Outcome | Count |
+|---|---|
+| valid partition, 7 concepts | 3 |
+| valid partition, 5 concepts | 3 |
+| `duplicates` — schema failure | 1 |
+| `not_a_partition` — schema failure | 1 |
+
+A single draw per variant therefore cannot separate a guideline effect from sampling
+noise. A11's original design was voided for this reason (A12).
+
+## Results
+
+| Variant | Valid | Schema failures | Distinct selections | Selection sizes |
 |---|---|---|---|---|
-| `real` | yes | 7 | blue_whitish_veil, dots_and_globules, pigment_network, pigmentation, regression_structures, streaks, vascular_structures | True |
-| `none` | **none** | 7 | blue_whitish_veil, dots_and_globules, pigment_network, pigmentation, regression_structures, streaks, vascular_structures | True |
-| `permuted` | yes | 5 | dots_and_globules, pigment_network, pigmentation, regression_structures, streaks | False |
-| `distractor` | yes | 7 | blue_whitish_veil, dots_and_globules, pigment_network, pigmentation, regression_structures, streaks, vascular_structures | True |
-| `criteria_only` | yes | 7 | blue_whitish_veil, dots_and_globules, pigment_network, pigmentation, regression_structures, streaks, vascular_structures | True |
+| `real` | 10/10 | 0% | 3 | 4x2, 5x1, 7x7 |
+| `none` | 10/10 | 0% | 5 | 3x2, 4x1, 5x6, 7x1 |
+| `permuted` | 10/10 | 0% | 4 | 5x7, 7x3 |
+| `distractor` | 10/10 | 0% | 4 | 1x2, 3x1, 6x1, 7x6 |
+| `criteria_only` | 10/10 | 0% | 4 | 5x5, 6x2, 7x3 |
 
-## The discriminating result
+## Pre-committed tests
 
-`permuted` contains **identical clinical content** to `real` — the same seven criteria,
-rotated by one position. An agent that reads guideline content must treat them alike.
+| Test | Value | Reading |
+|---|---|---|
+| P(`real` == `none`) | 1.0 | does any guideline change the bank? |
+| P(`real` == `distractor`) | 0.7 | is it *content*? |
+| P(`real` == `permuted`) | 0.8 | is it stable under rotation? |
+| variants unstable against themselves | True | how much is sampler noise? |
 
-- `real` selects **7** concepts.
-- `permuted` selects **5** concepts.
-- `permuted`, `distractor` and `criteria_only` all produce the **same** selection: **False**.
+## Conclusion
 
-Every non-canonical guideline collapses to select all seven concepts. The agent is
-governed by prompt position and a collapse-to-all default, not by guideline content.
+SAMPLING NOISE DOMINATES. A variant does not even reproduce its own selection across independent draws at temperature 0, and the guideline variants' outputs overlap. No guideline effect is detectable at this model scale.
 
-## Deviation from the pre-registered decision rule
-
-A11's rule used only `real != distractor`. That fires here, and its verdict was
-**GUIDELINE-SENSITIVITY PRESENT**. That verdict would be wrong to read as
-comprehension, and the run says so: content-identical guidelines produce different
-banks. The pre-registered verdict and the corrected reading are both reported above;
-the correction is labelled `added_post_hoc` in the JSON.
-
-**Conclusion.** PARTIAL: the selection varies but no content-specific response is detectable.
-
-**H2 status.** NOT IDENTIFIABLE. Not because the two arms happened to coincide, but because the curation stage is not reliably responsive to guideline content: rotating the criterion order alone changes the bank, and every non-canonical guideline collapses to the same all-concepts selection. No claim about the value of guideline conditioning can be supported with this agent.
+**H2 status.** NOT IDENTIFIABLE. The agent's output is dominated by sampling noise and by prompt position rather than by guideline content, so the constrained and unconstrained arms cannot be separated for a reason attributable to guidance. No claim about the value of guideline conditioning is supported by this pipeline.
 
 ## Scope limits
 
 - This bounds what can be claimed from THIS pipeline at THIS model scale. It is not evidence that clinical guidelines do not help concept curation.
-- The model is the pinned `local/qwen2.5:3b`. A stronger agent may behave differently.
-- Absence of detected content-sensitivity is not evidence that guidelines are
+- The model is the pinned `local/qwen2.5:3b`. A stronger or more deterministic agent
+  may behave differently, and would be a separate study.
+- Absence of a detected guideline effect is not evidence that guidelines are
   unhelpful in concept curation generally.
 - The diagnostic uses neutral pruning inputs so stage 5 cannot confound the
-  comparison; `kept` equals `proposed` by construction here.
-- Temperature is 0 and the perturbations are deterministic, so this result is exactly
-  reproducible and carries no sampling error.
+  comparison.

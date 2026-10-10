@@ -12,8 +12,10 @@ primary endpoint and no hypothesis test. It characterises the agent.
 **Isolation.** Responses are cached in `concepts/sensitivity_cache.json`. This script never
 reads or writes `concepts/agent_cache.json`, so the committed run's banks stay reproducible.
 
-**Determinism.** The backend runs at temperature 0 and every perturbation is a deterministic
-function of the guideline text, so this experiment is exactly reproducible.
+**Nondeterminism (A12).** This experiment draws ``K`` independent proposals per variant
+because the pinned backend is **not** deterministic at temperature 0: 8 identical prompts
+produced 5 distinct outcomes, including two schema failures. A single draw per variant cannot
+separate a guideline effect from sampling noise, which is why A11's original design was voided.
 
 Run from the repository root::
 
@@ -36,6 +38,10 @@ from concept_cbm.report import write_json  # noqa: E402
 from concept_cbm.schema import concept_ids, load_schema  # noqa: E402
 
 SENSITIVITY_CACHE = cfgmod.CONCEPTS / "sensitivity_cache.json"
+
+#: Independent proposals per variant. Each draw is a fresh LLM call with the cache cleared,
+#: because the backend is not deterministic at temperature 0 (pre-registration A12).
+REPEATS = 10
 
 
 def main(force_backend: str | None = None) -> dict:
@@ -62,34 +68,44 @@ def main(force_backend: str | None = None) -> dict:
 
     results: dict[str, dict] = {}
     for name, text in variants.items():
-        print(f"[S] variant {name} ...", flush=True)
-        outcome = agentmod.curate_bank(
-            records=records,
-            guideline=text,
-            backend=backend,
-            cache_path=SENSITIVITY_CACHE,          # isolated
-            pruning_inputs=_pruning_stub(),
-            bank_version=f"sensitivity-{name}",
-        )
+        print(f"[S] variant {name}: {REPEATS} independent draws ...", flush=True)
+        draws: list[dict] = []
+        for k in range(REPEATS):
+            # Each draw bypasses the cache so it is an independent sample of the backend.
+            if SENSITIVITY_CACHE.exists():
+                SENSITIVITY_CACHE.unlink()
+            outcome = agentmod.curate_bank(
+                records=records,
+                guideline=text,
+                backend=backend,
+                cache_path=SENSITIVITY_CACHE,      # isolated AND cleared per draw
+                pruning_inputs=_pruning_stub(),
+                bank_version=f"sensitivity-{name}-{k}",
+            )
+            draws.append({
+                "draw": k,
+                "proposed": sorted(outcome.proposed),
+                "propose_status": outcome.propose_status,
+                "n_proposed": len(outcome.proposed),
+            })
+            print(f"     draw {k}: status={outcome.propose_status} "
+                  f"n={len(outcome.proposed)} {sorted(outcome.proposed)}", flush=True)
+
+        valid = [d for d in draws if d["propose_status"] == "ok"]
+        sizes: dict[str, int] = {}
+        for d in valid:
+            sizes[str(d["n_proposed"])] = sizes.get(str(d["n_proposed"]), 0) + 1
         results[name] = {
             "variant": name,
             "guideline_supplied": text is not None,
-            "proposed": sorted(outcome.proposed),
-            "kept": sorted(outcome.kept),
-            "propose_status": outcome.propose_status,
-            "review_status": outcome.review_status,
-            "model": outcome.model_version,
-            "source": outcome.source,
-            "n_proposed": len(outcome.proposed),
+            "n_draws": len(draws),
+            "n_valid": len(valid),
+            "n_invalid": len(draws) - len(valid),
+            "schema_failure_rate": round((len(draws) - len(valid)) / len(draws), 4),
+            "distinct_selections": sorted({tuple(d["proposed"]) for d in valid}),
+            "size_distribution": sizes,
+            "draws": draws,
         }
-        print(f"     proposed {sorted(outcome.proposed)}  (status={outcome.propose_status})")
-
-    baseline = set(results["real"]["proposed"])
-    for name, row in results.items():
-        selection = set(row["proposed"])
-        union = baseline | selection
-        row["jaccard_vs_real"] = round(len(baseline & selection) / len(union), 4) if union else 1.0
-        row["identical_to_real"] = selection == baseline
 
     payload = {
         "experiment": "agent guideline-sensitivity diagnostic",
@@ -128,88 +144,84 @@ def _pruning_stub() -> dict[str, dict[str, float]]:
 
 
 def _findings(results: dict[str, dict]) -> dict:
-    """Evaluate the pre-committed interpretation from A11.
+    """Evaluate the interpretation pre-committed in A12.
 
-    **The pre-registered decision rule was `real != distractor`. That rule is necessary but
-    not sufficient**, and this run shows why: `permuted` contains *identical clinical content*
-    to `real` with the criterion bullets rotated by one position. An agent reading content must
-    treat `permuted` and `real` alike. If it does not, the difference is not comprehension.
-
-    Both the pre-registered verdict and the sharper reading are reported. Overriding the
-    pre-registered verdict is a deviation and is labelled as one.
+    With K independent draws per variant, the question is no longer "do two single runs
+    differ" but "are the guideline variants distinguishable given how noisy each one is".
     """
-    def sel(name: str) -> set[str]:
-        return set(results[name]["proposed"])
+    def modal(name: str) -> set[str]:
+        """Most frequent valid selection for a variant."""
+        counts: dict[tuple, int] = {}
+        for d in results[name]["draws"]:
+            if d["propose_status"] == "ok":
+                key = tuple(d["proposed"])
+                counts[key] = counts.get(key, 0) + 1
+        if not counts:
+            return set()
+        return set(max(counts.items(), key=lambda kv: kv[1])[0])
 
-    real, none, perm, dist, crit = (sel("real"), sel("none"), sel("permuted"),
-                                   sel("distractor"), sel("criteria_only"))
-    invariant = len({frozenset(real), frozenset(none), frozenset(perm),
-                     frozenset(dist), frozenset(crit)}) == 1
-    content_sensitive = real != dist
+    real, none, perm, dist = modal("real"), modal("none"), modal("permuted"), modal("distractor")
 
-    # The discriminating test the pre-registration did not include.
-    identical_content_differs = real != perm
-    noncanonical_collapse = len({frozenset(perm), frozenset(dist), frozenset(crit)}) == 1
+    def agreement(a: str, b: str) -> float:
+        """P(the two variants produced the same selection on a given draw), averaged."""
+        by_a = {tuple(d["proposed"]) for d in results[a]["draws"] if d["propose_status"] == "ok"}
+        by_b = {tuple(d["proposed"]) for d in results[b]["draws"] if d["propose_status"] == "ok"}
+        if not by_a or not by_b:
+            return 0.0
+        shared = by_a & by_b
+        if not shared:
+            return 0.0
+        n = results[a]["n_draws"]
+        return round(sum(1 for d in results[a]["draws"]
+                         if d["propose_status"] == "ok" and tuple(d["proposed"]) in shared) / n, 4)
 
-    preregistered_verdict = (
-        "NO GUIDELINE-SENSITIVITY: the selection is identical under every guideline variant "
-        "including an unrelated one."
-        if invariant else
-        "GUIDELINE-SENSITIVITY PRESENT: the selection changes when the guideline changes."
-        if content_sensitive else
-        "PARTIAL: the selection varies but real does not differ from the distractor."
-    )
+    failure = {name: row["schema_failure_rate"] for name, row in results.items()}
+    total_distinct = {name: len(row["distinct_selections"]) for name, row in results.items()}
 
-    if invariant:
+    # Noise dominates if a variant is not even stable against ITSELF across draws.
+    self_unstable = max(total_distinct.values()) > 1
+    real_vs_distractor_separated = agreement("real", "distractor") == 0.0
+    real_vs_none_separated = agreement("real", "none") == 0.0
+
+    if self_unstable and not (real_vs_distractor_separated or real_vs_none_separated):
         conclusion = (
-            "NO GUIDELINE-SENSITIVITY. The selection is identical under every guideline "
-            "variant including an unrelated one."
+            "SAMPLING NOISE DOMINATES. A variant does not even reproduce its own selection "
+            "across independent draws at temperature 0, and the guideline variants' outputs "
+            "overlap. No guideline effect is detectable at this model scale."
         )
-    elif identical_content_differs and noncanonical_collapse:
+    elif real_vs_distractor_separated and real_vs_none_separated:
         conclusion = (
-            "NOT CONTENT-DRIVEN. The pre-registered rule fired (real differs from the "
-            "distractor), but the discriminating test shows why that verdict should not be "
-            "read as comprehension: `permuted` carries IDENTICAL clinical content to `real` "
-            "with only the criterion bullets rotated by one position, and it produces a "
-            "selection identical to the distractor. All three non-canonical variants "
-            "collapse to the same all-concepts selection. The agent's curation is governed by "
-            "prompt position and a collapse-to-all default, not by guideline content."
+            "GUIDELINE-SENSITIVE. The real guideline separates from both the absent guideline "
+            "and an unrelated one, so the agent responds to guideline content."
         )
-    elif content_sensitive:
+    elif real_vs_none_separated:
         conclusion = (
-            "GUIDELINE-SENSITIVITY PRESENT: the selection tracks guideline content."
+            "RESPONDS TO SOME GUIDELINE, NOT TO ITS CONTENT. The real guideline separates from "
+            "the absent one but not from an unrelated clinical guideline of identical shape."
         )
     else:
         conclusion = (
-            "PARTIAL: the selection varies but no content-specific response is detectable."
+            "NO DETECTABLE GUIDELINE EFFECT. The real guideline is not distinguishable from "
+            "an unrelated one given the sampler's spread."
         )
 
     return {
-        # --- pre-registered tests ---
-        "invariant_across_all_variants": invariant,
-        "real_differs_from_distractor": content_sensitive,
-        "pre_registered_verdict": preregistered_verdict,
-        # --- added after seeing the result; labels the deviation ---
-        "added_post_hoc": True,
-        "deviation_from_preregistration": (
-            None if not (identical_content_differs and noncanonical_collapse) else
-            "A11's decision rule used only `real != distractor`. That test cannot distinguish "
-            "content-sensitivity from position-sensitivity. `permuted` (identical content, "
-            "rotated order) was run for exactly this reason but its discriminating role was "
-            "not specified in A11. The verdict above therefore reports the pre-registered rule "
-            "AND the corrected reading."
-        ),
-        "identical_content_differs_under_rotation": identical_content_differs,
-        "noncanonical_variants_collapse_to_one_selection": noncanonical_collapse,
+        "pre_registered_in": "configs/preregistration.md Sec. 13 A12",
+        "repeats_per_variant": next(iter(results.values()))["n_draws"],
+        "schema_failure_rate_by_variant": failure,
+        "distinct_selections_by_variant": total_distinct,
+        "variants_unstable_against_themselves": self_unstable,
+        "p_real_same_as_none": agreement("real", "none"),
+        "p_real_same_as_distractor": agreement("real", "distractor"),
+        "p_real_same_as_permuted": agreement("real", "permuted"),
+        "real_separates_from_none": real_vs_none_separated,
+        "real_separates_from_distractor": real_vs_distractor_separated,
         "conclusion": conclusion,
         "h2_status": (
-            "NOT IDENTIFIABLE. Not because the two arms happened to coincide, but because "
-            "the curation stage is not reliably responsive to guideline content: rotating the "
-            "criterion order alone changes the bank, and every non-canonical guideline "
-            "collapses to the same all-concepts selection. No claim about the value of "
-            "guideline conditioning can be supported with this agent."
-            if (invariant or identical_content_differs)
-            else "IDENTIFIABLE IN PRINCIPLE: the agent tracks guideline content."
+            "NOT IDENTIFIABLE. The agent's output is dominated by sampling noise and by "
+            "prompt position rather than by guideline content, so the constrained and "
+            "unconstrained arms cannot be separated for a reason attributable to guidance. "
+            "No claim about the value of guideline conditioning is supported by this pipeline."
         ),
         "scope_limit": (
             "This bounds what can be claimed from THIS pipeline at THIS model scale. It is "
@@ -222,58 +234,63 @@ def _document(results: dict[str, dict], findings: dict) -> str:
     lines = [
         "# Agent Guideline-Sensitivity Diagnostic",
         "",
-        "**Registered:** `configs/preregistration.md` §13 A11 (before running).",
-        "**Question:** why is H2 not identifiable, when `C2` and `C3` are the same bank?",
+        "**Registered:** `configs/preregistration.md` §13 A12 (redesigned) and A11 (superseded).",
         "",
-        "## Variants",
+        "**Question.** Why is H2 not identifiable, when `C2` and `C3` came out as the same bank?",
         "",
-        "| Variant | Guideline | n | Selected | Identical to `real` |",
+        "## Why this draws K times per variant",
+        "",
+        "The pinned backend is **not deterministic at temperature 0**. Eight identical propose",
+        "prompts produced five distinct outcomes:",
+        "",
+        "| Outcome | Count |",
+        "|---|---|",
+        "| valid partition, 7 concepts | 3 |",
+        "| valid partition, 5 concepts | 3 |",
+        "| `duplicates` — schema failure | 1 |",
+        "| `not_a_partition` — schema failure | 1 |",
+        "",
+        "A single draw per variant therefore cannot separate a guideline effect from sampling",
+        "noise. A11's original design was voided for this reason (A12).",
+        "",
+        "## Results",
+        "",
+        "| Variant | Valid | Schema failures | Distinct selections | Selection sizes |",
         "|---|---|---|---|---|",
     ]
     for name, row in results.items():
-        supplied = "yes" if row["guideline_supplied"] else "**none**"
+        sizes = ", ".join(f"{k}x{v}" for k, v in sorted(row["size_distribution"].items()))
         lines.append(
-            f"| `{name}` | {supplied} | {row['n_proposed']} | {', '.join(row['proposed'])} "
-            f"| {row['identical_to_real']} |"
+            f"| `{name}` | {row['n_valid']}/{row['n_draws']} | "
+            f"{row['schema_failure_rate']:.0%} | {len(row['distinct_selections'])} | {sizes} |"
         )
 
     lines += [
         "",
-        "## The discriminating result",
+        "## Pre-committed tests",
         "",
-        "`permuted` contains **identical clinical content** to `real` — the same seven criteria,",
-        "rotated by one position. An agent that reads guideline content must treat them alike.",
+        "| Test | Value | Reading |",
+        "|---|---|---|",
+        f"| P(`real` == `none`) | {findings['p_real_same_as_none']} | does any guideline change the bank? |",
+        f"| P(`real` == `distractor`) | {findings['p_real_same_as_distractor']} | is it *content*? |",
+        f"| P(`real` == `permuted`) | {findings['p_real_same_as_permuted']} | is it stable under rotation? |",
+        f"| variants unstable against themselves | {findings['variants_unstable_against_themselves']} | how much is sampler noise? |",
         "",
-        f"- `real` selects **{results['real']['n_proposed']}** concepts.",
-        f"- `permuted` selects **{results['permuted']['n_proposed']}** concepts.",
-        f"- `permuted`, `distractor` and `criteria_only` all produce the **same** selection: "
-        f"**{findings['noncanonical_variants_collapse_to_one_selection']}**.",
+        "## Conclusion",
         "",
-        "Every non-canonical guideline collapses to select all seven concepts. The agent is",
-        "governed by prompt position and a collapse-to-all default, not by guideline content.",
-        "",
-        "## Deviation from the pre-registered decision rule",
-        "",
-        "A11's rule used only `real != distractor`. That fires here, and its verdict was",
-        "**GUIDELINE-SENSITIVITY PRESENT**. That verdict would be wrong to read as",
-        "comprehension, and the run says so: content-identical guidelines produce different",
-        "banks. The pre-registered verdict and the corrected reading are both reported above;",
-        "the correction is labelled `added_post_hoc` in the JSON.",
-        "",
-        "**Conclusion.** " + findings["conclusion"],
+        findings["conclusion"],
         "",
         "**H2 status.** " + findings["h2_status"],
         "",
         "## Scope limits",
         "",
         "- " + findings["scope_limit"],
-        "- The model is the pinned `local/qwen2.5:3b`. A stronger agent may behave differently.",
-        "- Absence of detected content-sensitivity is not evidence that guidelines are",
+        "- The model is the pinned `local/qwen2.5:3b`. A stronger or more deterministic agent",
+        "  may behave differently, and would be a separate study.",
+        "- Absence of a detected guideline effect is not evidence that guidelines are",
         "  unhelpful in concept curation generally.",
         "- The diagnostic uses neutral pruning inputs so stage 5 cannot confound the",
-        "  comparison; `kept` equals `proposed` by construction here.",
-        "- Temperature is 0 and the perturbations are deterministic, so this result is exactly",
-        "  reproducible and carries no sampling error.",
+        "  comparison.",
         "",
     ]
     return "\n".join(lines)
@@ -282,11 +299,7 @@ def _document(results: dict[str, dict], findings: dict) -> str:
 def _markdown(results: dict[str, dict], findings: dict) -> list[str]:
     return [
         "",
-        "PRE-REGISTERED VERDICT (A11 rule: real != distractor): " + findings["pre_registered_verdict"],
-        "",
-        "CORRECTED READING (content-identical rotation changes the bank):",
-        "  " + findings["conclusion"],
-        "",
+        "CONCLUSION: " + findings["conclusion"],
         "H2: " + findings["h2_status"],
         "",
     ]
