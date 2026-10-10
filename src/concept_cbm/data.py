@@ -50,21 +50,97 @@ def list_concept_vocabulary(frame: pd.DataFrame, concepts: list[str] | None = No
     return {c: sorted(frame[c].astype(str).str.lower().unique()) for c in concepts}
 
 
-def encode_level(value: object) -> int:
+#: Explicit raw-value -> level table, per concept. This table is the encoding: it replaces
+#: substring matching, which silently mis-levelled ``dotted``.
+#:
+#: Each entry was fixed against the dataset's own ``seven_point_score`` by residual analysis
+#: (proposal Sec. 5.1 / audit F1): the six non-vascular concepts are subtracted out, and the
+#: residual the dataset leaves on each vascular subtype is exactly +2 for ``dotted`` (n=53)
+#: and ``linear irregular`` (n=18) and exactly 0 for every other subtype. The table therefore
+#: reproduces the dataset's own scoring field, and
+#: ``tests/test_splits_and_encoding.py`` asserts it reconstructs that field.
+#:
+#: Two errors are corrected here relative to the previous substring rule:
+#:
+#: 1. ``dotted`` was mapped to 1. The dataset credits it +2 points, so 53 cases (5.2%) were
+#:    under-counted and the derived seven-point rule was 0.009 AUROC below the published one.
+#: 2. ``arborizing`` was *described* in ``schema.py`` as atypical (level 2) while being encoded
+#:    as 1. The dataset never credits it. The schema text over-claimed; both files now agree
+#:    that arborizing vessels are present but not atypical under this checklist.
+#:
+#: ``regression_structures`` and ``blue_whitish_veil`` are binary: the checklist scores
+#: presence, not type, so all present subtypes map to 1. Level 2 is unreachable for them and
+#: no spurious level is invented.
+ENCODING_TABLE: dict[str, dict[str, int]] = {
+    "pigment_network": {"absent": 0, "typical": 1, "atypical": 2},
+    "streaks": {"absent": 0, "regular": 1, "irregular": 2},
+    "pigmentation": {
+        "absent": 0,
+        "diffuse regular": 1, "localized regular": 1,
+        "diffuse irregular": 2, "localized irregular": 2,
+    },
+    "regression_structures": {
+        "absent": 0, "white areas": 1, "blue areas": 1, "combinations": 1,
+    },
+    "dots_and_globules": {"absent": 0, "regular": 1, "irregular": 2},
+    "blue_whitish_veil": {"absent": 0, "present": 1},
+    "vascular_structures": {
+        "absent": 0,
+        # present but NOT atypical under this checklist: the dataset credits none of these.
+        "arborizing": 1, "comma": 1, "hairpin": 1, "wreath": 1, "within regression": 1,
+        # atypical: credited +2 by the dataset.
+        "dotted": 2, "linear irregular": 2,
+    },
+}
+
+#: Values that stand in for a missing cell. ``encode_level`` maps them to 0, which is only
+#: sound because ``assert_no_missing_concepts`` runs first and raises on real missing data.
+_MISSING_TOKENS = frozenset({"nan", ""})
+
+
+def encode_level(value: object, concept: str | None = None) -> int:
     """Map a raw checklist value to 0 absent / 1 typical-or-regular / 2 atypical-or-irregular.
 
-    A missing value is encoded as 0. That is a deliberate choice, not an oversight: on
-    Derm7pt no checklist cell is missing (verified 0/1011 in all seven columns), and
-    ``assert_no_missing_concepts`` guards that. If a future dataset does contain missing
-    cells, treating them as "absent" would silently encode a missing label as a negative
-    label, which Sec. 6.3 forbids. The guard below is what makes the branch safe.
+    Lookup is exact against :data:`ENCODING_TABLE`. An unmapped value raises rather than
+    falling back to a default: a silent default is precisely how ``dotted`` was mis-levelled,
+    and a checklist vocabulary the table has not been audited against must not be guessed at.
+
+    A missing value encodes as 0. That is a deliberate choice, not an oversight: on Derm7pt no
+    checklist cell is missing (verified 0/1011 in all seven columns), and
+    ``assert_no_missing_concepts`` guards that. If a future dataset does contain missing cells,
+    treating them as "absent" would silently encode a missing label as a negative label, which
+    Sec. 6.3 forbids. The guard is what makes the branch safe.
+
+    ``concept`` may be omitted, in which case the value is resolved across every concept's
+    table and the lookup must be unambiguous. That is convenient for tests and for
+    single-concept probes; encoding a full frame passes the concept id.
     """
     text = str(value).lower().strip()
-    if text in ("nan", "") or "absent" in text:
+    if text in _MISSING_TOKENS:
         return 0
-    if "irregular" in text or "atypical" in text:
-        return 2
-    return 1
+    if concept is not None:
+        table = ENCODING_TABLE.get(concept)
+        if table is None:
+            raise ValueError(f"no encoding table for concept {concept!r}")
+        if text not in table:
+            raise ValueError(
+                f"raw value {text!r} is not in the audited encoding table for {concept!r}; "
+                "extend ENCODING_TABLE explicitly rather than letting it default to a level"
+            )
+        return table[text]
+    matches = {
+        level
+        for table in ENCODING_TABLE.values()
+        for raw, level in table.items()
+        if raw == text
+    }
+    if not matches:
+        raise ValueError(f"raw value {text!r} appears in no concept's encoding table")
+    if len(matches) > 1:
+        raise ValueError(
+            f"raw value {text!r} is ambiguous without a concept id: maps to {sorted(matches)}"
+        )
+    return matches.pop()
 
 
 def encode_frame(frame: pd.DataFrame, concepts: list[str] | None = None) -> pd.DataFrame:
@@ -72,7 +148,7 @@ def encode_frame(frame: pd.DataFrame, concepts: list[str] | None = None) -> pd.D
     concepts = concepts or concept_ids()
     out = frame.copy()
     for concept in concepts:
-        out[concept + "_lvl"] = out[concept].map(encode_level)
+        out[concept + "_lvl"] = [encode_level(v, concept) for v in out[concept]]
     return out
 
 
