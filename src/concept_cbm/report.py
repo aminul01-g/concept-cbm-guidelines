@@ -275,10 +275,51 @@ def intervention_table(conditions: Mapping[str, ConditionResult]) -> pd.DataFram
     return pd.DataFrame(rows)
 
 
-def coverage_and_redundancy(records, train_levels: np.ndarray, concept_ids: Sequence[str]) -> dict[str, Any]:
-    """Guideline coverage and training-set redundancy, with the Sec. 7 caveats attached."""
+def bank_coverage(
+    records: Mapping[str, Any],
+    banks: Mapping[str, Sequence[str]],
+) -> dict[str, dict[str, Any]]:
+    """Guideline coverage **per bank** (Sec. 7; audit F3).
+
+    Coverage computed against the full schema is a constant of the schema, not a property of
+    any bank: every seed record is ``accepted``, so the schema-level figure is 1.0 for every
+    condition and answers a different question than RQ2 asks. Restricting the record set to
+    each bank's own concepts makes the metric vary with the thing being evaluated.
+
+    Reports coverage alongside bank size, because coverage alone is misleading: a bank of two
+    concepts drawn from two criteria covers 2/7 criteria and is easy to read as equivalent to
+    a bank of seven that covers 7/7.
+    """
+    criteria = list(dict.fromkeys(r.guideline_source.criterion_id for r in records.values()))
+    out: dict[str, dict[str, Any]] = {}
+    for name, bank in banks.items():
+        sub = {cid: records[cid] for cid in bank if cid in records}
+        coverage = guideline_coverage(sub, criteria)
+        out[name] = {
+            "bank_size": len(bank),
+            "criteria_total": coverage["criteria_total"],
+            "criteria_covered": coverage["criteria_covered"],
+            "coverage": round(coverage["coverage"], 4),
+            "covered": coverage["covered"],
+            "missing": coverage["missing"],
+        }
+    return out
+
+
+def coverage_and_redundancy(
+    records,
+    train_levels: np.ndarray,
+    concept_ids: Sequence[str],
+    banks: Mapping[str, Sequence[str]] | None = None,
+) -> dict[str, Any]:
+    """Guideline coverage and training-set redundancy, with the Sec. 7 caveats attached.
+
+    When ``banks`` is given, coverage is reported per bank (audit F3). The schema-level
+    figure is retained alongside it and explicitly labelled, because it describes the schema
+    rather than any condition.
+    """
     criteria = [r.guideline_source.criterion_id for r in records.values()]
-    coverage = guideline_coverage(records, list(dict.fromkeys(criteria)))
+    schema_coverage = guideline_coverage(records, list(dict.fromkeys(criteria)))
     redundancy = metrics.redundancy_matrix(train_levels, concept_ids)
     pairs = sorted(
         (
@@ -293,15 +334,25 @@ def coverage_and_redundancy(records, train_levels: np.ndarray, concept_ids: Sequ
         ),
         key=lambda r: -r["correlation"],
     )[:10]
-    return dict(
-        coverage=coverage,
-        redundancy_top_pairs=pairs,
-        caveats=[
+    payload = {
+        "schema_coverage": schema_coverage,
+        "coverage_note": (
+            "schema_coverage describes the 7-concept seed schema and is identical for every "
+            "condition. The per-bank figures under coverage_by_bank are the ones that describe "
+            "a condition (audit F3)."
+        ),
+        "redundancy_top_pairs": pairs,
+        "caveats": [
             "Coverage measures vocabulary coverage, not clinical validity (Sec. 7).",
             "Concept correlation is evidence for review, not proof that clinically distinct "
             "concepts are interchangeable (Sec. 6.4 Step 4, Sec. 7).",
+            "A smaller bank can score the same coverage ratio as a larger one; read coverage "
+            "together with bank_size.",
         ],
-    )
+    }
+    if banks:
+        payload["coverage_by_bank"] = bank_coverage(records, banks)
+    return payload
 
 
 # --------------------------------------------------------------------------- persistence

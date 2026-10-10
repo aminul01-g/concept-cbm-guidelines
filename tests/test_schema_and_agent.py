@@ -77,11 +77,65 @@ class TestSchema:
             assert reloaded[cid].guideline_source.criterion_id == record.guideline_source.criterion_id
             assert reloaded[cid].allowed_values == record.allowed_values
 
-    def test_coverage(self, records):
+    def test_schema_coverage_is_total(self, records):
+        """The schema-level figure is 1.0 because all seven seed records are accepted.
+
+        This is a property of the schema, not of any bank -- which is exactly why it must
+        not be used as a condition metric (audit F3). ``bank_coverage`` is the metric that
+        describes a condition.
+        """
         criteria = [r.guideline_source.criterion_id for r in records.values()]
         coverage = guideline_coverage(records, list(dict.fromkeys(criteria)))
         assert coverage["coverage"] == 1.0
         assert coverage["missing"] == []
+
+
+class TestBankCoverage:
+    """Audit F3: coverage must be computed per bank, not against the whole schema."""
+
+    def test_coverage_is_bank_dependent(self, records):
+        from concept_cbm.report import bank_coverage
+
+        banks = {
+            "C1": list(records),
+            "C3": ["pigment_network", "dots_and_globules"],
+        }
+        coverage = bank_coverage(records, banks)
+        assert coverage["C1"]["coverage"] == 1.0
+        assert coverage["C3"]["coverage"] < 1.0
+        assert coverage["C3"]["bank_size"] == 2
+        assert coverage["C3"]["criteria_covered"] == 2
+
+    def test_coverage_reports_what_is_missing(self, records):
+        from concept_cbm.report import bank_coverage
+
+        coverage = bank_coverage(records, {"C3": ["pigment_network", "dots_and_globules"]})
+        assert set(coverage["C3"]["covered"]) == {"atypical_pigment_network",
+                                                 "irregular_dots_and_globules"}
+        assert len(coverage["C3"]["missing"]) == 5
+
+    def test_an_empty_bank_covers_nothing(self, records):
+        from concept_cbm.report import bank_coverage
+
+        coverage = bank_coverage(records, {"C-empty": []})
+        assert coverage["C-empty"]["coverage"] == 0.0
+        assert coverage["C-empty"]["bank_size"] == 0
+
+    def test_coverage_and_redundancy_keeps_the_schema_figure_labelled(self, records, meta):
+        import numpy as np
+
+        from concept_cbm.report import coverage_and_redundancy
+
+        ids = list(records)
+        levels = meta[[c + "_lvl" for c in ids]].to_numpy(int)
+        payload = coverage_and_redundancy(
+            records, levels, ids, {"C1": ids, "C3": ["pigment_network"]}
+        )
+        # The schema figure is retained but cannot be mistaken for a condition's coverage.
+        assert payload["schema_coverage"]["coverage"] == 1.0
+        assert "schema_coverage" in payload["coverage_note"]
+        assert payload["coverage_by_bank"]["C3"]["coverage"] < 1.0
+        assert any("bank_size" in caveat for caveat in payload["caveats"])
 
 
 class TestProposeParsing:

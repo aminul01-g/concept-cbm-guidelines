@@ -26,6 +26,75 @@ from . import (agent, config as cfgmod, data, explain, experiments, features, fa
 from .schema import load_schema, validate_schema, write_schema
 
 
+def evaluate_h2(
+    conditions: dict[str, experiments.ConditionResult],
+    banks: dict[str, list[str]],
+    records: dict[str, Any],
+    y_test: np.ndarray,
+    levels_test: np.ndarray,
+    concept_ids: list[str],
+    boot_n: int,
+) -> dict[str, Any]:
+    """H2 on the two estimands the proposal actually names (Sec. 2.4; audit F3).
+
+    1. **Concept-level performance** -- paired bootstrap on concept accuracy, C3 vs C2 and
+       C3 vs C1, restricted to concepts present in both banks.
+    2. **Guideline coverage** -- per bank, over the seven checklist criteria.
+
+    A negative result here is a finding, not a failure of the phase. The proposal Sec. 8
+    pre-authorizes negative results, and the untested data already favours the baselines.
+    """
+    index = {cid: j for j, cid in enumerate(concept_ids)}
+    predictions: dict[str, np.ndarray] = {}
+    for name in ("C1", "C2", "C3"):
+        result = conditions.get(name)
+        if result is None or result.concept_probabilities is None:
+            continue
+        indices = [index[cid] for cid in result.bank]
+        predictions[name] = experiments.argmax_levels(result.concept_probabilities)
+
+    def _compare(a: str, b: str) -> dict[str, Any]:
+        if a not in predictions or b not in predictions:
+            return {"estimand": "concept_accuracy", "available": False,
+                    "reason": f"condition {a if a not in predictions else b} has no concept predictions"}
+        shared = [cid for cid in banks[a] if cid in set(banks[b])]
+        if not shared:
+            return {"estimand": "concept_accuracy", "available": False,
+                    "reason": f"banks {a} and {b} share no concept; no common estimand"}
+        cols_a = [index[cid] for cid in shared]
+        cols_b = [index[cid] for cid in banks[b] if cid in set(shared)]
+        truth = levels_test[:, [index[cid] for cid in shared]]
+        # truth columns follow `shared`; align b's columns to the same order
+        order_b = [list(banks[b]).index(cid) for cid in shared]
+        out = metrics.paired_concept_accuracy(
+            predictions[a][:, [banks[a].index(cid) for cid in shared]],
+            predictions[b][:, order_b],
+            truth,
+            n=boot_n,
+        )
+        payload = out.as_dict()
+        payload.update(available=True, shared_concepts=shared, n_cases=int(len(truth)),
+                       n_concepts=len(shared))
+        return payload
+
+    coverage = report.bank_coverage(records, banks)
+    return {
+        "estimand": (
+            "Sec. 2.4 H2: agent-edited bank outperforms the unconstrained bank on concept-level "
+            "performance OR improves guideline coverage without materially increasing redundancy."
+        ),
+        "concept_accuracy": {
+            "comparison": _compare("C3", "C2"),
+            "comparison_vs_c1": _compare("C3", "C1"),
+        },
+        "guideline_coverage": coverage,
+        "redundancy_note": (
+            "Redundancy is reported as evidence for review, not proof of interchangeability "
+            "(Sec. 6.4 Step 4, Sec. 7). See reports/guideline_coverage_and_redundancy.json."
+        ),
+    }
+
+
 def run_study(force_backend: str | None = None) -> dict[str, Any]:
     cfgmod.ensure_dirs()
     cfgmod.set_seed(int(cfgmod.CFG["seed"]))
@@ -230,16 +299,32 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
 
     # ---------------------------------------------------------------- statistics (Sec. 7.1)
     h1 = metrics.paired_difference(y["test"], conditions["C3"].test_proba, label_proba, n=boot_n)
-    h2 = metrics.paired_difference(y["test"], conditions["C3"].test_proba, conditions["C2"].test_proba, n=boot_n)
+    # Sec. 2.4 H2 names *concept-level performance* or *guideline coverage*. The comparison
+    # below is classification AUROC, which is neither, so it is labelled for what it is and
+    # cannot be read as H2 (audit F3).
+    h2_classification = metrics.paired_difference(
+        y["test"], conditions["C3"].test_proba, conditions["C2"].test_proba, n=boot_n
+    )
     h4 = metrics.paired_difference(y["test"], conditions["C3"].test_proba, conditions["C4"].test_proba, n=boot_n)
+
+    # --- H2 on its stated estimands -------------------------------------
+    h2 = evaluate_h2(conditions, banks, records, y["test"], levels["test"], concept_ids, boot_n)
+
     comparisons = {
-        "H1 C3 vs C0": h1.as_dict(),
-        "H2 C3 vs C2": h2.as_dict(),
-        "H4 C3 vs C4": h4.as_dict(),
+        "H1 C3 vs C0 (classification)": h1.as_dict(),
+        "H2 C3 vs C2 (concept accuracy)": h2["concept_accuracy"]["comparison"],
+        "H2 C3 vs C1 (concept accuracy)": h2["concept_accuracy"]["comparison_vs_c1"],
+        "H2 C3 vs C2 (guideline coverage)": h2["guideline_coverage"],
+        "H2_classification C3 vs C2 (classification AUROC, not H2)": h2_classification.as_dict(),
+        "H4 C3 vs C4 (classification)": h4.as_dict(),
         "C-Rule vs C0": noise,
     }
-    report.write_json(comparisons, cfgmod.REPORTS / "primary_comparisons.json")
+    report.write_json({**comparisons, "H2_detail": h2}, cfgmod.REPORTS / "primary_comparisons.json")
     print(f"[H] H1 (descriptive): C3-C0 = {h1.mean:+.4f}  95% CI [{h1.ci_low:+.4f}, {h1.ci_high:+.4f}]")
+    print(f"[H] H2 concept accuracy C3-C2 = "
+          f"{h2['concept_accuracy']['comparison'].get('mean_diff', float('nan')):+.4f}  "
+          f"coverage C3 {h2['guideline_coverage']['C3']['coverage']:.3f} "
+          f"vs C2 {h2['guideline_coverage']['C2']['coverage']:.3f}")
 
     # ---------------------------------------------------------------- phase E: tables
     table = report.results_table(conditions, intervals)
@@ -249,7 +334,7 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
     concept_table.to_csv(cfgmod.REPORTS / "concept_quality.csv", index=False)
     report.intervention_table(conditions).to_csv(
         cfgmod.REPORTS / "concept_interventions.csv", index=False)
-    coverage = report.coverage_and_redundancy(records, levels["train"], concept_ids)
+    coverage = report.coverage_and_redundancy(records, levels["train"], concept_ids, banks)
     report.write_json(coverage, cfgmod.REPORTS / "guideline_coverage_and_redundancy.json")
     print(table.to_string(index=False))
 
