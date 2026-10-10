@@ -21,13 +21,28 @@ Recorded from the environment this run executed in.
 | pandas | 3.0.6 |
 | Device | `cpu` |
 
-The full 138-package graph is pinned in `environment.lock`, generated with
-`uv pip freeze`. Recreate it with:
+The full 140-package graph is pinned in `environment.lock`, generated with
+`uv pip freeze`. **Recreate it with these exact flags:**
 
 ```bash
 uv venv --python 3.12
-uv pip install --python .venv/bin/python -r environment.lock
+uv pip install --python .venv/bin/python \
+    --index-strategy unsafe-best-match \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    -r environment.lock
 ```
+
+> **The flags are not optional.** `torch==2.14.1+cpu` does not exist on PyPI; the `+cpu`
+> wheels live only on the PyTorch CPU index. But uv applies "first index that carries a
+> given package" as dependency-confusion protection, so adding that index — in any form,
+> in the file or on the command line — makes uv look up PyPI-only packages such as `certifi`
+> against PyTorch first, and the lock then fails to resolve. `--index-strategy
+> unsafe-best-match` is the only configuration found to work, and uv does not read it from a
+> requirements file.
+>
+> "unsafe" names the **disabled dependency-confusion defence**, not untrusted code: every
+> version is pinned exactly and the PyTorch index is the official one for `+cpu` builds.
+> This lock was verified installable in a fresh environment (§9).
 
 **CPU-only.** No CUDA device was present, so no result here has been observed on a GPU. A
 re-run on different hardware will not produce bit-identical numbers; §6 states which
@@ -107,11 +122,12 @@ Run the tests:
 | §5.4 filter and excluded IDs | **Exactly** | A deterministic function of the metadata |
 | Linear CBM conditions (C0–C4, `oracle`, `C-Rule`) | **Exactly** | Closed-form fits on cached features |
 | Agent bank selection | **Exactly, given the cache** | Responses are cached by prompt hash |
-| Agent bank selection | **No, on a fresh cache** | A local LLM is not bit-reproducible across versions even at temperature 0 |
+| Agent bank selection | **No, on a fresh cache** | Measured, not assumed — see §10 |
 | Neural bottlenecks (`C1_nn`, `C3_nn`) | **Yes on identical hardware** | Seeded torch training; diverges across BLAS/hardware |
 
-**The one genuinely irreproducible element is the agent's LLM call.** Everything downstream of
-a committed bank is exactly reproducible from the committed artifacts.
+**The one genuinely irreproducible element is the agent's LLM call**, and §10 measures how bad
+it is. Everything downstream of a committed bank is exactly reproducible from the committed
+artifacts.
 
 ---
 
@@ -189,11 +205,82 @@ ambiguous.
 
 ---
 
-## 9. What is not reproduced here
+## 9. Verified clean-environment reproduction
 
-- **No clean-environment rerun has been performed.** The run executed in the environment
-  described in §1; the environment has not been rebuilt from `environment.lock` in a fresh
-  container and compared. That step remains open.
+Performed 2026-10-10. A fresh virtual environment was built **only** from `environment.lock`
+with the flags in §1, with no reference to the study's own `.venv`, and the study was re-run
+in it.
+
+**Version check — every package identical:**
+
+| Package | Study env | Clean env |
+|---|---|---|
+| Python | 3.12.13 | 3.12.13 |
+| torch | 2.14.1+cpu | 2.14.1+cpu |
+| torchvision | 0.29.1+cpu | 0.29.1+cpu |
+| scikit-learn | 1.9.1 | 1.9.1 |
+| scipy | 1.18.1 | 1.18.1 |
+| numpy | 2.5.3 | 2.5.3 |
+| pandas | 3.0.6 | 3.0.6 |
+| Pillow | 12.3.0 | 12.3.0 |
+
+**Artifact check — 8 artifacts compared by SHA-256:**
+
+| Artifact | Result |
+|---|---|
+| `reports/results_test.csv` | identical |
+| `reports/primary_comparisons.json` | identical |
+| `concepts/versions/bank_v1.json` | identical |
+| `reports/guideline_coverage_and_redundancy.json` | identical |
+| `reports/concept_quality.csv` | identical |
+| `data/manifests/split_summary.json` | identical |
+| `concepts/edits.jsonl` | identical **excluding timestamps** |
+| `reports/explanation_traces.jsonl` | identical **excluding `generated_at`** |
+
+**Six of eight are byte-identical. The two that differ differ only in their embedded wall-clock
+timestamps** — 13 edit-log rows and 79 traces, verified equal field-by-field once
+`timestamp` / `generated_at` are dropped. The run is reproducible; the timestamps are not a
+reproducibility failure but they do mean the files cannot be hash-compared directly.
+
+This required the committed `concepts/agent_cache.json`. §10 quantifies what happens without it.
+
+---
+
+## 10. The agent is not reproducible without its cache
+
+Measured, 2026-10-10, **8 identical propose prompts at temperature 0.0**:
+
+| Outcome | Count |
+|---|---|
+| valid partition, 7 concepts | 3 |
+| valid partition, 5 concepts | 3 |
+| `duplicates` — schema failure | 1 |
+| `not_a_partition` — schema failure | 1 |
+
+**Five distinct outcomes from one prompt.** Temperature 0 does **not** make this backend
+deterministic. A 10-draw sensitivity experiment (`reports/agent_sensitivity.md`) found every
+guideline variant producing 3–5 distinct selections, with bank sizes ranging from 1 to 7.
+
+Consequences, stated plainly:
+
+- `concepts/agent_cache.json` is **not a convenience** — it is the only thing making the
+  committed banks reproducible. Without it the bank may be anywhere from 1 to 7 concepts, or
+  a schema failure.
+- This is a limitation on **Contribution 2 (auditable agent editing)**, not only on
+  reproduction: an edit log whose upstream decisions are not reproducible is auditable in
+  form but not in substance.
+- The cause was not investigated. Plausible candidates are floating-point reduction order
+  varying with server batching, and greedy decoding flipping on near-tied logits. No claim is
+  made about which.
+- Any future re-run **must** keep `concepts/agent_cache.json`. Deleting it changes the study.
+
+---
+
+## 11. What is not reproduced here
+
+- **The clean-environment rerun was performed** (§9) and reproduced the study exactly, but
+  it required the flags in §1 and a committed agent cache. Without the cache the agent stage
+  is not reproducible (§10).
 - **No clinical validation.** No clinician reviewed the concept bank. `agent.audit_sample`
   records this explicitly; no expert-validation claim is made anywhere (§6.4 Step 6, §11.4).
 - **No verified citations.** See `reports/novelty_search.md` §6 and `IMPLEMENTATION_PLAN.md`
