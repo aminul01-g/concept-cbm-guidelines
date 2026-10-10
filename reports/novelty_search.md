@@ -12,10 +12,10 @@
 
 > **What "executed" means here, and what it does not.** A search was carried out on
 > 2026-10-10 across the query families in §1.1 and the candidate works in §3 are what it
-> surfaced. **No bibliographic record in this repository has been verified against a
-> publisher**, by a human or by any automated process, and none was invented to fill the gap
-> (§6). A novelty claim resting on unverified citations is weaker than no novelty claim, so
-> the claim in §5 is scoped accordingly.
+> surfaced. **Citation verification status is in §7**, updated 2026-10-10: 10 of 14 references
+> now resolve to a matching publisher record by exact identifier. **No citation was invented,
+> and none was upgraded on the strength of a search result** — searches return plausible
+> near-misses (§7). Four references remain unverified and need a human.
 
 ---
 
@@ -102,11 +102,11 @@ the retained data from 0.9236 to 1.0000 while retaining 100% of melanoma cases.
 
 ---
 
-## 3. Candidate works — UNVERIFIED
+## 3. Candidate works
 
-> **None of the bibliographic details below has been confirmed against a publisher record.**
-> They are recorded as the search's output. Any use in a manuscript requires verification
-> first. Inclusion of a work here is not a claim that the citation is correct.
+> **Verification status per work is in §7.** Ten of these now resolve to a matching
+> publisher record; the rest do not and are marked. Inclusion here is the search's output,
+> not a claim of correctness.
 
 ### 3.1 ConceptCLIP — citation unverified
 
@@ -212,26 +212,73 @@ See §2: this repository reproduced the substance of this result independently.
 **Decision:** retain the combination claim; drop every absolute "first" statement.
 **Date:** 2026-10-10.
 
-**Condition on this decision.** It rests on a search whose citations are unverified. If any
-work in §3 turns out to implement the combination, the claim narrows. The empirical study
-does not depend on it — §8 of the proposal explicitly permits reporting a negative result
-regardless, and this study reports one (see `README.md`).
+**Condition on this decision.** Ten of the fourteen references are now verified (§7), which
+strengthens the *existence* of the cited works but does not verify the *comparison* made
+about each of them: those characterisations were written from search output, not from
+reading each paper's full text. Sec. 3.3 forbids inferring capability from an abstract, and
+that restriction is **not yet satisfied** for any work. If any work in §3 implements the
+combination, the claim narrows. The empirical study does not depend on it — §8 of the
+proposal explicitly permits reporting a negative result regardless, and this study reports
+one (see `README.md`).
 
 ---
 
-## 6. Reference verification status
+## 6. Citation markers carried inline
 
-**No citation in this repository has been verified.** The proposal's reference list contains
-12 unverified entries. Nothing was generated to fill those gaps, because an invented citation
-would be indistinguishable from a real one to every downstream reader and would corrupt
-exactly the claim this document exists to support (decision D6 in
-`IMPLEMENTATION_PLAN.md` §3.6).
+Two places in the code carry an explicit `CITATION UNVERIFIED` marker, because the citation
+is still unresolved:
 
-Where a citation is required in code or configuration, an explicit `CITATION UNVERIFIED`
-marker is carried inline: `agent.py:55` (guideline text), `schema.py:38-40` (Argenziano
-criterion weights).
+- `agent.py:55` — the guideline text summary.
+- `schema.py:38-40` — the Argenziano criterion weights (see §7: this reference is **still
+  unverified**, and it determines the 2-vs-1 point assignment).
 
-**Before submission**, §3 must be verified against publisher records, the reference list
-reconciled, and this status line updated. Until then the novelty claim is provisional.
+---
+
+## 7. Reference verification status
+
+Produced by `scripts/verify_citations.py` → `reports/citation_verification.json`, 2026-10-10.
+**10 of 14 verified**, 4 requiring a human.
+
+**Verified by exact identifier** (title + first author + year must all agree):
+
+| Reference | Route | Identifier |
+|---|---|---|
+| ConceptCLIP (ref 4) | CrossRef | `10.1038/s41551-026-01764-x` |
+| Nápoles et al. (ref 7) | CrossRef | `10.1038/s41598-026-56927-2` |
+| MedCBR (ref 5) | arXiv | `arXiv:2603.08921` |
+| Thapa et al. (ref 6) | arXiv | `arXiv:2610.09031` |
+| CBVLM (ref 8) | arXiv | `arXiv:2501.12266` |
+| Kawahara et al. (ref 11) | CrossRef | `10.1109/jbhi.2018.2824327` |
+| BUSI / Al-Dhabyani (ref 9) | CrossRef | `10.1016/j.dib.2019.104863` |
+| CBIS-DDSM / Lee (ref 10) | CrossRef | `10.1038/sdata.2017.177` |
+| Koh et al. (ref 1) | PMLR | `v119:koh20a` |
+| Adebayo et al. (ref 3) | arXiv | `arXiv:1810.03292` |
+
+**Still unverified — human action required:**
+
+| Reference | Why |
+|---|---|
+| **Argenziano et al. (ref 12)** | Searches return 1987 (*J Am Acad Dermatol*) and 2003 (*Dermatol Clin*) near-misses, not the 1998 checklist paper. A DOI must be supplied. **This determines the `MAJOR_CRITERIA` 2-vs-1 weighting in `schema.py`.** |
+| Oikarinen et al. (ref 2) | Venue and year unconfirmed. A title search returns `arXiv:2304.06129` (2023); the proposal implies an earlier venue. Not guessed. |
+| BI-RADS Atlas (ref 13) | Print atlas, not a journal article. Only needed if the breast track runs; that track was retired (§12). |
+| ISIC 2018 (ref 14) | Dataset; track retired (§12). No citation claim is made. |
+
+**Why verification is by exact identifier only.** Bibliographic *search* returns plausible
+near-misses, and every one of these occurred while building this script:
+
+| Query | Returned | Reality |
+|---|---|---|
+| CrossRef "Concept Bottleneck Models Koh" | "Sparse Concept Absence Network for CBMs", SSRN 2026 | wrong paper |
+| CrossRef "Sanity Checks for Saliency Maps Adebayo" | "More Sanity Checks for Saliency Maps", 2022 | wrong paper |
+| Guessed arXiv id for Oikarinen | "On the upper limit of laser intensity…" | **laser physics** |
+| Guessed DOI for Argenziano 1998 | HTTP 404 | no such DOI |
+
+A mis-resolved citation is worse than an unverified one, because nothing downstream can tell
+them apart. Nothing was invented, and no identifier was guessed.
+
+**What verification does *not* establish.** It confirms these works **exist** with these
+titles, authors and venues. It does **not** confirm the characterisations in §2 and §3, which
+were written from search output rather than full texts. Sec. 3.3 forbids inferring
+capability from an abstract; that remains unsatisfied.
 
 See also `IMPLEMENTATION_PLAN.md` §7.
