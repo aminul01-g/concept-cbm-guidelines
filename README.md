@@ -46,11 +46,14 @@ bottleneck model by a wide margin.
 | **H2 — is the agent bank better than the unconstrained bank?** | **Not identifiable in this run.** Both arms converged on the *same two concepts*. See below. |
 
 **H2 could not be answered, and that is the run's most informative negative.** The
-guideline-conditioned and unconstrained agents proposed the same five concepts, and the
-pruning rules reduced both to the same two. The contrast that H2 exists to test therefore
-carries no information. It is reported as `NOT IDENTIFIABLE` rather than as a difference of
-0.0000, which would read as "no effect found" and would be a statement about the design
-rather than about the method.
+guideline-conditioned and unconstrained agents proposed the same five concepts, and pruning
+reduced both to the same two, so the contrast carries no information. It is reported as
+`NOT IDENTIFIABLE`, not as a difference of 0.0000 — which would read as "no effect found" and
+would be a statement about the design rather than about the method.
+
+A dedicated diagnostic then established *why*, and the answer was not the obvious one: the
+agent is not guideline-insensitive because of the guideline, it is unstable because of the
+**sampler**. See `reports/agent_sensitivity.md`.
 
 **Curation made the bank worse, not better.** Shrinking 7 concepts to 2 cost 0.051 AUROC
 and 0.113 concept accuracy, and cut guideline coverage from 7/7 criteria to 2/7. Nothing in
@@ -118,10 +121,16 @@ reports/
   feasibility_gate.json    gate decision + the measured tolerance
   primary_comparisons.json H1, H2 on both estimands, H4, Wilcoxon/Holm
   dataset_audit.md         generated from the data on disk, incl. the Sec. 5.4 record
-  reproducibility.md       environment, data, backend, and what is NOT reproduced
-  novelty_search.md        search record; no citation verified (see the file)
+  reproducibility.md       environment, data, backend, verified clean-env rerun
+  agent_sensitivity.md     why H2 is not identifiable (A11/A12)
+  citation_verification.json  10/14 references verified by exact identifier
+  novelty_search.md        search record + citation verification status
   proposal_compliance_audit.md    the audit this repository was remediated against
   remediation_plan.md              the plan that remediation followed
+scripts/
+  make_dataset_audit.py    regenerates reports/dataset_audit.md from the data
+  agent_sensitivity.py     agent guideline-sensitivity diagnostic (A11/A12)
+  verify_citations.py      citation verification, exact identifier only
 src/concept_cbm/
   schema.py                Sec. 6.2 concept schema
   data.py                  loading, encoding, Sec. 5.4 filter, splits, manifests
@@ -134,7 +143,7 @@ src/concept_cbm/
   explain.py               Sec. 6.7 traces and consistency checks
   report.py                tables, measured gate tolerance, per-bank coverage
   pipeline.py              end-to-end runner
-tests/                     206 tests
+tests/                     214 tests
 environment.lock           pinned dependencies
 ```
 
@@ -166,8 +175,17 @@ Stated here rather than deferred to a limitations section nobody reads:
   control is provably impossible for a treatment that corrects *every* mistake, because the
   draw then reproduces the treatment exactly. The no-op rate is measured and reported in each
   condition's `control_design` block. See `faithfulness.py` and §7.4 below.
-- **`H2` is not identifiable in this run**, for the reason given above. It is not reported as
-  a null result.
+- **`H2` is not identifiable**, and the reason is measured, not incidental. The pinned backend
+  is **not deterministic at temperature 0**: 8 identical prompts give 5 distinct outcomes,
+  and across 10 draws every guideline variant yields 3–5 different selections with bank sizes
+  from 1 to 7. The variants' distributions overlap (P(real = none) = 1.00), so no guideline
+  effect is detectable. See `reports/agent_sensitivity.md`.
+- **The agent's banks are not reproducible without the committed cache.** Given the
+  nondeterminism above, `concepts/agent_cache.json` is load-bearing rather than convenient.
+  This is a limitation on Contribution 2 itself: the edit log is auditable in form, but its
+  upstream decisions cannot be regenerated.
+- **Guideline coverage for the proposed method is 2 of 7 criteria.** This is the clearest
+  single statement of what curation achieved here.
 - **Five seeds cannot reach α = 0.05.** The smallest attainable two-sided Wilcoxon p-value is
   0.0625, so the seed-level tests are consistency checks, not significance tests.
 - **The §5.4 filter introduces a selection effect.** Removing conflicting benign cases makes

@@ -872,12 +872,62 @@ Nápoles, Grau & Salgueiro (0.9218 on the full dataset). It is worth recording t
 that was supposed to catch a miscount only caught it because a test asserted the published
 figure rather than a self-consistent one.
 
-### 15.7 Residual open items
+### 15.7 Residual open items — closure status
 
-1. **F5 is only partially closed** (§15.3). Closing it properly needs a protocol decision about
-   the treatment definition, not a code change.
-2. **H2 needs a run where `C2` and `C3` differ** (§15.4). With a 3B local model the agent's
-   proposal is insensitive to the guideline text.
-3. **No clean-environment rerun** has been performed from `environment.lock`.
-4. **No citation is verified** (`reports/novelty_search.md` §6).
+Four items were open at the end of the first remediation pass. All four have now been worked;
+two are closed, two are closed as **bounded negatives** with a measured basis rather than as
+fixes.
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| 1 | **F5** — control-arm confound | **Bounded, not eliminated** | Secondary endpoint added under pre-registration A10 |
+| 2 | **H2** — not identifiable | **Bounded negative, measured** | `reports/agent_sensitivity.md`; pre-registration A11/A12 |
+| 3 | **No clean-environment rerun** | **Closed** | `reports/reproducibility.md` §9 |
+| 4 | **No verified citation** | **10 of 14 verified; 4 need a human** | `reports/citation_verification.json` |
+
+**1. F5 — bounded.** The confound is real and is now quantified rather than argued. A
+secondary endpoint was added in which both arms correct exactly one wrong concept, so
+intervention count is matched *and* every intervention is a genuine correction — impossible
+for the saturating primary treatment, which is why the pre-registered endpoint was left in
+place. For `C3` the confound-free estimate **flips sign** relative to the biased primary
+(+0.0167 → −0.0476), which is direct evidence the bias is a real property of the design; the
+interval is far too wide to support either sign. Eligibility is 72% for `C1` and 16% for
+`C3`, matching the pre-committed estimates. The primary retains its upward bias, and that
+remains a stated limitation. **Not closable without a protocol change to the treatment
+definition.**
+
+**2. H2 — bounded negative.** The diagnosis changed during this work and the first diagnosis
+was wrong. `C2` and `C3` were attributed to a guideline-insensitive 3B model; the real cause
+is that **the backend is not deterministic at temperature 0**. Eight identical prompts produce
+five distinct outcomes including two schema failures, and across 10 draws every guideline
+variant yields 3–5 different selections with bank sizes from 1 to 7. The guideline variants'
+distributions overlap: P(real = none) = 1.00, P(real = distractor) = 0.70.
+
+H2 is therefore **not identifiable for a measured reason** — the agent's output is dominated
+by sampling noise, so the two arms cannot be separated for any reason attributable to
+guidance. No claim about the value of guideline conditioning is supported by this pipeline.
+This bounds *this* pipeline at *this* model scale and is not evidence about guidelines in
+general. Pre-registration A11 asserted determinism; that premise was falsified, recorded in
+A12, and the experiment was redesigned with the interpretation fixed before re-running.
+
+**3. Clean-environment rerun — closed.** The documented reproduce command could not work:
+`environment.lock` pinned `torch==2.14.1+cpu`, which does not exist on PyPI, and uv's
+index-priority rule meant no in-file index directive could fix it. A fresh venv built from the
+corrected lock alone reproduces the study: all versions identical, and **6 of 8 artifacts
+byte-identical**, the other 2 (edit log, traces) identical once their embedded timestamps are
+excluded. See `reports/reproducibility.md` §9.
+
+**4. Citations — 10 of 14 verified.** Verified by exact identifier only, requiring title, first
+author and year to agree. Bibliographic *search* was rejected after it returned a 2026 SSRN
+paper for Koh (2020), a 2022 follow-up for Adebayo (2018), and a laser-physics paper for a
+guessed arXiv id. Four references remain unverified and need a human: **Argenziano 1998**,
+which determines the `MAJOR_CRITERIA` weighting in `schema.py` and therefore keeps its
+`CITATION UNVERIFIED` marker; Oikarinen's venue; and two retired tracks (BI-RADS, ISIC).
+Verification establishes that the works *exist*; it does **not** verify the
+characterisations written about them, which came from search output rather than full texts.
+
+**A consequence worth recording.** The nondeterminism finding (item 2) narrows a claim this
+audit's §11 praised. Contribution 2 is "auditable agent editing", and the edit log's upstream
+decisions are **not reproducible without `concepts/agent_cache.json`**. The log is auditable
+in form but not in substance. That was disclosed qualitatively; it is now measured.
 
