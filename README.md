@@ -197,7 +197,21 @@ Recorded in full in `configs/preregistration.md` §12 and §13, and in the run m
 
 ## Citation status
 
-**No citation in this repository has been verified.** `reports/novelty_search.md` records the
-search and states plainly that nothing was auto-generated to fill the gaps. The one claim
-this repository did verify independently — the Derm7pt concept-inconsistency constraint — is
-reproduced from `meta.csv` in that file's §2, and the constraint is what §5.4 turns on.
+**10 of 14 references are verified** by exact-identifier resolution
+(`scripts/verify_citations.py` → `reports/citation_verification.json`): title, first author
+and year must all agree with the publisher record. **No citation was invented and no
+identifier was guessed** — searches return plausible near-misses, including a laser-physics
+paper for a guessed arXiv id, which is why verification uses exact identifiers only.
+
+**Four remain unverified and need a human.** The important one is **Argenziano et al. (1998)**,
+which determines the `MAJOR_CRITERIA` 2-vs-1 point weighting in `schema.py`. Until it is
+resolved, that weighting is an unverified claim and the `CITATION UNVERIFIED` markers stand.
+
+Verification confirms these works *exist* with these titles and venues. It does **not**
+confirm the characterisations written about them, which came from search output rather than
+full texts.
+
+Separately, and independently of citation checking: the repository **reproduced the
+substantive content** of Nápoles et al.'s Derm7pt inconsistency result from `meta.csv`
+(`reports/novelty_search.md` §2) — 305 profiles, 49 inconsistent, ceiling 0.9218. That
+constraint is what §5.4 turns on.
