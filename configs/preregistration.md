@@ -316,3 +316,104 @@ statistics only. The docstring now states the true guarantee (audit F8.3).
 
 The file was cited seven times as the authority for locked decisions D1–D6 but did not exist
 (audit F8.1). It now records each decision with its evidence and its cost.
+
+### A10 — 2026-10-10 — Pre-registered BEFORE implementation: exchangeable faithfulness contrast as a **secondary** endpoint
+
+**Status:** pre-registered prior to any code for it being written. Recorded here first so the
+decision cannot be mistaken for one made after seeing an effect.
+
+**Problem.** The primary faithfulness endpoint (Sec. 6.8 B/C) has an upward bias. The targeted
+arm corrects concepts the model predicted *wrong*; the matched control (Sec. 6.8 C) draws from
+the whole bank, so a control intervention landing on an already-correct concept is a near-no-op.
+`targeted − random` is therefore biased upward in favour of H3 (audit F5).
+
+**Why the obvious repair was rejected.** Restricting the control draw to the concepts the model
+predicted wrong is *degenerate*. The targeted arm corrects **every** wrong concept, so its
+per-row count equals the size of the wrong-concept pool; a count-matched draw from a pool of
+that size returns the identical set with probability 1. Every endpoint came back `0.0000` with
+CI `[0.0000, 0.0000]` — a tautology, not a measurement. **Exchangeability and matched
+intervention count are mutually exclusive for a saturating treatment.**
+
+**Decision: keep the pre-registered endpoint primary; add a non-degenerate exchangeable
+contrast as a SECONDARY endpoint.**
+
+| | Primary (unchanged) | Secondary (new) |
+|---|---|---|
+| Treatment | correct **every** wrong concept | correct the **single** wrong concept with the largest \|contribution\| to the label logit |
+| Control | `k` concepts drawn from the whole bank, `k` matched | the **single different** wrong concept, drawn at random |
+| Count-matched | yes | yes (both correct exactly one) |
+| Exchangeable | no | yes, whenever ≥2 concepts are wrong |
+| Eligible cases | all cases with ≥1 wrong concept | **only** cases with ≥2 wrong concepts |
+| Status | pre-registered, unchanged | added post hoc, clearly labelled secondary |
+
+**Pre-committed expectation, including its power.** Eligibility requires ≥2 wrong concepts.
+Measured on the current test split: `C1` (7 concepts) ≈73% of cases, `C3` (2 concepts) ≈18%.
+The secondary endpoint is therefore **severely underpowered, especially for `C3`**, and is
+expected to have wide intervals spanning zero. It is added because the confound is real and
+worth quantifying, **not** because it is expected to be informative.
+
+**The primary endpoint is not replaced.** Swapping a pre-registered estimand after seeing
+results would be a larger validity threat than the bias it removes. The residual bias of the
+primary endpoint remains a stated limitation.
+
+**Tie-break.** When two wrong concepts have equal \|contribution\|, the earlier concept in
+schema order is treated, so the choice is deterministic and model-independent.
+
+**Disclosure requirement.** Each condition's report must carry the secondary endpoint *and*
+its eligibility fraction. A secondary endpoint computed on 18% of cases must not be readable as
+a full-split result.
+
+### A11 — 2026-10-10 — Pre-registered BEFORE running: agent guideline-sensitivity experiment
+
+**Status:** pre-registered prior to any experiment being run.
+
+**Problem.** H2 asks whether guideline-conditioned curation beats unconstrained curation. It is
+**not identifiable** in the current run: `C2` and `C3` are the same set of two concepts, so the
+contrast carries no information. Reported as `NOT IDENTIFIABLE` rather than as a difference of
+0.0000.
+
+**Diagnosis.** Diffing the two propose prompts shows the guideline text is their *only*
+difference. Both arms nevertheless rejected the same two concepts for the same reasons — and
+those two are named as **major criteria** in the guideline itself. The agent discarded them
+anyway. The likely cause is that the pinned 3B model is insensitive to the guideline, not that
+guidance is unhelpful.
+
+**A rejected design, recorded so it is not re-attempted.** Repeating the agent K times to
+estimate `P(C2 == C3)` was considered and **abandoned**: the backend is configured at
+temperature 0 and was empirically found to return identical output for identical prompts, so
+repeated draws have no sampling variance and the quantity is unmeasurable. A repeat-based
+stability estimate would be fabricated.
+
+**Decision: a deterministic perturbation experiment.** Vary the guideline input systematically
+and measure how the agent's selection responds.
+
+| Variant | Content | Question it answers |
+|---|---|---|
+| `real` | the seven-point checklist (current) | baseline |
+| `none` | no guideline supplied (the C2 arm) | does removing the guideline change anything? |
+| `permuted` | criterion descriptions shuffled among concepts | is the agent reading content, or surface form? |
+| `distractor` | guideline text from an unrelated clinical task | does *any* guideline-shaped text move the selection? |
+| `criteria_only` | bare criterion list, no narrative | how much of the effect is the prose? |
+
+**Pre-committed interpretation, fixed before running:**
+
+- If selection is **invariant** across `real` / `permuted` / `distractor`, the agent has no
+  guideline-sensitivity. H2 is then unanswerable **for a structural reason** — a stronger and
+  more useful statement than "these banks happened to coincide in this run". The reported
+  conclusion becomes: *the curation stage is not guideline-responsive at the pinned model, so
+  no claim about guideline conditioning's value can be made with this pipeline.*
+- If `real` differs from `distractor` while `none` differs from `real`, the pipeline **is**
+  guideline-sensitive and the `C2 == C3` collision was incidental; H2 remains testable with a
+  larger sample or a stronger agent.
+
+**Isolation.** The experiment writes to `concepts/sensitivity_cache.json`. It must never read
+or write `concepts/agent_cache.json`, so the committed run's banks stay reproducible.
+
+**Scope limits.** The model is **not** changed. `ornith-1.5:9b` returned schema-valid
+partitions 0/3 on 2026-10-10 (Sec. 8) and swapping models would be a larger protocol change
+than the question warrants. The experiment is diagnostic: it characterises the agent, and does
+**not** modify any primary endpoint, bank, or hypothesis test.
+
+**Falsification.** If selection varies but no variant separates `real` from `distractor`, the
+honest conclusion is "no detectable guideline-sensitivity at this model scale" — not a
+negative claim about guidelines in general.
