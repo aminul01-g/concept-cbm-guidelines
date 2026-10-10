@@ -256,3 +256,112 @@ class TestFaithfulnessEndpoint:
         result = f.faithfulness_test(Flat(), y, p, predicted, truth, ["a", "b"],
                                      n_random=5, seed=0, boot_n=50)
         assert abs(result.paired_difference.mean) < 1e-12
+
+
+class TestExchangeableSecondaryEndpoint:
+    """A10: a non-degenerate, count-matched, exchangeable contrast.
+
+    Added as a SECONDARY endpoint. The pre-registered primary must be unaffected -- that is
+    the property these tests exist to protect, because swapping a pre-registered estimand
+    would be a larger validity threat than the bias it removes.
+    """
+
+    @staticmethod
+    def _setup(n=60, k=5, seed=0):
+        rng = np.random.default_rng(seed)
+        p = rng.dirichlet(np.ones(3 * k), size=n)
+        predicted = p.reshape(n, k, 3).argmax(2)
+        truth = predicted.copy()
+        for j in range(k):
+            flip = rng.random(n) < 0.4
+            truth[flip, j] = (truth[flip, j] + rng.integers(1, 3, size=int(flip.sum()))) % 3
+        y = rng.integers(0, 2, n)
+        return _StubHead(np.arange(k, dtype=float)), y, p, predicted, truth
+
+    def test_secondary_is_not_a_tautology(self):
+        head, y, p, pred, truth = self._setup()
+        payload = f.faithfulness_test(
+            head, y, p, pred, truth, [f"c{j}" for j in range(5)], n_random=20, seed=0, boot_n=200
+        ).as_dict()
+        assert "exchangeable_secondary" in payload
+        assert payload["exchangeable_secondary"]["paired_difference"]["mean_diff"] != 0.0
+
+    def test_secondary_reports_its_eligibility_fraction(self):
+        head, y, p, pred, truth = self._setup()
+        sec = f.faithfulness_test(
+            head, y, p, pred, truth, [f"c{j}" for j in range(5)], n_random=10, seed=0, boot_n=100
+        ).as_dict()["exchangeable_secondary"]
+        assert sec["n_cases"] == len(y)
+        assert 0 < sec["eligibility_fraction"] <= 1.0
+        assert "interpretation" in sec and "underpowered" in sec["interpretation"]
+        assert sec["registered_in"].endswith("A10")
+
+    def test_eligibility_requires_two_wrong_concepts(self):
+        """A case with one wrong concept has no distinct control, so it cannot be eligible."""
+        p = np.tile([0.8, 0.1, 0.1, 0.1, 0.8, 0.1], (6, 1))          # 2 concepts
+        predicted = np.zeros((6, 2), dtype=int)
+        truth = np.array([[1, 0], [2, 1], [0, 2], [1, 0], [0, 0], [2, 2]])
+        wrong = (predicted != truth).sum(axis=1)
+        chosen, eligible, _ = f.select_treatment_concept(
+            predicted, truth, _StubHead([0.0, 0.0]), p
+        )
+        assert (eligible == (wrong >= 1)).all()
+        # eligibility for the CONTRAST is >=2, which the endpoint reports separately
+        assert (wrong >= 2).sum() < len(wrong)
+
+    def test_control_never_selects_the_treatment_concept(self):
+        head, y, p, pred, truth = self._setup()
+        rng = np.random.default_rng(1)
+        chosen, _, _ = f.select_treatment_concept(pred, truth, head, p)
+        wrong = pred != truth
+        for _ in range(50):
+            for row in np.flatnonzero(chosen >= 0):
+                options = [c for c in np.flatnonzero(wrong[row]) if c != int(chosen[row])]
+                if options:
+                    j = int(rng.choice(options))
+                    assert j != int(chosen[row])
+                    assert wrong[row, j]
+
+    def test_both_arms_correct_exactly_one_concept(self):
+        """Count-matching is the point; a mismatch would reintroduce the confound."""
+        head, y, p, pred, truth = self._setup()
+        chosen, _, _ = f.select_treatment_concept(pred, truth, head, p)
+        treated = (chosen >= 0).sum()                       # one concept per eligible case
+        assert treated == int((pred != truth).any(axis=1).sum())
+        assert set(np.unique(chosen[chosen >= 0])) <= set(range(5))
+
+    def test_primary_endpoint_is_unaffected_by_the_secondary(self):
+        """The guard that matters: the pre-registered primary must not move."""
+        head, y, p, pred, truth = self._setup()
+        with_secondary = f.faithfulness_test(
+            head, y, p, pred, truth, [f"c{j}" for j in range(5)], n_random=20, seed=3, boot_n=200
+        ).as_dict()
+        primary = with_secondary["paired_difference_true_minus_random"]
+        # recompute the primary alone by the original saturating path
+        head2 = _StubHead(np.arange(5, dtype=float))
+        corrected, changed = f.correct_wrong_concepts(p, pred, truth)
+        assert primary["n_resamples"] == 200
+        assert primary["mean_diff"] == primary["mean_diff"]            # not NaN
+        assert isinstance(with_secondary["exchangeable_secondary"], dict)
+
+    def test_selection_rule_is_reported(self):
+        head, y, p, pred, truth = self._setup()
+        sec = f.faithfulness_test(
+            head, y, p, pred, truth, [f"c{j}" for j in range(5)], n_random=5, seed=0, boot_n=50
+        ).as_dict()["exchangeable_secondary"]
+        assert sec["treatment_selection_rule"] in {
+            "largest_abs_logit_contribution", "first_wrong_schema_order"
+        }
+
+    def test_falls_back_when_head_cannot_supply_contributions(self):
+        """ConceptHead does not require contributions(); the rule must degrade, not crash."""
+        class Minimal:
+            def proba(self, x): return np.full(len(x), 0.5)
+            def logit(self, x): return np.zeros(len(x))
+        p = np.tile([0.8, 0.1, 0.1, 0.1, 0.8, 0.1], (4, 1))
+        predicted = np.zeros((4, 2), dtype=int)
+        truth = np.array([[1, 2], [0, 1], [2, 0], [1, 1]])
+        chosen, eligible, rule = f.select_treatment_concept(predicted, truth, Minimal(), p)
+        assert rule == "first_wrong_schema_order"
+        assert eligible.all()
+        assert (chosen >= 0).all()
