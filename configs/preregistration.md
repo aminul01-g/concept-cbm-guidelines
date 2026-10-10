@@ -36,6 +36,21 @@ splits are re-derived from the official train + valid pool and written to
 Stratified on the melanoma label. Disjointness is asserted at construction and re-tested in
 `tests/test_splits_and_encoding.py`.
 
+**Inconsistency filter (Sec. 5.4, decision A1 in §13).** Strategy **C, asymmetric
+`Derm7pt+`** is applied inside split construction, before stratification. Cases on concept
+profiles shared by both classes are removed except melanoma. The primary pool goes 615 → 527
+cases; every melanoma case is retained (151 → 151).
+
+| Split | n | melanoma |
+|---|---|---|
+| train | 369 | 106 |
+| valid | 79 | 23 |
+| test | 79 | 22 |
+
+Excluded `case_num` values are released in `data/manifests/excluded_inconsistent_cases.csv`.
+The hard-bottleneck ceiling on the retained data is **1.0000**, versus **0.9236** before
+filtering. Full record in `reports/dataset_audit.md` §3.
+
 **Disclosed test-set history.** The official test split was executed approximately five times
 during pipeline debugging on 2026-10-10, before this pre-registration existed. Those runs were
 used to debug tensor-shape and agent-protocol faults; no model, hyperparameter, or concept was
@@ -185,4 +200,93 @@ Thresholds live in `concept_cbm.agent.PRUNING_RULES` and are echoed into the run
 
 ## 13. Amendments
 
-None yet. Any change after this timestamp must be appended here with its own date and a reason.
+### A1 — 2026-10-10 — Derm7pt inconsistency strategy chosen: option C (asymmetric `Derm7pt+`)
+
+**Proposal §5.4** requires one of strategies A–D to be chosen, recorded in
+`reports/dataset_audit.md`, and reflected here, *before any training*. This run was executed
+without making that choice — a Critical audit finding (F2, `reports/proposal_compliance_audit.md`
+§3). The decision is made here and the study is re-run from scratch.
+
+| Item | Value |
+|---|---|
+| Strategy | **C — asymmetric `Derm7pt+`** |
+| Implementation | `config.CFG["inconsistency_strategy"] = "C"`, `inconsistency_filter = "asymmetric"` |
+| Filter | Cases on concept profiles shared by both classes are dropped, **except melanoma** |
+| Measured effect on the primary pool | 615 → 527 cases; 88 benign removed; melanoma **151 → 151 (100% retained)** |
+| Splits after filtering | train 369 / valid 79 / test 79 (melanoma 106 / 23 / 22) |
+| Hard-bottleneck ceiling | **0.9236 → 1.0000** (no retained profile spans both classes) |
+| Excluded image IDs | `data/manifests/excluded_inconsistent_cases.csv`, and `split_summary.json` |
+| Full record | `reports/dataset_audit.md` §3 |
+
+**Why C and not B.** B is symmetric and maximal, but it discards melanoma too: the primary
+pool's melanoma count falls from 151 to 79. Losing the minority positive class inflates the
+AUROC standard error on a study that has already withdrawn `H1` for insufficient power. C
+removes the ceiling entirely while retaining 100% of melanoma in every split.
+
+**Why this is not a result-driven amendment.** The rationale is a property of the
+*annotations* — a hard bottleneck cannot represent a profile annotated as both classes — and
+was established before this run by direct measurement. The measured ceiling of **0.9218** on
+the full dataset independently reproduces the ~92% figure §5.1 cites from Nápoles, Grau &
+Salgueiro, so the underlying constraint is a property of the dataset, not of any model
+result. No model score entered the decision.
+
+**Disclosed consequence.** Filtering for internal consistency raises measured concept quality
+and classification AUROC partly by selection. Melanoma prevalence rises from ~24% to ~28%.
+This is recorded as a limitation of the primary endpoint (`reports/dataset_audit.md` §3.5),
+not as an improvement.
+
+**Protocol change.** Under §5.4 item 2 the primary faithfulness endpoint is defined over
+eligible, consistent cases. `faithfulness.faithfulness_test` now takes an explicit eligibility
+mask. After the filter every retained case is eligible, so the primary endpoint is computed
+over the whole test split; under option A the same mask would exclude every inconsistent case.
+
+### A2 — 2026-10-10 — Vascular encoding corrected
+
+`dotted` was encoded as level 1; the dataset's `seven_point_score` credits it **+2 points**.
+53 of 1010 cases (5.2%) were under-counted. `schema.py` separately described `arborizing` as
+atypical while the encoder produced level 1; the dataset never credits it.
+
+Both are fixed in `data.ENCODING_TABLE`, verified by a regression test asserting that the
+encoded levels reconstruct `seven_point_score` on **1010/1010** cases (previously 958/1011,
+94.8%). The defect accounted for roughly 0.009 AUROC of the 0.137 gap between `C-Rule` and
+the best bottleneck, so **the headline negative result is unaffected**. The feature cache key
+was also extended with a digest of the encoding table, without which the corrected encoder
+would have silently reused stale concept arrays.
+
+### A3 — 2026-10-10 — H2 to be tested on its stated estimand
+
+§2.4 H2 names *concept-level performance* and *guideline coverage*. The previous run tested a
+classification-AUROC proxy. `H2` is now computed on concept accuracy and on guideline coverage
+**per bank**, and the classification-AUROC comparison is relabelled `H2_classification` so it
+cannot be read as H2. Pinned by `tests/test_report_and_gate.py`.
+
+### A4 — 2026-10-10 — Statistical plan executed rather than asserted
+
+§7.1 and §10 require Wilcoxon signed-rank across seeds and Holm correction across secondary
+comparisons. Both functions were implemented and unit-tested but never called by the
+pipeline. They are now invoked and their results written to
+`reports/primary_comparisons.json`. `n_resamples` on the primary faithfulness endpoint now
+reports the bootstrap replicate count rather than the eligible-case count.
+
+### A5 — 2026-10-10 — `revise` removed from the edit log; random control made exchangeable
+
+`revise` was emitted for concepts flagged at stage 4 that the pruning rules declined to
+remove. No LLM call was made and no content changed, so two logged rows recorded a decision
+that never happened. The action is now `flag`, and `ACTIONS` no longer contains `revise`
+(`revise` is only legitimate once a real revision is implemented).
+
+The matched random control drew uniformly from all concepts while the targeted arm corrected
+only concepts the model predicted incorrectly, so roughly two-thirds of each control draw was
+a no-op. Both arms now draw from the same pool — the model's incorrect concepts — making them
+exchangeable and the comparison interpretable.
+
+### A6 — 2026-10-10 — Pruning rule R3 prunes one member of a duplicate pair
+
+R3 pruned **both** members of a near-duplicate pair, because correlation is symmetric. It now
+prunes only the lower-priority member. Not triggered in the previous run (maximum observed
+pairwise correlation 0.212, threshold 0.90), so no prior result is affected.
+
+### A7 — 2026-10-10 — `IMPLEMENTATION_PLAN.md` written
+
+The file was cited seven times as the authority for locked decisions D1–D6 but did not exist
+(audit F8.1). It now records each decision with its evidence and its cost.

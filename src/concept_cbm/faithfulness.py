@@ -264,12 +264,19 @@ def faithfulness_test(
     n_random: int | None = None,
     seed: int | None = None,
     boot_n: int | None = None,
+    consistent: Sequence[bool] | np.ndarray | None = None,
 ) -> FaithfulnessResult:
     """Ground-truth correction against a matched random control (Sec. 6.8 B, C, D).
 
     The returned ``paired_difference`` is the primary faithfulness endpoint: the mean
     per-case improvement in target-class loss under true-concept correction minus the mean
     improvement under an equal-sized random correction.
+
+    ``consistent`` marks cases whose concept profile is not shared by both classes.
+    Proposal Sec. 5.4 requires such cases be excluded from the primary endpoint unless
+    option A is chosen, and Sec. 11.4 warns against treating interventions on inconsistent
+    profiles as primary evidence. Passing ``None`` applies no filter, which is only correct
+    under strategy A; the caller passes the mask from ``data.inconsistent_profiles``.
     """
     n_random = n_random if n_random is not None else 200
     seed = seed if seed is not None else 7
@@ -294,7 +301,16 @@ def faithfulness_test(
     random_gains /= n_random
 
     # --- paired difference (Sec. 7.2 primary faithfulness endpoint) ------
-    eligible = targeted.applied
+    # Eligibility is "the targeted arm did something" AND "the profile is consistent"
+    # (Sec. 5.4). Both arms are restricted to the same rows, so the pairing survives.
+    eligible = targeted.applied.copy()
+    if consistent is not None:
+        mask = np.asarray(consistent, dtype=bool)
+        if mask.shape != eligible.shape:
+            raise ValueError(
+                f"consistency mask has shape {mask.shape}, expected {eligible.shape}"
+            )
+        eligible = eligible & mask
     difference = metrics.paired_mean_difference(
         targeted.loss_improvement, random_gains, eligible, n=boot_n, seed=seed
     )

@@ -140,9 +140,17 @@ class TestSplits:
         assert_splits_disjoint(split_frame)
 
     def test_splits_cover_the_whole_pool(self, split_frame, meta):
+        """Every *retained* pool case is in exactly one split (Sec. 5.4, 5.5).
+
+        The pool is no longer the whole official train+valid set: strategy C removes
+        conflicting benign cases before stratification, so the split frame is a subset of
+        the pool, not equal to it.
+        """
         pool = meta[meta["official_split"].isin(("train", "valid"))]
-        assert len(split_frame) == len(pool)
-        assert set(split_frame["case_num"]) == set(pool["case_num"])
+        retained, _ = data.apply_inconsistency_filter(pool)
+        assert len(split_frame) == len(retained)
+        assert set(split_frame["case_num"]) == set(retained["case_num"])
+        assert set(split_frame["case_num"]) <= set(pool["case_num"])
 
     def test_no_case_in_two_splits(self, split_frame):
         groups = {s: set(split_frame.loc[split_frame["split"] == s, "case_num"])
@@ -231,3 +239,114 @@ class TestFeatureCacheKey:
     def test_stale_cache_is_rejected_by_level_validation(self):
         with pytest.raises(ValueError, match="exceed concept_levels"):
             features.validate_levels(np.array([[0, 3, 1]]), "unit-test", 3)
+
+
+class TestInconsistencyGate:
+    """Proposal Sec. 5.4: the mandatory inconsistency decision (audit F2, Critical).
+
+    Sec. 5.4 states the decision is "required before any training". These tests pin that it
+    is chosen, valid, recorded, and applied inside split construction rather than downstream.
+    """
+
+    @staticmethod
+    def pool(meta):
+        return meta[meta["official_split"].isin(("train", "valid"))]
+
+    def test_strategy_must_be_one_of_the_four_permitted_options(self, meta):
+        with pytest.raises(ValueError, match="is not one of"):
+            data.apply_inconsistency_filter(self.pool(meta), strategy="E")
+
+    def test_strategy_must_match_its_declared_filter(self, meta):
+        """Declaring C with a symmetric filter would misdescribe what was applied."""
+        with pytest.raises(ValueError, match="asymmetric Derm7pt\\+"):
+            data.apply_inconsistency_filter(self.pool(meta), strategy="C", filter_kind="symmetric")
+
+    def test_unknown_filter_kind_is_rejected(self, meta):
+        with pytest.raises(ValueError, match="not a recognised filter kind"):
+            data.apply_inconsistency_filter(self.pool(meta), strategy="C", filter_kind="whatever")
+
+    def test_option_c_retains_every_melanoma_case(self, meta):
+        """The whole point of option C: 100% of melanoma survives, in every split."""
+        kept, audit = data.apply_inconsistency_filter(self.pool(meta), "C")
+        assert audit["melanoma_after"] == audit["melanoma_before"] == int(self.pool(meta)["y"].sum())
+        assert audit["strategy"] == "C"
+
+    def test_option_c_drops_only_benign_cases(self, meta):
+        kept, audit = data.apply_inconsistency_filter(self.pool(meta), "C")
+        dropped = set(audit["excluded_case_ids"])
+        assert dropped
+        assert dropped <= set(self.pool(meta).loc[self.pool(meta)["y"] == 0, "case_num"])
+
+    def test_option_c_removes_the_hard_bottleneck_ceiling(self, meta):
+        """After filtering, no retained profile spans both classes."""
+        kept, audit = data.apply_inconsistency_filter(self.pool(meta), "C")
+        assert audit["before"]["profiles_inconsistent"] > 0
+        assert audit["after"]["profiles_inconsistent"] == 0
+        assert audit["after"]["hard_bottleneck_ceiling"] == 1.0
+
+    def test_option_a_keeps_everything_and_still_reports_the_rate(self, meta):
+        kept, audit = data.apply_inconsistency_filter(self.pool(meta), "A")
+        assert len(kept) == len(self.pool(meta))
+        assert audit["n_excluded"] == 0
+        assert audit["before"]["profiles_inconsistent"] > 0
+
+    def test_option_b_is_symmetric_and_costs_melanoma(self, meta):
+        """The reason option C was chosen over B: B discards the minority class.
+
+        Measured: B keeps 79 of 151 melanoma cases, C keeps all 151.
+        """
+        kept_b, audit_b = data.apply_inconsistency_filter(self.pool(meta), "B")
+        kept_c, audit_c = data.apply_inconsistency_filter(self.pool(meta), "C")
+        assert audit_b["melanoma_after"] < audit_b["melanoma_before"]
+        assert audit_c["melanoma_after"] == audit_c["melanoma_before"]
+        assert audit_c["melanoma_after"] > audit_b["melanoma_after"]
+        # both arms remove the ceiling for whatever remains
+        assert audit_b["after"]["hard_bottleneck_ceiling"] == 1.0
+
+    def test_inconsistent_profiles_are_exactly_the_cross_class_ones(self, meta):
+        rows = data.inconsistent_profiles(self.pool(meta))
+        assert (rows["profile_n"] > 0).all()
+        assert (rows["profile_n_positive"] < rows["profile_n"]).all()
+
+    def test_summary_reproduces_the_published_ceiling(self, meta):
+        """Sec. 5.1 cites ~92% for hard bottlenecks on raw data. Measured here: 0.9218.
+
+        The proposal's citation is accurate and the codebase reproduces it; the gap the
+        audit found was that the number was never acted on.
+        """
+        summary = data.inconsistency_summary(meta)
+        assert 0.90 <= summary["hard_bottleneck_ceiling"] <= 0.95
+        assert summary["profiles_total"] == 305
+        assert 0.15 <= summary["profile_rate"] <= 0.17
+
+    def test_eligibility_mask_is_all_true_after_filtering(self, meta):
+        """Sec. 5.4 item 2 permits eligibility after filtering. Under C, all survive."""
+        kept, _ = data.apply_inconsistency_filter(self.pool(meta), "C")
+        assert data.faithfulness_eligible_mask(kept).all()
+
+    def test_eligibility_mask_excludes_inconsistent_cases_under_option_a(self, meta):
+        kept, _ = data.apply_inconsistency_filter(self.pool(meta), "A")
+        mask = data.faithfulness_eligible_mask(kept)
+        assert not mask.all()
+        assert mask.sum() == len(kept) - int(data.inconsistent_profiles(kept).shape[0])
+
+    def test_manifest_records_strategy_exclusions_and_rationale(self, meta):
+        """Sec. 5.4 item 4 requires all three to be released with the split manifests."""
+        frame, audit = data.build_primary_splits_with_audit(
+            meta, (0.70, 0.15, 0.15), 20261010
+        )
+        assert audit["strategy"] in data.INCONSISTENCY_STRATEGIES
+        assert audit["rationale"]
+        assert len(audit["excluded_case_ids"]) == audit["n_excluded"] > 0
+        assert set(audit["excluded_case_ids"]).isdisjoint(set(frame["case_num"]))
+        for name in ("train", "valid", "test"):
+            assert name in audit["per_split"]
+
+    def test_filter_runs_before_splitting(self, split_frame, meta):
+        """Manifest counts must describe the cases actually studied (remediation 3.4)."""
+        retained, _ = data.apply_inconsistency_filter(self.pool(meta))
+        assert set(split_frame["case_num"]) == set(retained["case_num"])
+
+    def test_all_melanoma_present_in_every_split(self, split_frame):
+        for name in ("train", "valid", "test"):
+            assert (split_frame.loc[split_frame["split"] == name, "y"] == 1).any()

@@ -41,13 +41,91 @@ Splits are stratified on the melanoma label and asserted disjoint at constructio
 Resampling unit is the case; on Derm7pt one `case_num` is one lesion, so case-level and
 image-level resampling coincide.
 
-## 3. Candidate archives for the retired tracks (Sec. 5.1-5.3)
+## 3. Derm7pt inconsistency decision (Sec. 5.4, MANDATORY before training)
+
+**Chosen strategy: C** — asymmetric Derm7pt+.
+
+Sec. 5.4 requires one of A/B/C/D to be chosen, recorded here, and reflected in the
+pre-registration summary, before any training. This section is that record.
+
+### 3.1 The measured constraint
+
+A hard bottleneck maps one concept vector to one prediction. A profile annotated as
+both melanoma and non-melanoma therefore forces at least `min(n_pos, n_neg)` of its
+cases to be misclassified, whatever the model. This is a property of the annotations,
+not of any method.
+
+| Scope | Profiles | Inconsistent | Rate | Images | Rate | Hard-bottleneck ceiling |
+|---|---|---|---|---|---|---|
+| Full dataset | 305 | 49 | 16.1% | 304 | 30.1% | **0.9218** |
+| Primary pool (train+valid) | 219 | 32 | 14.6% | 160 | 26.0% | **0.9236** |
+| After the filter | 219 | 0 | 0.0% | 0 | 0.0% | **1.0000** |
+
+The measured ceiling of **92.2%** on the full dataset
+reproduces the ~92% figure the proposal cites from Nápoles, Grau & Salgueiro in
+Sec. 5.1. The citation is accurate; what was missing was any action on it.
+
+Profiles are formed on the **raw categorical vocabulary**, not the three-level
+encoding. Sec. 5.1 states the rate over the raw checklist fields, and collapsing to
+three levels merges profiles the clinicians recorded separately, which inflates the
+apparent rate. The choice is declared here rather than made silently.
+
+### 3.2 Why option C, and not B
+
+| Option | Primary pool n | Melanoma | Hard-bottleneck ceiling |
+|---|---|---|---|
+| A | 615 | 151 | 0.9236 |
+| B | 455 | 79 | 1.0000 |
+| C | 527 | 151 | 1.0000 |
+
+- **B (symmetric)** discards melanoma too: 151 melanoma cases fall to 79. Losing the minority positive class inflates the AUROC standard error
+  on a study that has already withdrawn `H1` for insufficient power.
+- **C (asymmetric)** keeps **100% of melanoma** and removes the ceiling entirely,
+  because no retained profile spans both classes.
+- **A** keeps everything but leaves the ceiling in place, so a hard bottleneck cannot
+  be described as consistent with the labels (Sec. 5.4 item 3).
+
+The asymmetry is declared, not incidental: melanoma is the minority positive class and
+the sensitivity-oriented clinical prior, which is why Sec. 5.4 defines option C that way.
+
+### 3.3 Consequence for the split
+
+Cases removed: **88** (all benign). Melanoma: 151 -> **151**.
+
+| Split | n | melanoma | prevalence |
+|---|---|---|---|
+| train | 369 | 106 | 0.287 |
+| valid | 79 | 23 | 0.291 |
+| test | 79 | 22 | 0.278 |
+
+The filter is applied **inside** `build_primary_splits`, before stratification, so the
+manifests describe exactly the cases the study trains and evaluates on. Excluded
+`case_num` values are released in `data/manifests/excluded_inconsistent_cases.csv`
+and in `data/manifests/split_summary.json` (Sec. 5.4 item 4).
+
+### 3.4 Consequence for the primary faithfulness endpoint
+
+Sec. 5.4 item 2 requires interventions on inconsistent profiles be excluded from the
+primary faithfulness endpoint, or analysed separately. The filter satisfies this
+directly: after it, **no retained profile spans both classes**, so every retained case
+is eligible. `faithfulness_test` still takes an explicit eligibility mask, and under
+option A that mask would exclude every remaining inconsistent case.
+
+### 3.5 Residual selection effect
+
+Option C is not free. Removing conflicting benign cases makes the retained set
+internally consistent **by construction**, which raises measured concept quality and
+classification AUROC relative to the unfiltered set for reasons that are partly
+selection rather than method. Melanoma prevalence consequently rises from ~24% to
+~28%. This is reported as a limitation of the primary endpoint, not as an improvement.
+
+## 4. Candidate archives for the retired tracks (Sec. 5.1-5.3)
 
 | Track | Archive status | Detail |
 |---|---|---|
-| ISIC 2018 candidate | zip, 129 entries | ISIC_0001120.jpg, ISIC_0001149.jpg |
-| BUSI candidate | zip, 1 entries | BUSI_WHU Breast Cancer Ultrasound Image  Dataset/BUSI_WHU.rar |
-| CBIS-DDSM candidate | NOT A ZIP ARCHIVE | manifest/metadata only, no image payload |
+| ISIC 2018 candidate | ABSENT | - |
+| BUSI candidate | ABSENT | - |
+| CBIS-DDSM candidate | ABSENT | - |
 | Derm7pt archive | zip, 2058 entries | release_v0/, release_v0/README.txt |
 
 Consequences recorded in `configs/preregistration.md` Sec. 12:
@@ -63,12 +141,22 @@ Consequences recorded in `configs/preregistration.md` Sec. 12:
 
 No two-domain contribution is claimed (Sec. 5.4).
 
-## 4. Label definition
+## 5. Label definition
 
 The binary target is `diagnosis` containing `melanoma` (case-insensitive). Melanoma
-prevalence is about 25% in every split.
+prevalence is about 25-28% in every split, higher after the Sec. 5.4 filter for the
+reason given in Sec. 3.5 above.
 
-## 5. Known data limitations
+## 6. Encoding fidelity
+
+The three-level encoding is verified against the dataset's own `seven_point_score`
+field by reconstructing that score from the encoded levels alone. Agreement is
+**100% of the 1010 released cases**. This check is run by
+`tests/test_splits_and_encoding.py::test_encoded_levels_reconstruct_the_published_seven_point_score`;
+it previously disagreed on 5.2% of cases, all of them `dotted` vascular patterns that
+the encoder under-counted by 2 points.
+
+## 7. Known data limitations
 
 - Single institution, single device family; public datasets do not represent all
   patient populations or acquisition settings (Sec. 11.4).
@@ -76,5 +164,9 @@ prevalence is about 25% in every split.
   is made anywhere in the study (Sec. 6.6).
 - `seven_point_score` is present in the metadata and is used only by `C-Rule`; the
   concepts are never derived from it, so it is not circular to report it as a baseline.
+  It IS used in Sec. 6 above to verify the encoding, which is a fidelity check on the
+  encoder rather than a way of constructing the labels.
 - Checklist vocabulary is per-image categorical text. The mapping to three levels is
-  defined in `encode_level` and is auditable against the vocabulary printed above.
+  the explicit table `concept_cbm.data.ENCODING_TABLE`; an unmapped value raises rather
+  than defaulting to a level.
+- The Sec. 5.4 option C filter introduces a selection effect, quantified in Sec. 3.5.
