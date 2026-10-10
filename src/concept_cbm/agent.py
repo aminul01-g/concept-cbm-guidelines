@@ -93,6 +93,74 @@ def load_guideline(path: Path | None = None) -> tuple[str, Path]:
     return path.read_text(), path
 
 
+# --------------------------------------------------------------------------- perturbations
+
+#: A distractor guideline: same *shape* as the real one (major/minor criteria, scoring rule,
+#: redundancy instruction) but about a different clinical task. If the agent's selection
+#: responds to this the way it responds to the real guideline, it is responding to surface
+#: form, not content. CITATION UNVERIFIED -- invented for this diagnostic, not a citation.
+DISTRACTOR_GUIDELINE = """Mammographic assessment checklist for breast lesions (summary).
+
+Major criteria (2 points each):
+- Spiculated mass margin
+- Architectural distortion
+- Microcalcification morphology
+
+Minor criteria (1 point each):
+- Lobulated margin
+- Amorphous calcification
+- Asymmetric breast density
+- Skin or nipple retraction
+
+A total score of 4 or more is consistent with malignancy. Redundant criteria should be
+merged or pruned. DIAGNOSTIC DISTRACTOR -- not a clinical reference.
+"""
+
+CRITERIA_ONLY_GUIDELINE = """Criteria: Atypical pigment network. Blue-whitish veil. Atypical vascular
+pattern. Irregular streaks. Irregular pigmentation. Irregular dots and globules. Regression
+structures.
+"""
+
+
+def build_perturbation_variants(
+    guideline: str,
+    concept_records: dict[str, ConceptRecord] | None = None,
+) -> dict[str, str | None]:
+    """Guideline variants for the sensitivity diagnostic (pre-registered A11).
+
+    Each variant changes ONE property of the agent's input, so any change in the resulting
+    selection can be attributed to that property:
+
+    ``real``          the seven-point checklist, unmodified (baseline)
+    ``none``          no guideline at all -- the C2 arm
+    ``permuted``      criterion descriptions rotated among the concepts, preserving length,
+                      structure and every word, destroying the concept-to-criterion mapping
+    ``distractor``    an unrelated clinical checklist of identical shape: tests whether the
+                      agent responds to guideline *content* or merely to guideline-shaped text
+    ``criteria_only`` a bare criterion list with no narrative instruction
+
+    The perturbations are deterministic functions of the guideline, so the experiment is
+    exactly reproducible at temperature 0.
+    """
+    records = concept_records or load_schema()
+    lines = [line for line in guideline.strip().splitlines()]
+    criterion_lines = [line for line in lines if line.startswith("- ")]
+
+    # Rotate the criterion bullets by one position: same set of lines, different order, so a
+    # positional bias is broken while every word survives.
+    rotated = criterion_lines[1:] + criterion_lines[:1]
+    iterator = iter(rotated)
+    permuted = "\n".join(next(iterator) if line.startswith("- ") else line for line in lines)
+
+    return {
+        "real": guideline,
+        "none": None,
+        "permuted": permuted,
+        "distractor": DISTRACTOR_GUIDELINE,
+        "criteria_only": CRITERIA_ONLY_GUIDELINE,
+    }
+
+
 # --------------------------------------------------------------------------- backends
 
 
