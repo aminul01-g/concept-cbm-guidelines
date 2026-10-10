@@ -191,8 +191,15 @@ def evaluate_condition(
     n_random: int,
     boot_n: int,
     seed: int,
+    consistent: np.ndarray | None = None,
 ) -> None:
-    """Attach classification, concept-quality and intervention metrics to a condition."""
+    """Attach classification, concept-quality and intervention metrics to a condition.
+
+    ``consistent`` marks test cases whose concept profile is shared by both classes.
+    Proposal Sec. 5.4 requires them excluded from the primary faithfulness endpoint
+    unless option A is chosen; Sec. 11.4 warns against treating interventions on
+    inconsistent profiles as primary evidence of faithfulness.
+    """
     result.classification = metrics.classification_metrics(y_test, result.test_proba)
     if result.concept_probabilities is None:
         return
@@ -209,7 +216,7 @@ def evaluate_condition(
     report["masking"] = per_concept
     report["faithfulness"] = faithfulness_test(
         result.head, y_test, result.concept_probabilities, predicted, truth, result.bank,
-        n_random=n_random, seed=seed, boot_n=boot_n,
+        n_random=n_random, seed=seed, boot_n=boot_n, consistent=consistent,
     ).as_dict()
     result.concept_report = report
 

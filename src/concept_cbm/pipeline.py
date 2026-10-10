@@ -45,9 +45,27 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
 
     # ---------------------------------------------------------------- splits
     primary, reporting, meta = data.load_datasets()
+    # Sec. 5.5 / D1: disjointness is re-asserted here, on the frame the study actually uses,
+    # after the Sec. 5.4 filter has removed cases. stratified_split already asserted it on
+    # the filtered pool; this is an independent second check at the call site.
+    data.assert_splits_disjoint(
+        pd.concat([ds.frame for ds in primary.values()], ignore_index=True)
+    )
+    test_frame = primary["test"].frame
+    consistency = data.inconsistency_summary(test_frame)
     run["splits"] = pd.concat([data.split_summary(primary), data.split_summary(reporting)], ignore_index=True)
+    run["inconsistency"] = dict(
+        strategy=cfgmod.CFG["inconsistency_strategy"],
+        filter=cfgmod.CFG["inconsistency_filter"],
+        test_split_consistency=consistency,
+    )
     print(f"[H] splits: " + ", ".join(
-        f"{name} n={len(ds)} (+{ds.melanoma} melanoma)" for name, ds in {**primary, **reporting}.items()))
+        f"{name} n={len(ds)} (+{ds.melanoma} melanoma)"
+        for name, ds in {**primary, **reporting}.items()))
+    print(f"[H] Sec. 5.4 strategy {cfgmod.CFG['inconsistency_strategy']} "
+          f"({cfgmod.CFG['inconsistency_filter']}): test profiles inconsistent "
+          f"{consistency['profiles_inconsistent']}/{consistency['profiles_total']}, "
+          f"hard-bottleneck ceiling {consistency['hard_bottleneck_ceiling']:.4f}")
 
     # ---------------------------------------------------------------- features
     backbone, feat_dim = features.build_backbone(cfgmod.CFG["backbone"], device)
@@ -152,6 +170,10 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
     # ---------------------------------------------------------------- evaluate
     n_random = int(cfgmod.CFG["n_random_controls"])
     boot_n = int(cfgmod.CFG["boot_n"])
+    # Sec. 5.4 item 2: the primary faithfulness endpoint is defined only over cases whose
+    # annotations are valid. Under option C the filter has already run, so this is all-True;
+    # under option A it would exclude every remaining inconsistent profile.
+    eligible_mask = data.faithfulness_eligible_mask(test_frame)
     intervals: dict[str, tuple[float, float]] = {}
     for name, result in conditions.items():
         if result.n_seeds > 1:
@@ -162,7 +184,7 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
         train_prob = train_probabilities.get(name)
         experiments.evaluate_condition(
             result, y["test"], levels["test"], concept_ids, train_prob, n_random, boot_n,
-            int(cfgmod.CFG["random_control_seed"]),
+            int(cfgmod.CFG["random_control_seed"]), eligible_mask,
         )
 
     # neural concept metrics on the representative seed
@@ -177,7 +199,8 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
         report_data["masking"] = masking
         report_data["faithfulness"] = faithfulness.faithfulness_test(
             result.head, y["test"], result.concept_probabilities, predicted, truth, result.bank,
-            n_random=n_random, seed=int(cfgmod.CFG["random_control_seed"]), boot_n=boot_n).as_dict()
+            n_random=n_random, seed=int(cfgmod.CFG["random_control_seed"]), boot_n=boot_n,
+            consistent=eligible_mask).as_dict()
         result.concept_report = report_data
 
     # ---------------------------------------------------------------- phase G: gate

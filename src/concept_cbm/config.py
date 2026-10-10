@@ -35,6 +35,14 @@ CFG: dict[str, Any] = dict(
     split_source="official_train_valid",
     split_fractions=(0.70, 0.15, 0.15),
     split_seed=20261010,
+    # --- Derm7pt inconsistency (final proposal Sec. 5.4, decision D7) ----
+    # Sec. 5.4 requires one of A/B/C/D to be chosen and recorded BEFORE any training. The
+    # choice here is C (asymmetric Derm7pt+): cases on concept profiles shared by both
+    # classes are dropped, except melanoma. That removes the hard-bottleneck ceiling while
+    # retaining 100% of melanoma in every split. Rationale and the excluded image IDs are in
+    # data/manifests/split_summary.json and reports/dataset_audit.md Sec. 6.
+    inconsistency_strategy="C",        # "A" raw + soft | "B" symmetric | "C" asymmetric | "D" dual
+    inconsistency_filter="asymmetric",  # how inconsistent profiles are removed
     # --- neural bottleneck ----------------------------------------------
     batch_size=64,
     lr=1e-3,

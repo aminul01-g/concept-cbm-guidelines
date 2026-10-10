@@ -4,10 +4,14 @@ Split policy (final proposal Sec. 5.5, and decision D1 in IMPLEMENTATION_PLAN.md
 the primary test split is re-derived from the official train+valid pool and written to
 ``data/manifests/`` before any model is trained. The official test split is retained as a
 reporting-only split and is never used for model selection or concept pruning.
+
+Inconsistency policy (final proposal Sec. 5.4, decision D7): option C, asymmetric
+``Derm7pt+``. See :func:`inconsistent_profiles`.
 """
 
 from __future__ import annotations
 
+import collections
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,6 +24,9 @@ from .schema import ANNOTATED_CONCEPT_IDS, concept_ids, load_schema
 
 OFFICIAL_SPLITS = ("train", "valid", "test")
 PRIMARY_SPLITS = ("train", "valid", "test")
+
+#: The four inconsistency strategies the proposal Sec. 5.4 permits.
+INCONSISTENCY_STRATEGIES = ("A", "B", "C", "D")
 
 
 @dataclass
@@ -255,17 +262,197 @@ def stratified_split(
     return out
 
 
+# --------------------------------------------------------------------------- Sec. 5.4 gate
+
+
+def inconsistent_profiles(
+    frame: pd.DataFrame,
+    concepts: list[str] | None = None,
+) -> pd.DataFrame:
+    """Cases whose concept profile is shared by both classes (proposal Sec. 5.4).
+
+    A hard bottleneck maps one concept vector to one prediction, so a profile annotated as
+    both melanoma and non-melanoma cannot be represented by any thresholding of that profile
+    alone: at least ``min(n_positive, n_negative)`` of its cases must be misclassified. That
+    is the hard-bottleneck ceiling the Sec. 5.1 citation gives as ~92%, and it is a property
+    of the *annotations*, not of any model.
+
+    Profiles are formed from the **raw categorical vocabulary**, not the three-level encoding.
+    Sec. 5.1 states the rate over the raw checklist fields, and collapsing to three levels
+    merges profiles that the clinicians recorded separately, which inflates the apparent
+    inconsistency rate. The choice is declared in ``reports/dataset_audit.md``.
+
+    Returns the rows of ``frame`` that sit on an inconsistent profile, with the profile's
+    class counts attached.
+    """
+    concepts = concepts or concept_ids()
+    profiles = [tuple(str(v).lower() for v in row) for row in frame[concepts].to_numpy()]
+    labels: dict[tuple, list[int]] = collections.defaultdict(list)
+    for profile, label in zip(profiles, frame["y"].to_numpy()):
+        labels[profile].append(int(label))
+    conflicting = {p for p, v in labels.items() if 0 < sum(v) < len(v)}
+    mask = np.array([p in conflicting for p in profiles], dtype=bool)
+    out = frame.loc[mask].copy()
+    out["profile_n_positive"] = [sum(labels[p]) for p in (profiles[i] for i in np.flatnonzero(mask))]
+    out["profile_n"] = [len(labels[p]) for p in (profiles[i] for i in np.flatnonzero(mask))]
+    return out
+
+
+def inconsistency_summary(frame: pd.DataFrame, concepts: list[str] | None = None) -> dict[str, object]:
+    """Measured inconsistency rate and the resulting hard-bottleneck ceiling."""
+    concepts = concepts or concept_ids()
+    profiles = [tuple(str(v).lower() for v in row) for row in frame[concepts].to_numpy()]
+    labels: dict[tuple, list[int]] = collections.defaultdict(list)
+    for profile, label in zip(profiles, frame["y"].to_numpy()):
+        labels[profile].append(int(label))
+    conflicting = {p for p, v in labels.items() if 0 < sum(v) < len(v)}
+    affected = [i for i, p in enumerate(profiles) if p in conflicting]
+    # One prediction per profile, so the forced error is counted once per *profile*, not
+    # once per case in it. Summing over affected indices would multiply it by group size.
+    forced_wrong = sum(
+        min(sum(labels[p]), len(labels[p]) - sum(labels[p])) for p in conflicting
+    )
+    n = len(frame)
+    return {
+        "profiles_total": len(labels),
+        "profiles_inconsistent": len(conflicting),
+        "profile_rate": round(len(conflicting) / len(labels), 4) if labels else 0.0,
+        "images_on_inconsistent_profiles": len(affected),
+        "image_rate": round(len(affected) / n, 4) if n else 0.0,
+        "hard_bottleneck_ceiling": round(1 - forced_wrong / n, 4) if n else 0.0,
+        "forced_misclassifications": int(forced_wrong),
+    }
+
+
+def apply_inconsistency_filter(
+    frame: pd.DataFrame,
+    strategy: str | None = None,
+    filter_kind: str | None = None,
+) -> tuple[pd.DataFrame, dict[str, object]]:
+    """Apply the pre-registered Sec. 5.4 strategy. Returns ``(kept_frame, audit)``.
+
+    Strategy **C** (asymmetric ``Derm7pt+``, the one taken here) drops every case on an
+    inconsistent profile *except* melanoma cases. Melanoma is the positive class: discarding
+    it would shrink an already small minority class and inflate the AUROC standard error,
+    whereas discarding the benign majority costs statistical power without touching class
+    balance. The asymmetry is declared, not incidental.
+
+    Strategy **B** (symmetric) drops all inconsistent cases. Strategy **A** keeps everything
+    and requires the rate to be disclosed. Strategy **D** reports both arms. Options B, C
+    and D all remove the hard-bottleneck ceiling for the cases that remain, because no
+    retained profile is shared across classes.
+    """
+    strategy = strategy or cfgmod.CFG["inconsistency_strategy"]
+    filter_kind = filter_kind or cfgmod.CFG["inconsistency_filter"]
+    if strategy not in INCONSISTENCY_STRATEGIES:
+        raise ValueError(
+            f"inconsistency strategy {strategy!r} is not one of {INCONSISTENCY_STRATEGIES}; "
+            "proposal Sec. 5.4 requires an explicit A/B/C/D choice before any training"
+        )
+    if strategy in ("B", "C", "D") and filter_kind not in ("asymmetric", "symmetric", "dual"):
+        raise ValueError(
+            f"inconsistency_filter {filter_kind!r} is not a recognised filter kind; the "
+            "strategy and the filter must describe the same operation"
+        )
+    if strategy == "C" and filter_kind != "asymmetric":
+        raise ValueError(
+            "strategy C is defined as the asymmetric Derm7pt+ filter; declaring it with "
+            f"filter {filter_kind!r} would misdescribe what was applied"
+        )
+
+    inconsistent = inconsistent_profiles(frame)
+    affected = set(inconsistent["case_num"])
+    y = frame["y"].to_numpy()
+
+    if strategy == "A":
+        kept = frame.copy()
+        excluded: list[int] = []
+    elif strategy in ("B", "C"):
+        if strategy == "B":
+            drop = np.array([case in affected for case in frame["case_num"]])
+        else:
+            drop = np.array([case in affected for case in frame["case_num"]]) & (y == 0)
+        excluded = [int(c) for c in frame.loc[drop, "case_num"]]
+        kept = frame.loc[~drop].copy()
+    else:  # D: dual reporting -- the symmetric arm is carried in the audit record
+        drop = np.array([case in affected for case in frame["case_num"]])
+        excluded = [int(c) for c in frame.loc[drop, "case_num"]]
+        kept = frame.loc[~drop].copy()
+
+    audit = {
+        "strategy": strategy,
+        "filter": filter_kind,
+        "profiles_formed_on": "raw categorical vocabulary (proposal Sec. 5.1 definition)",
+        "before": inconsistency_summary(frame),
+        "after": inconsistency_summary(kept) if len(kept) else None,
+        "n_before": int(len(frame)),
+        "n_after": int(len(kept)),
+        "melanoma_before": int(y.sum()),
+        "melanoma_after": int(kept["y"].sum()),
+        "excluded_case_ids": sorted(excluded),
+        "n_excluded": len(excluded),
+        "rationale": _INCONSISTENCY_RATIONALE[strategy],
+    }
+    return kept, audit
+
+
+_INCONSISTENCY_RATIONALE = {
+    "A": (
+        "Raw data retained with soft concepts. The inconsistency rate must be disclosed "
+        "alongside every result, because a hard bottleneck cannot represent a profile "
+        "annotated as both classes."
+    ),
+    "B": (
+        "Symmetric Derm7pt+. Every case on an inconsistent profile is dropped. Maximally "
+        "symmetric, but it discards melanoma cases too and roughly doubles the AUROC "
+        "standard error on an already underpowered test split."
+    ),
+    "C": (
+        "Asymmetric Derm7pt+. Cases on inconsistent profiles are dropped except melanoma. "
+        "Removes the hard-bottleneck ceiling entirely while retaining 100% of melanoma cases "
+        "in every split. The asymmetry is declared: melanoma is the minority positive class, "
+        "and discarding it would cost class balance as well as power."
+    ),
+    "D": "Both the raw and the filtered arm are reported side by side.",
+}
+
+
+def faithfulness_eligible_mask(frame: pd.DataFrame) -> np.ndarray:
+    """Eligibility mask for the primary faithfulness endpoint (Sec. 5.4 item 2).
+
+    Proposal Sec. 5.4 item 2 requires intervention results on inconsistent profiles to be
+    excluded from the primary faithfulness endpoint, "or analysed separately as sensitivity
+    analyses", and permits this either directly or **after filtering**.
+
+    Under strategies B/C/D the filter has already been applied, so every retained case is
+    eligible and this returns all-True. That is not a no-op guard: it is the honest reading,
+    because discarding the retained melanoma cases would make option C self-defeating -- the
+    strategy exists precisely to keep them. Under strategy A nothing is filtered and this
+    mask excludes every case that still sits on an inconsistent profile.
+    """
+    inconsistent = set(inconsistent_profiles(frame)["case_num"])
+    return np.array([case not in inconsistent for case in frame["case_num"]], dtype=bool)
+
+
 def build_primary_splits(
     meta: pd.DataFrame,
     fractions: tuple[float, float, float],
     seed: int,
+    inconsistency_strategy: str | None = None,
 ) -> pd.DataFrame:
     """Primary splits (D1): re-derived from the official train+valid pool.
 
     The official test split is excluded from the pool so it remains available as an
     independent reporting split.
+
+    The Sec. 5.4 inconsistency filter is applied **inside** this function rather than
+    downstream, so the manifest written from the returned frame describes exactly the cases
+    the study trained on. Filtering after the manifest would publish a split description
+    that does not match the data.
     """
     pool = meta[meta["official_split"].isin(("train", "valid"))].copy()
+    if inconsistency_strategy is not False:                # `False` disables, for tests only
+        pool, _ = apply_inconsistency_filter(pool, inconsistency_strategy)
     return stratified_split(pool, fractions, seed)
 
 
@@ -295,7 +482,9 @@ def load_datasets(
     manifest_dir = manifest_dir or cfgmod.MANIFESTS
 
     meta = load_metadata(derm_root)
-    split_frame = build_primary_splits(meta, tuple(cfg["split_fractions"]), int(cfg["split_seed"]))
+    split_frame, inconsistency = build_primary_splits_with_audit(
+        meta, tuple(cfg["split_fractions"]), int(cfg["split_seed"])
+    )
 
     primary = {
         s: to_dataset(f"primary_{s}", split_frame[split_frame["split"] == s], derm_root)
@@ -306,8 +495,27 @@ def load_datasets(
             "official_test", meta[meta["official_split"] == "test"], derm_root
         )
     }
-    save_manifests(split_frame, meta, manifest_dir)
+    save_manifests(split_frame, meta, manifest_dir, inconsistency=inconsistency)
     return primary, reporting, meta
+
+
+def build_primary_splits_with_audit(
+    meta: pd.DataFrame,
+    fractions: tuple[float, float, float],
+    seed: int,
+) -> tuple[pd.DataFrame, dict[str, object]]:
+    """``build_primary_splits`` plus the Sec. 5.4 audit record the manifests must carry."""
+    pool = meta[meta["official_split"].isin(("train", "valid"))].copy()
+    pool, audit = apply_inconsistency_filter(pool)
+    split_frame = stratified_split(pool, fractions, seed)
+    audit["per_split"] = {
+        s: {
+            "n": int((split_frame["split"] == s).sum()),
+            "melanoma": int(split_frame.loc[split_frame["split"] == s, "y"].sum()),
+        }
+        for s in PRIMARY_SPLITS
+    }
+    return split_frame, audit
 
 
 def split_summary(datasets: dict[str, Dataset]) -> pd.DataFrame:
@@ -325,11 +533,21 @@ def split_summary(datasets: dict[str, Dataset]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def save_manifests(split_frame: pd.DataFrame, meta: pd.DataFrame, manifest_dir: Path) -> dict[str, Path]:
+def save_manifests(
+    split_frame: pd.DataFrame,
+    meta: pd.DataFrame,
+    manifest_dir: Path,
+    inconsistency: dict[str, object] | None = None,
+) -> dict[str, Path]:
     """Write split manifests before modelling (Sec. 5.5).
 
     The manifest records the split rule, the seed, and every case identifier so the split
     can be reproduced without re-running the notebook.
+
+    Proposal Sec. 5.4 item 4 additionally requires the chosen inconsistency filter, the list
+    of excluded image IDs, and the rationale to be released with the split manifests. The
+    excluded IDs are written to their own file, because a few hundred of them inline in the
+    summary would bury the counts that matter.
     """
     manifest_dir.mkdir(parents=True, exist_ok=True)
     written: dict[str, Path] = {}
@@ -347,6 +565,15 @@ def save_manifests(split_frame: pd.DataFrame, meta: pd.DataFrame, manifest_dir: 
     )
     written["official_splits"] = official_path
 
+    inconsistency = inconsistency or {}
+    if inconsistency.get("excluded_case_ids"):
+        excluded_path = manifest_dir / "excluded_inconsistent_cases.csv"
+        meta.loc[
+            meta["case_num"].isin(set(inconsistency["excluded_case_ids"])),
+            ["case_num", "derm", "diagnosis", "y", "official_split"],
+        ].sort_values("case_num").to_csv(excluded_path, index=False)
+        written["excluded_cases"] = excluded_path
+
     summary = {
         "rule": cfgmod.CFG["split_source"],
         "seed": cfgmod.CFG["split_seed"],
@@ -363,13 +590,16 @@ def save_manifests(split_frame: pd.DataFrame, meta: pd.DataFrame, manifest_dir: 
             "n": int((meta["official_split"] == "test").sum()),
             "melanoma": int(meta.loc[meta["official_split"] == "test", "y"].sum()),
         },
+        "inconsistency_5_4": inconsistency,
         "disjoint": True,
         "note": (
             "The official test split was executed repeatedly during pipeline debugging and is "
-            "therefore reporting-only. It is never used for model selection or pruning."
+            "therefore reporting-only. It is never used for model selection or pruning. "
+            "Proposal Sec. 5.4 option C (asymmetric Derm7pt+) is applied inside split "
+            "construction, so these counts describe the cases actually studied."
         ),
     }
     summary_path = manifest_dir / "split_summary.json"
-    summary_path.write_text(json.dumps(summary, indent=2))
+    summary_path.write_text(json.dumps(summary, indent=2, default=str))
     written["summary"] = summary_path
     return written

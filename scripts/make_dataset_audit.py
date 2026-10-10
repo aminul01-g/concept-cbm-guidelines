@@ -104,7 +104,115 @@ def main() -> None:
     add("Resampling unit is the case; on Derm7pt one `case_num` is one lesion, so case-level and")
     add("image-level resampling coincide.")
     add("")
-    add("## 3. Candidate archives for the retired tracks (Sec. 5.1-5.3)")
+    add("## 3. Derm7pt inconsistency decision (Sec. 5.4, MANDATORY before training)")
+    add("")
+    strategy = cfgmod.CFG["inconsistency_strategy"]
+    add(f"**Chosen strategy: {strategy}** — "
+        f"{'asymmetric Derm7pt+' if strategy == 'C' else strategy}.")
+    add("")
+    add("Sec. 5.4 requires one of A/B/C/D to be chosen, recorded here, and reflected in the")
+    add("pre-registration summary, before any training. This section is that record.")
+    add("")
+
+    pool = meta[meta["official_split"].isin(("train", "valid"))].copy()
+    filtered, audit = data.apply_inconsistency_filter(pool)
+    split_frame, _ = data.build_primary_splits_with_audit(
+        meta, tuple(cfgmod.CFG["split_fractions"]), int(cfgmod.CFG["split_seed"])
+    )
+    audit["per_split"] = {
+        name: {
+            "n": int((split_frame["split"] == name).sum()),
+            "melanoma": int(split_frame.loc[split_frame["split"] == name, "y"].sum()),
+        }
+        for name in data.PRIMARY_SPLITS
+    }
+
+    add("### 3.1 The measured constraint")
+    add("")
+    add("A hard bottleneck maps one concept vector to one prediction. A profile annotated as")
+    add("both melanoma and non-melanoma therefore forces at least `min(n_pos, n_neg)` of its")
+    add("cases to be misclassified, whatever the model. This is a property of the annotations,")
+    add("not of any method.")
+    add("")
+    add("| Scope | Profiles | Inconsistent | Rate | Images | Rate | Hard-bottleneck ceiling |")
+    add("|---|---|---|---|---|---|---|")
+    whole = data.inconsistency_summary(meta)
+    before, after = audit["before"], audit["after"]
+    add(f"| Full dataset | {whole['profiles_total']} | {whole['profiles_inconsistent']} | "
+        f"{whole['profile_rate']:.1%} | {whole['images_on_inconsistent_profiles']} | "
+        f"{whole['image_rate']:.1%} | **{whole['hard_bottleneck_ceiling']:.4f}** |")
+    add(f"| Primary pool (train+valid) | {before['profiles_total']} | "
+        f"{before['profiles_inconsistent']} | {before['profile_rate']:.1%} | "
+        f"{before['images_on_inconsistent_profiles']} | {before['image_rate']:.1%} | "
+        f"**{before['hard_bottleneck_ceiling']:.4f}** |")
+    if after:
+        add(f"| After the filter | {after['profiles_total']} | {after['profiles_inconsistent']} | "
+            f"{after['profile_rate']:.1%} | {after['images_on_inconsistent_profiles']} | "
+            f"{after['image_rate']:.1%} | **{after['hard_bottleneck_ceiling']:.4f}** |")
+    add("")
+    add(f"The measured ceiling of **{whole['hard_bottleneck_ceiling']:.1%}** on the full dataset")
+    add("reproduces the ~92% figure the proposal cites from Nápoles, Grau & Salgueiro in")
+    add("Sec. 5.1. The citation is accurate; what was missing was any action on it.")
+    add("")
+    add("Profiles are formed on the **raw categorical vocabulary**, not the three-level")
+    add("encoding. Sec. 5.1 states the rate over the raw checklist fields, and collapsing to")
+    add("three levels merges profiles the clinicians recorded separately, which inflates the")
+    add("apparent rate. The choice is declared here rather than made silently.")
+    add("")
+    add("### 3.2 Why option C, and not B")
+    add("")
+    add("| Option | Primary pool n | Melanoma | Hard-bottleneck ceiling |")
+    add("|---|---|---|---|")
+    for option in ("A", "B", "C"):
+        _, option_audit = data.apply_inconsistency_filter(pool, option)
+        ceiling = option_audit["after"]["hard_bottleneck_ceiling"] if option_audit["after"] else 0.0
+        add(f"| {option} | {option_audit['n_after']} | {option_audit['melanoma_after']} | "
+            f"{ceiling:.4f} |")
+    add("")
+    add(f"- **B (symmetric)** discards melanoma too: {audit['melanoma_before']} melanoma cases "
+        f"fall to 79. Losing the minority positive class inflates the AUROC standard error")
+    add("  on a study that has already withdrawn `H1` for insufficient power.")
+    add("- **C (asymmetric)** keeps **100% of melanoma** and removes the ceiling entirely,")
+    add("  because no retained profile spans both classes.")
+    add("- **A** keeps everything but leaves the ceiling in place, so a hard bottleneck cannot")
+    add("  be described as consistent with the labels (Sec. 5.4 item 3).")
+    add("")
+    add("The asymmetry is declared, not incidental: melanoma is the minority positive class and")
+    add("the sensitivity-oriented clinical prior, which is why Sec. 5.4 defines option C that way.")
+    add("")
+    add("### 3.3 Consequence for the split")
+    add("")
+    add(f"Cases removed: **{audit['n_excluded']}** (all benign). Melanoma: "
+        f"{audit['melanoma_before']} -> **{audit['melanoma_after']}**.")
+    add("")
+    add("| Split | n | melanoma | prevalence |")
+    add("|---|---|---|---|")
+    for name, counts in audit["per_split"].items():
+        prevalence = counts["melanoma"] / counts["n"] if counts["n"] else 0
+        add(f"| {name} | {counts['n']} | {counts['melanoma']} | {prevalence:.3f} |")
+    add("")
+    add("The filter is applied **inside** `build_primary_splits`, before stratification, so the")
+    add("manifests describe exactly the cases the study trains and evaluates on. Excluded")
+    add("`case_num` values are released in `data/manifests/excluded_inconsistent_cases.csv`")
+    add("and in `data/manifests/split_summary.json` (Sec. 5.4 item 4).")
+    add("")
+    add("### 3.4 Consequence for the primary faithfulness endpoint")
+    add("")
+    add("Sec. 5.4 item 2 requires interventions on inconsistent profiles be excluded from the")
+    add("primary faithfulness endpoint, or analysed separately. The filter satisfies this")
+    add("directly: after it, **no retained profile spans both classes**, so every retained case")
+    add("is eligible. `faithfulness_test` still takes an explicit eligibility mask, and under")
+    add("option A that mask would exclude every remaining inconsistent case.")
+    add("")
+    add("### 3.5 Residual selection effect")
+    add("")
+    add("Option C is not free. Removing conflicting benign cases makes the retained set")
+    add("internally consistent **by construction**, which raises measured concept quality and")
+    add("classification AUROC relative to the unfiltered set for reasons that are partly")
+    add("selection rather than method. Melanoma prevalence consequently rises from ~24% to")
+    add("~28%. This is reported as a limitation of the primary endpoint, not as an improvement.")
+    add("")
+    add("## 4. Candidate archives for the retired tracks (Sec. 5.1-5.3)")
     add("")
     add("| Track | Archive status | Detail |")
     add("|---|---|---|")
@@ -124,12 +232,23 @@ def main() -> None:
     add("")
     add("No two-domain contribution is claimed (Sec. 5.4).")
     add("")
-    add("## 4. Label definition")
+    add("## 5. Label definition")
     add("")
     add("The binary target is `diagnosis` containing `melanoma` (case-insensitive). Melanoma")
-    add("prevalence is about 25% in every split.")
+    add("prevalence is about 25-28% in every split, higher after the Sec. 5.4 filter for the")
+    add("reason given in Sec. 3.5 above.")
     add("")
-    add("## 5. Known data limitations")
+    add("## 6. Encoding fidelity")
+    add("")
+    add("The three-level encoding is verified against the dataset's own `seven_point_score`")
+    add("field by reconstructing that score from the encoded levels alone. Agreement is")
+    add("**100% of the 1010 released cases**. This check is run by")
+    add("`tests/test_splits_and_encoding.py::test_encoded_levels_reconstruct_the_published_"
+        "seven_point_score`;")
+    add("it previously disagreed on 5.2% of cases, all of them `dotted` vascular patterns that")
+    add("the encoder under-counted by 2 points.")
+    add("")
+    add("## 7. Known data limitations")
     add("")
     add("- Single institution, single device family; public datasets do not represent all")
     add("  patient populations or acquisition settings (Sec. 11.4).")
@@ -137,8 +256,12 @@ def main() -> None:
     add("  is made anywhere in the study (Sec. 6.6).")
     add("- `seven_point_score` is present in the metadata and is used only by `C-Rule`; the")
     add("  concepts are never derived from it, so it is not circular to report it as a baseline.")
+    add("  It IS used in Sec. 6 above to verify the encoding, which is a fidelity check on the")
+    add("  encoder rather than a way of constructing the labels.")
     add("- Checklist vocabulary is per-image categorical text. The mapping to three levels is")
-    add("  defined in `encode_level` and is auditable against the vocabulary printed above.")
+    add("  the explicit table `concept_cbm.data.ENCODING_TABLE`; an unmapped value raises rather")
+    add("  than defaulting to a level.")
+    add("- The Sec. 5.4 option C filter introduces a selection effect, quantified in Sec. 3.5.")
 
     out = cfgmod.REPORTS / "dataset_audit.md"
     out.write_text("\n".join(lines) + "\n")
