@@ -266,6 +266,7 @@ class FaithfulnessResult:
     per_concept: dict[str, Any] = field(default_factory=dict)
     control_noop_rate: float = 0.0
     saturated_control: dict[str, Any] = field(default_factory=dict)
+    exchangeable_secondary: dict[str, Any] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -293,8 +294,138 @@ class FaithfulnessResult:
                     "Sec. 6.8 B does not specify."
                 ),
             },
+            "exchangeable_secondary": self.exchangeable_secondary,
             "per_concept": self.per_concept,
         }
+
+
+def select_treatment_concept(
+    predicted_levels: np.ndarray,
+    true_levels: np.ndarray,
+    head: ConceptHead,
+    concept_probabilities: np.ndarray,
+    concept_order: Sequence[str] | None = None,
+) -> tuple[np.ndarray, np.ndarray, str]:
+    """Pick the single wrong concept to correct, per case (A10 secondary endpoint).
+
+    Preferred rule: the wrong concept with the largest ``|contribution|`` to the class-1 logit
+    -- the error the model leans on most. Ties break on schema order (``concept_order``) so the
+    choice is deterministic and independent of dict ordering or float noise.
+
+    ``ConceptHead`` does not require ``contributions`` (only ``proba`` and ``logit``), so a
+    head that cannot supply it falls back to the first wrong concept in schema order. The rule
+    actually used is returned, so the report never implies a contribution-based selection it
+    did not perform.
+
+    Returns ``(chosen, eligible, rule)``. ``chosen[r]`` is the concept index for case ``r``, or
+    ``-1`` when the case has no wrong concept to correct.
+    """
+    n_rows, n_concepts = predicted_levels.shape
+    wrong = predicted_levels != true_levels
+
+    rule = "first_wrong_schema_order"
+    if hasattr(head, "contributions"):
+        contributions = head.contributions(concept_probabilities)              # (N, K)
+        score = np.where(wrong, np.abs(contributions), -np.inf)
+        # np.argmax breaks ties by first occurrence, so an earlier schema index wins;
+        # nudge by position so the intent is explicit rather than incidental.
+        score = score - np.tile(np.arange(n_concepts, dtype=float), (n_rows, 1)) * 1e-9
+        chosen = np.argmax(score, axis=1).astype(int)
+        rule = "largest_abs_logit_contribution"
+    else:
+        # First wrong concept per row; -1 where the model was already correct everywhere.
+        any_wrong = wrong.any(axis=1)
+        first = np.argmax(wrong, axis=1).astype(int)
+        chosen = np.where(any_wrong, first, -1)
+
+    chosen[~wrong.any(axis=1)] = -1
+    return chosen, wrong.any(axis=1), rule
+
+
+def exchangeable_contrast(
+    head: ConceptHead,
+    y_true: np.ndarray,
+    concept_probabilities: np.ndarray,
+    predicted_levels: np.ndarray,
+    true_levels: np.ndarray,
+    concept_ids: Sequence[str],
+    chosen: np.ndarray,
+    n_random: int = 200,
+    seed: int = 7,
+    boot_n: int = 2000,
+    consistent: np.ndarray | None = None,
+    selection_rule: str = "largest_abs_logit_contribution",
+) -> dict[str, Any]:
+    """Non-degenerate, exchangeable, count-matched correction contrast (A10 secondary).
+
+    Both arms correct **exactly one** wrong concept per case:
+
+    * treatment -- the wrong concept with the largest ``|contribution|`` to the label logit;
+    * control -- a **different** wrong concept, drawn at random from the remaining wrong ones.
+
+    Count-matching and exchangeability hold simultaneously here, which is impossible for the
+    saturating primary treatment (see :func:`faithfulness_test`). Only cases with **at least
+    two** wrong concepts are eligible, because a case with one wrong concept has no distinct
+    control to draw. The resulting eligibility fraction is reported alongside the estimate and
+    is expected to be small for small banks (A10).
+    """
+    rng = np.random.default_rng(seed)
+    n_rows, n_concepts = predicted_levels.shape
+    wrong = predicted_levels != true_levels
+    eligible = wrong.sum(axis=1) >= 2
+    if consistent is not None:
+        eligible = eligible & np.asarray(consistent, dtype=bool)
+
+    treatment_matrix = concept_probabilities.copy()
+    treatment_changed = np.zeros((n_rows, n_concepts), dtype=bool)
+    for row in np.flatnonzero(chosen >= 0):
+        j = int(chosen[row])
+        treatment_matrix[row, block_range(j)] = np.eye(LEVELS)[true_levels[row, j]]
+        treatment_changed[row, j] = True
+    treatment = _effects(head, y_true, concept_probabilities, treatment_matrix)
+    treatment.applied = treatment_changed.any(axis=1)
+
+    control_gains = np.zeros(n_rows)
+    for _ in range(n_random):
+        control = concept_probabilities.copy()
+        touched = np.zeros(n_rows, dtype=bool)
+        for row in np.flatnonzero(chosen >= 0):
+            options = [c for c in np.flatnonzero(wrong[row]) if c != int(chosen[row])]
+            if not options:
+                continue
+            j = int(rng.choice(options))
+            control[row, block_range(j)] = np.eye(LEVELS)[true_levels[row, j]]
+            touched[row] = True
+        effects = _effects(head, y_true, concept_probabilities, control)
+        effects.applied = touched
+        control_gains += effects.loss_improvement
+    control_gains /= n_random
+
+    difference = metrics.paired_mean_difference(
+        treatment.loss_improvement, control_gains, eligible, n=boot_n, seed=seed
+    )
+    return {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": difference.as_dict(),
+        "n_eligible": int(eligible.sum()),
+        "n_cases": int(n_rows),
+        "eligibility_fraction": round(float(eligible.sum()) / n_rows, 4) if n_rows else 0.0,
+        "n_cases_with_any_wrong_concept": int((wrong.any(axis=1)).sum()),
+        "mean_wrong_concepts_per_case": round(float(wrong.sum(axis=1).mean()), 4),
+        "treatment_selection_rule": selection_rule,
+        "design": (
+            "Both arms correct exactly one wrong concept per case, so intervention count is "
+            "matched and every intervention is a genuine wrong->right correction. Eligible "
+            "only where >=2 concepts are wrong, because a case with one wrong concept has no "
+            "distinct control to draw."
+        ),
+        "interpretation": (
+            "Expected to be underpowered: eligibility is low for small banks, and the "
+            "observed effect sizes are small. Added to quantify a known confound in the "
+            "primary endpoint, NOT because it is expected to be informative."
+        ),
+    }
 
 
 def faithfulness_test(
@@ -404,6 +535,18 @@ def faithfulness_test(
         row["correction_rate"] = float(sub_changed.mean())
         per_concept[cid] = row
 
+    # --- A10 secondary: non-degenerate exchangeable contrast -------------
+    # Added alongside the primary endpoint, never in place of it. The primary is computed
+    # above and is untouched by anything below.
+    chosen, _, selection_rule = select_treatment_concept(
+        predicted_levels, true_levels, head, concept_probabilities, concept_ids
+    )
+    secondary = exchangeable_contrast(
+        head, y_true, concept_probabilities, predicted_levels, true_levels,
+        concept_ids, chosen, n_random=n_random, seed=seed, boot_n=boot_n, consistent=consistent,
+        selection_rule=selection_rule,
+    )
+
     return FaithfulnessResult(
         targeted=targeted.summary(y_true),
         random=_ci(random_gains),
@@ -411,4 +554,5 @@ def faithfulness_test(
         per_concept=per_concept,
         control_noop_rate=control_noop_rate,
         saturated_control=saturated.as_dict(),
+        exchangeable_secondary=secondary,
     )

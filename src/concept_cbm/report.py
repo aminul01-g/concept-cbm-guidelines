@@ -162,7 +162,9 @@ RESULT_COLUMNS = (
     "balanced_accuracy", "sensitivity", "specificity",
     "tp", "fp", "tn", "fn",
     "concept_accuracy", "concept_f1_macro", "mask_drop_loss",
-    "faithfulness_paired", "faithfulness_ci", "note",
+    "faithfulness_paired", "faithfulness_ci",
+    "faithfulness_exch_secondary", "faithfulness_exch_n", "faithfulness_exch_eligibility",
+    "note",
 )
 
 
@@ -206,6 +208,13 @@ def results_table(
                 row["faithfulness_ci"] = (
                     f"[{paired.get('ci_low', float('nan')):.4f}, {paired.get('ci_high', float('nan')):.4f}]"
                 )
+            # A10 secondary endpoint, clearly labelled so it cannot be read as the primary.
+            secondary = faithfulness.get("exchangeable_secondary") or {}
+            if secondary.get("paired_difference"):
+                diff = secondary["paired_difference"]
+                row["faithfulness_exch_secondary"] = round(float(diff.get("mean_diff", float("nan"))), 4)
+                row["faithfulness_exch_n"] = secondary.get("n_eligible")
+                row["faithfulness_exch_eligibility"] = secondary.get("eligibility_fraction")
         if result.notes:
             row["note"] = "; ".join(result.notes)
         rows.append(row)
