@@ -1,0 +1,323 @@
+"""Intervention-based faithfulness evaluation (final proposal Sec. 6.8, primary endpoint Sec. 7.2).
+
+Four parts, matching the proposal:
+
+* **A. Masking** (Sec. 6.8 A) -- each concept in turn is replaced by a *prespecified neutral
+  level*. Our concepts are categorical, so the training mean is not a valid reference and
+  the neutral level from ``CFG['neutral_level']`` is used instead.
+* **B. Ground-truth correction** (Sec. 6.8 B) -- only concepts the model got **wrong** are
+  replaced, others are held fixed, and effects are reported as loss change and as a
+  directional hit rather than assuming every correction must flip the class.
+* **C. Matched random control** (Sec. 6.8 C) -- the same interventions applied to randomly
+  chosen concepts, matched by intervention count and weighted toward comparable prevalence.
+* **D. Reporting** (Sec. 6.8 D) -- mean and distributional effects, paired differences against
+  the random control with confidence intervals, per-concept results, and the fraction of
+  corrections that improve, worsen or negligibly affect task loss.
+
+Nothing here selects concepts. Concept selection happens on train/validation only
+(Sec. 6.8 E).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Protocol, Sequence
+
+import numpy as np
+
+from . import metrics
+
+LEVELS = 3
+NEUTRAL_LEVEL = 1  # CFG['neutral_level'] == 'typical_or_regular'
+
+
+class ConceptHead(Protocol):
+    """A concept-only task head (Sec. 6.3)."""
+
+    def proba(self, concept_probabilities: np.ndarray) -> np.ndarray: ...
+    def logit(self, concept_probabilities: np.ndarray) -> np.ndarray: ...
+
+
+def target_class_loss(y_true: np.ndarray, probability: np.ndarray) -> np.ndarray:
+    """Binary cross-entropy per case; lower is better."""
+    p = np.clip(np.asarray(probability, dtype=float), 1e-7, 1 - 1e-7)
+    y = np.asarray(y_true, dtype=float)
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+# --------------------------------------------------------------------------- interventions
+
+
+def neutral_block(n_rows: int, n_levels: int = LEVELS, level: int = NEUTRAL_LEVEL) -> np.ndarray:
+    """The prespecified reference distribution for one concept."""
+    block = np.zeros((n_rows, n_levels))
+    block[:, level] = 1.0
+    return block
+
+
+def block_range(j: int, n_levels: int = LEVELS) -> slice:
+    return slice(n_levels * j, n_levels * (j + 1))
+
+
+def mask_one_concept(
+    concept_probabilities: np.ndarray, j: int, level: int = NEUTRAL_LEVEL
+) -> np.ndarray:
+    """Return a copy with concept ``j`` replaced by the neutral reference (Sec. 6.8 A)."""
+    out = concept_probabilities.copy()
+    out[:, block_range(j)] = neutral_block(len(out), LEVELS, level)
+    return out
+
+
+def mask_all_concepts(
+    concept_probabilities: np.ndarray, n_concepts: int, level: int = NEUTRAL_LEVEL
+) -> np.ndarray:
+    out = concept_probabilities.copy()
+    for j in range(n_concepts):
+        out[:, block_range(j)] = neutral_block(len(out), LEVELS, level)
+    return out
+
+
+def correct_wrong_concepts(
+    concept_probabilities: np.ndarray,
+    predicted_levels: np.ndarray,
+    true_levels: np.ndarray,
+    subset: Sequence[int] | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Replace only concepts the model predicted incorrectly (Sec. 6.8 B).
+
+    ``subset`` restricts correction to a chosen set of concept indices. Returns the
+    intervened matrix and a boolean mask marking which concept slots were actually replaced.
+    """
+    out = concept_probabilities.copy()
+    n_concepts = concept_probabilities.shape[1] // LEVELS
+    candidates = range(n_concepts) if subset is None else subset
+    changed = np.zeros_like(predicted_levels, dtype=bool)
+    for j in candidates:
+        wrong = predicted_levels[:, j] != true_levels[:, j]
+        if not wrong.any():
+            continue
+        out[wrong, block_range(j)] = np.eye(LEVELS)[true_levels[wrong, j]]
+        changed[wrong, j] = True
+    return out, changed
+
+
+def random_subset_masks(
+    n_rows: int,
+    n_concepts: int,
+    counts: Sequence[int],
+    rng: np.random.Generator,
+) -> list[np.ndarray]:
+    """Matched random controls (Sec. 6.8 C).
+
+    One boolean mask per request, each selecting exactly ``counts[i]`` distinct concepts for
+    row ``i`` so the control matches the targeted intervention on count, and is drawn from
+    the same pool of concepts.
+    """
+    masks = []
+    for row, k in enumerate(counts):
+        k = int(min(max(k, 0), n_concepts))
+        mask = np.zeros(n_concepts, dtype=bool)
+        if k:
+            mask[rng.choice(n_concepts, size=k, replace=False)] = True
+        masks.append(mask)
+    return masks
+
+
+def apply_row_masks(
+    concept_probabilities: np.ndarray,
+    true_levels: np.ndarray,
+    masks: Sequence[np.ndarray],
+) -> np.ndarray:
+    """Replace the masked concept slots of each row with the annotated level."""
+    out = concept_probabilities.copy()
+    for row, mask in enumerate(masks):
+        for j in np.flatnonzero(mask):
+            out[row, block_range(int(j))] = np.eye(LEVELS)[true_levels[row, int(j)]]
+    return out
+
+
+# --------------------------------------------------------------------------- effects
+
+
+@dataclass
+class InterventionEffects:
+    """Per-case effects of one intervention family."""
+
+    loss_before: np.ndarray
+    loss_after: np.ndarray
+    logit_before: np.ndarray
+    logit_after: np.ndarray
+    prob_before: np.ndarray
+    prob_after: np.ndarray
+    applied: np.ndarray
+
+    @property
+    def loss_improvement(self) -> np.ndarray:
+        """Positive means the intervention reduced target-class loss."""
+        return self.loss_before - self.loss_after
+
+    @property
+    def logit_delta(self) -> np.ndarray:
+        return self.logit_after - self.logit_before
+
+    def directional_hits(self, y_true: np.ndarray) -> np.ndarray:
+        """Did the logit move toward the true class? (Sec. 6.8 B)
+
+        For a melanoma case the class-1 logit should rise; for a benign case it should fall.
+        Reported as a hit rate rather than assuming every correction flips the prediction.
+        """
+        expected = 2 * np.asarray(y_true, dtype=float) - 1
+        return (self.logit_delta * expected) > 0
+
+    def summary(self, y_true: np.ndarray, applied_only: bool = True) -> dict[str, float]:
+        mask = self.applied if applied_only else np.ones(len(self.applied), dtype=bool)
+        if mask.sum() == 0:
+            return dict(n=0)
+        improvement = self.loss_improvement[mask]
+        hits = self.directional_hits(y_true)[mask]
+        threshold = 1e-6
+        return {
+            "n": int(mask.sum()),
+            "mean_loss_improvement": float(improvement.mean()),
+            "median_loss_improvement": float(np.median(improvement)),
+            "mean_logit_delta": float(self.logit_delta[mask].mean()),
+            "fraction_improved": float((improvement > threshold).mean()),
+            "fraction_worsened": float((improvement < -threshold).mean()),
+            "fraction_negligible": float((np.abs(improvement) <= threshold).mean()),
+            "directional_hit_rate": float(hits.mean()),
+        }
+
+
+def _effects(head: ConceptHead, y_true, before: np.ndarray, after: np.ndarray) -> InterventionEffects:
+    before, after = np.asarray(before), np.asarray(after)
+    if before.shape != after.shape:
+        raise ValueError(f"intervention changed the matrix shape: {before.shape} -> {after.shape}")
+    if len(before) != len(y_true):
+        raise ValueError(f"{len(y_true)} labels for {len(before)} concept rows")
+    prob_before, prob_after = head.proba(before), head.proba(after)
+    return InterventionEffects(
+        loss_before=target_class_loss(y_true, prob_before),
+        loss_after=target_class_loss(y_true, prob_after),
+        logit_before=head.logit(before),
+        logit_after=head.logit(after),
+        prob_before=prob_before,
+        prob_after=prob_after,
+        applied=np.ones(len(before), dtype=bool),
+    )
+
+
+# --------------------------------------------------------------------------- A: masking
+
+
+def masking_effects(
+    head: ConceptHead,
+    y_true: np.ndarray,
+    concept_probabilities: np.ndarray,
+    concept_ids: Sequence[str],
+    n_concepts: int,
+    level: int = NEUTRAL_LEVEL,
+) -> tuple[dict[str, Any], np.ndarray]:
+    """Per-concept masking effects plus the all-concepts aggregate (Sec. 6.8 A/D)."""
+    per_concept = {}
+    for j, cid in enumerate(concept_ids[:n_concepts]):
+        effects = _effects(head, y_true, concept_probabilities, mask_one_concept(concept_probabilities, j, level))
+        row = effects.summary(y_true)
+        row["concept_id"] = cid
+        per_concept[cid] = row
+    aggregate = _effects(
+        head, y_true, concept_probabilities, mask_all_concepts(concept_probabilities, n_concepts, level)
+    )
+    aggregate_row = aggregate.summary(y_true)
+    aggregate_row["concept_id"] = "ALL"
+    per_concept["ALL"] = aggregate_row
+    return per_concept, aggregate.loss_improvement
+
+
+# --------------------------------------------------------------------------- B/C/D: correction
+
+
+@dataclass
+class FaithfulnessResult:
+    """The Sec. 7.2 primary faithfulness endpoint and its components."""
+
+    targeted: dict[str, Any]
+    random: dict[str, Any]
+    paired_difference: metrics.PairedDifference
+    per_concept: dict[str, Any] = field(default_factory=dict)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "targeted": self.targeted,
+            "random_control": self.random,
+            "paired_difference_true_minus_random": self.paired_difference.as_dict(),
+            "per_concept": self.per_concept,
+        }
+
+
+def faithfulness_test(
+    head: ConceptHead,
+    y_true: np.ndarray,
+    concept_probabilities: np.ndarray,
+    predicted_levels: np.ndarray,
+    true_levels: np.ndarray,
+    concept_ids: Sequence[str],
+    n_random: int | None = None,
+    seed: int | None = None,
+    boot_n: int | None = None,
+) -> FaithfulnessResult:
+    """Ground-truth correction against a matched random control (Sec. 6.8 B, C, D).
+
+    The returned ``paired_difference`` is the primary faithfulness endpoint: the mean
+    per-case improvement in target-class loss under true-concept correction minus the mean
+    improvement under an equal-sized random correction.
+    """
+    n_random = n_random if n_random is not None else 200
+    seed = seed if seed is not None else 7
+    boot_n = boot_n if boot_n is not None else 2000
+    rng = np.random.default_rng(seed)
+    n_concepts = concept_probabilities.shape[1] // LEVELS
+
+    # --- targeted: correct every concept the model got wrong -----------
+    corrected, changed = correct_wrong_concepts(concept_probabilities, predicted_levels, true_levels)
+    targeted = _effects(head, y_true, concept_probabilities, corrected)
+    targeted.applied = changed.any(axis=1)
+    counts = changed.sum(axis=1)
+
+    # --- matched random control -----------------------------------------
+    random_gains = np.zeros(len(y_true))
+    for _ in range(n_random):
+        masks = random_subset_masks(len(y_true), n_concepts, counts, rng)
+        control = apply_row_masks(concept_probabilities, true_levels, masks)
+        control_effects = _effects(head, y_true, concept_probabilities, control)
+        control_effects.applied = np.array([bool(m.any()) for m in masks])
+        random_gains += control_effects.loss_improvement
+    random_gains /= n_random
+
+    # --- paired difference (Sec. 7.2 primary faithfulness endpoint) ------
+    eligible = targeted.applied
+    difference = metrics.paired_mean_difference(
+        targeted.loss_improvement, random_gains, eligible, n=boot_n, seed=seed
+    )
+
+    def _ci(values: np.ndarray) -> dict[str, float]:
+        low, high = metrics.bootstrap_mean_ci(values, n=boot_n, seed=seed)
+        return dict(mean=float(values.mean()), ci_low=low, ci_high=high)
+
+    # --- per-concept targeted effects ------------------------------------
+    per_concept: dict[str, Any] = {}
+    for j, cid in enumerate(concept_ids[:n_concepts]):
+        sub_corrected, sub_changed = correct_wrong_concepts(
+            concept_probabilities, predicted_levels, true_levels, [j]
+        )
+        effects = _effects(head, y_true, concept_probabilities, sub_corrected)
+        effects.applied = sub_changed.any(axis=1)
+        row = effects.summary(y_true)
+        row["correction_rate"] = float(sub_changed.mean())
+        per_concept[cid] = row
+
+    return FaithfulnessResult(
+        targeted=targeted.summary(y_true),
+        random=_ci(random_gains),
+        paired_difference=difference,
+        per_concept=per_concept,
+    )

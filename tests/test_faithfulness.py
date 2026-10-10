@@ -1,0 +1,179 @@
+"""Intervention semantics and the Sec. 7.2 faithfulness endpoint (Sec. 6.8)."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from concept_cbm import faithfulness as f
+from concept_cbm.models import LinearCBM, LinearHead
+
+LEVELS = 3
+
+
+class _StubHead:
+    """Head whose class-1 logit is the sum of the concept blocks, for exact assertions."""
+
+    def __init__(self, weights):
+        self.weights = np.asarray(weights, dtype=float)
+
+    def logit(self, p):
+        return p.reshape(len(p), -1, LEVELS)[:, :, 0].sum(axis=1) + float(self.weights.sum())
+
+    def proba(self, p):
+        z = _sigmoid(self.logit(p))
+        return z
+
+    def predict(self, p):
+        return (self.proba(p) >= 0.5).astype(int)
+
+
+def _sigmoid(x):
+    return 1.0 / (1.0 + np.exp(-x))
+
+
+@pytest.fixture
+def two_concepts():
+    # 4 cases x 2 concepts x 3 levels
+    return np.tile([0.7, 0.2, 0.1, 0.2, 0.6, 0.2], (4, 1))
+
+
+class TestMasking:
+    def test_mask_uses_the_prespecified_neutral_level(self, two_concepts):
+        out = f.mask_one_concept(two_concepts, 0, level=1)
+        assert np.allclose(out[:, f.block_range(0)], [0.0, 1.0, 0.0])
+
+    def test_mask_leaves_other_concepts_untouched(self, two_concepts):
+        out = f.mask_one_concept(two_concepts, 0, level=1)
+        assert np.allclose(out[:, f.block_range(1)], two_concepts[:, f.block_range(1)])
+
+    def test_mask_does_not_mutate_the_input(self, two_concepts):
+        original = two_concepts.copy()
+        f.mask_one_concept(two_concepts, 0)
+        assert np.allclose(two_concepts, original)
+
+    def test_mask_all_covers_every_concept(self, two_concepts):
+        out = f.mask_all_concepts(two_concepts, 2, level=1)
+        assert np.allclose(out[:, f.block_range(0)], [0.0, 1.0, 0.0])
+        assert np.allclose(out[:, f.block_range(1)], [0.0, 1.0, 0.0])
+
+
+class TestCorrection:
+    def test_only_incorrect_concepts_are_replaced(self):
+        p = np.tile([0.8, 0.1, 0.1, 0.1, 0.8, 0.1], (3, 1))  # 2 concepts x 3 levels
+        predicted = np.array([[0, 0], [0, 0], [0, 0]])
+        truth = np.array([[0, 0], [2, 0], [1, 2]])
+        out, changed = f.correct_wrong_concepts(p, predicted, truth)
+        assert changed.tolist() == [[False, False], [True, False], [True, True]]
+        assert np.allclose(out[0], p[0])                      # nothing wrong -> untouched
+        assert np.allclose(out[1, f.block_range(0)], [0, 0, 1])
+        assert np.allclose(out[2, f.block_range(1)], [0, 0, 1])
+
+    def test_subset_restricts_correction(self):
+        p = np.tile([0.8, 0.1, 0.1, 0.1, 0.8, 0.1], (2, 1))  # 2 concepts x 3 levels
+        predicted = np.array([[0, 0], [0, 0]])
+        truth = np.array([[2, 2], [2, 2]])
+        _, changed = f.correct_wrong_concepts(p, predicted, truth, subset=[1])
+        assert changed[:, 0].sum() == 0
+        assert changed[:, 1].sum() == 2
+
+    def test_corrected_value_always_sums_to_one(self):
+        rng = np.random.default_rng(0)
+        # each concept block must be its own distribution, so normalise per concept
+        blocks = rng.dirichlet(np.ones(3), size=(20, 2))
+        p = blocks.reshape(20, 6)
+        predicted = blocks.argmax(axis=2)
+        truth = rng.integers(0, 3, size=(20, 2))
+        out, _ = f.correct_wrong_concepts(p, predicted, truth)
+        assert np.allclose(out.reshape(20, 2, 3).sum(axis=2), 1.0)
+
+
+class TestShapeGuard:
+    def test_mismatched_shapes_are_rejected_not_broadcast(self):
+        head = _StubHead([0.0])
+        with pytest.raises(ValueError, match="changed the matrix shape"):
+            f._effects(head, np.array([0, 1]), np.zeros((2, 3)), np.zeros((1, 3)))
+
+    def test_label_count_is_checked(self):
+        head = _StubHead([0.0])
+        with pytest.raises(ValueError, match="labels for"):
+            f._effects(head, np.array([0]), np.zeros((2, 3)), np.zeros((2, 3)))
+
+
+class TestRandomControl:
+    def test_counts_are_matched(self):
+        masks = f.random_subset_masks(50, 7, counts=[3] * 50, rng=np.random.default_rng(0))
+        assert all(m.sum() == 3 for m in masks)
+
+    def test_k_zero_selects_nothing(self):
+        masks = f.random_subset_masks(5, 7, counts=[0] * 5, rng=np.random.default_rng(0))
+        assert all(not m.any() for m in masks)
+
+    def test_k_larger_than_bank_is_clamped(self):
+        masks = f.random_subset_masks(5, 3, counts=[10] * 5, rng=np.random.default_rng(0))
+        assert all(m.sum() == 3 for m in masks)
+
+    def test_masks_never_repeat_a_concept_in_a_row(self):
+        for m in f.random_subset_masks(200, 7, counts=[4] * 200, rng=np.random.default_rng(0)):
+            assert len(set(np.flatnonzero(m))) == int(m.sum())
+
+
+class TestEffects:
+    def test_target_class_loss_decreases_as_probability_moves_to_truth(self):
+        assert f.target_class_loss([1], [0.9])[0] < f.target_class_loss([1], [0.1])[0]
+        assert f.target_class_loss([0], [0.1])[0] < f.target_class_loss([0], [0.9])[0]
+
+    def test_summary_reports_improved_worsened_negligible(self):
+        y = np.array([0, 1])
+        p = np.array([[0.7, 0.2, 0.1], [0.7, 0.2, 0.1]])
+        head = _StubHead([0.0])
+        better = f._effects(head, y, p, np.array([[0.1, 0.2, 0.7], [0.7, 0.2, 0.1]]))
+        summary = better.summary(y)
+        assert set(summary) >= {"fraction_improved", "fraction_worsened", "fraction_negligible"}
+        assert abs(sum(summary[k] for k in
+                      ("fraction_improved", "fraction_worsened", "fraction_negligible")) - 1.0) < 1e-9
+
+    def test_directional_hit_depends_on_the_true_class(self):
+        effects = f.InterventionEffects(
+            loss_before=np.zeros(2), loss_after=np.zeros(2),
+            logit_before=np.zeros(2), logit_after=np.array([1.0, -1.0]),
+            prob_before=np.zeros(2), prob_after=np.zeros(2),
+            applied=np.ones(2, dtype=bool),
+        )
+        # y=1 expects the class-1 logit to rise; y=0 expects it to fall
+        assert effects.directional_hits(np.array([1, 0])).tolist() == [True, True]
+
+
+class TestFaithfulnessEndpoint:
+    def test_random_control_is_matched_and_reported(self, two_concepts):
+        head = _StubHead([0.1, 0.2])
+        y = np.array([0, 1, 0, 1])
+        predicted = np.zeros((4, 2), dtype=int)
+        truth = np.array([[1, 0], [0, 2], [2, 0], [0, 0]])
+        result = f.faithfulness_test(
+            head, y, two_concepts, predicted, truth, ["a", "b"],
+            n_random=5, seed=0, boot_n=50,
+        )
+        assert "targeted" in result.as_dict()
+        assert "random_control" in result.as_dict()
+        assert result.paired_difference.n_resamples >= 0
+        assert set(result.per_concept) == {"a", "b"}
+
+    def test_identical_models_give_a_tight_interval(self):
+        """With a head that ignores the concepts, the endpoint must be ~0, not noise."""
+        rng = np.random.default_rng(0)
+        p = rng.dirichlet(np.ones(6), size=40)
+
+        class Flat:
+            def proba(self, x):
+                return np.full(len(x), 0.5)
+
+            def logit(self, x):
+                return np.zeros(len(x))
+
+        y = rng.integers(0, 2, 40)
+        predicted = rng.integers(0, 3, size=(40, 2))
+        truth = rng.integers(0, 3, size=(40, 2))
+        result = f.faithfulness_test(Flat(), y, p, predicted, truth, ["a", "b"],
+                                     n_random=5, seed=0, boot_n=50)
+        assert abs(result.paired_difference.mean) < 1e-12

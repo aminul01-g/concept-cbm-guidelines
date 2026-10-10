@@ -1,0 +1,26 @@
+# --- environment -------------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- secrets -----------------------------------------------------------------
+# Never commit credentials. Backend keys are read from the environment
+# (GEMINI_API_KEY, HF_TOKEN) at run time; see src/concept_cbm/agent.py.
+.env
+.env.*
+*.pem
+id_rsa*
+
+# --- data --------------------------------------------------------------------
+# The raw archive and the extracted release are inputs, not source. Both are
+# re-obtained by README "Reproduce" step 3 and are not part of the artifact.
+/Derm7pt.zip
+/data/Derm7pt/
+/data/features/
+
+# Scratch produced by ad-hoc analysis, not by the pipeline.
+*.tmp
+scratch/
