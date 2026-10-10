@@ -3,9 +3,21 @@
 One call to :func:`run_study` executes every stage the final proposal specifies and writes
 every artifact it names. The notebook is a thin driver over this module.
 
-Ordering constraint: the concept bank must be frozen before the test split is touched, and
-pruning may only use train/validation statistics (Sec. 6.8 E). That is enforced structurally
-here -- ``primary["test"]`` is not read until after the bank is written.
+**What is and is not enforced structurally.** The bank must be frozen before the test split
+is *used for any decision*, and pruning may only use train/validation statistics (Sec. 6.8 E).
+
+The enforced part: concept selection. Stage 5 pruning consumes train/valid statistics only
+(``agent.compute_pruning_inputs`` is called with ``levels["train"]`` and ``levels["valid"]``,
+and ``agent.validation_accuracy_gain`` is likewise train/valid), so no test quantity can
+influence which concepts are retained.
+
+The part that is *not* structurally isolated: test-split **features** are extracted at the
+same time as train features, because the encoder is frozen and shared, and the test concept
+matrix is materialised in the same pass. An earlier version of this docstring claimed
+``primary["test"]`` "is not read until after the bank is written", which was not true of the
+feature extraction and overstated the guarantee. What is true, and what matters, is that no
+test-derived quantity reaches a selection decision. The previous audit confirmed no leakage
+resulted. Do not reintroduce a stronger claim here than the code supports.
 """
 
 from __future__ import annotations
@@ -171,10 +183,19 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
                                       bank_version="v1-unconstrained")
 
     banks = {
-        "C1": concept_ids,                                  # fixed guideline bank
-        "C2": unconstrained.proposed or concept_ids,        # unconstrained LLM proposal
-        "C3": constrained.kept,                             # proposal + validation-driven pruning
-        "C4": constrained.proposed,                         # proposal, pruning omitted
+        # C1: every annotated concept, no agent involved.
+        "C1": concept_ids,
+        # C2: the unconstrained agent, *pruned*. Identical curation pipeline to C3 with the
+        # guideline text withheld, so the C3-vs-C2 contrast isolates guideline conditioning
+        # and nothing else. Using the unpruned proposal here would have compared pruning
+        # against no-pruning as well, confounding the two factors (audit F8.4); the
+        # pre-registration Sec. 12 describes C2 as "pruning without guideline text".
+        "C2": unconstrained.kept or concept_ids,
+        # C3: guideline-conditioned proposal + validation-driven pruning.
+        "C3": constrained.kept,
+        # C4: the same guideline-conditioned proposals with pruning omitted, isolating
+        # pruning itself (H4).
+        "C4": constrained.proposed,
     }
     banks = {name: (bank or concept_ids) for name, bank in banks.items()}
 

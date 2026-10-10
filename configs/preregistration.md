@@ -62,11 +62,14 @@ reporting-only.
 
 All conditions share the same splits, the same frozen encoder, and the same tuning budget.
 
+The contrasts are factor-clean: `C2` and `C3` differ **only** in whether the guideline text
+was supplied (both pruned), and `C3` and `C4` differ **only** in whether pruning ran.
+
 | Condition | Definition |
 |---|---|
 | `C0` | Black-box logistic probe on the image features. No concept bottleneck. |
 | `C1` | Fixed guideline bank: all seven annotated checklist concepts. |
-| `C2` | Unconstrained LLM bank: same schema, guideline text withheld. |
+| `C2` | Unconstrained LLM bank: same schema, guideline text withheld, pruning applied. |
 | `C3` | Guideline-conditioned agent bank: proposal stage, then validation-driven pruning. |
 | `C4` | The same guideline-conditioned proposals with pruning omitted. |
 | `C-Rule` | The published seven-point score applied directly, no learning. |
@@ -192,7 +195,7 @@ Thresholds live in `concept_cbm.agent.PRUNING_RULES` and are echoed into the run
 | Deviation | Section | Reason |
 |---|---|---|
 | ResNet-50 instead of a vision-language encoder | Sec. 6.3 | Sec. 6.3 permits a specified general-purpose backbone. Changing it after test inspection would be a worse deviation. |
-| `C2` cannot contain invented concepts | Sec. 6.5 | No annotations exist for unannotated concepts. Implemented as pruning without guideline text. |
+| `C2` cannot contain invented concepts | Sec. 6.5 | No annotations exist for unannotated concepts. Implemented as pruning without guideline text. It **is** pruned: the C3-vs-C2 contrast isolates guideline conditioning alone (amendment A8). |
 | `C-Rule` and `oracle` added to the condition set | Sec. 6.5 | The published rule is the baseline a guideline-driven method must beat. |
 | BUSI, CBIS-DDSM, ISIC 2018 retired | Sec. 5.1–5.3 | Archive inspection 2026-10-10: `CBIS-DDSM-...tcia` is a 439 KB manifest with no DICOM data; `ISIC-images.zip` holds 129 unlabelled images; BUSI ships as a `.rar` and its split folders exceeded published counts, with no patient identifiers for the leakage control Sec. 5.5 requires. |
 | No narrative rendering | Sec. 6.7 | Decision D5. Emitting the structured record only removes the risk of an unsupported prose claim. |
@@ -285,6 +288,29 @@ exchangeable and the comparison interpretable.
 R3 pruned **both** members of a near-duplicate pair, because correlation is symmetric. It now
 prunes only the lower-priority member. Not triggered in the previous run (maximum observed
 pairwise correlation 0.212, threshold 0.90), so no prior result is affected.
+
+### A8 — 2026-10-10 — `C2` is pruned, matching this pre-registration
+
+`pipeline.py` used `unconstrained.proposed` (unpruned) for `C2` while §3 and §12 of this file
+described `C2` as "pruning without guideline text". The code and the pre-registration
+disagreed, and the manifest recorded that `unconstrained.kept` had been computed and
+discarded (audit F8.4).
+
+`C2` now uses `unconstrained.kept`. This makes the `C3` vs `C2` contrast isolate guideline
+conditioning alone: both arms run the identical proposal, review and pruning pipeline, and
+differ only in whether the guideline text was supplied. The previous pairing compared
+"guideline-conditioned **and** pruned" against "unconstrained **and** unpruned", confounding
+two factors in the one comparison H2 depends on.
+
+**Effect on comparability.** `C2` will change size, so C3-vs-C2 results from this run are not
+comparable with the earlier run's. This is recorded rather than reconciled.
+
+### A9 — 2026-10-10 — Pipeline docstring corrected
+
+`pipeline.py` claimed test-split features "are not read until after the bank is written". They
+are not: test features are extracted in the same pass as train features. What *is* enforced is
+that no test-derived quantity reaches a selection decision — pruning consumes train/valid
+statistics only. The docstring now states the true guarantee (audit F8.3).
 
 ### A7 — 2026-10-10 — `IMPLEMENTATION_PLAN.md` written
 
