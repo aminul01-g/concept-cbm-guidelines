@@ -134,7 +134,28 @@ class TestBootstrap:
         eligible = np.array([True, False, True])
         out = metrics.paired_mean_difference(treatment, control, eligible, n=100)
         assert out.mean == pytest.approx(5.0)
-        assert out.n_resamples == 2
+
+    def test_n_resamples_reports_replicates_not_eligible_cases(self, ):
+        """Audit F6: the field previously carried the eligible-case count.
+
+        A 2000-resample bootstrap over 20 eligible cases reported n_resamples = 20, which
+        makes the provenance metadata contradict the plan it is meant to document.
+        """
+        rng = np.random.default_rng(0)
+        eligible = np.zeros(20, dtype=bool)
+        eligible[:5] = True
+        treatment = rng.normal(size=20)
+        control = rng.normal(size=20)
+        out = metrics.paired_mean_difference(treatment, control, eligible, n=2000)
+        assert out.n_resamples == 2000
+        assert out.n_resamples != int(eligible.sum())
+
+    def test_eligibility_restricted_mean_is_unaffected_by_ineligible_rows(self):
+        eligible = np.array([True, True, False, False])
+        a = np.array([1.0, 3.0, 100.0, -100.0])
+        b = np.zeros(4)
+        out = metrics.paired_mean_difference(a, b, eligible, n=200)
+        assert out.mean == pytest.approx(2.0)
 
 
 class TestConceptMetrics:
@@ -232,3 +253,71 @@ class TestPairedConceptAccuracy:
         truth = rng.integers(0, 3, size=(30, 2))
         out = metrics.paired_concept_accuracy(truth, truth, truth, n=250)
         assert out.n_resamples == 250
+
+
+class TestSeedwiseWilcoxon:
+    """Sec. 7.1 required this and the pipeline never called it (audit F6)."""
+
+    class _Result:
+        def __init__(self, aurocs):
+            self.seed_auroc = aurocs
+
+    def test_identical_seed_results_are_not_significant(self):
+        conditions = {"A": self._Result([0.7, 0.8, 0.75, 0.72, 0.79]),
+                      "B": self._Result([0.7, 0.8, 0.75, 0.72, 0.79])}
+        out = metrics.seedwise_wilcoxon(conditions, [("A vs B", "A", "B")])
+        assert out["A vs B"]["available"] is True
+        assert out["A vs B"]["p_raw"] == 1.0
+
+    def test_a_consistent_shift_gives_the_smallest_attainable_p(self):
+        """A perfect five-seed separation yields exactly p = 0.0625, not below it.
+
+        This is the floor, and it is why the result is reported as a consistency check
+        rather than a significance test.
+        """
+        conditions = {"A": self._Result([0.90, 0.91, 0.89, 0.92, 0.90]),
+                      "B": self._Result([0.60, 0.61, 0.59, 0.62, 0.60])}
+        out = metrics.seedwise_wilcoxon(conditions, [("A vs B", "A", "B")])
+        assert out["A vs B"]["p_raw"] == pytest.approx(0.0625)
+        assert out["A vs B"]["available"] is True
+        assert out["A vs B"]["n_seeds"] == 5
+
+    def test_five_seeds_cannot_reach_alpha(self):
+        """Stated, not hidden: min attainable two-sided p with n=5 is 0.0625."""
+        conditions = {"A": self._Result([0.9, 0.9, 0.9, 0.9, 0.9]),
+                      "B": self._Result([0.1, 0.1, 0.1, 0.1, 0.1])}
+        out = metrics.seedwise_wilcoxon(conditions, [("A vs B", "A", "B")])
+        assert out["A vs B"]["p_raw"] >= 0.0625
+        assert "cannot" in out["A vs B"]["note"]
+
+    def test_a_deterministic_condition_is_skipped_with_a_reason(self):
+        conditions = {"A": self._Result([]), "B": self._Result([0.7, 0.8])}
+        out = metrics.seedwise_wilcoxon(conditions, [("A vs B", "A", "B")])
+        assert out["A vs B"]["available"] is False
+        assert "reason" in out["A vs B"]
+
+    def test_mismatched_seed_counts_are_rejected(self):
+        conditions = {"A": self._Result([0.7, 0.8]), "B": self._Result([0.7, 0.8, 0.9])}
+        out = metrics.seedwise_wilcoxon(conditions, [("A vs B", "A", "B")])
+        assert out["A vs B"]["available"] is False
+
+    def test_absent_condition_is_reported_not_crashed(self):
+        out = metrics.seedwise_wilcoxon({}, [("A vs B", "A", "B")])
+        assert out["A vs B"]["available"] is False
+        assert "absent" in out["A vs B"]["reason"]
+
+    def test_holm_is_applied_to_the_seedwise_tests(self):
+        conditions = {
+            "A": self._Result([0.90, 0.91, 0.89, 0.92, 0.90]),
+            "B": self._Result([0.60, 0.61, 0.59, 0.62, 0.60]),
+            "C": self._Result([0.70, 0.71, 0.69, 0.72, 0.70]),
+            "D": self._Result([0.71, 0.70, 0.72, 0.69, 0.71]),
+        }
+        wilcoxon = metrics.seedwise_wilcoxon(conditions, [("A vs B", "A", "B"), ("C vs D", "C", "D")])
+        secondary = {k: v for k, v in wilcoxon.items() if v["available"]}
+        table = metrics.multiple_comparison_table(
+            {k: (v["statistic"], v["p_raw"]) for k, v in secondary.items()}
+        )
+        assert set(table) == {"A vs B", "C vs D"}
+        assert all("p_holm" in row for row in table.values())
+        assert table["A vs B"]["p_holm"] >= table["A vs B"]["p_raw"]

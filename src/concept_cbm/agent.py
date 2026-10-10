@@ -30,12 +30,19 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Iterable, Sequence
+from typing import Any, Callable, Iterable, Mapping, Sequence
 
 import numpy as np
 
 from . import config as cfgmod
-from .schema import ConceptRecord, GuidelineSource, criterion_weight, load_schema
+from .schema import (
+    SCHEMA_VERSION,
+    ConceptRecord,
+    GuidelineSource,
+    concept_ids as _schema_concept_ids,
+    criterion_weight,
+    load_schema,
+)
 
 EDIT_LOG_FIELDS = (
     "timestamp", "model_version", "prompt_or_config_hash", "action", "concept_id",
@@ -411,14 +418,45 @@ def compute_pruning_inputs(
         column = train_levels[:, j]
         counts = np.bincount(column, minlength=cfgmod.CFG["concept_levels"])
         modal_share = float(counts.max() / len(column)) if len(column) else 1.0
-        best_other = max((v for k, v in correlation[cid].items()), default=0.0)
+        best_other, best_with = _top_correlation(correlation[cid])
         inputs[cid] = {
             "modal_share": modal_share,
             "entropy_share": float(-(counts[counts > 0] / len(column) * np.log(counts[counts > 0] / len(column))).sum()),
             "max_correlation": float(best_other),
+            "max_correlation_with": best_with,
             "validation_accuracy_gain": float((validation_accuracy_gain or {}).get(cid, 0.0)),
         }
     return inputs
+
+
+def _top_correlation(row: Mapping[str, float]) -> tuple[float, str | None]:
+    """Highest absolute correlation in a row and the concept it is with."""
+    best, partner = 0.0, None
+    for other, value in row.items():
+        if abs(value) > abs(best):
+            best, partner = float(value), other
+    return best, partner
+
+
+#: Priority order used to decide which member of a duplicate pair survives R3. Schema order,
+#: so the decision is deterministic and does not depend on dict ordering or on the model.
+DUPLICATE_TIEBREAK = "schema_order"
+
+
+#: Canonical schema order, resolved once at import. Used as the R3 tiebreak so the surviving
+#: member of a duplicate pair is decided by declaration order, not by dict ordering or by any
+#: quantity the model produced.
+_SCHEMA_ORDER = tuple(_schema_concept_ids())
+
+
+def _duplicate_survivor(first: str, second: str) -> str:
+    """Return the concept that survives when ``first`` and ``second`` are duplicates."""
+    order = list(_SCHEMA_ORDER)
+    try:
+        return first if order.index(first) < order.index(second) else second
+    except ValueError:
+        # A concept outside the schema cannot be ranked; fall back to a stable name order.
+        return min(first, second)
 
 
 def apply_pruning_rules(
@@ -429,6 +467,13 @@ def apply_pruning_rules(
 
     Rules are evaluated in a fixed order and each fired rule contributes its own reason, so
     a pruning decision is always attributable to a named rule.
+
+    **R3 prunes exactly one member of a duplicate pair.** Correlation is symmetric, so if
+    concepts ``a`` and ``c`` are near-duplicates *both* satisfy
+    ``max_correlation >= threshold`` and both would be pruned, deleting the entire pair
+    instead of the redundancy (audit F7). Each unordered pair is resolved once and only the
+    lower-priority member is removed. The rule is evaluated last, so a concept already
+    pruned by R1 or R2 cannot be selected as the survivor of a pair.
     """
     rules = rules or PRUNING_RULES
     pruned: dict[str, str] = {}
@@ -445,11 +490,30 @@ def apply_pruning_rules(
                 f"baseline by {stats['validation_accuracy_gain']:.4f}, at or below the predeclared "
                 f"threshold {rules['R2_no_validation_contribution']}"
             )
-        if stats["max_correlation"] >= rules["R3_duplicate_definition"]:
-            pruned[cid] = (
-                f"R3_duplicate_definition: training correlation {stats['max_correlation']:.3f} with "
-                f"another proposed concept reaches the threshold {rules['R3_duplicate_definition']}"
-            )
+
+    # R3: resolve each unordered duplicate pair once, keeping the higher-priority member.
+    threshold = rules["R3_duplicate_definition"]
+    resolved: set[frozenset[str]] = set()
+    for cid in inputs:
+        partner = inputs[cid].get("max_correlation_with")
+        if not partner or partner not in inputs:
+            continue
+        pair = frozenset({cid, partner})
+        if pair in resolved:
+            continue
+        if abs(inputs[cid]["max_correlation"]) < threshold:
+            continue
+        resolved.add(pair)
+        alive = [c for c in pair if c not in pruned]
+        if len(alive) < 2:
+            continue                                    # one is already gone; nothing to duplicate
+        victim = next(c for c in pair if c != _duplicate_survivor(*sorted(pair)))
+        correlation = max(inputs[c]["max_correlation"] for c in pair)
+        pruned[victim] = (
+            f"R3_duplicate_definition: training correlation {abs(correlation):.3f} with "
+            f"{inputs[victim].get('max_correlation_with')} reaches the threshold {threshold}; "
+            f"the higher-priority member of the pair is retained"
+        )
     return pruned
 
 

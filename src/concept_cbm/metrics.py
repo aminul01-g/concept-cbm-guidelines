@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import warnings
 from dataclasses import dataclass
-from typing import Callable, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 import numpy as np
 from scipy import stats as scipy_stats
@@ -95,6 +95,55 @@ class PairedDifference:
         )
 
 
+def seedwise_wilcoxon(
+    conditions: Mapping[str, Any],
+    comparisons: Sequence[tuple[str, str, str]],
+) -> dict[str, dict[str, float]]:
+    """Wilcoxon signed-rank across seeds for every paired condition pair (Sec. 7.1).
+
+    ``comparisons`` is a sequence of ``(label, condition_a, condition_b)``. Pairs that lack
+    per-seed AUROC results -- because at least one condition is deterministic -- are skipped
+    and recorded as such rather than reported with a null value that looks like a result.
+
+    With five seeds the smallest attainable two-sided p-value is 0.0625, so **no result here
+    can reach alpha = 0.05**. That is stated rather than hidden: Sec. 6.9 mandates five
+    seeds, and the honest conclusion is that seed-level testing is underpowered at that
+    count and serves as a consistency check, not a significance test.
+    """
+    out: dict[str, dict[str, float]] = {}
+    for label, a, b in comparisons:
+        first, second = conditions.get(a), conditions.get(b)
+        if first is None or second is None:
+            out[label] = dict(available=False, reason=f"condition {a} or {b} is absent")
+            continue
+        sample_a, sample_b = first.seed_auroc, second.seed_auroc
+        if not sample_a or not sample_b or len(sample_a) != len(sample_b):
+            out[label] = dict(
+                available=False,
+                reason=(
+                    "both conditions must report the same number of seeds; "
+                    f"got {len(sample_a or [])} and {len(sample_b or [])}"
+                ),
+            )
+            continue
+        statistic, p_value = wilcoxon_paired(sample_a, sample_b)
+        out[label] = dict(
+            available=True,
+            condition_a=a,
+            condition_b=b,
+            n_seeds=len(sample_a),
+            statistic=statistic,
+            p_raw=p_value,
+            auroc_a=[round(float(v), 4) for v in sample_a],
+            auroc_b=[round(float(v), 4) for v in sample_b],
+            note=(
+                "Five seeds give a minimum attainable two-sided p of 0.0625, so this cannot "
+                "reach alpha = 0.05. It is a consistency check, not a significance test."
+            ),
+        )
+    return out
+
+
 def paired_difference(
     y_true: ArrayLike,
     score_a: ArrayLike,
@@ -178,7 +227,10 @@ def paired_mean_difference(
         std_error=float(observed.std(ddof=1)) if observed.size > 1 else float("nan"),
         ci_low=float(np.percentile(draws, 2.5)),
         ci_high=float(np.percentile(draws, 97.5)),
-        n_resamples=int(observed.size),
+        # The replicate count, not len(observed). These differ whenever `n` differs from the
+        # eligible-case count, which is the normal case: reporting the case count here made
+        # a 2000-resample bootstrap claim to have run 20 replicates (audit F6).
+        n_resamples=int(draws.size),
     )
 
 
