@@ -765,3 +765,119 @@ and are a few hours of work. Item 3 is a correctness fix worth making regardless
 
 *Audit produced 2026-10-10 against run `2026-10-10T14:24:13`. No code, configuration, or
 result artifact was modified in producing it.*
+
+---
+
+## 15. Remediation closure — 2026-10-10
+
+This section records what happened when `reports/remediation_plan.md` was executed. It does
+**not** rewrite the findings above; they stand as written against the baseline run
+`2026-10-10T14:24:13`, whose artifact hashes are preserved in
+`reports/pre_remediation_hashes.txt`.
+
+**Re-run:** `2026-10-10T22:21:36`. **Tests:** 206 passed. **Splits:** train 369 / valid 79 /
+test 79 (melanoma 106 / 23 / 22), after the §5.4 filter.
+
+### 15.1 Closure status
+
+| # | Severity | Finding | Status | Evidence |
+|---|---|---|---|---|
+| F2 | Critical | §5.4 gate never executed | **Closed** | Strategy C applied inside `build_primary_splits`; `data/manifests/excluded_inconsistent_cases.csv`; `reports/dataset_audit.md` §3; `preregistration.md` §13 A1 |
+| F3 | High | H2 never tested as written | **Closed, but not answerable this run** | `report.bank_coverage`; `metrics.paired_concept_accuracy`; AUROC proxy relabelled `H2_classification` |
+| F4 | High | `revise` records a decision that never happened | **Closed** | `revise` removed from `ACTIONS`; `edits.jsonl` now holds 0 `revise` rows and 1 `flag` |
+| F5 | High | Random control one-directionally confounded | **Partially closed — the obvious fix is degenerate** | See §15.3 |
+| F1 | Medium | Vascular encoding disagrees with the dataset | **Closed** | Encoded levels reconstruct `seven_point_score` on 1010/1010 cases (was 958/1011) |
+| F6 | Medium | Wilcoxon + Holm never executed; `n_resamples` misreported | **Closed** | `primary_comparisons.json` → `statistics`; replicate count now correct |
+| F7 | Medium | R3 prunes both members of a pair | **Closed** | Audit reproduction now yields 1 prune instead of 2 |
+| F8 | Low | Documentation contradictions | **Closed** | `IMPLEMENTATION_PLAN.md`, `reports/reproducibility.md`, novelty files reconciled, `C2` aligned, pipeline docstring corrected |
+
+### 15.2 The headline survived, and got stronger
+
+| | Baseline run | Re-run |
+|---|---|---|
+| `C-Rule` AUROC | 0.956 | **0.973** |
+| Best bottleneck | 0.819 (`C1_nn`) | **0.784** (`C1_nn`) |
+| Gap | 0.137 | **0.189** |
+| Measured tolerance | 0.0503 | 0.0604 |
+| Gate branch | `BOTTLENECK UNDERPERFORMS PUBLISHED RULE` | unchanged |
+
+The encoding fix (§5.3 of the audit predicted ~0.009 AUROC) and the §5.4 filter both moved in
+the same direction: correcting `dotted` raises the derived rule's agreement with the
+published score, and removing inconsistent profiles removes the annotation ceiling. The
+negative result is not an artifact of either.
+
+### 15.3 F5 is not fully closable as originally framed
+
+The audit proposed restricting the random control to the concepts the model predicted
+incorrectly. That was implemented and **it is degenerate**. The targeted arm corrects *every*
+wrong concept, so its per-row count equals the size of the wrong-concept pool; a count-matched
+draw from a pool of that size returns the identical set with probability 1. Every faithfulness
+endpoint came back as `0.0000` with CI `[0.0000, 0.0000]` — a tautology, not a measurement.
+
+**Exchangeability and matched count are mutually exclusive for a saturating treatment.** No
+non-degenerate exchangeable control exists unless the treatment is changed to correct a fixed
+*subset* of wrong concepts, which §6.8 B does not specify and which would be a protocol change
+made after seeing results.
+
+The primary endpoint therefore returns to §6.8 C's literal count-matched full-bank draw, and
+the residual no-op rate is measured and reported per condition in `control_design` rather than
+hidden. The endpoints are now real measurements: C1 +0.039 [−0.024, +0.104], C3 +0.017
+[−0.041, +0.070], C1_nn +0.009 [−0.029, +0.044] — **all null**, as in the baseline run.
+
+This is a partial closure and is labelled as one. The residual bias is a known limitation of
+the protocol, stated in `README.md` and in `faithfulness.py`.
+
+### 15.4 H2 could not be answered, and saying so is the result
+
+`C2` and `C3` came out as the **same set of two concepts**. The guideline-conditioned and
+unconstrained agents proposed the same five concepts; pruning reduced both arms to the same
+two. The first post-remediation run printed `H2 concept accuracy C3-C2 = +0.0000`, which reads
+as "no effect found" and is worse than useless — it is a statement about the design.
+
+`evaluate_h2` now detects identical banks structurally and reports `NOT IDENTIFIABLE` with the
+reason. **H2 remains untested, for a different reason than before**: not because the estimand
+was wrong, but because this run cannot identify the effect.
+
+Guideline coverage, which *is* identified, is now computed per bank and is unambiguous:
+
+| Condition | Bank | Criteria covered | Coverage |
+|---|---|---|---|
+| `C1` | 7 | 7 / 7 | 1.000 |
+| `C4` | 5 | 5 / 7 | 0.714 |
+| `C2` | 2 | 2 / 7 | 0.286 |
+| `C3` | 2 | 2 / 7 | 0.286 |
+
+**The proposed method covers 2 of 7 guideline criteria.** The committed `coverage: 1.0` that
+the audit called a constant of the schema is now labelled as such and no longer presented as a
+condition metric.
+
+### 15.5 What the corrected study says about the method
+
+Read directly, the re-run is more negative than the baseline:
+
+- concept accuracy **0.676 → 0.563** as curation prunes 7 concepts to 2;
+- guideline coverage **7/7 → 2/7**;
+- AUROC **0.770 → 0.719** (`C1` → `C3`), 0.784 → 0.725 for the neural variants;
+- the best bottleneck is still far below the published rule (0.784 vs 0.973).
+
+Nothing in this run supports the claim that guideline-conditioned agent curation improves
+concept quality, coverage, or faithfulness. The proposal's §8 pre-authorizes reporting that.
+
+### 15.6 A defect found by writing the fix
+
+The §5.4 implementation's first version summed the forced-misclassification count once per
+*case* instead of once per *profile*, which understated the hard-bottleneck ceiling at **0.405**
+rather than 0.922. The measured value now reproduces the ~92% figure the proposal cites from
+Nápoles, Grau & Salgueiro (0.9218 on the full dataset). It is worth recording that the gate
+that was supposed to catch a miscount only caught it because a test asserted the published
+figure rather than a self-consistent one.
+
+### 15.7 Residual open items
+
+1. **F5 is only partially closed** (§15.3). Closing it properly needs a protocol decision about
+   the treatment definition, not a code change.
+2. **H2 needs a run where `C2` and `C3` differ** (§15.4). With a 3B local model the agent's
+   proposal is insensitive to the guideline text.
+3. **No clean-environment rerun** has been performed from `environment.lock`.
+4. **No citation is verified** (`reports/novelty_search.md` §6).
+
