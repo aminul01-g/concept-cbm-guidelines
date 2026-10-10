@@ -62,8 +62,14 @@ this run supports the claim that guideline-conditioned agent curation helps.
 
 ```bash
 # 1. environment
+#    The flags are required: torch==2.14.1+cpu is not on PyPI, and uv's index-priority
+#    rule means the PyTorch index must be declared with --index-strategy to resolve.
+#    Verified in a clean venv; see reports/reproducibility.md Sec. 9.
 uv venv --python 3.12
-uv pip install --python .venv/bin/python -r environment.lock
+uv pip install --python .venv/bin/python \
+    --index-strategy unsafe-best-match \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    -r environment.lock
 
 # 2. agent backend (local, pinned; see configs/preregistration.md Sec. 8)
 ollama pull local/qwen2.5:3b
@@ -75,8 +81,13 @@ mkdir -p data && unzip -q Derm7pt.zip -d data/
 .venv/bin/python -c "import sys; sys.path.insert(0,'src'); from concept_cbm import pipeline; pipeline.run_study()"
 
 # 5. tests
-.venv/bin/python -m pytest tests/ -q     # 206 passed
+.venv/bin/python -m pytest tests/ -q     # 214 passed
 ```
+
+**Keep `concepts/agent_cache.json`.** The pinned backend is **not deterministic** at
+temperature 0 — 8 identical prompts produced 5 different outcomes, including two schema
+failures, and bank sizes ranged from 1 to 7 concepts. The cache is the only thing making the
+committed banks reproducible. See `reports/reproducibility.md` §10.
 
 Or run `concept_cbm_guidelines.ipynb`, a thin driver over the same package.
 Full detail, including what is and is not reproducible, in `reports/reproducibility.md`.
