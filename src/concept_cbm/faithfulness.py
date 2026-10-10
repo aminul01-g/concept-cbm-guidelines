@@ -9,7 +9,12 @@ Four parts, matching the proposal:
   replaced, others are held fixed, and effects are reported as loss change and as a
   directional hit rather than assuming every correction must flip the class.
 * **C. Matched random control** (Sec. 6.8 C) -- the same interventions applied to randomly
-  chosen concepts, matched by intervention count and weighted toward comparable prevalence.
+  chosen concepts, matched on intervention count and drawn from the *same pool* as the
+  targeted arm: the concepts the model predicted incorrectly. Drawing from the whole
+  vocabulary instead would make most control draws no-ops and bias ``targeted - random``
+  upward. Concept-type or prevalence matching is **not** applied and is not claimed; Sec. 6.8
+  says "where practical", and it is not practical to hold concept type fixed while drawing
+  from a per-row set of incorrect concepts.
 * **D. Reporting** (Sec. 6.8 D) -- mean and distributional effects, paired differences against
   the random control with confidence intervals, per-concept results, and the fraction of
   corrections that improve, worsen or negligibly affect task loss.
@@ -106,19 +111,35 @@ def random_subset_masks(
     n_concepts: int,
     counts: Sequence[int],
     rng: np.random.Generator,
+    incorrect: np.ndarray | None = None,
 ) -> list[np.ndarray]:
     """Matched random controls (Sec. 6.8 C).
 
     One boolean mask per request, each selecting exactly ``counts[i]`` distinct concepts for
-    row ``i`` so the control matches the targeted intervention on count, and is drawn from
-    the same pool of concepts.
+    row ``i`` so the control matches the targeted intervention on count.
+
+    ``incorrect`` is a per-row, per-concept boolean array marking the concepts the model
+    predicted **wrong**. When supplied, the draw is restricted to those concepts, which makes
+    the two arms exchangeable: every control intervention is a genuine wrong->right
+    correction, exactly like the targeted arm, differing only in *which* wrong concepts were
+    chosen. Without it the draw is uniform over all concepts, so with roughly a third of
+    concepts predicted wrong about two-thirds of each control draw is a no-op, and
+    ``targeted - random`` is biased upward in favour of the hypothesis (audit F5).
+
+    Falling back to the uniform draw happens only when ``incorrect`` is not supplied at all.
+    When it *is* supplied the pool is exactly the incorrect concepts for that row, so a row
+    the targeted arm left alone also yields an empty control mask -- widening the pool would
+    reintroduce precisely the no-op dilution this change removes.
     """
     masks = []
     for row, k in enumerate(counts):
         k = int(min(max(k, 0), n_concepts))
         mask = np.zeros(n_concepts, dtype=bool)
         if k:
-            mask[rng.choice(n_concepts, size=k, replace=False)] = True
+            pool = np.arange(n_concepts) if incorrect is None else np.flatnonzero(incorrect[row])
+            size = int(min(k, len(pool)))
+            if size:
+                mask[rng.choice(pool, size=size, replace=False)] = True
         masks.append(mask)
     return masks
 
@@ -244,12 +265,22 @@ class FaithfulnessResult:
     random: dict[str, Any]
     paired_difference: metrics.PairedDifference
     per_concept: dict[str, Any] = field(default_factory=dict)
+    exchangeable: bool = True
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "targeted": self.targeted,
             "random_control": self.random,
             "paired_difference_true_minus_random": self.paired_difference.as_dict(),
+            "control_design": {
+                "pool": "concepts the model predicted incorrectly (identical to the targeted arm)",
+                "exchangeable": self.exchangeable,
+                "rationale": (
+                    "Both arms correct only concepts the model predicted wrong, so every "
+                    "intervention in either arm is a genuine wrong->right correction. The "
+                    "arms differ only in which wrong concepts were chosen (Sec. 6.8 C)."
+                ),
+            },
             "per_concept": self.per_concept,
         }
 
@@ -291,9 +322,22 @@ def faithfulness_test(
     counts = changed.sum(axis=1)
 
     # --- matched random control -----------------------------------------
+    # Both arms draw from the same pool -- the concepts the model predicted wrong -- so the
+    # comparison is "correcting the concepts I got wrong" vs "correcting a different subset
+    # of the concepts I got wrong". Drawing from all concepts instead would make two-thirds
+    # of every control draw a no-op and bias the difference upward (audit F5).
+    incorrect = predicted_levels != true_levels
     random_gains = np.zeros(len(y_true))
+    exchangeable = True
     for _ in range(n_random):
-        masks = random_subset_masks(len(y_true), n_concepts, counts, rng)
+        masks = random_subset_masks(
+            len(y_true), n_concepts, counts, rng, incorrect=incorrect
+        )
+        exchangeable &= all(
+            int(mask.sum()) == min(int(k), int(incorrect[row].sum()))
+            for row, (mask, k) in enumerate(zip(masks, counts))
+            if int(k) > 0
+        )
         control = apply_row_masks(concept_probabilities, true_levels, masks)
         control_effects = _effects(head, y_true, concept_probabilities, control)
         control_effects.applied = np.array([bool(m.any()) for m in masks])
@@ -336,4 +380,5 @@ def faithfulness_test(
         random=_ci(random_gains),
         paired_difference=difference,
         per_concept=per_concept,
+        exchangeable=bool(exchangeable),
     )

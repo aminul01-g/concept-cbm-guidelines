@@ -13,6 +13,12 @@ The proposal specifies seven stages. This module implements all of them:
 Stage 5 is deliberately *not* delegated to the LLM. Sec. 6.4 Step 5 requires pruning to
 follow "predefined training/validation rules", and Sec. 6.8 E forbids using test-set
 intervention outcomes to select concepts.
+
+**On O2's five actions.** Sec. 2.2 names propose / accept / revise / reject / prune. Four are
+implemented. ``revise`` is not, because no revision occurs -- see the note on
+:data:`ACTIONS`. Logging a stage-4 flag as ``revise`` would record a decision that never
+happened in the one artifact whose purpose is to let a reader check exactly that
+(audit F4).
 """
 
 from __future__ import annotations
@@ -36,7 +42,19 @@ EDIT_LOG_FIELDS = (
     "concept_name", "definition", "criterion_id", "source_section", "reason", "bank_version",
 )
 
-ACTIONS = ("propose", "accept", "revise", "reject", "prune")
+#: Actions an edit-log row may carry.
+#:
+#: O2 (Sec. 2.2) and Sec. 6.4 Step 3 name five actions, including ``revise``. ``revise`` is
+#: **not** declared here because no revision occurs: no LLM call is made, and no definition,
+#: criterion mapping or allowed-value set is changed. The previous log emitted ``revise`` for
+#: concepts that stage 4 flagged and the pruning rules declined to remove, which recorded a
+#: decision that never happened in the artifact that is the sole evidence for Contribution 2
+#: (audit F4). ``flag`` records exactly what occurs: the review stage raised a concern that a
+#: deterministic rule then resolved by keeping the concept.
+#:
+#: ``revise`` should be added back when, and only when, a real revision path exists -- an LLM
+#: call that returns modified content which is then applied and logged.
+ACTIONS = ("propose", "accept", "flag", "reject", "prune")
 
 GUIDELINE_TEXT = """Seven-point checklist for melanoma (summary).
 
@@ -721,9 +739,12 @@ def build_edit_log(
                     prompt_hash=prompt_hash, action="accept", reason="retained after stages 3-5",
                     bank_version=result.bank_version))
         if cid in result.flagged and cid not in result.pruned:
+            # The review stage raised a concern and a deterministic rule then kept the
+            # concept. Nothing was revised: no LLM call, no content change. Logging this
+            # as `flag` keeps the edit log a faithful record (audit F4).
             log.add(**_row_for(
                 record, timestamp=timestamp, model_version=model_version,
-                prompt_hash=prompt_hash, action="revise",
+                prompt_hash=prompt_hash, action="flag",
                 reason=f"stage 4 flagged but rules did not prune: {result.flagged[cid]}",
                 bank_version=result.bank_version))
     return log

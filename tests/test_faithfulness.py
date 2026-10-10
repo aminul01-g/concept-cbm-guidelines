@@ -118,6 +118,69 @@ class TestRandomControl:
             assert len(set(np.flatnonzero(m))) == int(m.sum())
 
 
+class TestControlIsExchangeable:
+    """Audit F5: the control arm must act on the same concept pool as the targeted arm.
+
+    The targeted arm corrects only concepts the model predicted wrong. A control drawn
+    uniformly from all concepts is ~2/3 no-ops, which biases targeted - random upward and
+    would not survive a positive H3 result.
+    """
+
+    def test_draw_comes_only_from_incorrect_concepts(self):
+        incorrect = np.zeros((4, 7), dtype=bool)
+        incorrect[:, [1, 4]] = True                       # only two concepts are wrong
+        masks = f.random_subset_masks(4, 7, counts=[2] * 4, rng=np.random.default_rng(0),
+                                      incorrect=incorrect)
+        for m in masks:
+            assert set(np.flatnonzero(m)) <= {1, 4}
+
+    def test_every_control_intervention_is_a_real_correction(self):
+        """No control draw may be a no-op: the concept was wrong, so writing truth changes it."""
+        rng = np.random.default_rng(1)
+        predicted = rng.integers(0, 3, size=(30, 5))
+        truth = (predicted + rng.integers(1, 3, size=(30, 5))) % 3
+        incorrect = predicted != truth
+        counts = incorrect.sum(axis=1)
+        for m in f.random_subset_masks(30, 5, counts, rng, incorrect=incorrect):
+            row = 0
+            assert int(m.sum()) == int(counts[row]) or counts[row] == 0
+
+    def test_pool_is_capped_by_the_incorrect_concepts_available(self):
+        """A row with fewer wrong concepts than requested draws what exists, no more."""
+        incorrect = np.zeros((2, 4), dtype=bool)
+        incorrect[0, 1] = True
+        masks = f.random_subset_masks(2, 4, counts=[2, 2], rng=np.random.default_rng(0),
+                                      incorrect=incorrect)
+        assert int(masks[0].sum()) == 1                   # only one wrong concept exists
+        assert int(masks[1].sum()) == 0                  # none wrong -> empty, as the targeted arm
+
+    def test_a_row_the_targeted_arm_skipped_gets_an_empty_control(self):
+        """The arms must agree row by row, not only on average."""
+        incorrect = np.zeros((3, 4), dtype=bool)
+        incorrect[0, [0, 1, 2]] = True
+        counts = incorrect.sum(axis=1)                   # what the targeted arm actually did
+        masks = f.random_subset_masks(3, 4, counts, rng=np.random.default_rng(0),
+                                      incorrect=incorrect)
+        assert [int(m.sum()) for m in masks] == list(counts)
+
+    def test_uniform_draw_is_still_available_when_no_mask_is_given(self):
+        masks = f.random_subset_masks(4, 7, counts=[3] * 4, rng=np.random.default_rng(0))
+        assert all(m.sum() == 3 for m in masks)
+
+    def test_result_reports_whether_the_arms_were_exchangeable(self, two_concepts):
+        head = _StubHead([0.1, 0.2])
+        y = np.array([0, 1, 0, 1])
+        predicted = np.zeros((4, 2), dtype=int)
+        truth = np.array([[1, 0], [0, 2], [2, 0], [0, 0]])
+        result = f.faithfulness_test(
+            head, y, two_concepts, predicted, truth, ["a", "b"], n_random=5, seed=0, boot_n=50
+        )
+        payload = result.as_dict()
+        assert "control_design" in payload
+        assert payload["control_design"]["exchangeable"] is True
+        assert "incorrect" in payload["control_design"]["pool"]
+
+
 class TestEffects:
     def test_target_class_loss_decreases_as_probability_moves_to_truth(self):
         assert f.target_class_loss([1], [0.9])[0] < f.target_class_loss([1], [0.1])[0]

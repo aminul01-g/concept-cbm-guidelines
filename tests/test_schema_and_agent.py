@@ -269,3 +269,75 @@ class TestHumanAudit:
         assert result["available"] is False
         assert result["status"] == "not_performed"
         assert "not clinical validation" in result["limitation"]
+
+
+class TestEditLogFidelity:
+    """Audit F4: the edit log must record only what actually happened.
+
+    `concepts/edits.jsonl` is the sole evidence for Contribution 2 (auditable agent editing).
+    A row saying `action: revise` tells a reader the concept's content was revised. In the
+    committed baseline run, two such rows were emitted with no LLM call and no content
+    change.
+    """
+
+    def test_revise_is_not_a_declared_action(self):
+        assert "revise" not in agent.ACTIONS
+        assert "flag" in agent.ACTIONS
+
+    def test_row_rejects_an_undeclared_action(self, records):
+        with pytest.raises(ValueError, match="not in"):
+            agent._row_for(
+                records["pigment_network"], timestamp="t", model_version="m", prompt_hash="h",
+                action="revise", reason="never happened", bank_version="v1",
+            )
+
+    def test_a_flagged_but_retained_concept_is_logged_as_flag(self, records):
+        result = agent.CurationResult(
+            proposed=["pigment_network"], kept=["pigment_network"], pruned={},
+            bank_version="v1", model_version="m", backend="ollama", source="ollama",
+            propose_status="ok", review_status="ok", rejection_reasons={},
+            flagged={"pigment_network": "looks redundant with dots_and_globules"},
+            guideline_used=True,
+        )
+        log = agent.build_edit_log(result, records, agent.load_guideline()[1])
+        actions = [row["action"] for row in log.rows]
+        assert "flag" in actions
+        assert "revise" not in actions
+
+    def test_flag_reason_states_the_stage_that_raised_it(self, records):
+        result = agent.CurationResult(
+            proposed=["pigment_network"], kept=["pigment_network"], pruned={},
+            bank_version="v1", model_version="m", backend="ollama", source="ollama",
+            propose_status="ok", review_status="ok", rejection_reasons={},
+            flagged={"pigment_network": "looks redundant"}, guideline_used=True,
+        )
+        log = agent.build_edit_log(result, records, agent.load_guideline()[1])
+        flag_rows = [r for r in log.rows if r["action"] == "flag"]
+        assert len(flag_rows) == 1
+        assert "stage 4" in flag_rows[0]["reason"]
+        assert "looks redundant" in flag_rows[0]["reason"]
+
+    def test_every_emitted_action_is_declared(self, records):
+        """No row may carry an action outside ACTIONS, whatever the code path."""
+        result = agent.CurationResult(
+            proposed=["pigment_network", "streaks"],
+            kept=["pigment_network"], pruned={"streaks": "R2_no_validation_contribution: ..."},
+            bank_version="v1", model_version="m", backend="ollama", source="ollama",
+            propose_status="ok", review_status="ok", rejection_reasons={"pigmentation": "no"},
+            flagged={"pigment_network": "redundant"}, guideline_used=True,
+        )
+        log = agent.build_edit_log(result, records, agent.load_guideline()[1])
+        assert {row["action"] for row in log.rows} <= set(agent.ACTIONS)
+        assert "prune" in {row["action"] for row in log.rows}
+
+    def test_pruned_concepts_are_not_also_logged_as_flag(self, records):
+        """A pruned concept was removed by a rule, not merely flagged."""
+        result = agent.CurationResult(
+            proposed=["pigment_network"], kept=[], pruned={"pigment_network": "R1: ..."},
+            bank_version="v1", model_version="m", backend="ollama", source="ollama",
+            propose_status="ok", review_status="ok", rejection_reasons={},
+            flagged={"pigment_network": "low variance"}, guideline_used=True,
+        )
+        log = agent.build_edit_log(result, records, agent.load_guideline()[1])
+        concept_rows = [r for r in log.rows if r["concept_id"] == "pigment_network"]
+        assert {r["action"] for r in concept_rows} == {"propose", "prune"}
