@@ -417,3 +417,69 @@ than the question warrants. The experiment is diagnostic: it characterises the a
 **Falsification.** If selection varies but no variant separates `real` from `distractor`, the
 honest conclusion is "no detectable guideline-sensitivity at this model scale" — not a
 negative claim about guidelines in general.
+
+### A12 — 2026-10-10 — A11's determinism premise FALSIFIED; experiment redesigned
+
+**Recorded after A11 was written and before the redesigned experiment was run.**
+
+**What was falsified.** A11 asserted the sensitivity experiment was "exactly reproducible"
+because the backend runs at temperature 0 and perturbations are deterministic functions. That
+premise is **false**. Measured directly: 8 identical propose prompts, temperature 0.0, single
+process, one prompt string:
+
+| Outcome | Count |
+|---|---|
+| valid partition, 7 concepts | 3 |
+| valid partition, 5 concepts | 3 |
+| `duplicates` (schema failure) | 1 |
+| `not_a_partition` (schema failure) | 1 |
+
+**Five distinct outcomes from one prompt.** The same defect that previously looked like
+"guideline-insensitivity" is nondeterminism: across two runs of the identical A11 script, the
+`real` variant selected 5 concepts and then 7, and the `distractor` variant failed schema
+validation in the second run.
+
+An earlier determinism check in this session appeared to confirm determinism (4 trivial calls,
+then 2 propose calls, all identical). That check was **too weak**: the probe prompt was trivial
+and the generate length short, so it did not exercise the decision boundary. It was wrong, and
+A11 was written on the strength of it.
+
+**Consequences.**
+
+1. **A11's pre-registered decision rule is void.** It compared one deterministic run per
+   variant. Under nondeterminism a single draw per variant cannot separate a guideline effect
+   from sampling noise.
+2. **A11's stated reason for abandoning repeated draws is withdrawn.** Repeated draws were
+   rejected on the grounds that temperature 0 yields no sampling variance. That ground does not
+   hold. Repeated draws are not merely permissible, they are **required**.
+3. **The main run's reproducibility claim narrows.** `concepts/agent_cache.json` is not a
+   convenience; it is the *only* thing making the committed banks reproducible. Without it the
+   bank may be 5 or 7 concepts, or a schema failure. This was disclosed qualitatively in
+   `reports/reproducibility.md` §5; it is now quantified and must be stated as a limitation of
+   Contribution 2 (auditable agent editing), not only of reproduction.
+
+**Redesigned experiment (pre-committed before running).** For each of the five guideline
+variants, draw **K = 10** independent proposals and report the full distribution of selections
+plus the distribution of schema-validation statuses. Pre-committed tests:
+
+| Test | Question |
+|---|---|
+| `P(real == none)` | does supplying the guideline change the selection at all? |
+| `P(real == distractor)` | is the response to guideline **content**, not to guideline-shaped text? |
+| `P(real == real, rotated)` | is the response stable under a content-identical rotation? |
+| within-variant entropy | how much of the variance is the guideline versus the sampler? |
+
+**Pre-committed interpretation.**
+
+- If the guideline variants' distributions **overlap heavily** and within-variant spread is
+  comparable to between-variant spread, the honest conclusion is **the agent's output is
+  dominated by sampling noise at this model scale, and no guideline effect is detectable.**
+  H2 stays NOT IDENTIFIABLE, for a sharper reason than "the banks coincided".
+- If `real` and `none` separate but `real` and `distractor` do not, the agent responds to
+  *some* guideline but not to its content.
+- Any such finding bounds **this pipeline at this model scale**. None of it is evidence about
+  clinical guidelines in general.
+
+**Scope unchanged.** The model is not changed. No bank, primary endpoint or hypothesis test is
+modified. The committed `concepts/agent_cache.json` remains the reproducibility anchor for the
+main run.
