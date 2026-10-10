@@ -310,6 +310,32 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
     # --- H2 on its stated estimands -------------------------------------
     h2 = evaluate_h2(conditions, banks, records, y["test"], levels["test"], concept_ids, boot_n)
 
+    # --- Sec. 7.1 statistical plan -------------------------------------
+    # Wilcoxon across seeds for paired conditions, Holm across secondary comparisons.
+    # Both functions existed and were unit-tested but were never called by this pipeline,
+    # so the plan was declared but not executed (audit F6).
+    seeded_pairs = [
+        ("C1_nn vs C3_nn", "C1_nn", "C3_nn"),
+        ("C3_nn vs C0", "C3_nn", "C0"),
+    ]
+    wilcoxon = metrics.seedwise_wilcoxon(conditions, seeded_pairs)
+    secondary = {
+        label: entry for label, entry in wilcoxon.items() if entry.get("available")
+    }
+    holm = metrics.multiple_comparison_table(
+        {label: (entry["statistic"], entry["p_raw"]) for label, entry in secondary.items()}
+    )
+    statistics = {
+        "seedwise_wilcoxon": wilcoxon,
+        "holm_across_secondary": holm,
+        "note": (
+            "Sec. 7.1 requires Wilcoxon across seeds and Holm across secondary comparisons. "
+            "Both are executed here. With the five seeds Sec. 6.9 mandates, the smallest "
+            "attainable two-sided p-value is 0.0625, so no seed-level test can reach "
+            "alpha = 0.05; these are consistency checks, not significance tests."
+        ),
+    }
+
     comparisons = {
         "H1 C3 vs C0 (classification)": h1.as_dict(),
         "H2 C3 vs C2 (concept accuracy)": h2["concept_accuracy"]["comparison"],
@@ -318,6 +344,7 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
         "H2_classification C3 vs C2 (classification AUROC, not H2)": h2_classification.as_dict(),
         "H4 C3 vs C4 (classification)": h4.as_dict(),
         "C-Rule vs C0": noise,
+        "statistics": statistics,
     }
     report.write_json({**comparisons, "H2_detail": h2}, cfgmod.REPORTS / "primary_comparisons.json")
     print(f"[H] H1 (descriptive): C3-C0 = {h1.mean:+.4f}  95% CI [{h1.ci_low:+.4f}, {h1.ci_high:+.4f}]")
@@ -325,6 +352,9 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
           f"{h2['concept_accuracy']['comparison'].get('mean_diff', float('nan')):+.4f}  "
           f"coverage C3 {h2['guideline_coverage']['C3']['coverage']:.3f} "
           f"vs C2 {h2['guideline_coverage']['C2']['coverage']:.3f}")
+    if holm:
+        print(f"[H] Wilcoxon/Holm: " + ", ".join(
+            f"{k} p_raw={v['p_raw']:.4f} p_holm={v['p_holm']:.4f}" for k, v in holm.items()))
 
     # ---------------------------------------------------------------- phase E: tables
     table = report.results_table(conditions, intervals)

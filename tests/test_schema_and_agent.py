@@ -216,8 +216,17 @@ class TestPruningRules:
         assert "a" in pruned and "R2_no_validation_contribution" in pruned["a"]
 
     def test_r3_fires_on_duplicate_definition(self):
+        """R3 needs a *pair*: one concept cannot be a duplicate of nothing."""
+        pruned = apply_pruning_rules({
+            "a": self._inputs(max_correlation=0.95, max_correlation_with="b"),
+            "b": self._inputs(max_correlation=0.95, max_correlation_with="a"),
+        })
+        assert len(pruned) == 1
+        assert next(iter(pruned.values())).startswith("R3_duplicate_definition")
+
+    def test_r3_ignores_a_concept_with_no_partner(self):
         pruned = apply_pruning_rules({"a": self._inputs(max_correlation=0.95)})
-        assert "a" in pruned and "R3_duplicate_definition" in pruned["a"]
+        assert "a" not in pruned
 
     def test_every_pruned_concept_names_its_rule(self):
         pruned = apply_pruning_rules({"a": self._inputs(modal_share=0.999)})
@@ -341,3 +350,74 @@ class TestEditLogFidelity:
         log = agent.build_edit_log(result, records, agent.load_guideline()[1])
         concept_rows = [r for r in log.rows if r["concept_id"] == "pigment_network"]
         assert {r["action"] for r in concept_rows} == {"propose", "prune"}
+
+
+class TestR3PrunesOneOfEachPair:
+    """Audit F7: R3 pruned BOTH members of a duplicate pair.
+
+    Correlation is symmetric, so if a and c are near-duplicates both satisfy
+    max_correlation >= 0.90 and both were pruned -- deleting the whole pair instead of the
+    redundancy. Reproduced from the audit: correlation(a,c) = 1.000 gave pruned == ['a','c'].
+    """
+
+    @staticmethod
+    def _inputs(**overrides):
+        base = {"modal_share": 0.30, "validation_accuracy_gain": 0.10, "max_correlation": 0.20}
+        base.update(overrides)
+        return base
+
+    def test_a_duplicate_pair_yields_exactly_one_prune(self):
+        pruned = apply_pruning_rules({
+            "pigment_network": self._inputs(max_correlation=1.0, max_correlation_with="dots_and_globules"),
+            "dots_and_globules": self._inputs(max_correlation=1.0, max_correlation_with="pigment_network"),
+        })
+        assert len(pruned) == 1, "a duplicate pair must yield one prune, not two"
+
+    def test_the_survivor_is_the_earlier_schema_concept(self):
+        pruned = apply_pruning_rules({
+            "pigment_network": self._inputs(max_correlation=1.0, max_correlation_with="dots_and_globules"),
+            "dots_and_globules": self._inputs(max_correlation=1.0, max_correlation_with="pigment_network"),
+        })
+        assert "pigment_network" not in pruned
+        assert "dots_and_globules" in pruned
+
+    def test_two_disjoint_pairs_yield_two_prunes(self):
+        pruned = apply_pruning_rules({
+            "pigment_network": self._inputs(max_correlation=1.0, max_correlation_with="dots_and_globules"),
+            "dots_and_globules": self._inputs(max_correlation=1.0, max_correlation_with="pigment_network"),
+            "streaks": self._inputs(max_correlation=0.95, max_correlation_with="pigmentation"),
+            "pigmentation": self._inputs(max_correlation=0.95, max_correlation_with="streaks"),
+        })
+        assert set(pruned) == {"dots_and_globules", "pigmentation"}
+
+    def test_below_threshold_nothing_is_pruned(self):
+        pruned = apply_pruning_rules({
+            "pigment_network": self._inputs(max_correlation=0.5, max_correlation_with="dots_and_globules"),
+            "dots_and_globules": self._inputs(max_correlation=0.5, max_correlation_with="pigment_network"),
+        })
+        assert pruned == {}
+
+    def test_a_concept_already_pruned_by_r2_is_not_resurrected_as_a_survivor(self):
+        """R3 resolves a pair only if both members are still alive."""
+        pruned = apply_pruning_rules({
+            "pigment_network": self._inputs(validation_accuracy_gain=-0.5,
+                                            max_correlation=1.0,
+                                            max_correlation_with="dots_and_globules"),
+            "dots_and_globules": self._inputs(max_correlation=1.0,
+                                              max_correlation_with="pigment_network"),
+        })
+        assert "pigment_network" in pruned and "R2_no_validation_contribution" in pruned["pigment_network"]
+        assert "dots_and_globules" not in pruned
+
+    def test_real_duplicate_levels_prune_only_one_member(self):
+        """End-to-end through compute_pruning_inputs, as the audit reproduced it."""
+        levels = np.random.default_rng(0).integers(0, 3, size=(200, 3))
+        levels[:, 2] = levels[:, 0]
+        inputs = agent.compute_pruning_inputs(levels, levels, ["a", "b", "c"],
+                                              validation_accuracy_gain={"a": .5, "b": .5, "c": .5})
+        pruned = apply_pruning_rules(inputs, {
+            "R1_near_zero_variance": .02, "R2_no_validation_contribution": .01,
+            "R3_duplicate_definition": .90,
+        })
+        assert len(pruned) == 1
+        assert "R3_duplicate_definition" in next(iter(pruned.values()))
