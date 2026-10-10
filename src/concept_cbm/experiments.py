@@ -5,7 +5,7 @@ Conditions, all on identical splits and the same frozen encoder:
 ===============  ==================================================================
 ``C0``           black-box probe on the image features, no concept bottleneck
 ``C1``           fixed guideline bank: every annotated checklist concept
-``C2``           unconstrained LLM bank: proposal stage without guideline text
+``C2``           unconstrained LLM bank, pruned: same pipeline with guideline text withheld
 ``C3``           guideline-conditioned agent bank, pruned by the Sec. 6.4 Step 5 rules
 ``C4``           the same guideline-conditioned proposals with pruning omitted
 ``C-Rule``       the published seven-point score applied directly, no learning
@@ -13,8 +13,12 @@ Conditions, all on identical splits and the same frozen encoder:
 ``*_nn``         neural softmax bottleneck variants, averaged over seeds
 ===============  ==================================================================
 
-C4 differs from C1 by construction because the proposal stage selects a subset. C3 differs
-from C4 because the validation-driven rules prune a subset of those proposals.
+C2 differs from C3 only in whether the guideline text was supplied: both run the identical
+proposal, review and pruning pipeline, so their contrast isolates guideline conditioning.
+C4 differs from C3 only in whether pruning ran, so their contrast isolates pruning (H4).
+Keeping the contrasts clean is why C2 is pruned -- an unpruned C2 would have compared
+"guideline conditioned and pruned" against "unconstrained and unpruned", confounding two
+factors (audit F8.4).
 """
 
 from __future__ import annotations
