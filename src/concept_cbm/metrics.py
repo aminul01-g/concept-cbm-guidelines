@@ -260,6 +260,64 @@ def redundancy_matrix(levels: ArrayLike, concept_ids: Sequence[str]) -> dict[str
 # --------------------------------------------------------------------------- statistics
 
 
+def paired_concept_accuracy(
+    predicted_a: ArrayLike,
+    predicted_b: ArrayLike,
+    truth: ArrayLike,
+    concepts_a: Sequence[str] | None = None,
+    concepts_b: Sequence[str] | None = None,
+    n: int = 2000,
+    seed: int = 0,
+) -> PairedDifference:
+    """Paired bootstrap of **concept-level accuracy** difference (Sec. 2.4 H2, audit F3).
+
+    H2 claims the agent-edited bank outperforms the unconstrained bank *on concept-level
+    performance*. A classification-AUROC comparison is a different estimand and cannot
+    answer it.
+
+    The two conditions usually predict over **different concept sets**, so the comparison is
+    made where they overlap: concepts present in both banks. Banks with no overlap have no
+    shared estimand and return ``nan`` rather than a misleading number.
+
+    The resampling unit is the case, matching every other paired estimator here, so the same
+    cases contribute to both arms and the pairing is preserved.
+    """
+    predicted_a = np.asarray(predicted_a)
+    predicted_b = np.asarray(predicted_b)
+    truth = np.asarray(truth)
+    if not (predicted_a.shape == predicted_b.shape == truth.shape):
+        raise ValueError(
+            f"concept predictions must share a shape: {predicted_a.shape}, "
+            f"{predicted_b.shape}, {truth.shape}"
+        )
+
+    if concepts_a is not None and concepts_b is not None:
+        shared = [cid for cid in concepts_a if cid in set(concepts_b)]
+        if not shared:
+            return PairedDifference(float("nan"), float("nan"), float("nan"), float("nan"), 0)
+        index_a = [list(concepts_a).index(cid) for cid in shared]
+        index_b = [list(concepts_b).index(cid) for cid in shared]
+        predicted_a, predicted_b, truth = predicted_a[:, index_a], predicted_b[:, index_b], truth[:, index_a]
+    n_rows, n_concepts = truth.shape
+    rng = np.random.default_rng(seed)
+    correct_a = (predicted_a == truth).astype(float)
+    correct_b = (predicted_b == truth).astype(float)
+    diffs: list[float] = []
+    for _ in range(n):
+        idx = rng.integers(0, n_rows, n_rows)
+        diffs.append(
+            float((correct_a[idx] - correct_b[idx]).mean())
+        )
+    array = np.asarray(diffs)
+    return PairedDifference(
+        mean=float(array.mean()),
+        std_error=float(array.std(ddof=1)) if len(array) > 1 else float("nan"),
+        ci_low=float(np.percentile(array, 2.5)),
+        ci_high=float(np.percentile(array, 97.5)),
+        n_resamples=len(array),
+    )
+
+
 def holm_correction(p_values: Sequence[float]) -> list[float]:
     """Holm step-down correction (Sec. 7.1, App. A).
 

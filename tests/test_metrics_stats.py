@@ -180,3 +180,55 @@ class TestWilcoxon:
         })
         assert table["H1 C3 vs C0"]["p_holm"] > 0.02
         assert table["H4 C3 vs C4"]["significant"] is False
+
+
+class TestPairedConceptAccuracy:
+    """H2's actual estimand (Sec. 2.4; audit F3).
+
+    The previous run tested a classification-AUROC proxy, which answers a different question.
+    """
+
+    def test_identical_predictions_give_zero(self):
+        rng = np.random.default_rng(0)
+        truth = rng.integers(0, 3, size=(60, 3))
+        out = metrics.paired_concept_accuracy(truth, truth, truth, n=200)
+        assert abs(out.mean) < 1e-12
+        assert out.std_error < 1e-9
+
+    def test_recovers_a_known_accuracy_gap(self):
+        rng = np.random.default_rng(1)
+        truth = rng.integers(0, 3, size=(80, 2))
+        good = truth.copy()
+        bad = (truth + 1) % 3                       # always wrong
+        out = metrics.paired_concept_accuracy(good, bad, truth, n=200)
+        assert out.mean == pytest.approx(1.0, abs=1e-9)
+        assert out.ci_low > 0
+
+    def test_compares_only_shared_concepts(self):
+        """C3 and C2 do not cover the same criteria; the estimand is the overlap."""
+        truth = np.array([[0, 1], [2, 0], [1, 1]])
+        out = metrics.paired_concept_accuracy(
+            truth[:, :1], truth[:, 1:], truth[:, :1],
+            concepts_a=["a"], concepts_b=["b"], n=100,
+        )
+        # no shared concept -> no common estimand
+        assert np.isnan(out.mean)
+
+    def test_uses_the_overlap_when_banks_differ(self):
+        rng = np.random.default_rng(2)
+        truth = rng.integers(0, 3, size=(50, 3))
+        out = metrics.paired_concept_accuracy(
+            truth[:, [0, 2]], truth[:, [1, 2]], truth[:, [0, 2]],
+            concepts_a=["a", "c"], concepts_b=["b", "c"], n=100,
+        )
+        assert abs(out.mean) < 1e-12                  # identical on the shared concept
+
+    def test_shape_mismatch_is_rejected(self):
+        with pytest.raises(ValueError, match="share a shape"):
+            metrics.paired_concept_accuracy(np.zeros((3, 2)), np.zeros((3, 2)), np.zeros((4, 2)))
+
+    def test_reports_the_replicate_count(self):
+        rng = np.random.default_rng(3)
+        truth = rng.integers(0, 3, size=(30, 2))
+        out = metrics.paired_concept_accuracy(truth, truth, truth, n=250)
+        assert out.n_resamples == 250
