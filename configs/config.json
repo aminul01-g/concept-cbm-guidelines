@@ -25,6 +25,8 @@
     0.15
   ],
   "split_seed": 20261010,
+  "inconsistency_strategy": "C",
+  "inconsistency_filter": "asymmetric",
   "batch_size": 64,
   "lr": 0.001,
   "weight_decay": 0.0001,

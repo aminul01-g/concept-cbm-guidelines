@@ -1,101 +1,80 @@
 case_num,derm,diagnosis,y,official_split,split,pigment_network_lvl,streaks_lvl,pigmentation_lvl,regression_structures_lvl,dots_and_globules_lvl,blue_whitish_veil_lvl,vascular_structures_lvl
 1,NEL/Nel026.jpg,basal cell carcinoma,0,valid,test,0,0,0,0,0,0,1
-2,NEL/Nel028.jpg,basal cell carcinoma,0,train,train,0,0,0,0,2,0,0
 4,NEL/Nel035.jpg,basal cell carcinoma,0,train,train,0,0,0,1,2,1,1
-5,NEL/Nel037.jpg,basal cell carcinoma,0,valid,train,0,0,2,0,0,0,0
 7,NEL/Nel041.jpg,basal cell carcinoma,0,train,train,0,0,0,0,0,0,1
-9,NEL/Nel087.jpg,basal cell carcinoma,0,train,test,0,0,0,0,0,0,1
-11,NEL/Nel091.jpg,basal cell carcinoma,0,valid,train,0,0,0,0,2,1,1
-12,NEL/Nel092.jpg,basal cell carcinoma,0,train,train,0,0,0,1,2,0,1
-13,NEL/Nel095.jpg,basal cell carcinoma,0,valid,valid,0,0,2,0,0,0,1
-16,NEL/Nel100.jpg,basal cell carcinoma,0,train,valid,0,0,0,0,0,0,0
-17,NFL/Nfl068.jpg,basal cell carcinoma,0,train,valid,0,2,0,0,0,1,1
-18,NGL/Ngl047.jpg,basal cell carcinoma,0,train,train,0,0,2,0,2,0,1
+9,NEL/Nel087.jpg,basal cell carcinoma,0,train,train,0,0,0,0,0,0,1
+12,NEL/Nel092.jpg,basal cell carcinoma,0,train,valid,0,0,0,1,2,0,1
+13,NEL/Nel095.jpg,basal cell carcinoma,0,valid,test,0,0,2,0,0,0,1
+16,NEL/Nel100.jpg,basal cell carcinoma,0,train,train,0,0,0,0,0,0,0
+17,NFL/Nfl068.jpg,basal cell carcinoma,0,train,train,0,2,0,0,0,1,1
+18,NGL/Ngl047.jpg,basal cell carcinoma,0,train,valid,0,0,2,0,2,0,2
 19,NHL/Nhl011.jpg,basal cell carcinoma,0,valid,valid,1,2,2,0,2,1,0
-21,NML/Nml102.jpg,basal cell carcinoma,0,train,train,0,0,0,0,2,0,0
-22,NML/Nml104.jpg,basal cell carcinoma,0,train,train,0,0,0,0,2,1,0
-24,Adl/Adl379.jpg,basal cell carcinoma,0,train,train,0,0,0,0,0,0,1
+24,Adl/Adl379.jpg,basal cell carcinoma,0,train,valid,0,0,0,0,0,0,1
 25,Ael/Ael455.jpg,basal cell carcinoma,0,valid,train,0,0,2,0,0,0,1
-26,Ael/Ael469.jpg,basal cell carcinoma,0,train,train,0,0,2,0,2,0,1
+26,Ael/Ael469.jpg,basal cell carcinoma,0,train,valid,0,0,2,0,2,0,1
 27,Ael/Ael502.jpg,basal cell carcinoma,0,train,train,0,0,0,0,0,0,1
 29,Gzl/gzl02.jpg,basal cell carcinoma,0,train,train,0,0,2,0,2,0,1
 30,Gzl/gzl06.jpg,basal cell carcinoma,0,train,train,0,0,0,0,0,0,1
-33,FAL/Fal096.jpg,basal cell carcinoma,0,train,valid,0,0,0,0,2,1,0
 36,Ggl/Ggl028.jpg,basal cell carcinoma,0,valid,train,0,0,0,0,0,0,1
 37,Ggl/Ggl030.jpg,basal cell carcinoma,0,train,train,1,0,0,0,1,0,1
 39,Fgl/Fgl088.jpg,basal cell carcinoma,0,train,train,0,0,2,0,2,0,1
 43,NFL/Nfl040.jpg,blue nevus,0,train,train,0,0,1,0,0,0,0
 45,NFL/Nfl048.jpg,blue nevus,0,train,train,0,0,1,0,0,0,0
-46,NFL/Nfl050.jpg,blue nevus,0,train,train,1,0,0,0,0,1,0
+46,NFL/Nfl050.jpg,blue nevus,0,train,valid,1,0,0,0,0,1,0
 47,NGL/Ngl072.jpg,blue nevus,0,train,train,0,0,1,0,0,0,0
-48,NGL/Ngl090.jpg,blue nevus,0,train,train,0,0,2,0,0,0,0
 49,NML/Nml043.jpg,blue nevus,0,train,train,0,0,1,0,1,0,0
 50,NML/Nml087.jpg,blue nevus,0,train,train,1,0,0,0,0,1,0
 51,NML/Nml089.jpg,blue nevus,0,train,train,0,0,1,0,0,0,0
-56,Ael/Ael446.jpg,blue nevus,0,valid,train,0,0,2,0,0,0,0
-58,Ael/Ael510.jpg,blue nevus,0,valid,train,0,0,2,0,0,0,0
 60,Gzl/gzl24.jpg,blue nevus,0,train,train,0,0,1,0,0,0,0
 62,Gzl/gzl42.jpg,blue nevus,0,train,train,0,2,1,0,0,0,0
 63,FAL/Fal012.jpg,blue nevus,0,train,train,0,0,0,0,1,1,0
-65,FCL/Fcl088.jpg,blue nevus,0,train,valid,0,0,2,0,0,0,0
-67,Ggl/Ggl004.jpg,blue nevus,0,train,train,0,0,1,0,0,0,1
 68,Ggl/Ggl006.jpg,blue nevus,0,train,train,0,0,1,0,0,0,0
-69,Fgl/Fgl063.jpg,blue nevus,0,valid,train,0,0,2,0,0,0,0
 72,NBL/Nbl076.jpg,clark nevus,0,train,train,1,0,0,0,0,0,0
 74,NBL/Nbl086.jpg,clark nevus,0,valid,train,1,2,0,0,0,0,0
-75,NBL/Nbl095.jpg,clark nevus,0,valid,valid,0,1,0,0,0,0,0
-76,NBL/Nbl098.jpg,clark nevus,0,valid,test,1,0,0,0,1,0,0
+75,NBL/Nbl095.jpg,clark nevus,0,valid,train,0,1,0,0,0,0,0
+76,NBL/Nbl098.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
 77,NCL/Ncl004.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-79,NCL/Ncl008.jpg,clark nevus,0,train,test,1,0,1,1,0,0,0
+79,NCL/Ncl008.jpg,clark nevus,0,train,train,1,0,1,1,0,0,0
 80,NCL/Ncl010.jpg,clark nevus,0,train,train,1,0,0,0,0,0,0
-81,NCL/Ncl012.jpg,clark nevus,0,train,valid,2,2,0,1,2,0,0
 82,NCL/Ncl014.jpg,clark nevus,0,valid,train,1,0,2,0,1,0,0
-84,NCL/Ncl030.jpg,clark nevus,0,train,train,1,0,0,1,0,0,0
-87,NCL/Ncl048.jpg,clark nevus,0,train,train,1,0,0,0,2,0,0
-88,NCL/Ncl050.jpg,clark nevus,0,train,test,2,2,0,1,0,0,0
+84,NCL/Ncl030.jpg,clark nevus,0,train,valid,1,0,0,1,0,0,0
+87,NCL/Ncl048.jpg,clark nevus,0,train,valid,1,0,0,0,2,0,0
+88,NCL/Ncl050.jpg,clark nevus,0,train,train,2,2,0,1,0,0,0
 92,NCL/Ncl063.jpg,clark nevus,0,train,train,1,0,1,0,1,0,0
 93,NCL/Ncl064.jpg,clark nevus,0,train,train,1,0,0,0,2,0,0
-94,NCL/Ncl069.jpg,clark nevus,0,train,test,0,2,2,0,2,1,0
-95,NCL/Ncl076.jpg,clark nevus,0,train,valid,1,0,1,0,2,0,0
-98,NCL/Ncl085.jpg,clark nevus,0,train,train,2,0,2,0,2,0,0
-100,NDL/Ndl012.jpg,clark nevus,0,train,valid,0,1,0,1,2,0,0
-101,NDL/ndl013.jpg,clark nevus,0,train,test,1,0,2,1,2,0,1
-104,NDL/Ndl022.jpg,clark nevus,0,valid,valid,1,0,2,0,1,0,1
-105,NDL/Ndl025.jpg,clark nevus,0,train,train,0,0,0,1,2,0,0
-107,NDL/Ndl028.jpg,clark nevus,0,train,train,0,0,0,1,2,1,0
+95,NCL/Ncl076.jpg,clark nevus,0,train,train,1,0,1,0,2,0,0
+98,NCL/Ncl085.jpg,clark nevus,0,train,valid,2,0,2,0,2,0,0
+100,NDL/Ndl012.jpg,clark nevus,0,train,test,0,1,0,1,2,0,0
+104,NDL/Ndl022.jpg,clark nevus,0,valid,train,1,0,2,0,1,0,2
+107,NDL/Ndl028.jpg,clark nevus,0,train,test,0,0,0,1,2,1,0
 109,NDL/Ndl033.jpg,clark nevus,0,train,train,1,1,0,0,0,0,0
-110,NDL/Ndl035.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
+110,NDL/Ndl035.jpg,clark nevus,0,train,valid,1,0,0,0,1,0,0
 114,NFL/Nfl032.jpg,clark nevus,0,train,train,0,1,0,0,1,0,0
 117,NGL/Ngl043.jpg,clark nevus,0,train,train,0,1,1,0,1,0,0
-118,NGL/Ngl049.jpg,clark nevus,0,train,train,2,0,0,0,2,0,0
 119,NGL/Ngl053.jpg,clark nevus,0,train,train,1,1,0,0,1,0,0
-121,NGL/Ngl076.jpg,clark nevus,0,valid,train,1,0,0,1,1,0,1
-122,NGL/Ngl092.jpg,clark nevus,0,train,train,1,2,2,0,2,0,0
-123,NGL/Ngl094.jpg,clark nevus,0,train,valid,2,2,0,0,2,0,0
+122,NGL/Ngl092.jpg,clark nevus,0,train,test,1,2,2,0,2,0,0
 124,NGL/Ngl096.jpg,clark nevus,0,train,train,1,2,0,0,2,0,0
 127,NIL/Nil002.jpg,clark nevus,0,valid,train,1,2,0,1,1,0,1
-129,NIL/Nil008.jpg,clark nevus,0,train,train,2,2,0,0,2,0,1
-130,NIL/Nil010.jpg,clark nevus,0,valid,train,1,0,0,1,1,0,0
+129,NIL/Nil008.jpg,clark nevus,0,train,test,2,2,0,0,2,0,1
+130,NIL/Nil010.jpg,clark nevus,0,valid,valid,1,0,0,1,1,0,0
 131,NIL/Nil021.jpg,clark nevus,0,train,train,1,1,0,1,0,0,0
-132,NIL/Nil025.jpg,clark nevus,0,valid,train,2,2,0,1,2,0,0
-133,NIL/Nil027.jpg,clark nevus,0,train,train,1,0,2,1,1,0,0
-137,NIL/Nil043.jpg,clark nevus,0,train,train,0,1,0,0,2,0,0
-139,NIL/Nil048.jpg,clark nevus,0,train,train,0,2,2,0,0,0,0
+133,NIL/Nil027.jpg,clark nevus,0,train,valid,1,0,2,1,1,0,0
+137,NIL/Nil043.jpg,clark nevus,0,train,test,0,1,0,0,2,0,0
+139,NIL/Nil048.jpg,clark nevus,0,train,valid,0,2,2,0,0,0,0
 140,NIL/Nil052.jpg,clark nevus,0,train,train,1,0,0,1,1,0,0
 141,NIL/Nil054.jpg,clark nevus,0,valid,train,1,2,0,0,2,0,0
-142,NIL/Nil056.jpg,clark nevus,0,valid,test,1,2,0,1,0,0,0
+142,NIL/Nil056.jpg,clark nevus,0,valid,train,1,2,0,1,0,0,0
 148,NLL/nll026.jpg,clark nevus,0,train,train,1,0,1,0,1,0,0
-150,NLL/nll032.jpg,clark nevus,0,train,test,0,1,0,0,1,0,0
+150,NLL/nll032.jpg,clark nevus,0,train,train,0,1,0,0,1,0,0
 152,NLL/Nll042.jpg,clark nevus,0,train,train,0,0,0,0,1,0,0
-153,NLL/Nll046.jpg,clark nevus,0,train,valid,0,0,0,0,1,0,0
+153,NLL/Nll046.jpg,clark nevus,0,train,train,0,0,0,0,1,0,0
 154,NLL/Nll060.jpg,clark nevus,0,train,train,0,0,1,0,1,0,0
-155,NLL/Nll062.jpg,clark nevus,0,valid,test,1,0,0,0,1,0,0
+155,NLL/Nll062.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
 156,NLL/NLL067.JPG,clark nevus,0,train,train,1,0,1,0,0,0,0
-157,NLL/Nll069.jpg,clark nevus,0,train,test,1,1,1,0,1,0,0
+157,NLL/Nll069.jpg,clark nevus,0,train,valid,1,1,1,0,1,0,0
 159,NLL/Nll076.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 162,NLL/Nll098.jpg,clark nevus,0,train,train,1,0,0,1,1,0,0
 163,NLL/Nll102.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-164,NLL/Nll104.jpg,clark nevus,0,valid,train,1,0,2,0,2,0,0
 165,NLL/Nll106.jpg,clark nevus,0,valid,train,1,0,0,0,2,0,0
 166,NML/Nml002.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 169,NML/Nml014.jpg,clark nevus,0,train,train,1,0,0,0,0,0,0
@@ -103,514 +82,447 @@ case_num,derm,diagnosis,y,official_split,split,pigment_network_lvl,streaks_lvl,p
 173,NML/Nml085.jpg,clark nevus,0,train,train,1,0,0,1,1,0,0
 174,Adl/Adl381.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
 175,Adl/Adl387.jpg,clark nevus,0,train,train,2,0,0,0,1,0,0
-176,A2l/Abl101.jpg,clark nevus,0,train,test,0,1,0,0,0,0,0
-180,A2l/Abl118.jpg,clark nevus,0,train,train,0,2,0,0,2,0,0
+176,A2l/Abl101.jpg,clark nevus,0,train,train,0,1,0,0,0,0,0
+180,A2l/Abl118.jpg,clark nevus,0,train,test,0,2,0,0,2,0,0
 183,A2l/Abl127.jpg,clark nevus,0,train,train,0,0,0,1,1,0,0
-184,A2l/Abl129.jpg,clark nevus,0,train,train,1,1,0,0,1,0,0
+184,A2l/Abl129.jpg,clark nevus,0,train,test,1,1,0,0,1,0,0
 185,A3l/Acl201.jpg,clark nevus,0,train,train,0,1,0,0,0,0,0
-186,A3l/Acl243.jpg,clark nevus,0,valid,test,0,1,0,0,1,0,0
+186,A3l/Acl243.jpg,clark nevus,0,valid,valid,0,1,0,0,1,0,0
 187,A3l/Acl245.jpg,clark nevus,0,train,train,0,1,0,0,1,0,0
-188,A3l/Acl247.jpg,clark nevus,0,train,train,0,1,0,0,1,0,0
+188,A3l/Acl247.jpg,clark nevus,0,train,test,0,1,0,0,1,0,0
 189,A3l/Acl249.jpg,clark nevus,0,valid,train,0,1,0,0,0,0,0
-191,A3l/Acl253.jpg,clark nevus,0,valid,train,0,2,0,0,2,0,0
-192,A3l/Acl264.jpg,clark nevus,0,train,valid,0,1,0,0,2,0,0
+191,A3l/Acl253.jpg,clark nevus,0,valid,test,0,2,0,0,2,0,0
+192,A3l/Acl264.jpg,clark nevus,0,train,train,0,1,0,0,2,0,0
 193,Adl/Adl333.jpg,clark nevus,0,train,train,0,1,0,0,1,0,0
-194,Adl/Adl344.jpg,clark nevus,0,valid,train,2,2,0,1,2,0,0
-197,A1l/Aal046.jpg,clark nevus,0,train,test,1,0,0,0,1,0,0
+197,A1l/Aal046.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 198,A1l/Aal048.jpg,clark nevus,0,train,train,0,2,0,0,0,0,0
-202,A1l/Aal064.jpg,clark nevus,0,train,test,0,2,0,0,2,0,0
-203,A1l/Aal066.jpg,clark nevus,0,valid,valid,0,2,2,0,2,0,0
+202,A1l/Aal064.jpg,clark nevus,0,train,train,0,2,0,0,2,0,0
+203,A1l/Aal066.jpg,clark nevus,0,valid,train,0,2,2,0,2,0,0
 204,A1l/Aal078.jpg,clark nevus,0,train,train,0,2,0,0,2,0,0
-208,A1l/Aal094.jpg,clark nevus,0,train,test,0,1,0,0,0,0,0
-209,A1l/Aal096.jpg,clark nevus,0,valid,test,0,1,0,0,0,0,0
+208,A1l/Aal094.jpg,clark nevus,0,train,train,0,1,0,0,0,0,0
+209,A1l/Aal096.jpg,clark nevus,0,valid,train,0,1,0,0,0,0,0
 210,A1l/Aal099bis.jpg,clark nevus,0,valid,train,0,1,0,0,1,0,0
 211,Ael/Ael477.jpg,clark nevus,0,train,train,1,0,2,0,2,0,0
-213,A2l/Abl137.jpg,clark nevus,0,train,train,0,0,1,0,1,0,0
+213,A2l/Abl137.jpg,clark nevus,0,train,test,0,0,1,0,1,0,0
 214,A2l/Abl139.jpg,clark nevus,0,train,train,1,0,0,1,1,0,0
 216,A2l/Abl191.jpg,clark nevus,0,valid,train,1,0,0,0,2,0,0
 218,A3l/Acl223.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
 220,A3l/Acl283.jpg,clark nevus,0,train,train,0,0,1,0,1,0,0
-221,A3l/Acl287.jpg,clark nevus,0,train,train,1,0,0,0,2,0,0
-222,Adl/Adl319.jpg,clark nevus,0,train,valid,0,2,0,1,1,0,0
+221,A3l/Acl287.jpg,clark nevus,0,train,test,1,0,0,0,2,0,0
+222,Adl/Adl319.jpg,clark nevus,0,train,train,0,2,0,1,1,0,0
 223,Adl/Adl391.jpg,clark nevus,0,train,train,1,1,2,0,0,0,0
 225,Ael/Ael448.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
 228,A1l/Aal010.jpg,clark nevus,0,train,train,1,2,2,0,1,0,0
-229,A1l/Aal012.jpg,clark nevus,0,train,train,1,0,0,1,0,0,0
+229,A1l/Aal012.jpg,clark nevus,0,train,valid,1,0,0,1,0,0,0
 232,A2l/Abl151.jpg,clark nevus,0,train,train,2,0,0,0,1,0,0
 233,A2l/Abl153.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
-234,A2l/Abl155.jpg,clark nevus,0,train,train,2,0,0,0,0,0,0
-235,A2l/Abl147.jpg,clark nevus,0,train,train,2,2,2,0,1,0,0
-236,A2l/Abl157.jpg,clark nevus,0,train,train,1,0,0,1,2,0,0
-237,A2l/Abl161.jpg,clark nevus,0,valid,test,1,0,0,1,0,0,1
-239,A2l/Abl165.jpg,clark nevus,0,valid,test,1,0,0,1,2,0,0
+236,A2l/Abl157.jpg,clark nevus,0,train,test,1,0,0,1,2,0,0
+237,A2l/Abl161.jpg,clark nevus,0,valid,train,1,0,0,1,0,0,1
 240,A2l/Abl167.jpg,clark nevus,0,train,test,1,0,0,0,2,0,0
-244,A2l/Abl177.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
-245,A2l/Abl179.jpg,clark nevus,0,train,valid,1,0,0,0,2,0,0
-246,A2l/Abl185.jpg,clark nevus,0,valid,train,2,0,0,1,1,0,0
-247,A2l/Abl195.jpg,clark nevus,0,valid,train,1,0,0,1,1,0,1
-251,A3l/Acl235.jpg,clark nevus,0,train,valid,2,0,0,0,0,0,1
+244,A2l/Abl177.jpg,clark nevus,0,valid,test,1,0,0,0,1,0,0
+245,A2l/Abl179.jpg,clark nevus,0,train,train,1,0,0,0,2,0,0
+246,A2l/Abl185.jpg,clark nevus,0,valid,test,2,0,0,1,1,0,0
+251,A3l/Acl235.jpg,clark nevus,0,train,test,2,0,0,0,0,0,1
 254,A3l/Acl259.jpg,clark nevus,0,train,valid,1,0,0,0,1,0,0
-255,A3l/Acl271.jpg,clark nevus,0,train,test,1,0,0,0,1,0,0
+255,A3l/Acl271.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 256,A3l/Acl279.jpg,clark nevus,0,train,train,1,0,0,0,2,0,0
-257,A3l/Acl299.jpg,clark nevus,0,valid,valid,2,0,0,0,1,0,0
-258,A1l/Aal004.jpg,clark nevus,0,train,valid,1,2,2,0,1,0,0
+257,A3l/Acl299.jpg,clark nevus,0,valid,train,2,0,0,0,1,0,0
+258,A1l/Aal004.jpg,clark nevus,0,train,train,1,2,2,0,1,0,0
 259,Adl/Adl311.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 260,Adl/Adl321.jpg,clark nevus,0,train,train,1,0,0,0,0,0,0
 261,Adl/Adl329.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-264,Adl/Adl346.jpg,clark nevus,0,train,train,1,2,0,1,2,0,0
+264,Adl/Adl346.jpg,clark nevus,0,train,valid,1,2,0,1,2,0,0
 265,Adl/Adl348.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
-266,Adl/Adl350.jpg,clark nevus,0,train,train,1,0,0,1,1,0,1
 267,Adl/Adl356.jpg,clark nevus,0,train,train,1,0,1,0,1,1,0
-272,Ael/Ael425.jpg,clark nevus,0,train,test,1,0,0,0,1,0,0
-274,Ael/Ael433.jpg,clark nevus,0,train,test,1,0,0,0,1,0,0
-276,Ael/Ael467.jpg,clark nevus,0,train,train,1,0,0,0,1,0,1
+272,Ael/Ael425.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
+274,Ael/Ael433.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
+276,Ael/Ael467.jpg,clark nevus,0,train,train,1,0,0,0,1,0,2
 277,Ael/Ael471.jpg,clark nevus,0,valid,train,1,0,0,0,0,0,0
-283,Gzl/gzl56.jpg,clark nevus,0,valid,valid,1,0,1,0,1,0,0
+283,Gzl/gzl56.jpg,clark nevus,0,valid,train,1,0,1,0,1,0,0
 285,Gzl/gzl62.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
 286,Gzl/gzl66.jpg,clark nevus,0,train,train,1,0,0,1,1,0,0
-287,Gzl/gzl22.jpg,clark nevus,0,train,valid,0,0,2,0,1,0,0
-288,Gzl/gzl70.jpg,clark nevus,0,train,train,0,0,0,1,1,0,0
-290,Gzl/gzl80.jpg,clark nevus,0,train,valid,1,0,0,0,0,0,0
-292,Gzl/gzl86.jpg,clark nevus,0,train,train,2,0,0,0,2,0,0
+287,Gzl/gzl22.jpg,clark nevus,0,train,test,0,0,2,0,1,0,0
+288,Gzl/gzl70.jpg,clark nevus,0,train,test,0,0,0,1,1,0,0
+290,Gzl/gzl80.jpg,clark nevus,0,train,test,1,0,0,0,0,0,0
 293,Gzl/gzl32.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-294,Gzl/gzl34.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-295,Gzl/gzl36.jpg,clark nevus,0,train,valid,0,0,1,0,1,0,0
+294,Gzl/gzl34.jpg,clark nevus,0,train,valid,1,0,0,0,1,0,0
+295,Gzl/gzl36.jpg,clark nevus,0,train,train,0,0,1,0,1,0,0
 297,Gal/Gal232.jpg,clark nevus,0,train,train,0,0,0,0,1,0,1
-299,Gal/Gal016.jpg,clark nevus,0,train,train,2,2,0,1,2,0,0
-300,Gal/Gal025.jpg,clark nevus,0,train,train,2,0,0,0,1,0,0
-301,Gal/Gal045.jpg,clark nevus,0,train,train,1,0,1,0,1,0,1
-303,Gal/Gal049.jpg,clark nevus,0,train,train,1,0,1,0,1,0,0
+300,Gal/Gal025.jpg,clark nevus,0,train,valid,2,0,0,0,1,0,0
+301,Gal/Gal045.jpg,clark nevus,0,train,valid,1,0,1,0,1,0,2
+303,Gal/Gal049.jpg,clark nevus,0,train,test,1,0,1,0,1,0,0
 304,Gal/Gal043.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-305,Gal/Gal006.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-306,Gal/Gal058.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
+305,Gal/Gal006.jpg,clark nevus,0,train,valid,1,0,0,0,1,0,0
+306,Gal/Gal058.jpg,clark nevus,0,valid,valid,1,0,0,0,1,0,0
 308,Gal/Gal152.jpg,clark nevus,0,train,train,1,1,2,0,2,0,0
 310,FAL/Fal024.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 312,FAL/FAL038.JPG,clark nevus,0,train,train,1,0,1,0,1,0,0
-314,FAL/FAL044.JPG,clark nevus,0,train,valid,1,0,2,0,2,0,0
+314,FAL/FAL044.JPG,clark nevus,0,train,train,1,0,2,0,2,0,0
 315,FAL/Fal050.jpg,clark nevus,0,train,train,1,0,2,0,1,0,0
 316,FAL/FAL054.JPG,clark nevus,0,valid,train,1,0,2,0,2,0,0
-317,FAL/Fal064.jpg,clark nevus,0,valid,test,1,0,0,0,1,0,0
-318,FAL/Fal072.jpg,clark nevus,0,train,train,1,0,0,1,2,0,0
-322,FBL/Fbl004.jpg,clark nevus,0,valid,valid,1,0,0,1,2,0,0
-323,FBL/Fbl006.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
+317,FAL/Fal064.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
+322,FBL/Fbl004.jpg,clark nevus,0,valid,test,1,0,0,1,2,0,0
+323,FBL/Fbl006.jpg,clark nevus,0,train,test,1,0,0,0,1,0,0
 324,FBL/Fbl010.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-325,FBL/FBL012.JPG,clark nevus,0,train,test,1,0,2,0,2,0,0
-328,FBL/Fbl022.jpg,clark nevus,0,train,train,2,2,0,0,0,0,0
-329,FBL/Fbl024.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
+325,FBL/FBL012.JPG,clark nevus,0,train,train,1,0,2,0,2,0,0
+329,FBL/Fbl024.jpg,clark nevus,0,valid,valid,1,0,0,0,1,0,0
 331,FBL/Fbl036.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
 332,FBL/Fbl038.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-333,FBL/Fbl044.jpg,clark nevus,0,valid,train,1,0,0,0,2,0,0
+333,FBL/Fbl044.jpg,clark nevus,0,valid,valid,1,0,0,0,2,0,0
 334,FBL/Fbl048.jpg,clark nevus,0,train,train,0,1,0,0,1,0,0
-336,FBL/Fbl056.jpg,clark nevus,0,train,train,1,0,0,1,1,0,1
+336,FBL/Fbl056.jpg,clark nevus,0,train,test,1,0,0,1,1,0,2
 341,FBL/Fbl074.jpg,clark nevus,0,train,train,1,0,0,0,2,1,0
 343,FBL/Fbl080.jpg,clark nevus,0,train,train,1,0,0,1,2,0,0
 345,FBL/Fbl090.jpg,clark nevus,0,valid,train,1,0,0,1,1,0,0
-346,FBL/Fbl092.jpg,clark nevus,0,train,train,2,0,2,0,2,0,0
-350,Fll/Fll037.jpg,clark nevus,0,train,train,1,0,1,0,1,0,0
+350,Fll/Fll037.jpg,clark nevus,0,train,valid,1,0,1,0,1,0,0
 352,FCL/Fcl010.jpg,clark nevus,0,train,train,0,1,2,0,1,0,0
 353,FCL/Fcl012.jpg,clark nevus,0,train,train,0,2,2,0,1,0,0
-354,FCL/Fcl014.jpg,clark nevus,0,train,valid,0,0,0,0,1,0,0
+354,FCL/Fcl014.jpg,clark nevus,0,train,train,0,0,0,0,1,0,0
 355,FCL/FCL018.JPG,clark nevus,0,valid,train,1,0,1,0,1,0,0
-356,Fll/Fll041.jpg,clark nevus,0,train,valid,2,0,2,1,1,0,1
+356,Fll/Fll041.jpg,clark nevus,0,train,train,2,0,2,1,1,0,1
 360,FCL/Fcl032.jpg,clark nevus,0,train,train,1,0,0,1,1,0,0
-362,FCL/Fcl036.jpg,clark nevus,0,train,train,1,2,2,0,2,0,0
 364,Fll/Fll043.jpg,clark nevus,0,valid,train,1,0,1,0,1,0,0
-366,FCL/Fcl050.jpg,clark nevus,0,train,test,2,2,0,0,1,0,0
 368,FCL/FCL066.JPG,clark nevus,0,train,train,1,0,2,1,2,0,0
 369,FCL/Fcl070.jpg,clark nevus,0,train,train,1,1,1,0,1,0,0
 372,FCL/Fcl090.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-373,FCL/Fcl094.jpg,clark nevus,0,train,valid,1,0,0,0,2,0,0
-374,FCL/Fcl096.jpg,clark nevus,0,valid,test,1,0,0,1,2,0,0
-375,FCL/Fcl098.jpg,clark nevus,0,valid,train,1,0,0,1,2,0,0
+373,FCL/Fcl094.jpg,clark nevus,0,train,train,1,0,0,0,2,0,0
+375,FCL/Fcl098.jpg,clark nevus,0,valid,valid,1,0,0,1,2,0,0
 376,FEL/Fel002.jpg,clark nevus,0,train,train,1,1,0,0,1,0,0
-377,FEL/Fel016.jpg,clark nevus,0,valid,valid,1,2,0,0,1,0,0
-378,FEL/Fel018.jpg,clark nevus,0,train,valid,1,2,0,0,1,1,0
+377,FEL/Fel016.jpg,clark nevus,0,valid,train,1,2,0,0,1,0,0
+378,FEL/Fel018.jpg,clark nevus,0,train,test,1,2,0,0,1,1,0
 379,FEL/Fel024.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-380,FEL/Fel030.jpg,clark nevus,0,train,valid,0,2,0,0,2,1,0
-382,FEL/Fel052.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-383,FEL/Fel064.jpg,clark nevus,0,train,test,1,0,1,0,1,0,0
-384,FEL/Fel068.jpg,clark nevus,0,train,valid,1,0,1,0,1,0,0
-386,FEL/Fel072.jpg,clark nevus,0,train,train,1,0,2,0,2,0,0
-387,FEL/Fel082.jpg,clark nevus,0,train,train,2,0,0,0,0,0,0
-388,FEL/Fel084.jpg,clark nevus,0,train,train,2,2,0,0,0,0,0
+382,FEL/Fel052.jpg,clark nevus,0,train,valid,1,0,0,0,1,0,0
+383,FEL/Fel064.jpg,clark nevus,0,train,train,1,0,1,0,1,0,0
+384,FEL/Fel068.jpg,clark nevus,0,train,train,1,0,1,0,1,0,0
 389,FEL/Fel086.jpg,clark nevus,0,train,test,1,0,0,1,1,0,0
-391,FEL/Fel096.jpg,clark nevus,0,train,valid,1,0,2,0,1,0,1
+391,FEL/Fel096.jpg,clark nevus,0,train,train,1,0,2,0,1,0,1
 392,FEL/Fel100.jpg,clark nevus,0,valid,train,0,0,0,0,1,0,0
 393,FFL/FFL002.JPG,clark nevus,0,train,train,1,0,0,0,1,0,0
 394,FFL/FFL004.JPG,clark nevus,0,train,train,2,0,0,0,1,0,0
 395,FFL/FFL006.JPG,clark nevus,0,valid,train,1,0,1,0,0,0,0
-397,FFL/Ffl010.jpg,clark nevus,0,valid,test,1,0,0,0,1,0,0
-398,FFL/Ffl014.jpg,clark nevus,0,valid,test,0,0,0,1,1,0,1
-401,FFL/Ffl066.jpg,clark nevus,0,train,valid,1,0,0,1,2,0,0
-403,FFL/Ffl082.jpg,clark nevus,0,train,valid,1,0,0,0,1,0,0
+397,FFL/Ffl010.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
+398,FFL/Ffl014.jpg,clark nevus,0,valid,train,0,0,0,1,1,0,1
+403,FFL/Ffl082.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 405,FDL/Fdl002.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 406,FDL/Fdl020.jpg,clark nevus,0,valid,train,1,0,0,1,2,0,1
-409,FDL/Fdl030.jpg,clark nevus,0,valid,test,1,0,0,1,1,0,0
+409,FDL/Fdl030.jpg,clark nevus,0,valid,train,1,0,0,1,1,0,0
 411,Fll/Fll083.jpg,clark nevus,0,valid,train,1,0,2,0,1,0,0
 412,Fgl/Fgl002.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-415,Ggl/Ggl052.jpg,clark nevus,0,train,test,2,2,0,0,1,0,0
 418,Ggl/Ggl034.jpg,clark nevus,0,valid,train,2,2,0,1,1,0,0
-419,Ggl/Ggl074.jpg,clark nevus,0,train,valid,2,2,0,0,2,0,0
-421,Ggl/Ggl078.jpg,clark nevus,0,valid,train,1,0,0,1,1,0,0
-422,Ggl/Ggl088.jpg,clark nevus,0,train,valid,1,0,1,0,2,0,0
-423,Fgl/Fgl036.jpg,clark nevus,0,train,train,1,0,1,0,0,0,0
-425,Fgl/Fgl010.jpg,clark nevus,0,train,valid,1,0,0,0,0,0,0
+421,Ggl/Ggl078.jpg,clark nevus,0,valid,test,1,0,0,1,1,0,0
+422,Ggl/Ggl088.jpg,clark nevus,0,train,train,1,0,1,0,2,0,0
+423,Fgl/Fgl036.jpg,clark nevus,0,train,valid,1,0,1,0,0,0,0
+425,Fgl/Fgl010.jpg,clark nevus,0,train,train,1,0,0,0,0,0,0
 426,Fgl/Fgl012.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 428,Fll/Fll087.jpg,clark nevus,0,train,train,2,0,2,0,2,0,0
 429,Fgl/Fgl005.jpg,clark nevus,0,train,test,1,0,0,0,1,0,0
-430,Fll/Fll091.jpg,clark nevus,0,valid,train,2,0,0,0,2,0,0
 431,Fgl/Fgl042.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-433,Fgl/Fgl051.jpg,clark nevus,0,train,test,1,0,0,0,1,0,1
-435,Fgl/Fgl068.jpg,clark nevus,0,valid,train,2,2,2,0,0,0,0
-436,Fgl/Fgl072.jpg,clark nevus,0,valid,test,2,0,2,0,2,0,0
-437,Fgl/Fgl078.jpg,clark nevus,0,train,test,1,0,2,0,2,0,0
+433,Fgl/Fgl051.jpg,clark nevus,0,train,train,1,0,0,0,1,0,1
 439,Fhl/Fhl032.jpg,clark nevus,0,valid,train,1,0,0,0,2,0,0
-440,Fhl/Fhl034.jpg,clark nevus,0,train,valid,1,0,0,1,2,0,0
-441,Fhl/Fhl038.jpg,clark nevus,0,valid,train,1,1,2,0,2,0,0
+441,Fhl/Fhl038.jpg,clark nevus,0,valid,test,1,1,2,0,2,0,0
 445,Fhl/Fhl066.jpg,clark nevus,0,train,test,1,0,0,0,1,0,0
 446,Fhl/Fhl070.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
 447,Fhl/Fhl072.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-448,Fhl/Fhl074.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-449,Fhl/Fhl076.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
+448,Fhl/Fhl074.jpg,clark nevus,0,train,valid,1,0,0,0,1,0,0
+449,Fhl/Fhl076.jpg,clark nevus,0,train,valid,1,0,0,0,1,0,0
 451,Fhl/Fhl080.jpg,clark nevus,0,train,train,1,0,0,0,0,0,1
 452,Fhl/Fhl082.jpg,clark nevus,0,train,valid,0,0,0,1,1,0,1
 454,Fhl/Fhl086.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
-455,Fhl/Fhl088.jpg,clark nevus,0,train,train,1,0,0,0,2,0,1
-457,Fhl/Fhl092.jpg,clark nevus,0,valid,test,1,0,0,0,1,0,0
+455,Fhl/Fhl088.jpg,clark nevus,0,train,test,1,0,0,0,2,0,1
+457,Fhl/Fhl092.jpg,clark nevus,0,valid,valid,1,0,0,0,1,0,0
 458,Fhl/Fhl094.jpg,clark nevus,0,train,train,1,0,0,0,1,0,0
-460,Fhl/Fhl098.jpg,clark nevus,0,valid,valid,1,0,0,0,1,0,0
+460,Fhl/Fhl098.jpg,clark nevus,0,valid,train,1,0,0,0,1,0,0
 462,Fll/Fll142.jpg,clark nevus,0,train,train,1,0,0,0,0,0,0
-463,Fil/Fil062.jpg,clark nevus,0,train,train,2,0,0,0,1,1,0
-465,Fml/Fml020.jpg,clark nevus,0,valid,train,1,0,0,1,2,0,0
-466,Fil/Fil088.jpg,clark nevus,0,train,train,1,0,2,0,0,0,0
-467,Fil/Fil094.jpg,clark nevus,0,train,train,0,2,0,0,1,0,1
+463,Fil/Fil062.jpg,clark nevus,0,train,test,2,0,0,0,1,1,0
+466,Fil/Fil088.jpg,clark nevus,0,train,valid,1,0,2,0,0,0,0
+467,Fil/Fil094.jpg,clark nevus,0,train,train,0,2,0,0,1,0,2
 469,NLL/Nll024.jpg,clark nevus,0,train,train,1,0,0,1,1,0,0
 472,NGL/Ngl086.jpg,combined nevus,0,valid,train,0,0,0,0,1,1,0
 473,NGL/Ngl098.jpg,combined nevus,0,train,train,0,0,0,0,1,1,0
-474,NML/Nml045.jpg,combined nevus,0,valid,valid,0,0,1,0,0,0,0
-475,NML/Nml047.jpg,combined nevus,0,train,train,0,0,0,0,1,1,0
-476,A3l/Acl285.jpg,combined nevus,0,train,train,1,0,0,0,2,1,0
-478,Gal/Gal218.jpg,combined nevus,0,valid,train,0,2,0,0,2,1,0
-481,Gdl/Gdl100.jpg,combined nevus,0,train,train,1,0,0,1,1,1,0
-483,NCL/Ncl027.jpg,congenital nevus,0,train,valid,1,0,0,1,2,0,0
+474,NML/Nml045.jpg,combined nevus,0,valid,test,0,0,1,0,0,0,0
+475,NML/Nml047.jpg,combined nevus,0,train,test,0,0,0,0,1,1,0
+476,A3l/Acl285.jpg,combined nevus,0,train,valid,1,0,0,0,2,1,0
+481,Gdl/Gdl100.jpg,combined nevus,0,train,valid,1,0,0,1,1,1,0
 484,NCL/Ncl071.jpg,congenital nevus,0,train,train,1,0,0,0,1,0,0
 486,NEL/Nel008.jpg,congenital nevus,0,train,train,1,0,2,0,2,0,0
-487,NEL/Nel010.jpg,congenital nevus,0,train,test,0,0,0,0,2,0,0
 488,NFL/Nfl036.jpg,congenital nevus,0,valid,test,1,0,0,0,0,0,0
-489,NML/Nml039.jpg,congenital nevus,0,train,test,0,0,0,0,1,0,0
-492,Ael/Ael475.jpg,congenital nevus,0,train,test,1,0,2,0,1,0,0
-493,A2l/Abl183.jpg,congenital nevus,0,train,train,1,1,0,0,1,0,0
-494,Gal/Gal062.jpg,congenital nevus,0,train,train,1,0,0,1,2,0,0
+489,NML/Nml039.jpg,congenital nevus,0,train,train,0,0,0,0,1,0,0
+492,Ael/Ael475.jpg,congenital nevus,0,train,train,1,0,2,0,1,0,0
+493,A2l/Abl183.jpg,congenital nevus,0,train,test,1,1,0,0,1,0,0
 495,FFL/Ffl062.jpg,congenital nevus,0,train,train,1,0,1,0,1,0,0
-496,FFL/Ffl096.jpg,congenital nevus,0,train,train,2,0,0,1,1,0,0
+496,FFL/Ffl096.jpg,congenital nevus,0,train,valid,2,0,0,1,1,0,0
 497,FDL/FDL016.JPG,congenital nevus,0,valid,train,0,0,2,0,1,0,0
-498,FDL/FDL022.JPG,congenital nevus,0,train,train,0,0,1,0,1,0,0
+498,FDL/FDL022.JPG,congenital nevus,0,train,valid,0,0,1,0,1,0,0
 499,Ggl/Ggl002.jpg,congenital nevus,0,train,train,0,0,1,0,1,0,0
-500,NBL/Nbl080.jpg,dermal nevus,0,train,train,0,0,0,0,1,0,0
-501,NEL/Nel005.jpg,dermal nevus,0,train,test,0,0,0,0,1,0,0
+500,NBL/Nbl080.jpg,dermal nevus,0,train,valid,0,0,0,0,1,0,0
+501,NEL/Nel005.jpg,dermal nevus,0,train,train,0,0,0,0,1,0,0
 502,NFL/Nfl042.jpg,dermal nevus,0,train,train,0,0,0,0,1,0,0
-503,NFL/Nfl044.jpg,dermal nevus,0,train,train,0,0,0,0,2,0,0
-505,NLL/Nll040.jpg,dermal nevus,0,train,valid,1,0,0,0,0,0,0
+505,NLL/Nll040.jpg,dermal nevus,0,train,test,1,0,0,0,0,0,0
 506,NLL/Nll048.jpg,dermal nevus,0,valid,train,0,0,0,0,1,0,0
-507,NLL/Nll050.jpg,dermal nevus,0,train,test,0,0,0,0,1,0,0
-508,NLL/NLL052.JPG,dermal nevus,0,train,valid,0,0,0,0,1,0,0
+507,NLL/Nll050.jpg,dermal nevus,0,train,train,0,0,0,0,1,0,0
+508,NLL/NLL052.JPG,dermal nevus,0,train,test,0,0,0,0,1,0,0
 509,NLL/Nll056.jpg,dermal nevus,0,train,train,0,0,0,0,1,0,0
 511,NLL/Nll088.jpg,dermal nevus,0,train,test,0,0,0,0,1,0,0
-512,NML/NML032.JPG,dermal nevus,0,valid,train,0,0,0,0,1,0,0
+512,NML/NML032.JPG,dermal nevus,0,valid,test,0,0,0,0,1,0,0
 513,NML/Nml051.jpg,dermal nevus,0,train,train,1,0,0,0,1,0,0
-514,NML/Nml063.jpg,dermal nevus,0,train,train,0,0,0,0,1,0,0
+514,NML/Nml063.jpg,dermal nevus,0,train,valid,0,0,0,0,1,0,0
 515,NML/Nml065.jpg,dermal nevus,0,train,train,0,0,0,0,1,0,0
 517,A3l/Acl203.jpg,dermal nevus,0,train,test,0,0,0,0,1,0,1
 518,A3l/Acl263.jpg,dermal nevus,0,train,train,0,0,0,0,1,0,1
 519,Adl/Adl331.jpg,dermal nevus,0,valid,train,0,0,0,0,1,0,1
 520,Adl/Adl337bis.jpg,dermal nevus,0,train,train,0,0,2,0,2,0,1
 521,Ael/Ael521.jpg,dermal nevus,0,train,train,0,0,1,0,2,0,0
-522,Gzl/gzl68.jpg,dermal nevus,0,valid,train,2,0,2,0,1,0,1
-525,FBL/Fbl030.jpg,dermal nevus,0,valid,train,0,0,0,0,2,1,0
+522,Gzl/gzl68.jpg,dermal nevus,0,valid,train,2,0,2,0,1,0,2
 528,Ggl/Ggl042.jpg,dermal nevus,0,valid,train,0,0,0,0,0,0,1
-529,Ggl/Ggl044.jpg,dermal nevus,0,train,test,0,0,2,0,1,0,1
+529,Ggl/Ggl044.jpg,dermal nevus,0,train,train,0,0,2,0,1,0,1
 530,Fgl/Fgl035.jpg,dermal nevus,0,train,train,0,0,0,0,1,0,1
-532,Fll/Fll089.jpg,dermal nevus,0,train,train,0,0,2,0,2,1,2
-533,NFL/Nfl004.jpg,dermatofibroma,0,valid,train,1,0,2,0,2,0,0
-537,A2l/Abl197.jpg,dermatofibroma,0,valid,train,1,0,0,0,1,0,0
-538,A3l/Acl209.jpg,dermatofibroma,0,valid,train,1,0,2,0,2,0,0
+537,A2l/Abl197.jpg,dermatofibroma,0,valid,test,1,0,0,0,1,0,0
 540,A1l/Aal024.jpg,dermatofibroma,0,valid,train,1,0,0,0,2,0,0
 542,A3l/Acl233.jpg,dermatofibroma,0,train,train,1,0,0,0,2,0,0
-543,A1l/Aal028.jpg,dermatofibroma,0,train,valid,1,0,0,0,1,0,0
-544,A1l/Aal030.jpg,dermatofibroma,0,valid,test,1,0,0,0,0,0,0
+543,A1l/Aal028.jpg,dermatofibroma,0,train,train,1,0,0,0,1,0,0
+544,A1l/Aal030.jpg,dermatofibroma,0,valid,train,1,0,0,0,0,0,0
 545,A1l/Aal038.jpg,dermatofibroma,0,train,train,1,0,0,0,2,0,1
 547,Ael/Ael527.jpg,dermatofibroma,0,valid,train,1,0,0,0,2,0,0
 549,Ggl/Ggl048.jpg,dermatofibroma,0,train,train,1,0,0,0,1,0,1
 550,Ggl/Ggl056.jpg,dermatofibroma,0,train,train,1,0,0,0,1,0,0
-551,Ggl/Ggl084.jpg,dermatofibroma,0,valid,test,1,0,0,0,0,0,0
-552,Fhl/Fhl044.jpg,dermatofibroma,0,train,test,0,0,0,0,0,0,0
+551,Ggl/Ggl084.jpg,dermatofibroma,0,valid,valid,1,0,0,0,0,0,0
+552,Fhl/Fhl044.jpg,dermatofibroma,0,train,train,0,0,0,0,0,0,0
 553,NDL/Ndl089.jpg,lentigo,0,valid,train,1,0,0,0,0,0,0
 554,NDL/Ndl100.jpg,lentigo,0,valid,train,1,0,0,0,0,0,0
 555,Adl/Adl383.jpg,lentigo,0,train,train,1,0,0,0,1,0,0
 557,Adl/Adl387bis.jpg,lentigo,0,valid,train,2,0,1,0,0,0,0
 558,Ael/Ael415.jpg,lentigo,0,valid,train,1,0,1,0,1,0,0
-563,Ggl/Ggl070.jpg,lentigo,0,train,train,1,0,0,0,0,0,0
+563,Ggl/Ggl070.jpg,lentigo,0,train,valid,1,0,0,0,0,0,0
 564,Ggl/Ggl072.jpg,lentigo,0,train,train,1,0,0,0,1,0,0
-565,Fhl/Fhl018.jpg,lentigo,0,train,valid,2,0,0,0,0,0,0
-567,Fml/Fml026.jpg,lentigo,0,train,valid,2,0,0,0,0,0,0
-570,New/newl010.jpg,lentigo,0,valid,train,2,0,0,0,0,0,0
-571,New/newl012.jpg,lentigo,0,train,test,2,2,1,0,2,0,0
-576,New/newl026.jpg,lentigo,0,valid,train,1,0,1,0,0,0,0
+571,New/newl012.jpg,lentigo,0,train,train,2,2,1,0,2,0,0
+576,New/newl026.jpg,lentigo,0,valid,test,1,0,1,0,0,0,0
 579,NAL/Nal037.jpg,melanoma (in situ),1,train,train,1,0,0,1,1,0,1
-583,NAL/Nal073.jpg,melanoma (in situ),1,train,train,2,2,2,0,2,0,0
+583,NAL/Nal073.jpg,melanoma (in situ),1,train,test,2,2,2,0,2,0,0
 584,NAL/Nal075.jpg,melanoma (in situ),1,train,train,2,0,2,1,2,0,0
 586,NAL/Nal080.jpg,melanoma (in situ),1,valid,train,2,0,0,1,2,0,0
 587,NAL/Nal082.jpg,melanoma (in situ),1,train,train,2,0,0,1,2,0,0
 591,NAL/Nal052.jpg,melanoma (in situ),1,train,train,2,0,0,1,2,0,0
-593,NBL/Nbl001.jpg,melanoma (in situ),1,valid,train,2,0,0,1,2,0,0
+593,NBL/Nbl001.jpg,melanoma (in situ),1,valid,valid,2,0,0,1,2,0,0
 594,NBL/Nbl007.jpg,melanoma (in situ),1,train,train,2,0,0,1,2,0,0
-596,NBL/Nbl013.jpg,melanoma (in situ),1,train,train,2,0,1,0,2,0,0
+596,NBL/Nbl013.jpg,melanoma (in situ),1,train,valid,2,0,1,0,2,0,0
 597,NBL/Nbl015.jpg,melanoma (in situ),1,valid,train,1,0,2,0,2,1,0
 600,NBL/Nbl031.jpg,melanoma (in situ),1,valid,train,2,0,0,1,2,0,0
 601,NFL/Nfl054.jpg,melanoma (in situ),1,valid,train,2,0,0,0,2,0,0
-602,NGL/Ngl002.jpg,melanoma (in situ),1,train,train,2,2,0,0,2,1,0
+602,NGL/Ngl002.jpg,melanoma (in situ),1,train,test,2,2,0,0,2,1,0
 604,NGL/Ngl062.jpg,melanoma (in situ),1,train,test,2,2,2,0,2,0,0
 605,NGL/Ngl068.jpg,melanoma (in situ),1,train,train,2,2,0,0,1,0,0
 606,NGL/Ngl084.jpg,melanoma (in situ),1,train,train,2,0,2,1,2,0,1
-607,NHL/Nhl009.jpg,melanoma (in situ),1,valid,test,2,0,0,1,2,0,0
-609,NIL/Nil080.jpg,melanoma (in situ),1,valid,test,2,0,0,0,2,0,0
+607,NHL/Nhl009.jpg,melanoma (in situ),1,valid,train,2,0,0,1,2,0,0
+609,NIL/Nil080.jpg,melanoma (in situ),1,valid,train,2,0,0,0,2,0,0
 611,Adl/Adl301.jpg,melanoma (in situ),1,train,train,2,2,2,0,2,0,0
 612,Ael/Ael496.jpg,melanoma (in situ),1,valid,train,1,2,2,0,2,0,0
-613,Gzl/gzl20.jpg,melanoma (in situ),1,valid,train,2,0,0,0,0,0,0
-614,Gzl/gzl28.jpg,melanoma (in situ),1,train,train,2,2,0,1,2,0,0
-615,Gal/Gal240.jpg,melanoma (in situ),1,valid,valid,2,2,2,0,2,0,0
-616,Gal/Gal039.jpg,melanoma (in situ),1,train,train,2,2,2,0,0,0,0
-620,FCL/Fcl022.jpg,melanoma (in situ),1,train,test,2,0,0,1,2,0,0
-621,FCL/Fcl040.jpg,melanoma (in situ),1,train,train,1,2,0,1,2,0,0
+613,Gzl/gzl20.jpg,melanoma (in situ),1,valid,valid,2,0,0,0,0,0,0
+614,Gzl/gzl28.jpg,melanoma (in situ),1,train,valid,2,2,0,1,2,0,0
+615,Gal/Gal240.jpg,melanoma (in situ),1,valid,test,2,2,2,0,2,0,0
+616,Gal/Gal039.jpg,melanoma (in situ),1,train,test,2,2,2,0,0,0,0
+620,FCL/Fcl022.jpg,melanoma (in situ),1,train,train,2,0,0,1,2,0,0
+621,FCL/Fcl040.jpg,melanoma (in situ),1,train,test,1,2,0,1,2,0,0
 622,FCL/Fcl044.jpg,melanoma (in situ),1,valid,train,2,0,0,0,2,0,0
-623,FCL/FCL058.JPG,melanoma (in situ),1,train,train,2,2,0,0,0,0,0
-624,FCL/FCL074.JPG,melanoma (in situ),1,train,test,2,2,0,0,1,0,0
+623,FCL/FCL058.JPG,melanoma (in situ),1,train,test,2,2,0,0,0,0,0
+624,FCL/FCL074.JPG,melanoma (in situ),1,train,train,2,2,0,0,1,0,0
 625,FFL/Ffl080.jpg,melanoma (in situ),1,valid,train,2,2,0,0,2,0,0
-626,FDL/Fdl014.jpg,melanoma (in situ),1,train,valid,1,0,2,1,2,0,1
+626,FDL/Fdl014.jpg,melanoma (in situ),1,train,train,1,0,2,1,2,0,1
 627,FDL/FDL036.JPG,melanoma (in situ),1,train,train,1,2,2,1,2,0,0
-629,Gdl/Gdl037.jpg,melanoma (in situ),1,valid,train,2,2,2,0,0,0,1
-631,Ggl/Ggl068.jpg,melanoma (in situ),1,valid,test,2,2,2,0,2,0,0
+629,Gdl/Gdl037.jpg,melanoma (in situ),1,valid,train,2,2,2,0,0,0,2
+631,Ggl/Ggl068.jpg,melanoma (in situ),1,valid,train,2,2,2,0,2,0,0
 635,Fgl/Fgl057.jpg,melanoma (in situ),1,train,train,1,0,2,0,2,0,0
 637,Fll/Fll122.jpg,melanoma (in situ),1,valid,train,2,2,2,0,0,0,0
 638,Fil/Fil052.jpg,melanoma (in situ),1,train,train,2,2,0,1,2,0,0
 641,NAL/Nal005.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,1,2,1,0
 642,NAL/Nal018.jpg,melanoma (less than 0.76 mm),1,train,train,0,0,0,0,2,1,0
-643,NAL/Nal025.jpg,melanoma (less than 0.76 mm),1,train,train,1,0,0,1,2,1,1
-645,NAL/Nal035.jpg,melanoma (less than 0.76 mm),1,train,train,0,2,2,1,2,0,0
-646,NAL/Nal049.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,1,2,0,0
+643,NAL/Nal025.jpg,melanoma (less than 0.76 mm),1,train,train,1,0,0,1,2,1,2
+645,NAL/Nal035.jpg,melanoma (less than 0.76 mm),1,train,test,0,2,2,1,2,0,0
+646,NAL/Nal049.jpg,melanoma (less than 0.76 mm),1,valid,test,2,2,0,1,2,0,0
 647,NAL/Nal057.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,0,0,2,1,0
-650,NAL/Nal070.jpg,melanoma (less than 0.76 mm),1,train,train,0,2,2,1,2,0,1
-651,NAL/Nal086.jpg,melanoma (less than 0.76 mm),1,train,test,2,2,0,1,2,1,1
+650,NAL/Nal070.jpg,melanoma (less than 0.76 mm),1,train,train,0,2,2,1,2,0,2
+651,NAL/Nal086.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,0,1,2,1,1
 653,NAL/nal095.jpg,melanoma (less than 0.76 mm),1,valid,train,0,0,2,1,2,0,1
 654,NAL/Nal097.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,0,2,0,0
 657,NBL/Nbl017.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,1,2,1,0
-658,NBL/Nbl019.jpg,melanoma (less than 0.76 mm),1,valid,valid,2,2,2,0,2,1,2
-659,NBL/Nbl028.jpg,melanoma (less than 0.76 mm),1,train,valid,2,0,2,0,2,0,0
+658,NBL/Nbl019.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,2,0,2,1,2
+659,NBL/Nbl028.jpg,melanoma (less than 0.76 mm),1,train,train,2,0,2,0,2,0,0
 661,NBL/Nbl034.jpg,melanoma (less than 0.76 mm),1,train,train,0,2,2,1,2,1,0
 662,NFL/Nfl063.jpg,melanoma (less than 0.76 mm),1,valid,valid,0,2,0,1,2,0,1
 664,NFL/nfl072.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,1,2,0,0
 665,NGL/Ngl008.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,0,2,0,0
-666,NGL/Ngl013.jpg,melanoma (less than 0.76 mm),1,valid,valid,2,2,0,1,2,0,0
+666,NGL/Ngl013.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,1,2,0,0
 667,NGL/Ngl017.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,1,2,1,0
-668,NGL/Ngl019.jpg,melanoma (less than 0.76 mm),1,train,valid,0,2,2,1,2,0,0
+668,NGL/Ngl019.jpg,melanoma (less than 0.76 mm),1,train,train,0,2,2,1,2,0,0
 669,NGL/Ngl021.jpg,melanoma (less than 0.76 mm),1,train,train,2,1,0,0,2,1,0
 670,NGL/Ngl027.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,0,2,1,0
-673,NGL/Ngl064.jpg,melanoma (less than 0.76 mm),1,train,train,2,0,0,1,2,0,1
-674,NGL/Ngl100.jpg,melanoma (less than 0.76 mm),1,train,train,2,0,2,0,2,0,0
-675,NIL/Nil066.jpg,melanoma (less than 0.76 mm),1,train,train,0,2,0,0,2,1,0
+673,NGL/Ngl064.jpg,melanoma (less than 0.76 mm),1,train,test,2,0,0,1,2,0,1
+674,NGL/Ngl100.jpg,melanoma (less than 0.76 mm),1,train,valid,2,0,2,0,2,0,0
+675,NIL/Nil066.jpg,melanoma (less than 0.76 mm),1,train,test,0,2,0,0,2,1,0
 677,NIL/Nil076.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,1,2,0,0
-678,NIL/Nil078.jpg,melanoma (less than 0.76 mm),1,train,valid,0,2,0,1,2,1,1
-679,NIL/Nil088.jpg,melanoma (less than 0.76 mm),1,train,train,0,2,2,1,2,1,0
+678,NIL/Nil078.jpg,melanoma (less than 0.76 mm),1,train,train,0,2,0,1,2,1,1
+679,NIL/Nil088.jpg,melanoma (less than 0.76 mm),1,train,test,0,2,2,1,2,1,0
 680,NIL/Nil096.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,1,2,0,0
-681,NIL/Nil100.jpg,melanoma (less than 0.76 mm),1,valid,test,2,0,0,1,2,0,1
+681,NIL/Nil100.jpg,melanoma (less than 0.76 mm),1,valid,valid,2,0,0,1,2,0,1
 683,NLL/Nll002.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,0,1,2,1,0
 685,NML/Nml022.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,0,2,1,0
 686,NML/Nml077.jpg,melanoma (less than 0.76 mm),1,valid,train,1,0,0,1,2,0,0
 689,Adl/Adl313.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,2,1,2,0,1
-690,Ael/Ael490.jpg,melanoma (less than 0.76 mm),1,train,valid,2,2,0,0,2,1,0
-691,Ael/Ael492.jpg,melanoma (less than 0.76 mm),1,valid,valid,2,2,0,1,2,0,1
+690,Ael/Ael490.jpg,melanoma (less than 0.76 mm),1,train,test,2,2,0,0,2,1,0
+691,Ael/Ael492.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,1,2,0,1
 693,Gzl/gzl04.jpg,melanoma (less than 0.76 mm),1,train,train,0,0,0,0,2,1,0
 694,Gzl/gzl16.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,0,2,1,0
 696,Gzl/gzl50.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,0,1,2,0,0
-697,Gal/Gal108.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,0,0,0,1
+697,Gal/Gal108.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,0,0,0,2
 698,Gal/Gal113.jpg,melanoma (less than 0.76 mm),1,valid,train,2,0,2,0,2,0,0
 700,Gal/Gal257.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,2,0,2,0,0
 702,FAL/FAL066.JPG,melanoma (less than 0.76 mm),1,train,train,1,2,2,0,2,1,0
-703,FAL/Fal078.jpg,melanoma (less than 0.76 mm),1,train,train,1,2,0,1,2,0,1
-705,FBL/Fbl050.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,0,0,1,0
+703,FAL/Fal078.jpg,melanoma (less than 0.76 mm),1,train,valid,1,2,0,1,2,0,1
+705,FBL/Fbl050.jpg,melanoma (less than 0.76 mm),1,valid,valid,2,2,0,0,0,1,0
 706,FBL/FBL058.JPG,melanoma (less than 0.76 mm),1,train,train,2,0,0,0,2,0,0
-708,FBL/Fbl082.jpg,melanoma (less than 0.76 mm),1,train,test,0,0,0,1,2,0,0
+708,FBL/Fbl082.jpg,melanoma (less than 0.76 mm),1,train,train,0,0,0,1,2,0,0
 711,Fll/Fll045.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,2,1,2,1,0
 712,FCL/Fcl100.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,1,2,0,0
 713,FEL/Fel098.jpg,melanoma (less than 0.76 mm),1,train,test,0,2,2,0,2,1,0
 714,FFL/FFL020.JPG,melanoma (less than 0.76 mm),1,train,train,2,2,2,0,2,0,0
-717,Fll/Fll071.jpg,melanoma (less than 0.76 mm),1,train,valid,2,2,2,0,2,0,0
-718,FDL/Fdl056.jpg,melanoma (less than 0.76 mm),1,valid,test,1,0,0,1,0,0,1
-722,Gdl/Gdl021.jpg,melanoma (less than 0.76 mm),1,valid,train,0,0,2,1,0,0,0
+717,Fll/Fll071.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,0,2,0,0
+718,FDL/Fdl056.jpg,melanoma (less than 0.76 mm),1,valid,test,1,0,0,1,0,0,2
+722,Gdl/Gdl021.jpg,melanoma (less than 0.76 mm),1,valid,valid,0,0,2,1,0,0,0
 724,Ggl/Ggl050.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,2,0,1,0,0
-728,Fgl/Fgl083.jpg,melanoma (less than 0.76 mm),1,train,train,0,2,0,1,2,0,2
+728,Fgl/Fgl083.jpg,melanoma (less than 0.76 mm),1,train,test,0,2,0,1,2,0,2
 730,Fll/Fll108.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,2,0,1,0,0
-733,Fll/Fll118.jpg,melanoma (less than 0.76 mm),1,valid,valid,2,2,2,1,2,0,0
-736,New/newl014.jpg,melanoma (less than 0.76 mm),1,train,test,2,2,0,0,2,0,0
-737,New/newl032.jpg,melanoma (less than 0.76 mm),1,train,train,2,0,2,1,2,0,0
+733,Fll/Fll118.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,2,1,2,0,0
+736,New/newl014.jpg,melanoma (less than 0.76 mm),1,train,train,2,2,0,0,2,0,0
+737,New/newl032.jpg,melanoma (less than 0.76 mm),1,train,valid,2,0,2,1,2,0,0
 739,New/newl047.jpg,melanoma (less than 0.76 mm),1,valid,train,2,0,0,1,0,0,1
-741,New/newl051.jpg,melanoma (less than 0.76 mm),1,train,test,2,0,0,1,2,0,0
+741,New/newl051.jpg,melanoma (less than 0.76 mm),1,train,train,2,0,0,1,2,0,0
 742,New/newl059.jpg,melanoma (less than 0.76 mm),1,valid,train,2,2,0,1,2,0,0
 745,NBL/Nbl059.jpg,melanoma (0.76 to 1.5 mm),1,train,train,1,0,0,1,2,1,1
 747,NBL/Nbl063.jpg,melanoma (0.76 to 1.5 mm),1,train,train,2,2,2,0,2,1,0
 748,NBL/Nbl065.jpg,melanoma (0.76 to 1.5 mm),1,train,train,0,0,2,0,2,1,2
-749,NGL/Ngl004.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,0,0,0,0,2,1,1
-750,NGL/NGL025.JPG,melanoma (0.76 to 1.5 mm),1,valid,valid,0,2,0,0,2,1,1
+749,NGL/Ngl004.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,0,0,0,0,2,1,2
+750,NGL/NGL025.JPG,melanoma (0.76 to 1.5 mm),1,valid,train,0,2,0,0,2,1,2
 752,NGL/Ngl066.jpg,melanoma (0.76 to 1.5 mm),1,train,train,1,2,0,1,2,1,0
-753,NGL/Ngl088.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,0,0,2,1,2,0,1
-754,NIL/Nil064.jpg,melanoma (0.76 to 1.5 mm),1,train,test,0,0,0,0,2,1,2
+753,NGL/Ngl088.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,0,0,2,1,2,0,2
+754,NIL/Nil064.jpg,melanoma (0.76 to 1.5 mm),1,train,valid,0,0,0,0,2,1,2
 755,NIL/Nil068.jpg,melanoma (0.76 to 1.5 mm),1,train,train,0,0,0,1,2,1,2
 756,NIL/Nil082.jpg,melanoma (0.76 to 1.5 mm),1,train,train,0,0,0,0,2,1,0
-757,NIL/Nil090.jpg,melanoma (0.76 to 1.5 mm),1,train,valid,0,0,2,0,2,1,0
+757,NIL/Nil090.jpg,melanoma (0.76 to 1.5 mm),1,train,test,0,0,2,0,2,1,0
 762,A1l/Aal002.jpg,melanoma (0.76 to 1.5 mm),1,train,train,0,0,0,0,2,1,0
-763,A1l/Aal002bis.jpg,melanoma (0.76 to 1.5 mm),1,train,test,2,2,2,0,2,1,1
-764,Ael/Ael494.jpg,melanoma (0.76 to 1.5 mm),1,valid,valid,2,2,2,1,2,1,1
-766,Gzl/gzl26.jpg,melanoma (0.76 to 1.5 mm),1,train,train,2,2,2,1,2,1,1
+763,A1l/Aal002bis.jpg,melanoma (0.76 to 1.5 mm),1,train,valid,2,2,2,0,2,1,2
+764,Ael/Ael494.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,2,2,2,1,2,1,1
+766,Gzl/gzl26.jpg,melanoma (0.76 to 1.5 mm),1,train,test,2,2,2,1,2,1,2
 767,Gal/Gal220.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,2,2,2,1,2,1,0
-768,Gal/Gal262.jpg,melanoma (0.76 to 1.5 mm),1,train,train,0,2,2,1,2,1,1
-769,Gal/Gal209.jpg,melanoma (0.76 to 1.5 mm),1,valid,valid,2,2,2,0,2,1,0
-770,FAL/FAL006.JPG,melanoma (0.76 to 1.5 mm),1,train,valid,0,2,2,0,2,1,1
-771,FAL/FAL094.JPG,melanoma (0.76 to 1.5 mm),1,valid,train,0,2,2,0,2,1,0
+768,Gal/Gal262.jpg,melanoma (0.76 to 1.5 mm),1,train,train,0,2,2,1,2,1,2
+769,Gal/Gal209.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,2,2,2,0,2,1,0
+770,FAL/FAL006.JPG,melanoma (0.76 to 1.5 mm),1,train,valid,0,2,2,0,2,1,2
+771,FAL/FAL094.JPG,melanoma (0.76 to 1.5 mm),1,valid,test,0,2,2,0,2,1,0
 772,FBL/FBL020.JPG,melanoma (0.76 to 1.5 mm),1,train,train,0,2,2,0,2,1,0
-773,FCL/FCL056.JPG,melanoma (0.76 to 1.5 mm),1,valid,valid,2,2,0,0,2,1,0
-774,Fll/Fll047.jpg,melanoma (0.76 to 1.5 mm),1,train,train,0,2,2,0,2,1,1
-775,FCL/FCL084.JPG,melanoma (0.76 to 1.5 mm),1,train,train,0,2,2,0,2,0,0
-777,FFL/FFL068.JPG,melanoma (0.76 to 1.5 mm),1,valid,test,1,0,0,1,2,1,0
+773,FCL/FCL056.JPG,melanoma (0.76 to 1.5 mm),1,valid,train,2,2,0,0,2,1,0
+774,Fll/Fll047.jpg,melanoma (0.76 to 1.5 mm),1,train,valid,0,2,2,0,2,1,2
+775,FCL/FCL084.JPG,melanoma (0.76 to 1.5 mm),1,train,valid,0,2,2,0,2,0,0
+777,FFL/FFL068.JPG,melanoma (0.76 to 1.5 mm),1,valid,valid,1,0,0,1,2,1,0
 778,Fll/Fll069.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,0,2,2,0,2,1,0
 782,Gdl/Gdl023.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,0,2,2,0,2,1,0
 783,Gdl/Gdl034.jpg,melanoma (0.76 to 1.5 mm),1,train,train,2,2,2,0,2,1,0
 784,Gdl/Gdl089.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,0,2,2,0,2,1,0
-787,Fgl/Fgl006.jpg,melanoma (0.76 to 1.5 mm),1,train,test,2,2,0,1,2,1,1
-788,Fgl/Fgl061.jpg,melanoma (0.76 to 1.5 mm),1,train,valid,0,0,0,0,2,0,0
-789,Fil/Fil010.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,2,2,2,0,2,1,1
-793,Fll/Fll136.jpg,melanoma (0.76 to 1.5 mm),1,train,test,0,2,2,0,2,1,1
-794,New/newl045.jpg,melanoma (0.76 to 1.5 mm),1,train,train,2,2,2,0,2,1,0
-797,NBL/Nbl040.jpg,melanoma (more than 1.5 mm),1,train,train,2,2,2,0,2,1,0
-799,NBL/Nbl048.jpg,melanoma (more than 1.5 mm),1,valid,test,0,2,2,0,2,1,1
+787,Fgl/Fgl006.jpg,melanoma (0.76 to 1.5 mm),1,train,test,2,2,0,1,2,1,2
+788,Fgl/Fgl061.jpg,melanoma (0.76 to 1.5 mm),1,train,train,0,0,0,0,2,0,0
+789,Fil/Fil010.jpg,melanoma (0.76 to 1.5 mm),1,valid,train,2,2,2,0,2,1,2
+793,Fll/Fll136.jpg,melanoma (0.76 to 1.5 mm),1,train,valid,0,2,2,0,2,1,2
+794,New/newl045.jpg,melanoma (0.76 to 1.5 mm),1,train,valid,2,2,2,0,2,1,0
+797,NBL/Nbl040.jpg,melanoma (more than 1.5 mm),1,train,valid,2,2,2,0,2,1,0
+799,NBL/Nbl048.jpg,melanoma (more than 1.5 mm),1,valid,test,0,2,2,0,2,1,2
 801,NBL/Nbl054.jpg,melanoma (more than 1.5 mm),1,train,valid,2,0,2,0,0,1,1
-802,NBL/Nbl074.jpg,melanoma (more than 1.5 mm),1,valid,test,0,0,2,0,2,1,0
-804,NGL/Ngl057.jpg,melanoma (more than 1.5 mm),1,valid,valid,0,0,0,0,2,1,2
+802,NBL/Nbl074.jpg,melanoma (more than 1.5 mm),1,valid,train,0,0,2,0,2,1,0
+804,NGL/Ngl057.jpg,melanoma (more than 1.5 mm),1,valid,train,0,0,0,0,2,1,2
 806,NHL/Nhl017.jpg,melanoma (more than 1.5 mm),1,valid,train,2,2,2,1,2,1,1
 808,NIL/Nil086.jpg,melanoma (more than 1.5 mm),1,valid,valid,1,0,2,0,2,1,0
-813,Gzl/gzl64.jpg,melanoma (more than 1.5 mm),1,valid,test,2,2,2,1,2,1,2
-814,Gzl/gzl78.jpg,melanoma (more than 1.5 mm),1,train,test,0,0,0,0,2,1,1
+813,Gzl/gzl64.jpg,melanoma (more than 1.5 mm),1,valid,train,2,2,2,1,2,1,2
+814,Gzl/gzl78.jpg,melanoma (more than 1.5 mm),1,train,train,0,0,0,0,2,1,2
 815,FCL/FCL054.JPG,melanoma (more than 1.5 mm),1,train,train,2,2,2,0,2,1,0
 818,Gcl/Gcl039.jpg,melanoma (more than 1.5 mm),1,train,train,2,2,2,0,2,1,0
-821,Fil/Fil008.jpg,melanoma (more than 1.5 mm),1,train,train,0,2,2,0,2,1,1
+821,Fil/Fil008.jpg,melanoma (more than 1.5 mm),1,train,test,0,2,2,0,2,1,2
 822,Fil/Fil040.jpg,melanoma (more than 1.5 mm),1,valid,train,0,0,2,0,0,0,0
 823,New/newl036.jpg,melanoma (more than 1.5 mm),1,valid,train,0,0,0,0,2,1,2
-824,NBL/NBL041.JPG,melanoma metastasis,1,train,train,0,0,1,0,0,0,1
-825,NBL/Nbl046.jpg,melanoma metastasis,1,train,valid,0,0,2,0,1,0,1
+824,NBL/NBL041.JPG,melanoma metastasis,1,train,valid,0,0,1,0,0,0,1
+825,NBL/Nbl046.jpg,melanoma metastasis,1,train,train,0,0,2,0,1,0,1
 827,NBL/Nbl042.jpg,melanoma metastasis,1,valid,train,0,0,0,0,2,1,1
-828,NDL/Ndl091.jpg,melanosis,0,train,test,2,0,0,0,0,0,0
-831,Gzl/gzl72.jpg,melanosis,0,train,train,0,1,0,0,0,0,0
-832,Gal/Gal008.jpg,melanosis,0,train,train,0,1,2,0,2,0,0
+831,Gzl/gzl72.jpg,melanosis,0,train,test,0,1,0,0,0,0,0
+832,Gal/Gal008.jpg,melanosis,0,train,test,0,1,2,0,2,0,0
 834,Fhl/Fhl002.jpg,melanosis,0,train,test,0,1,1,1,0,0,1
 835,Fhl/Fhl004.jpg,melanosis,0,valid,train,1,1,0,0,0,0,0
-838,Fhl/Fhl010.jpg,melanosis,0,valid,valid,0,1,0,0,1,0,0
+838,Fhl/Fhl010.jpg,melanosis,0,valid,train,0,1,0,0,1,0,0
 840,Fhl/Fhl014.jpg,melanosis,0,train,train,0,1,1,0,0,0,0
 841,Fhl/Fhl016.jpg,melanosis,0,train,train,0,2,2,0,0,0,0
 842,Fhl/Fhl022.jpg,melanosis,0,train,train,0,1,0,0,1,0,0
-843,Fhl/Fhl028.jpg,melanosis,0,valid,test,0,1,2,0,0,0,0
+843,Fhl/Fhl028.jpg,melanosis,0,valid,train,0,1,2,0,0,0,0
 844,NEL/Nel050.jpg,miscellaneous,0,train,train,0,2,0,0,1,0,1
-846,FFL/Ffl026.jpg,miscellaneous,0,train,valid,0,2,0,1,2,0,1
-847,FDL/FDL068.JPG,miscellaneous,0,valid,train,0,0,0,0,2,0,0
-848,New/newl002.jpg,miscellaneous,0,train,train,0,0,0,0,0,0,1
-850,New/newl041.jpg,miscellaneous,0,valid,test,0,2,2,1,2,0,1
-851,NEL/Nel051.jpg,miscellaneous,0,train,valid,0,0,1,0,1,0,1
-852,NDL/ndl085.jpg,recurrent nevus,0,train,train,0,2,2,0,2,0,1
-854,NML/Nml004.jpg,recurrent nevus,0,train,train,1,1,0,0,1,0,0
-855,NML/Nml071.jpg,recurrent nevus,0,train,train,1,0,2,1,0,0,0
+846,FFL/Ffl026.jpg,miscellaneous,0,train,train,0,2,0,1,2,0,2
+848,New/newl002.jpg,miscellaneous,0,train,test,0,0,0,0,0,0,1
+850,New/newl041.jpg,miscellaneous,0,valid,train,0,2,2,1,2,0,2
+851,NEL/Nel051.jpg,miscellaneous,0,train,train,0,0,1,0,1,0,2
+852,NDL/ndl085.jpg,recurrent nevus,0,train,test,0,2,2,0,2,0,2
+854,NML/Nml004.jpg,recurrent nevus,0,train,valid,1,1,0,0,1,0,0
+855,NML/Nml071.jpg,recurrent nevus,0,train,test,1,0,2,1,0,0,0
 856,Gzl/gzl82.jpg,recurrent nevus,0,valid,train,0,2,2,0,0,0,0
-857,FEL/Fel092.jpg,recurrent nevus,0,train,train,1,2,2,1,2,0,0
 859,NBL/Nbl088.jpg,reed or spitz nevus,0,valid,train,1,1,2,0,2,0,0
-860,NBL/Nbl100.jpg,reed or spitz nevus,0,train,train,2,2,0,0,2,0,0
-863,NCL/Ncl078.jpg,reed or spitz nevus,0,train,train,2,2,0,0,2,1,0
 868,NDL/Ndl052.jpg,reed or spitz nevus,0,train,test,0,1,1,0,1,0,0
-869,NDL/Ndl054.jpg,reed or spitz nevus,0,train,test,1,1,1,0,1,0,0
-870,NDL/Ndl056.jpg,reed or spitz nevus,0,train,valid,2,1,0,0,2,1,0
-872,NDL/Ndl060.jpg,reed or spitz nevus,0,train,valid,2,2,0,0,2,1,0
-874,NDL/NDL063.JPG,reed or spitz nevus,0,valid,train,2,2,0,1,2,0,0
+869,NDL/Ndl054.jpg,reed or spitz nevus,0,train,train,1,1,1,0,1,0,0
 875,NDL/Ndl068.jpg,reed or spitz nevus,0,valid,train,2,1,0,0,1,0,0
-876,NDL/Ndl069.jpg,reed or spitz nevus,0,valid,train,0,0,0,1,1,0,0
-878,NDL/Ndl074.jpg,reed or spitz nevus,0,valid,train,0,0,0,1,1,0,0
-881,NDL/Ndl083.jpg,reed or spitz nevus,0,valid,train,0,1,1,0,2,0,0
-882,NGL/Ngl029.jpg,reed or spitz nevus,0,valid,valid,0,0,0,0,1,1,0
-884,NGL/Ngl033.jpg,reed or spitz nevus,0,train,valid,0,2,2,0,2,1,0
-885,NGL/Ngl037.jpg,reed or spitz nevus,0,train,valid,2,2,0,0,2,1,1
-890,NIL/Nil029.jpg,reed or spitz nevus,0,train,train,2,2,2,0,1,0,0
-891,NIL/Nil041.jpg,reed or spitz nevus,0,valid,valid,2,1,0,0,1,1,0
-892,NIL/Nil058.jpg,reed or spitz nevus,0,train,train,2,1,2,0,0,1,0
-893,NLL/Nll100.jpg,reed or spitz nevus,0,valid,test,0,1,2,0,0,0,0
+876,NDL/Ndl069.jpg,reed or spitz nevus,0,valid,valid,0,0,0,1,1,0,0
+878,NDL/Ndl074.jpg,reed or spitz nevus,0,valid,valid,0,0,0,1,1,0,0
+881,NDL/Ndl083.jpg,reed or spitz nevus,0,valid,test,0,1,1,0,2,0,0
+882,NGL/Ngl029.jpg,reed or spitz nevus,0,valid,train,0,0,0,0,1,1,0
+885,NGL/Ngl037.jpg,reed or spitz nevus,0,train,valid,2,2,0,0,2,1,2
+891,NIL/Nil041.jpg,reed or spitz nevus,0,valid,train,2,1,0,0,1,1,0
+892,NIL/Nil058.jpg,reed or spitz nevus,0,train,valid,2,1,2,0,0,1,0
+893,NLL/Nll100.jpg,reed or spitz nevus,0,valid,train,0,1,2,0,0,0,0
 894,NML/Nml010.jpg,reed or spitz nevus,0,valid,train,2,1,2,0,2,0,0
 895,NML/Nml012.jpg,reed or spitz nevus,0,valid,train,0,0,2,0,1,1,0
-897,NML/Nml049.jpg,reed or spitz nevus,0,train,train,0,1,0,0,2,0,0
-898,NML/NML092.jpg,reed or spitz nevus,0,train,train,0,1,0,0,1,1,0
+897,NML/Nml049.jpg,reed or spitz nevus,0,train,test,0,1,0,0,2,0,0
+898,NML/NML092.jpg,reed or spitz nevus,0,train,valid,0,1,0,0,1,1,0
 899,NML/Nml094.jpg,reed or spitz nevus,0,valid,train,0,1,0,0,2,0,0
 901,Ael/Ael421.jpg,reed or spitz nevus,0,valid,valid,2,1,2,0,2,1,0
 902,A3l/Acl207.jpg,reed or spitz nevus,0,train,train,0,2,2,0,0,1,0
-905,Adl/Adl358.jpg,reed or spitz nevus,0,valid,train,0,0,2,0,2,1,0
 906,Adl/Adl395.jpg,reed or spitz nevus,0,train,train,0,1,1,0,0,0,0
-912,Ael/Ael484.jpg,reed or spitz nevus,0,train,valid,2,2,0,0,1,0,0
 913,Gzl/gzl58.jpg,reed or spitz nevus,0,train,train,0,2,1,0,0,0,0
-916,Gal/Gal222.jpg,reed or spitz nevus,0,train,test,0,1,2,0,2,0,0
+916,Gal/Gal222.jpg,reed or spitz nevus,0,train,train,0,1,2,0,2,0,0
 917,Gal/Gal238.jpg,reed or spitz nevus,0,valid,train,0,1,2,0,2,0,0
-920,FBL/Fbl040.jpg,reed or spitz nevus,0,train,train,0,0,0,0,2,1,1
-922,FEL/Fel038.jpg,reed or spitz nevus,0,train,train,0,2,2,0,2,1,1
 924,FEL/Fel080.jpg,reed or spitz nevus,0,valid,train,1,1,0,1,1,0,0
 926,FFL/Ffl084.jpg,reed or spitz nevus,0,train,train,2,1,2,0,2,1,0
-927,Fll/Fll077.jpg,reed or spitz nevus,0,train,train,2,2,2,0,1,0,0
-928,Ggl/Ggl026.jpg,reed or spitz nevus,0,valid,train,0,2,2,0,2,1,0
 929,Ggl/Ggl010.jpg,reed or spitz nevus,0,train,train,0,1,1,0,0,0,0
 930,Fgl/Fgl023.jpg,reed or spitz nevus,0,train,train,1,1,1,0,0,0,0
-931,Fgl/Fgl037.jpg,reed or spitz nevus,0,train,test,1,0,0,1,1,0,1
+931,Fgl/Fgl037.jpg,reed or spitz nevus,0,train,valid,1,0,0,1,1,0,2
 932,Fgl/Fgl074.jpg,reed or spitz nevus,0,valid,train,1,0,1,0,1,0,0
-933,Fgl/Fgl087.jpg,reed or spitz nevus,0,train,valid,1,1,1,0,0,0,0
-934,New/newl030.jpg,reed or spitz nevus,0,train,valid,0,2,2,0,2,1,0
-938,NEL/Nel023.jpg,seborrheic keratosis,0,valid,test,0,0,2,0,0,0,0
-940,NFL/Nfl008.jpg,seborrheic keratosis,0,valid,train,0,0,2,0,1,0,1
-941,NFL/Nfl010.jpg,seborrheic keratosis,0,train,train,1,0,2,0,1,0,0
-944,NFL/Nfl016.jpg,seborrheic keratosis,0,train,test,0,0,2,0,0,0,1
-945,NFL/Nfl018.jpg,seborrheic keratosis,0,train,test,0,0,1,0,1,0,0
+933,Fgl/Fgl087.jpg,reed or spitz nevus,0,train,test,1,1,1,0,0,0,0
+941,NFL/Nfl010.jpg,seborrheic keratosis,0,train,test,1,0,2,0,1,0,0
+944,NFL/Nfl016.jpg,seborrheic keratosis,0,train,train,0,0,2,0,0,0,1
+945,NFL/Nfl018.jpg,seborrheic keratosis,0,train,train,0,0,1,0,1,0,0
 947,NFL/Nfl022.jpg,seborrheic keratosis,0,train,train,0,0,1,0,0,0,1
 948,NFL/Nfl024.jpg,seborrheic keratosis,0,train,train,0,0,2,0,1,0,0
-949,NFL/Nfl026.jpg,seborrheic keratosis,0,valid,train,1,0,2,0,1,0,0
+949,NFL/Nfl026.jpg,seborrheic keratosis,0,valid,valid,1,0,2,0,1,0,0
 950,NFL/NFL028.JPG,seborrheic keratosis,0,train,train,0,2,1,0,1,0,0
 954,A3l/Acl261.jpg,seborrheic keratosis,0,valid,train,0,0,1,0,1,0,0
-957,Ael/Ael488.jpg,seborrheic keratosis,0,valid,test,2,0,0,0,0,0,0
-960,Gzl/gzl30.jpg,seborrheic keratosis,0,valid,train,0,0,2,0,1,0,0
-962,Gal/Gal130.jpg,seborrheic keratosis,0,train,train,0,0,2,0,0,0,0
-963,Gal/Gal173.jpg,seborrheic keratosis,0,train,test,0,0,0,0,1,0,0
-965,FAL/Fal048.jpg,seborrheic keratosis,0,valid,train,2,0,0,0,0,0,0
-966,FFL/FFL052.JPG,seborrheic keratosis,0,valid,train,0,0,2,0,0,0,0
-968,FDL/Fdl032.jpg,seborrheic keratosis,0,valid,train,0,0,2,0,0,0,0
-971,FDL/Fdl074.jpg,seborrheic keratosis,0,train,train,2,0,0,0,0,0,0
+960,Gzl/gzl30.jpg,seborrheic keratosis,0,valid,valid,0,0,2,0,1,0,0
+963,Gal/Gal173.jpg,seborrheic keratosis,0,train,train,0,0,0,0,1,0,0
 972,Ggl/Ggl022.jpg,seborrheic keratosis,0,train,train,0,0,1,0,1,0,0
 973,Ggl/Ggl018.jpg,seborrheic keratosis,0,train,train,0,0,0,0,0,0,0
 975,Ggl/Ggl046.jpg,seborrheic keratosis,0,valid,train,0,0,1,0,0,0,0
-976,Ggl/Ggl066.jpg,seborrheic keratosis,0,train,valid,0,0,1,0,0,0,0
+976,Ggl/Ggl066.jpg,seborrheic keratosis,0,train,train,0,0,1,0,0,0,0
 977,Ggl/Ggl086.jpg,seborrheic keratosis,0,train,train,0,0,1,0,0,0,1
-978,Fll/Fll104.jpg,seborrheic keratosis,0,train,valid,1,0,2,0,0,0,0
-979,Fhl/Fhl048.jpg,seborrheic keratosis,0,train,train,2,2,2,0,2,0,0
-980,Fil/Fil080.jpg,seborrheic keratosis,0,train,train,0,0,0,1,2,0,0
+978,Fll/Fll104.jpg,seborrheic keratosis,0,train,train,1,0,2,0,0,0,0
 981,FDL/Fdl060.jpg,seborrheic keratosis,0,train,train,1,1,0,1,2,0,0
 983,NEL/NEL055.JPG,vascular lesion,0,train,train,0,0,1,0,0,0,0
-984,NEL/Nel056.jpg,vascular lesion,0,train,test,0,0,1,0,0,0,0
-986,NEL/Nel061.jpg,vascular lesion,0,train,train,0,0,0,0,2,0,0
+984,NEL/Nel056.jpg,vascular lesion,0,train,train,0,0,1,0,0,0,0
 987,NEL/Nel062.jpg,vascular lesion,0,valid,train,0,0,1,0,0,0,0
 988,NEL/Nel064.jpg,vascular lesion,0,train,train,0,0,0,0,0,0,0
-989,NEL/Nel066.jpg,vascular lesion,0,train,valid,0,0,0,0,0,0,0
+989,NEL/Nel066.jpg,vascular lesion,0,train,train,0,0,0,0,0,0,0
 990,NEL/Nel068.jpg,vascular lesion,0,train,valid,0,0,0,0,0,0,0
 993,NEL/Nel075.jpg,vascular lesion,0,valid,valid,0,0,0,0,0,0,0
-996,NGL/Ngl082.jpg,vascular lesion,0,valid,valid,0,0,1,0,0,0,0
+996,NGL/Ngl082.jpg,vascular lesion,0,valid,train,0,0,1,0,0,0,0
 998,NML/Nml108.jpg,vascular lesion,0,valid,valid,0,0,0,0,0,0,0
 1000,Ael/Ael459.jpg,vascular lesion,0,valid,test,0,0,1,0,0,0,0
 1002,Gzl/gzl74.jpg,vascular lesion,0,train,train,0,0,0,0,0,0,0
 1004,Ggl/Ggl014.jpg,vascular lesion,0,valid,test,0,0,0,0,0,0,0
 1005,Ggl/Ggl016.jpg,vascular lesion,0,valid,train,0,0,0,0,0,0,0
-1007,Fhl/Fhl058.jpg,vascular lesion,0,train,train,0,0,0,0,0,0,0
+1007,Fhl/Fhl058.jpg,vascular lesion,0,train,valid,0,0,0,0,0,0,0

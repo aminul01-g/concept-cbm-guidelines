@@ -1,33 +1,272 @@
 {
-  "H1 C3 vs C0": {
-    "mean_diff": -0.1173,
-    "se": 0.0588,
-    "ci_low": -0.2331,
-    "ci_high": 0.0018,
+  "H1 C3 vs C0 (classification)": {
+    "mean_diff": -0.0317,
+    "se": 0.0467,
+    "ci_low": -0.123,
+    "ci_high": 0.0605,
     "n_resamples": 2000
   },
-  "H2 C3 vs C2": {
-    "mean_diff": -0.0337,
-    "se": 0.0275,
-    "ci_low": -0.0903,
-    "ci_high": 0.0177,
+  "H2 C3 vs C2 (concept accuracy)": {
+    "estimand": "concept_accuracy",
+    "available": false,
+    "identical_banks": true,
+    "bank": [
+      "dots_and_globules",
+      "pigment_network"
+    ],
+    "reason": "banks C3 and C2 are the same set of concepts, so the difference is identically zero by construction. This is not evidence of no effect: the agent proposed the same concepts with and without the guideline, and the pruning rules reduced both arms to the same bank, so this run cannot identify the guideline-conditioning effect."
+  },
+  "H2 C3 vs C1 (concept accuracy)": {
+    "mean_diff": 0.0,
+    "se": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "n_resamples": 2000,
+    "available": true,
+    "shared_concepts": [
+      "pigment_network",
+      "dots_and_globules"
+    ],
+    "n_cases": 79,
+    "n_concepts": 2
+  },
+  "H2 C3 vs C2 (guideline coverage)": {
+    "C1": {
+      "bank_size": 7,
+      "criteria_total": 7,
+      "criteria_covered": 7,
+      "coverage": 1.0,
+      "covered": [
+        "atypical_pigment_network",
+        "irregular_streaks",
+        "irregular_pigmentation",
+        "regression_structures",
+        "irregular_dots_and_globules",
+        "blue_whitish_veil",
+        "atypical_vascular_pattern"
+      ],
+      "missing": []
+    },
+    "C2": {
+      "bank_size": 2,
+      "criteria_total": 7,
+      "criteria_covered": 2,
+      "coverage": 0.2857,
+      "covered": [
+        "atypical_pigment_network",
+        "irregular_dots_and_globules"
+      ],
+      "missing": [
+        "irregular_streaks",
+        "irregular_pigmentation",
+        "regression_structures",
+        "blue_whitish_veil",
+        "atypical_vascular_pattern"
+      ]
+    },
+    "C3": {
+      "bank_size": 2,
+      "criteria_total": 7,
+      "criteria_covered": 2,
+      "coverage": 0.2857,
+      "covered": [
+        "atypical_pigment_network",
+        "irregular_dots_and_globules"
+      ],
+      "missing": [
+        "irregular_streaks",
+        "irregular_pigmentation",
+        "regression_structures",
+        "blue_whitish_veil",
+        "atypical_vascular_pattern"
+      ]
+    },
+    "C4": {
+      "bank_size": 5,
+      "criteria_total": 7,
+      "criteria_covered": 5,
+      "coverage": 0.7143,
+      "covered": [
+        "atypical_pigment_network",
+        "irregular_streaks",
+        "irregular_pigmentation",
+        "regression_structures",
+        "irregular_dots_and_globules"
+      ],
+      "missing": [
+        "blue_whitish_veil",
+        "atypical_vascular_pattern"
+      ]
+    }
+  },
+  "H2_classification C3 vs C2 (classification AUROC, not H2)": {
+    "mean_diff": 0.0,
+    "se": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
     "n_resamples": 2000
   },
-  "H4 C3 vs C4": {
-    "mean_diff": -0.0219,
-    "se": 0.0187,
-    "ci_low": -0.0605,
-    "ci_high": 0.0132,
+  "H4 C3 vs C4 (classification)": {
+    "mean_diff": -0.0192,
+    "se": 0.0165,
+    "ci_low": -0.0537,
+    "ci_high": 0.0117,
     "n_resamples": 2000
   },
   "C-Rule vs C0": {
     "comparison": "C-Rule minus C0",
-    "se": 0.0503,
-    "difference": 0.1023,
+    "se": 0.0604,
+    "difference": 0.2228,
     "ci": [
-      0.0083,
-      0.2061
+      0.1123,
+      0.3485
     ],
     "rationale": "Gate tolerance is set to the measured paired-bootstrap standard error of the C-Rule versus C0 AUROC difference. A claim finer than this is not resolvable on this test split."
+  },
+  "statistics": {
+    "seedwise_wilcoxon": {
+      "C1_nn vs C3_nn": {
+        "available": true,
+        "condition_a": "C1_nn",
+        "condition_b": "C3_nn",
+        "n_seeds": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "auroc_a": [
+          0.7687,
+          0.7568,
+          0.7679,
+          0.8126,
+          0.7847
+        ],
+        "auroc_b": [
+          0.6276,
+          0.6675,
+          0.7185,
+          0.5997,
+          0.7592
+        ],
+        "note": "Five seeds give a minimum attainable two-sided p of 0.0625, so this cannot reach alpha = 0.05. It is a consistency check, not a significance test."
+      },
+      "C3_nn vs C0": {
+        "available": false,
+        "reason": "both conditions must report the same number of seeds; got 5 and 0"
+      }
+    },
+    "holm_across_secondary": {
+      "C1_nn vs C3_nn": {
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "p_holm": 0.0625,
+        "significant": false
+      }
+    },
+    "note": "Sec. 7.1 requires Wilcoxon across seeds and Holm across secondary comparisons. Both are executed here. With the five seeds Sec. 6.9 mandates, the smallest attainable two-sided p-value is 0.0625, so no seed-level test can reach alpha = 0.05; these are consistency checks, not significance tests."
+  },
+  "H2_detail": {
+    "estimand": "Sec. 2.4 H2: agent-edited bank outperforms the unconstrained bank on concept-level performance OR improves guideline coverage without materially increasing redundancy.",
+    "concept_accuracy": {
+      "comparison": {
+        "estimand": "concept_accuracy",
+        "available": false,
+        "identical_banks": true,
+        "bank": [
+          "dots_and_globules",
+          "pigment_network"
+        ],
+        "reason": "banks C3 and C2 are the same set of concepts, so the difference is identically zero by construction. This is not evidence of no effect: the agent proposed the same concepts with and without the guideline, and the pruning rules reduced both arms to the same bank, so this run cannot identify the guideline-conditioning effect."
+      },
+      "comparison_vs_c1": {
+        "mean_diff": 0.0,
+        "se": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n_resamples": 2000,
+        "available": true,
+        "shared_concepts": [
+          "pigment_network",
+          "dots_and_globules"
+        ],
+        "n_cases": 79,
+        "n_concepts": 2
+      }
+    },
+    "guideline_coverage": {
+      "C1": {
+        "bank_size": 7,
+        "criteria_total": 7,
+        "criteria_covered": 7,
+        "coverage": 1.0,
+        "covered": [
+          "atypical_pigment_network",
+          "irregular_streaks",
+          "irregular_pigmentation",
+          "regression_structures",
+          "irregular_dots_and_globules",
+          "blue_whitish_veil",
+          "atypical_vascular_pattern"
+        ],
+        "missing": []
+      },
+      "C2": {
+        "bank_size": 2,
+        "criteria_total": 7,
+        "criteria_covered": 2,
+        "coverage": 0.2857,
+        "covered": [
+          "atypical_pigment_network",
+          "irregular_dots_and_globules"
+        ],
+        "missing": [
+          "irregular_streaks",
+          "irregular_pigmentation",
+          "regression_structures",
+          "blue_whitish_veil",
+          "atypical_vascular_pattern"
+        ]
+      },
+      "C3": {
+        "bank_size": 2,
+        "criteria_total": 7,
+        "criteria_covered": 2,
+        "coverage": 0.2857,
+        "covered": [
+          "atypical_pigment_network",
+          "irregular_dots_and_globules"
+        ],
+        "missing": [
+          "irregular_streaks",
+          "irregular_pigmentation",
+          "regression_structures",
+          "blue_whitish_veil",
+          "atypical_vascular_pattern"
+        ]
+      },
+      "C4": {
+        "bank_size": 5,
+        "criteria_total": 7,
+        "criteria_covered": 5,
+        "coverage": 0.7143,
+        "covered": [
+          "atypical_pigment_network",
+          "irregular_streaks",
+          "irregular_pigmentation",
+          "regression_structures",
+          "irregular_dots_and_globules"
+        ],
+        "missing": [
+          "blue_whitish_veil",
+          "atypical_vascular_pattern"
+        ]
+      }
+    },
+    "identical_bank_pairs": {
+      "C3 vs C2": [
+        "dots_and_globules",
+        "pigment_network"
+      ]
+    },
+    "interpretation": "One or more bank pairs are identical, so those contrasts carry no information and are reported as unavailable rather than as a measured difference of zero.",
+    "redundancy_note": "Redundancy is reported as evidence for review, not proof of interchangeability (Sec. 6.4 Step 4, Sec. 7). See reports/guideline_coverage_and_redundancy.json."
   }
 }

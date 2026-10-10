@@ -1,10 +1,10 @@
 condition,status,bank_size,auroc,auroc_ci,seed_sd,balanced_accuracy,sensitivity,specificity,tp,fp,tn,fn,concept_accuracy,concept_f1_macro,mask_drop_loss,faithfulness_paired,faithfulness_ci,note
-C-Rule,ok,0,0.956,"[0.913, 0.987]",,0.768,1.0,0.536,22,32,37,0,,,,,,published seven-point score applied directly; no learning
-oracle,ok,7,0.953,"[0.909, 0.985]",,0.843,0.773,0.913,17,6,63,5,,,,,,ceiling for a perfect bottleneck; not an experimental condition
-C0,ok,0,0.854,"[0.742, 0.951]",,0.728,0.5,0.957,11,3,66,11,,,,,,direct image-to-label path; not concept-mediated (Sec. 6.3)
-C1,ok,7,0.788,"[0.661, 0.900]",,0.629,0.273,0.986,6,1,68,16,0.706,0.548,-0.1137,0.0276,"[-0.0257, 0.0785]",
-C2,ok,5,0.769,"[0.642, 0.883]",,0.606,0.227,0.986,5,1,68,17,0.664,0.572,-0.1754,0.0055,"[-0.0415, 0.0527]",
-C3,ok,2,0.735,"[0.606, 0.855]",,0.531,0.091,0.971,2,2,67,20,0.577,0.549,-0.2101,0.0121,"[-0.0207, 0.0474]",
-C4,ok,3,0.758,"[0.627, 0.871]",,0.554,0.136,0.971,3,2,67,19,0.645,0.584,-0.1186,-0.0046,"[-0.0520, 0.0446]",
-C3_nn,ok,2,0.696,,0.098,0.68,0.591,0.768,13,16,53,9,0.527,0.498,0.0817,-0.0038,"[-0.0295, 0.0209]",concept metrics and interventions use seed 0 (median AUROC)
-C1_nn,ok,7,0.819,,0.012,0.822,0.818,0.826,18,12,57,4,0.597,0.478,-0.0558,-0.033,"[-0.0782, 0.0134]",concept metrics and interventions use seed 0 (median AUROC)
+C-Rule,ok,0,0.973,"[0.939, 0.995]",,0.728,1.0,0.456,22,31,26,0,,,,,,published seven-point score applied directly; no learning
+oracle,ok,7,0.966,"[0.922, 0.996]",,0.883,0.818,0.947,18,3,54,4,,,,,,ceiling for a perfect bottleneck; not an experimental condition
+C0,ok,0,0.75,"[0.622, 0.860]",,0.645,0.5,0.789,11,12,45,11,,,,,,direct image-to-label path; not concept-mediated (Sec. 6.3)
+C1,ok,7,0.77,"[0.641, 0.884]",,0.666,0.455,0.877,10,7,50,12,0.676,0.553,-0.1067,0.0393,"[-0.0242, 0.1040]",
+C2,ok,2,0.719,"[0.578, 0.846]",,0.575,0.273,0.877,6,7,50,16,0.563,0.527,-0.2629,0.022,"[-0.0355, 0.0749]",
+C3,ok,2,0.719,"[0.578, 0.846]",,0.575,0.273,0.877,6,7,50,16,0.563,0.527,-0.2629,0.0167,"[-0.0412, 0.0702]",
+C4,ok,5,0.738,"[0.604, 0.859]",,0.62,0.364,0.877,8,7,50,14,0.638,0.564,-0.2781,0.0341,"[-0.0330, 0.0990]",
+C3_nn,ok,2,0.725,,0.065,0.678,0.636,0.719,14,16,41,8,0.525,0.491,0.0337,0.0003,"[-0.0164, 0.0161]",concept metrics and interventions use seed 1 (median AUROC)
+C1_nn,ok,7,0.784,,0.022,0.764,0.773,0.754,17,14,43,5,0.582,0.482,-0.0578,0.009,"[-0.0286, 0.0444]",concept metrics and interventions use seed 0 (median AUROC)

@@ -157,7 +157,7 @@
     {
       "concept_id": "vascular_structures",
       "name": "Vascular structures",
-      "definition": "Presence and atypia of vascular structures: 0 absent, 1 present, 2 atypical (atypical patterns such as arborizing, dotted or linear irregular).",
+      "definition": "Presence and atypia of vascular structures: 0 absent, 1 present, 2 atypical (dotted or linear irregular). Note that arborizing, comma, hairpin and wreath vessels are present but are NOT atypical under this checklist: the published score credits them 0 points. See data.ENCODING_TABLE.",
       "allowed_values": [
         "absent",
         "typical_or_regular",
@@ -175,7 +175,7 @@
       "annotation_source": "Derm7pt meta.csv column 'vascular_structures'",
       "evaluation_method": "per-concept accuracy and macro F1 against the annotated level",
       "status": "accepted",
-      "decision_record": "Seeded from the seven-point checklist; every checklist item is annotated.",
+      "decision_record": "Seeded from the seven-point checklist; every checklist item is annotated. Atypical set narrowed to the subtypes the published score actually credits, established by residual analysis against seven_point_score (audit F1).",
       "metadata": {},
       "score_weight": 2
     }

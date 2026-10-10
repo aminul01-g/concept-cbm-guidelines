@@ -1,5 +1,5 @@
 {
-  "created": "2026-10-10T14:24:13",
+  "created": "2026-10-10T22:21:36",
   "python": "3.12.13",
   "platform": "Linux-7.2.8-zen1-2-zen-x86_64-with-glibc2.44",
   "torch": "2.14.1+cpu",
@@ -31,6 +31,8 @@
       0.15
     ],
     "split_seed": 20261010,
+    "inconsistency_strategy": "C",
+    "inconsistency_filter": "asymmetric",
     "batch_size": 64,
     "lr": 0.001,
     "weight_decay": 0.0001,
@@ -64,10 +66,7 @@
     ],
     "C2": [
       "dots_and_globules",
-      "pigment_network",
-      "streaks",
-      "pigmentation",
-      "regression_structures"
+      "pigment_network"
     ],
     "C3": [
       "pigment_network",
@@ -75,23 +74,29 @@
     ],
     "C4": [
       "pigment_network",
-      "dots_and_globules",
-      "regression_structures"
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules"
     ]
   },
   "agent": {
     "constrained": {
       "proposed": [
         "pigment_network",
-        "dots_and_globules",
-        "regression_structures"
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules"
       ],
       "kept": [
         "pigment_network",
         "dots_and_globules"
       ],
       "pruned": {
-        "regression_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0860, at or below the predeclared threshold 0.01"
+        "streaks": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by 0.0000, at or below the predeclared threshold 0.01",
+        "pigmentation": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0886, at or below the predeclared threshold 0.01",
+        "regression_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0506, at or below the predeclared threshold 0.01"
       },
       "source": "cache",
       "model": "ollama:local/qwen2.5:3b",
@@ -101,15 +106,14 @@
     "unconstrained": {
       "proposed": [
         "dots_and_globules",
-        "pigment_network",
-        "streaks",
         "pigmentation",
+        "streaks",
+        "pigment_network",
         "regression_structures"
       ],
       "kept": [
         "dots_and_globules",
-        "pigment_network",
-        "streaks"
+        "pigment_network"
       ],
       "guideline_used": false,
       "source": "cache"
@@ -126,23 +130,23 @@
   "gate": {
     "decision": {
       "branch": "BOTTLENECK UNDERPERFORMS PUBLISHED RULE",
-      "detail": "The best learned bottleneck (C1_nn, 0.819) falls below the published seven-point rule (0.956) by more than the measured tolerance (0.050). A clinician applying the rule directly would do better than this model.",
-      "tolerance": 0.0503,
+      "detail": "The best learned bottleneck (C1_nn, 0.784) falls below the published seven-point rule (0.973) by more than the measured tolerance (0.060). A clinician applying the rule directly would do better than this model.",
+      "tolerance": 0.0604,
       "measurements": {
-        "oracle_auroc": 0.9532,
-        "rule_auroc": 0.9562,
-        "label_only_auroc": 0.8538,
-        "best_bottleneck_auroc": 0.8188,
+        "oracle_auroc": 0.9657,
+        "rule_auroc": 0.9729,
+        "label_only_auroc": 0.7504,
+        "best_bottleneck_auroc": 0.7839,
         "best_bottleneck": "C1_nn"
       }
     },
     "noise_floor": {
       "comparison": "C-Rule minus C0",
-      "se": 0.0503,
-      "difference": 0.1023,
+      "se": 0.0604,
+      "difference": 0.2228,
       "ci": [
-        0.0083,
-        0.2061
+        0.1123,
+        0.3485
       ],
       "rationale": "Gate tolerance is set to the measured paired-bootstrap standard error of the C-Rule versus C0 AUROC difference. A claim finer than this is not resolvable on this test split."
     },
@@ -157,36 +161,169 @@
     "retired_margin_reason": "H1 non-inferiority was withdrawn (decision D2). A 0.02 AUROC margin is below the measured paired-bootstrap noise floor on this test split, so H1 is reported descriptively (Sec. 7.1 requires the margin be justified)."
   },
   "primary_comparisons": {
-    "H1 C3 vs C0": {
-      "mean_diff": -0.1173,
-      "se": 0.0588,
-      "ci_low": -0.2331,
-      "ci_high": 0.0018,
+    "H1 C3 vs C0 (classification)": {
+      "mean_diff": -0.0317,
+      "se": 0.0467,
+      "ci_low": -0.123,
+      "ci_high": 0.0605,
       "n_resamples": 2000
     },
-    "H2 C3 vs C2": {
-      "mean_diff": -0.0337,
-      "se": 0.0275,
-      "ci_low": -0.0903,
-      "ci_high": 0.0177,
+    "H2 C3 vs C2 (concept accuracy)": {
+      "estimand": "concept_accuracy",
+      "available": false,
+      "identical_banks": true,
+      "bank": [
+        "dots_and_globules",
+        "pigment_network"
+      ],
+      "reason": "banks C3 and C2 are the same set of concepts, so the difference is identically zero by construction. This is not evidence of no effect: the agent proposed the same concepts with and without the guideline, and the pruning rules reduced both arms to the same bank, so this run cannot identify the guideline-conditioning effect."
+    },
+    "H2 C3 vs C1 (concept accuracy)": {
+      "mean_diff": 0.0,
+      "se": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_resamples": 2000,
+      "available": true,
+      "shared_concepts": [
+        "pigment_network",
+        "dots_and_globules"
+      ],
+      "n_cases": 79,
+      "n_concepts": 2
+    },
+    "H2 C3 vs C2 (guideline coverage)": {
+      "C1": {
+        "bank_size": 7,
+        "criteria_total": 7,
+        "criteria_covered": 7,
+        "coverage": 1.0,
+        "covered": [
+          "atypical_pigment_network",
+          "irregular_streaks",
+          "irregular_pigmentation",
+          "regression_structures",
+          "irregular_dots_and_globules",
+          "blue_whitish_veil",
+          "atypical_vascular_pattern"
+        ],
+        "missing": []
+      },
+      "C2": {
+        "bank_size": 2,
+        "criteria_total": 7,
+        "criteria_covered": 2,
+        "coverage": 0.2857,
+        "covered": [
+          "atypical_pigment_network",
+          "irregular_dots_and_globules"
+        ],
+        "missing": [
+          "irregular_streaks",
+          "irregular_pigmentation",
+          "regression_structures",
+          "blue_whitish_veil",
+          "atypical_vascular_pattern"
+        ]
+      },
+      "C3": {
+        "bank_size": 2,
+        "criteria_total": 7,
+        "criteria_covered": 2,
+        "coverage": 0.2857,
+        "covered": [
+          "atypical_pigment_network",
+          "irregular_dots_and_globules"
+        ],
+        "missing": [
+          "irregular_streaks",
+          "irregular_pigmentation",
+          "regression_structures",
+          "blue_whitish_veil",
+          "atypical_vascular_pattern"
+        ]
+      },
+      "C4": {
+        "bank_size": 5,
+        "criteria_total": 7,
+        "criteria_covered": 5,
+        "coverage": 0.7143,
+        "covered": [
+          "atypical_pigment_network",
+          "irregular_streaks",
+          "irregular_pigmentation",
+          "regression_structures",
+          "irregular_dots_and_globules"
+        ],
+        "missing": [
+          "blue_whitish_veil",
+          "atypical_vascular_pattern"
+        ]
+      }
+    },
+    "H2_classification C3 vs C2 (classification AUROC, not H2)": {
+      "mean_diff": 0.0,
+      "se": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
       "n_resamples": 2000
     },
-    "H4 C3 vs C4": {
-      "mean_diff": -0.0219,
-      "se": 0.0187,
-      "ci_low": -0.0605,
-      "ci_high": 0.0132,
+    "H4 C3 vs C4 (classification)": {
+      "mean_diff": -0.0192,
+      "se": 0.0165,
+      "ci_low": -0.0537,
+      "ci_high": 0.0117,
       "n_resamples": 2000
     },
     "C-Rule vs C0": {
       "comparison": "C-Rule minus C0",
-      "se": 0.0503,
-      "difference": 0.1023,
+      "se": 0.0604,
+      "difference": 0.2228,
       "ci": [
-        0.0083,
-        0.2061
+        0.1123,
+        0.3485
       ],
       "rationale": "Gate tolerance is set to the measured paired-bootstrap standard error of the C-Rule versus C0 AUROC difference. A claim finer than this is not resolvable on this test split."
+    },
+    "statistics": {
+      "seedwise_wilcoxon": {
+        "C1_nn vs C3_nn": {
+          "available": true,
+          "condition_a": "C1_nn",
+          "condition_b": "C3_nn",
+          "n_seeds": 5,
+          "statistic": 0.0,
+          "p_raw": 0.0625,
+          "auroc_a": [
+            0.7687,
+            0.7568,
+            0.7679,
+            0.8126,
+            0.7847
+          ],
+          "auroc_b": [
+            0.6276,
+            0.6675,
+            0.7185,
+            0.5997,
+            0.7592
+          ],
+          "note": "Five seeds give a minimum attainable two-sided p of 0.0625, so this cannot reach alpha = 0.05. It is a consistency check, not a significance test."
+        },
+        "C3_nn vs C0": {
+          "available": false,
+          "reason": "both conditions must report the same number of seeds; got 5 and 0"
+        }
+      },
+      "holm_across_secondary": {
+        "C1_nn vs C3_nn": {
+          "statistic": 0.0,
+          "p_raw": 0.0625,
+          "p_holm": 0.0625,
+          "significant": false
+        }
+      },
+      "note": "Sec. 7.1 requires Wilcoxon across seeds and Holm across secondary comparisons. Both are executed here. With the five seeds Sec. 6.9 mandates, the smallest attainable two-sided p-value is 0.0625, so no seed-level test can reach alpha = 0.05; these are consistency checks, not significance tests."
     }
   },
   "splits": {
@@ -200,15 +337,15 @@
     "pool": "official train + valid only; official test held out for reporting",
     "counts": {
       "train": {
-        "n": 431,
+        "n": 369,
         "melanoma": 106
       },
       "valid": {
-        "n": 93,
+        "n": 79,
         "melanoma": 23
       },
       "test": {
-        "n": 91,
+        "n": 79,
         "melanoma": 22
       }
     },
@@ -216,8 +353,141 @@
       "n": 395,
       "melanoma": 100
     },
+    "inconsistency_5_4": {
+      "strategy": "C",
+      "filter": "asymmetric",
+      "profiles_formed_on": "raw categorical vocabulary (proposal Sec. 5.1 definition)",
+      "before": {
+        "profiles_total": 219,
+        "profiles_inconsistent": 32,
+        "profile_rate": 0.1461,
+        "images_on_inconsistent_profiles": 160,
+        "image_rate": 0.2602,
+        "hard_bottleneck_ceiling": 0.9236,
+        "forced_misclassifications": 47
+      },
+      "after": {
+        "profiles_total": 219,
+        "profiles_inconsistent": 0,
+        "profile_rate": 0.0,
+        "images_on_inconsistent_profiles": 0,
+        "image_rate": 0.0,
+        "hard_bottleneck_ceiling": 1.0,
+        "forced_misclassifications": 0
+      },
+      "n_before": 615,
+      "n_after": 527,
+      "melanoma_before": 151,
+      "melanoma_after": 151,
+      "excluded_case_ids": [
+        2,
+        5,
+        11,
+        21,
+        22,
+        33,
+        48,
+        56,
+        58,
+        65,
+        67,
+        69,
+        81,
+        94,
+        101,
+        105,
+        118,
+        121,
+        123,
+        132,
+        164,
+        194,
+        234,
+        235,
+        239,
+        247,
+        266,
+        292,
+        299,
+        318,
+        328,
+        346,
+        362,
+        366,
+        374,
+        380,
+        386,
+        387,
+        388,
+        401,
+        415,
+        419,
+        430,
+        435,
+        436,
+        437,
+        440,
+        465,
+        478,
+        483,
+        487,
+        494,
+        503,
+        525,
+        532,
+        533,
+        538,
+        565,
+        567,
+        570,
+        828,
+        847,
+        857,
+        860,
+        863,
+        870,
+        872,
+        874,
+        884,
+        890,
+        905,
+        912,
+        920,
+        922,
+        927,
+        928,
+        934,
+        938,
+        940,
+        957,
+        962,
+        965,
+        966,
+        968,
+        971,
+        979,
+        980,
+        986
+      ],
+      "n_excluded": 88,
+      "rationale": "Asymmetric Derm7pt+. Cases on inconsistent profiles are dropped except melanoma. Removes the hard-bottleneck ceiling entirely while retaining 100% of melanoma cases in every split. The asymmetry is declared: melanoma is the minority positive class, and discarding it would cost class balance as well as power.",
+      "per_split": {
+        "train": {
+          "n": 369,
+          "melanoma": 106
+        },
+        "valid": {
+          "n": 79,
+          "melanoma": 23
+        },
+        "test": {
+          "n": 79,
+          "melanoma": 22
+        }
+      }
+    },
     "disjoint": true,
-    "note": "The official test split was executed repeatedly during pipeline debugging and is therefore reporting-only. It is never used for model selection or pruning."
+    "note": "The official test split was executed repeatedly during pipeline debugging and is therefore reporting-only. It is never used for model selection or pruning. Proposal Sec. 5.4 option C (asymmetric Derm7pt+) is applied inside split construction, so these counts describe the cases actually studied."
   },
   "deviations": [
     "Backbone is frozen ImageNet ResNet-50, not a vision-language encoder (Sec. 6.3).",
