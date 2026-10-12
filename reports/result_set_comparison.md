@@ -1,6 +1,6 @@
 # Result Set Comparison — v1, prospective_v1, prospective_v2
 
-**Generated:** 2026-10-12T23:14:58 · **Session:** 8
+**Generated:** 2026-10-12T23:30:56 · **Session:** 8
 
 **No set was overwritten to produce this table.** All three remain where they were: `reports/results_test.csv` (v1, superseded), `reports/prospective_v1/` (Sessions 4–7), `reports/prospective_v2/` (Session 8). The ledger digests the first two before and after every writing stage and fails the run if either changes.
 
@@ -42,7 +42,7 @@
 |---|---|
 | v1 (superseded) | `reports/results_test.csv` sha256 `f1da16950bf50a3a…` |
 | prospective_v1 (Sessions 4-7) | `reports/prospective_v1/results_test.csv` sha256 `9d6b53bce4596533…` |
-| prospective_v2 (Session 8) | `reports/prospective_v2/results_test.csv` sha256 `5a5782470b32a07a…` |
+| prospective_v2 (Session 8) | `reports/prospective_v2/results_test.csv` sha256 `839ffde3a30a28e6…` |
 
 Bank id for the rerun: `d99493a887b8f189…`, expected `d99493a887b8f189…`, match: **True**. Agent calls made: **0**.
 

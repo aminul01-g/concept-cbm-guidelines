@@ -55,10 +55,10 @@
       "condition_a": "C1_nn",
       "condition_b": "C3_nn",
       "n_seeds": 10,
-      "statistic": 7.0,
-      "p_raw": 0.037109375,
+      "statistic": 9.0,
+      "p_raw": 0.064453125,
       "auroc_a": [
-        0.7368,
+        0.717,
         0.7094,
         0.7231,
         0.7551,

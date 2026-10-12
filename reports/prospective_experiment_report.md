@@ -1,6 +1,6 @@
 # Prospective Experiment Report
 
-**Generated:** 2026-10-12T23:15:05 · **Session:** 8 · **Config:** `prospective_v2` (`configs/preregistration_v2.md Sec. 10.2 A16`)
+**Generated:** 2026-10-12T23:31:03 · **Session:** 8 · **Config:** `prospective_v2` (`configs/preregistration_v2.md Sec. 10.2 A16`)
 
 **Generated from artifacts.** Every value below is read from the JSON/CSV this run wrote; none is typed in. Regenerate with `.venv/bin/python scripts/render_experiment_report.py`.
 
@@ -33,7 +33,7 @@ Derived from the official train+valid pool with the §5.4 inconsistency filter (
 | `C4` | 7 | 0.7002 | — | 0.7464 | 1.000 |
 | `X1` | 3 | 0.6972 | — | 0.6750 | 0.429 |
 | `X2` | 3 | 0.6972 | — | 0.6750 | 0.429 |
-| `C1_nn` | 7 | 0.7338 | 0.0128 | 0.6089 | 1.000 |
+| `C1_nn` | 7 | 0.7307 | 0.0135 | 0.6214 | 1.000 |
 | `C3_nn` | 3 | 0.7231 | 0.0297 | 0.5792 | 0.429 |
 | `C4_nn` | 7 | 0.7391 | 0.0123 | 0.6232 | 1.000 |
 | `X1_nn` | 3 | 0.7231 | 0.0297 | 0.5792 | 0.429 |
@@ -62,7 +62,7 @@ Derived from the official train+valid pool with the §5.4 inconsistency filter (
 | `C4` | +0.1223 | [+0.0728, +0.1720] | 0.838 | +0.1032 | -0.0191 |
 | `X1` | +0.2816 | [+0.1622, +0.4042] | 0.688 | +0.1546 | -0.1270 |
 | `X2` | +0.2687 | [+0.1502, +0.3897] | 0.688 | +0.1532 | -0.1155 |
-| `C1_nn` | +0.0867 | [+0.0469, +0.1283] | 0.900 | +0.0476 | -0.0391 |
+| `C1_nn` | +0.0624 | [+0.0270, +0.0992] | 0.912 | +0.0360 | -0.0265 |
 | `C3_nn` | +0.1296 | [+0.0826, +0.1772] | 0.662 | +0.0638 | -0.0658 |
 | `C4_nn` | +0.0552 | [+0.0225, +0.0878] | 0.912 | +0.0257 | -0.0295 |
 | `X1_nn` | +0.1296 | [+0.0826, +0.1772] | 0.662 | +0.0638 | -0.0658 |

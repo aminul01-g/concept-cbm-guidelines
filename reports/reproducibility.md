@@ -317,8 +317,8 @@ environment was measured against. Where the two disagree — and they do, once, 
 ```
 
 Fourteen stages, in dependency order, each recorded in `reports/experiment_run_manifest.json`
-whether it succeeded, failed or was interrupted. Measured on this host: **204 s** of stage time in
-the study tree, **264 s** in the clean tree, on CPU. A failing stage does not stop the ledger;
+whether it succeeded, failed or was interrupted. Measured on this host: **211 s** of stage time in
+the study tree, **257 s** in the clean tree, on CPU. A failing stage does not stop the ledger;
 the remaining stages are still attempted and the failure is recorded with its output.
 
 | # | stage | what it produces |
@@ -369,8 +369,8 @@ mkdir -p data/Derm7pt && unzip -q Derm7pt.zip -d data/Derm7pt/
 | torch / torchvision / scikit-learn / scipy / numpy / pandas / Pillow / matplotlib | 2.14.1+cpu · 0.29.1+cpu · 1.9.1 · 1.18.1 · 2.5.3 · 3.0.6 · 12.3.0 · 3.11.2 — **identical, all eight** |
 | ResNet-50 `IMAGENET1K_V1` weights, sha256 | `0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a` — **identical, and locally recomputed in both** |
 | Frozen protocol inputs | all 23 hashed, all identical (`environment.lock`, `preregistration_v2.md`, both run configs, `interventions_v2.json`, the bank files, the manifests, the exclusion lists, the SAP) |
-| Stages | **14 / 14 success** in both trees |
-| Test suite | **565 passed** in both |
+| Stages | **15 / 15 success** in both trees |
+| Test suite | **568 passed** in both |
 | **Model checkpoints** | **7 / 7 linear checkpoints byte-identical** |
 | Linear conditions in `results_test.csv` | **8 / 8 byte-identical row for row** |
 | Classification contrasts in `comparisons.json` | **5 / 5 identical**, including both `UNAVAILABLE` identity markers |
@@ -378,7 +378,8 @@ mkdir -p data/Derm7pt && unzip -q Derm7pt.zip -d data/Derm7pt/
 | Trace audit | identical once `regenerated_at` is dropped |
 | Faithfulness rows, linear | **5 / 5 identical** |
 | `sensitivity_grouped.json`, `unfiltered.json` | identical once `started`/`finished` are dropped |
-| `dataset_audit.md`, `concept_quality.png`, `explanation_trace_coverage.json` | byte-identical |
+| `concept_quality.png`, `concept_effects.csv`, `explanation_trace_coverage.json` | byte-identical |
+| `data/manifests/*`, `bank_v3_prospective.json`, `pruning_audit.json`, adjudication verdicts | byte-identical |
 
 The checkpoint comparison is the strongest single line in this table. It does not compare
 *results*, which a refit could match by luck; it compares **fitted parameters**, so "it is the
@@ -388,16 +389,20 @@ same model" is established rather than inferred.
 
 | Artifact | Difference | Cause |
 |---|---|---|
-| `results_test.csv`, `results_per_seed.csv` | `C1_nn` only: `auroc`, `seed_sd` | neural training is not thread-deterministic on CPU |
+| `results_test.csv`, `results_per_seed.csv` | `C1_nn` only: `auroc`, `seed_sd`, `note` | neural training is not thread-deterministic on CPU |
 | `comparisons.json` | `seedwise_wilcoxon` only | it aggregates per-seed neural AUROCs; the five classification contrasts are identical |
 | `interventions/faithfulness_v2.csv` | 1 of 5 neural rows | same cause |
 | `figures/classification_auroc.png` | differs | the figure plots the neural rows |
-| trace and intervention manifests | timestamp fields | wall clock |
+| `dataset_audit.md` | one row: `Derm7pt archive \| ABSENT` | the clean tree deletes `Derm7pt.zip` after extracting it; the study tree keeps it. An environment difference in what was left on disk, not a disagreement about the data |
+| `result_set_comparison.md` | one row: the digest of `results_test.csv` | that digest covers the file, which contains the neural row |
+| trace, sensitivity and intervention artifacts | timestamp fields only | wall clock |
 
 **Nothing linear, and no classification contrast, differs anywhere.** Every discrepancy traces to
-either a wall-clock field or `models.train_bottleneck`. That is the same non-determinism the
-Session 1–7 record documents, measured again on a different tree, and it is why no neural value
-in this study is quoted to four decimals.
+a wall-clock field, to `models.train_bottleneck`, or to what the reproduction chose to leave on
+disk. Of twenty artifacts compared by SHA-256, **13 are byte-identical**, 4 are byte-identical
+once timestamps are dropped, and 3 differ only as listed above. That is the same non-determinism
+the Session 1–7 record documents, measured again on a different tree, and it is why no neural
+value in this study is quoted to four decimals.
 
 ### B2.3 What the clean run found that seven sessions had not
 
