@@ -5,8 +5,8 @@
   "label": "*_unfiltered; never pooled with the primary numbers",
   "config_path": "configs/prospective_v2.json",
   "config_sha256": "6ad0042eb6df5adb1a13955e70bd9dc73851e0b3bd80d0a665ad906a8beb76ef",
-  "started": "2026-10-12T23:29:53",
-  "finished": "2026-10-12T23:29:55",
+  "started": "2026-10-12T23:34:08",
+  "finished": "2026-10-12T23:34:10",
   "python": "3.12.13",
   "pool": {
     "source": "the unfiltered primary pool: official train+valid, PD-06 exclusion applied, Sec. 5.2 inconsistency filter DISABLED",
@@ -185,7 +185,7 @@
   ],
   "concept_accuracy_primary_test": {
     "C1": 0.746429,
-    "C1_nn": 0.621429,
+    "C1_nn": 0.608929,
     "C3": 0.675,
     "C3_nn": 0.579167,
     "C4": 0.746429,

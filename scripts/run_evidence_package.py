@@ -266,11 +266,22 @@ def _git_state() -> dict[str, Any]:
             return result.stdout.strip() if result.returncode == 0 else None
         except Exception:  # noqa: BLE001 -- recorded, never silently dropped
             return None
+    dirty_paths = [line[3:] for line in (git("status", "--porcelain") or "").splitlines() if line]
+    # Separate "this run's outputs are not committed yet", which is normal mid-run, from
+    # "the source that produced them is uncommitted", which is not.
+    source_prefixes = ("src/", "scripts/", "configs/", "tests/", "environment.lock")
+    source_dirty = [p for p in dirty_paths if p.startswith(source_prefixes)]
     return dict(commit=git("rev-parse", "HEAD"),
                 describe=git("describe", "--tags", "--always"),
                 branch=git("rev-parse", "--abbrev-ref", "HEAD"),
-                dirty=bool(git("status", "--porcelain")),
-                note="a dirty tree means the run did not come from exactly this commit")
+                dirty=bool(dirty_paths),
+                dirty_paths=dirty_paths,
+                source_dirty=bool(source_dirty),
+                source_dirty_paths=source_dirty,
+                note=("the tree was dirty when this ledger was written; the distinction that "
+                      "matters is `source_dirty`, because a run whose outputs are uncommitted is "
+                      "normal mid-run while a run whose *source* is uncommitted cannot be "
+                      "reproduced from its commit"))
 
 
 def environment() -> dict[str, Any]:
