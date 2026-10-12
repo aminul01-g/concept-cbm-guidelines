@@ -209,11 +209,10 @@ REGISTER: list[dict[str, Any]] = [
          first_author="Oikarinen", year=None, venue="",
          needs_human="venue and year unconfirmed; a search for this title returns arXiv:2304.06129 "
                     "(2023) but the proposal implies an earlier venue. Do not guess."),
-    dict(key="Argenziano", ref=12, title="Epiluminescence microscopy of pigmented lesions",
-         first_author="Argenziano", year=1998, venue="",
-         needs_human="search returns 1987 (J Am Acad Dermatol) and 2003 (Dermatol Clin) "
-                    "near-misses, not the 1998 checklist paper. The DOI must come from a "
-                    "human. NOTE: this reference underpins MAJOR_CRITERIA in schema.py."),
+    dict(key="Argenziano", ref=12,
+         title="Epiluminescence Microscopy for the Diagnosis of Doubtful Melanocytic Skin Lesions",
+         first_author="Argenziano", year=1998, venue="Archives of Dermatology",
+         doi="10.1001/archderm.134.12.1563"),
     dict(key="BI-RADS", ref=13, title="BI-RADS Atlas", first_author="", year=None,
          venue="American College of Radiology",
          needs_human="print atlas; not a journal article. Only needed if the breast track runs; "

@@ -1,15 +1,15 @@
 {
   "method": "exact-identifier resolution only; bibliographic search is not permitted",
   "method_note": "Search was rejected after it returned a 2026 SSRN paper for Koh 2020, a 2022 follow-up for Adebayo 2018, and a laser-physics paper for a guessed Oikarinen arXiv id. Title, first author and year must all agree before VERIFIED.",
-  "verified_at": "2026-10-10",
+  "verified_at": "2026-10-11",
   "sources": [
     "CrossRef REST /works/{doi}",
     "arXiv API",
     "PMLR proceedings index"
   ],
   "n_total": 14,
-  "n_verified": 10,
-  "n_unverified": 4,
+  "n_verified": 11,
+  "n_unverified": 3,
   "results": [
     {
       "key": "ConceptCLIP",
@@ -471,9 +471,45 @@
     {
       "key": "Argenziano",
       "proposal_ref": 12,
-      "status": "UNVERIFIED",
-      "reason": "search returns 1987 (J Am Acad Dermatol) and 2003 (Dermatol Clin) near-misses, not the 1998 checklist paper. The DOI must come from a human. NOTE: this reference underpins MAJOR_CRITERIA in schema.py.",
-      "attempted": null
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": "10.1001/archderm.134.12.1563",
+        "arxiv": null,
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "Archives of Dermatology",
+        "year": 1998
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "crossref",
+          "identifier": "10.1001/archderm.134.12.1563",
+          "retrieved": {
+            "title": "Epiluminescence Microscopy for the Diagnosis of Doubtful Melanocytic Skin Lesions",
+            "venue": "Archives of Dermatology",
+            "year": 1998,
+            "authors": [
+              "Argenziano, Giuseppe",
+              "Fabbrocini, Gabriella",
+              "Carli, Paolo",
+              "De Giorgi, Vincenzo",
+              "Sammarco, Elena",
+              "Delfino, Mario"
+            ],
+            "volume": "134"
+          },
+          "checks": {
+            "title": true,
+            "first_author": true,
+            "year": true
+          },
+          "url": "https://doi.org/10.1001/archderm.134.12.1563",
+          "reason": null
+        }
+      ],
+      "reason": null
     },
     {
       "key": "BI-RADS",

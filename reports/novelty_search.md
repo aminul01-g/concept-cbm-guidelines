@@ -225,19 +225,25 @@ one (see `README.md`).
 
 ## 6. Citation markers carried inline
 
-Two places in the code carry an explicit `CITATION UNVERIFIED` marker, because the citation
-is still unresolved:
+One `CITATION UNVERIFIED` marker survives in the code, and it is now **stale but load-bearing**:
 
-- `agent.py:55` — the guideline text summary.
-- `schema.py:38-40` — the Argenziano criterion weights (see §7: this reference is **still
-  unverified**, and it determines the 2-vs-1 point assignment).
+- `agent.py` `GUIDELINE_TEXT` — the guideline text summary. The citation resolved on
+  2026-10-11 to DOI `10.1001/archderm.134.12.1563`, but the marker is still embedded in the
+  agent's **conditioning input**. Deleting it changes the propose-prompt hash and invalidates
+  `concepts/agent_cache.json`, which per preregistration A12 is the only thing making the
+  committed banks reproducible. Its removal is therefore a coupled change, gated in
+  `configs/preregistration_v2.md` §4.4 and recorded in `agent.CITATION_STATE`.
+- `schema.py` — the Argenziano criterion weights. **Cleared 2026-10-11**: the entry now cites the
+  resolved DOI and PMID. It determines the 2-vs-1 point assignment, and that assignment is
+  confirmed independently by the dataset's own `seven_point_score` and by the upstream
+  `derm7pt/dataset.py` scoring tables (`reports/guideline_provenance_audit.md` §3).
 
 ---
 
 ## 7. Reference verification status
 
-Produced by `scripts/verify_citations.py` → `reports/citation_verification.json`, 2026-10-10.
-**10 of 14 verified**, 4 requiring a human.
+Produced by `scripts/verify_citations.py` → `reports/citation_verification.json`, 2026-10-10,
+updated 2026-10-11. **11 of 14 verified**, 3 requiring a human.
 
 **Verified by exact identifier** (title + first author + year must all agree):
 
@@ -253,12 +259,14 @@ Produced by `scripts/verify_citations.py` → `reports/citation_verification.jso
 | CBIS-DDSM / Lee (ref 10) | CrossRef | `10.1038/sdata.2017.177` |
 | Koh et al. (ref 1) | PMLR | `v119:koh20a` |
 | Adebayo et al. (ref 3) | arXiv | `arXiv:1810.03292` |
+| **Argenziano et al. (ref 12)** | **CrossRef** | **`10.1001/archderm.134.12.1563`** (PMID 9875194) — resolved 2026-10-11 |
 
-**Still unverified — human action required:**
+**Still unverified — human action required** (the Argenziano entry that stood here until
+2026-10-11 is now verified; the checklist weighting it underpinned is confirmed by three
+independent sources — see `reports/guideline_provenance_audit.md` §3):
 
 | Reference | Why |
 |---|---|
-| **Argenziano et al. (ref 12)** | Searches return 1987 (*J Am Acad Dermatol*) and 2003 (*Dermatol Clin*) near-misses, not the 1998 checklist paper. A DOI must be supplied. **This determines the `MAJOR_CRITERIA` 2-vs-1 weighting in `schema.py`.** |
 | Oikarinen et al. (ref 2) | Venue and year unconfirmed. A title search returns `arXiv:2304.06129` (2023); the proposal implies an earlier venue. Not guessed. |
 | BI-RADS Atlas (ref 13) | Print atlas, not a journal article. Only needed if the breast track runs; that track was retired (§12). |
 | ISIC 2018 (ref 14) | Dataset; track retired (§12). No citation claim is made. |
@@ -271,7 +279,7 @@ near-misses, and every one of these occurred while building this script:
 | CrossRef "Concept Bottleneck Models Koh" | "Sparse Concept Absence Network for CBMs", SSRN 2026 | wrong paper |
 | CrossRef "Sanity Checks for Saliency Maps Adebayo" | "More Sanity Checks for Saliency Maps", 2022 | wrong paper |
 | Guessed arXiv id for Oikarinen | "On the upper limit of laser intensity…" | **laser physics** |
-| Guessed DOI for Argenziano 1998 | HTTP 404 | no such DOI |
+| Guessed DOI for Argenziano 1998 | HTTP 404 | no such DOI — later resolved by exact-identifier lookup, not by a guess |
 
 A mis-resolved citation is worse than an unverified one, because nothing downstream can tell
 them apart. Nothing was invented, and no identifier was guessed.
@@ -281,4 +289,5 @@ titles, authors and venues. It does **not** confirm the characterisations in §2
 were written from search output rather than full texts. Sec. 3.3 forbids inferring
 capability from an abstract; that remains unsatisfied.
 
-See also `IMPLEMENTATION_PLAN.md` §7.
+See also `reports/citation_verification.json`. (`IMPLEMENTATION_PLAN.md` §7 carried the same
+pointer before it was deleted in commit `3b6c87c`; see `reports/artifact_recovery_log.md`.)

@@ -1,0 +1,10 @@
+case_num,derm,clinic,diagnosis,y,official_split
+565,Fhl/Fhl018.jpg,Fhl/Fhl018.jpg,lentigo,0,train
+800,NBL/NBL049.JPG,NBL/NBL049.JPG,melanoma (more than 1.5 mm),1,valid
+824,NBL/NBL041.JPG,NBL/NBL041.JPG,melanoma metastasis,1,valid
+827,NBL/Nbl042.jpg,NBL/Nbl042.jpg,melanoma metastasis,1,test
+833,Fgl/Fgl059.jpg,Fgl/Fgl059.jpg,melanosis,0,train
+834,Fhl/Fhl002.jpg,Fhl/Fhl002.jpg,melanosis,0,test
+839,Fhl/Fhl012.jpg,Fhl/Fhl012.jpg,melanosis,0,valid
+844,NEL/Nel050.jpg,NEL/Nel050.jpg,miscellaneous,0,valid
+851,NEL/Nel051.jpg,NEL/Nel051.jpg,miscellaneous,0,valid
