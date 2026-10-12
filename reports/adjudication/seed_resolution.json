@@ -1,0 +1,17 @@
+{
+  "seed_resolution_v1_5_seeds": {
+    "n_seeds": 5,
+    "min_attainable_two_sided_p": 0.0625,
+    "alpha_0_05_attainable": false,
+    "seeds_needed_for_always_significant_at_5_seeds": 6,
+    "note": "With 5 seeds the smallest two-sided signed-rank p-value is 0.0625. That is above alpha = 0.05, so no seed-level test at this count can ever be declared significant, whatever the effect. A p of 0.0625 at five seeds is the floor being reached, not evidence of a null."
+  },
+  "seed_resolution_prospective_10_seeds": {
+    "n_seeds": 10,
+    "min_attainable_two_sided_p": 0.001953125,
+    "alpha_0_05_attainable": true,
+    "seeds_needed_for_always_significant_at_5_seeds": 6,
+    "note": "With 10 seeds the smallest two-sided signed-rank p-value is 0.00195312. Alpha = 0.05 is attainable, but seeds sample training variance rather than cases, so the test bounds reproducibility of the training procedure and not generalisation to new lesions."
+  },
+  "note": "At five seeds the smallest attainable two-sided signed-rank p-value is 0.0625, above alpha = 0.05. No five-seed test in this study could ever have been declared significant, whatever the effect."
+}
