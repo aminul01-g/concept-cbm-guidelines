@@ -18,6 +18,20 @@ matrix is materialised in the same pass. An earlier version of this docstring cl
 feature extraction and overstated the guarantee. What is true, and what matters, is that no
 test-derived quantity reaches a selection decision. The previous audit confirmed no leakage
 resulted. Do not reintroduce a stronger claim here than the code supports.
+
+**This runner reproduces the v1 banks, and that is deliberate.** Phase B below still calls
+``agent.curate_bank`` -- the v1 selection pipeline -- and therefore writes
+``concepts/versions/bank_v1.json``, whose ``C2`` and ``C3`` are the same two concepts.
+Measurement of why is in ``reports/agent_workflow_audit.md`` §3-§4; the v1 artifacts are
+historical results and are preserved in ``concepts/historical/``.
+
+The repaired generation procedures are in ``conditions.py``, declared in
+``configs/conditions/`` and run by ``scripts/generate_banks.py``, which writes
+``concepts/versions/bank_v2.json``. They are deliberately **not** wired into this runner:
+doing so without a fresh, pre-registered evaluation would replace a historical result with a
+new one and leave the committed ``reports/*.csv`` describing banks that no longer match the
+code that produced them. Wiring them in is a protocol step, recorded in
+``configs/preregistration_v2.md`` §10.2 A13, and not an implementation detail.
 """
 
 from __future__ import annotations
@@ -436,10 +450,12 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
         )
         for i in range(len(y["test"]))
     ]
-    trace_path = explain.write_traces(traces, cfgmod.REPORTS / "explanation_traces.jsonl")
+    trace_path = explain.write_traces(explain.attach_narrative(traces), cfgmod.REPORTS / "explanation_traces.jsonl")
     audit = explain.audit_traces(
-        traces, c3.head, c3.concept_probabilities, c3.bank, y["test"],
-        sample_size=min(20, len(traces)), seed=0)
+        explain.attach_narrative(traces), c3.head, c3.concept_probabilities, c3.bank, records,
+        levels["test"][:, [concept_ids.index(cid) for cid in c3.bank]], y["test"],
+        sample_size=min(20, len(traces)), seed=0,
+        diagnoses=[str(t["ground_truth"]["diagnosis"]) for t in traces])
     audit.pop("reports", None)
     audit["path"] = str(trace_path)
     report.write_json(audit, cfgmod.REPORTS / "explanation_trace_audit.json")
@@ -461,8 +477,11 @@ def run_study(force_backend: str | None = None) -> dict[str, Any]:
             "Backbone is frozen ImageNet ResNet-50, not a vision-language encoder (Sec. 6.3).",
             "Official test split is reporting-only; it was executed repeatedly during debugging.",
             "H1 non-inferiority withdrawn; reported descriptively with a measured noise floor.",
-            "C2 cannot contain invented concepts (no annotations exist), so it is implemented as "
-            "pruning without guideline text.",
+            "C2 in THIS run is the v1 arm and was guideline-derived by construction: the "
+            "candidate list, the instruction and the worked example all carried the guideline "
+            "despite guideline=None. It is replaced by the authoring procedure in "
+            "conditions.py (configs/preregistration_v2.md Sec. 10.2 A13). See "
+            "reports/agent_workflow_audit.md Sec. 4.",
             "No narrative rendering (decision D5); no localization (no annotations exist).",
         ],
         outputs=sorted(str(p.relative_to(cfgmod.ROOT)) for p in [

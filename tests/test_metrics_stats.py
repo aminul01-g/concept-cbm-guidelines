@@ -262,12 +262,21 @@ class TestSeedwiseWilcoxon:
         def __init__(self, aurocs):
             self.seed_auroc = aurocs
 
-    def test_identical_seed_results_are_not_significant(self):
+    def test_identical_seed_results_are_reported_unavailable(self):
+        """Two conditions identical on every seed are the same model, not a null result.
+
+        Reporting ``available: True`` with ``p = 1.0`` reads as a test that was run and found
+        nothing. It was not run: there is no signed-rank statistic to compute. The contrast
+        is uninformative and is marked as such (defect D3).
+        """
         conditions = {"A": self._Result([0.7, 0.8, 0.75, 0.72, 0.79]),
                       "B": self._Result([0.7, 0.8, 0.75, 0.72, 0.79])}
         out = metrics.seedwise_wilcoxon(conditions, [("A vs B", "A", "B")])
-        assert out["A vs B"]["available"] is True
+        assert out["A vs B"]["available"] is False
+        assert out["A vs B"]["identical_across_seeds"] is True
+        assert out["A vs B"]["statistic"] is None
         assert out["A vs B"]["p_raw"] == 1.0
+        assert "reason" in out["A vs B"]
 
     def test_a_consistent_shift_gives_the_smallest_attainable_p(self):
         """A perfect five-seed separation yields exactly p = 0.0625, not below it.
@@ -288,7 +297,27 @@ class TestSeedwiseWilcoxon:
                       "B": self._Result([0.1, 0.1, 0.1, 0.1, 0.1])}
         out = metrics.seedwise_wilcoxon(conditions, [("A vs B", "A", "B")])
         assert out["A vs B"]["p_raw"] >= 0.0625
-        assert "cannot" in out["A vs B"]["note"]
+        assert "above alpha" in out["A vs B"]["note"]
+
+    def test_the_resolution_note_tracks_the_actual_seed_count(self):
+        """The note must describe the run in front of it, not a hard-coded five seeds.
+
+        v1 ran five seeds (floor 0.0625, alpha unattainable). The prospective run runs ten
+        (floor 0.00195, alpha attainable). Reporting the five-seed floor on a ten-seed run
+        would understate what the test could resolve.
+        """
+        def note_for(n):
+            a = [0.7 + 0.001 * i for i in range(n)]
+            b = [0.1 + 0.001 * i for i in range(n)]
+            out = metrics.seedwise_wilcoxon(
+                {"A": self._Result(a), "B": self._Result(b)}, [("A vs B", "A", "B")]
+            )
+            return out["A vs B"]["note"]
+
+        five, ten = note_for(5), note_for(10)
+        assert "above alpha" in five
+        assert "attainable" in ten
+        assert five != ten
 
     def test_a_deterministic_condition_is_skipped_with_a_reason(self):
         conditions = {"A": self._Result([]), "B": self._Result([0.7, 0.8])}

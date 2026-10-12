@@ -1,0 +1,207 @@
+{
+  "config_version": "interventions_v2",
+  "created": "2026-10-11",
+  "purpose": "Versioned intervention specification for the faithfulness audit. Written BEFORE any intervention evaluation on the corrected bundle (374/80/80). Fixes the reference values, the arm set, the eligibility rule, the primary endpoint and its direction, the multiplicity handling, and the power threshold.",
+  "governs": "src/concept_cbm/faithfulness.py and scripts/run_intervention_audit.py",
+  "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+  "analysed_in": "reports/statistical_analysis_plan.md",
+  "audited_in": "reports/faithfulness_design_audit.md",
+
+  "retains": {
+    "prior_control": "Sec. 6.8 C matched-random intervention control, as implemented in protocol v1",
+    "prior_control_status": "retained_historical",
+    "prior_control_note": "Computed, reported and never deleted under every protocol version. The audit showed it measures a mixture of a correction and a reinforcement rather than a control on the treatment; see A15 finding F15-a.",
+    "prior_endpoint_results": "reports/prospective_v1/results_test.csv and experiments/prospective_v1/manifest.json are left byte-identical."
+  },
+
+  "reference_values": {
+    "levels": 3,
+    "encoding": "hard one-hot over 3 levels for every intervention target",
+    "masking_neutral_level": {
+      "level": 1,
+      "name": "typical_or_regular",
+      "source": "config.CFG['neutral_level']",
+      "used_by": ["A_masking_one_concept", "A_masking_all_concepts"]
+    },
+    "correction_target": {
+      "value": "the annotated level from a valid ground-truth annotation",
+      "source": "data.levels, which contains only annotated cases",
+      "used_by": ["B_targeted_correction", "C_random_v1", "C2_decoy_control_treatment"]
+    },
+    "decoy_target": {
+      "value": "uniformly drawn over the levels that are NOT the annotated level",
+      "n_levels_minus_one": 2,
+      "source": "derived from the annotation; never the annotated level",
+      "used_by": ["C2_decoy_control"]
+    },
+    "off_manifold_disclosure": {
+      "fact": "the label head is trained on SOFT concept distributions, and every intervention writes a HARD one-hot",
+      "measured_mean_max_concept_probability": 0.806,
+      "measured_fraction_of_blocks_above_0.99": 0.094,
+      "measured_mean_l1_displacement_per_intervened_block": 0.749,
+      "consequence": "every intervention in every arm is off-manifold relative to the trained representation",
+      "handling": "recorded as a measured limitation with a displacement-matched robustness arm; NOT silently corrected, because changing the intervention reference value would be a second protocol change stacked on A15"
+    }
+  },
+
+  "arms": {
+    "A_masking_one_concept": {
+      "status": "secondary",
+      "description": "replace one concept block by the neutral reference",
+      "reference": "masking_neutral_level",
+      "unchanged_from": "protocol v1 Sec. 6.8 A"
+    },
+    "A_masking_all_concepts": {
+      "status": "secondary",
+      "description": "replace every concept block by the neutral reference",
+      "reference": "masking_neutral_level",
+      "unchanged_from": "protocol v1 Sec. 6.8 A"
+    },
+    "B_targeted_correction": {
+      "status": "secondary",
+      "description": "correct every concept the model predicted wrong; saturating treatment",
+      "reference": "correction_target",
+      "unchanged_from": "protocol v1 Sec. 6.8 B",
+      "known_limitation": "saturating; the per-row count equals the size of the wrong-concept pool, which is why a count-matched draw restricted to that pool is degenerate (A10)"
+    },
+    "C_random_v1": {
+      "status": "retained_historical",
+      "description": "draw k concepts uniformly from the whole bank, k matched to the targeted arm's per-row count, and write each one's annotated level",
+      "reference": "correction_target",
+      "unchanged_from": "protocol v1 Sec. 6.8 C",
+      "known_defects": [
+        "F15-a: a draw landing on an already-correct concept is a reinforcement intervention, not a near-no-op; measured mean improvement +0.0173, positive in 78.6% of cases",
+        "F15-b: because the wrong-concept pool has exactly size k, a count-matched draw of k from K overlaps it in expectation by k*(k/K), partially cancelling the treatment; measured 0.5837 against an implied 1 - k/K = 0.676",
+        "the two defects partially cancel, which is why the endpoint landed near zero"
+      ]
+    },
+    "C2_decoy_control": {
+      "status": "primary_control",
+      "description": "corrupt one concept the model predicted CORRECT, to a uniformly drawn level that is not its annotated level",
+      "reference": "decoy_target",
+      "introduced_by": "A15"
+    }
+  },
+
+  "primary_endpoint": {
+    "id": "corrective_vs_decoy_symmetry",
+    "definition": "mean over eligible cases and random draws of [ (loss_before - loss_after_corrective) - (loss_before - loss_after_decoy) ]",
+    "equivalently": "mean corrective loss improvement minus mean decoy loss improvement",
+    "direction_of_improvement": "upward",
+    "null_value": 0,
+    "null_meaning": "the head's output does not respond to the concept vector at all; both arms leave the loss unchanged",
+    "selection_rule": "uniform over the eligible concept set in BOTH arms",
+    "selection_rule_rationale": "uniform selection in both arms is what makes the null exact. Selecting the highest-|contribution| wrong concept as the treatment (A10's rule) would make the treatment magnitude a maximum by construction and bias the contrast upward.",
+    "interventions_per_arm": 1,
+    "count_matched": true,
+    "paired_on": "the case; both arms intervene on the same row in every draw",
+    "why_it_is_not_degenerate": "the treatment and the control act on disjoint, non-empty concept sets, so no draw can return the treatment's own intervention; the contrast is a genuine measurement, not an identity",
+    "status": "primary"
+  },
+
+  "secondary_endpoints": {
+    "A10_exchangeable_single_concept": {
+      "status": "secondary",
+      "unchanged_from": "A10; not replaced by this config",
+      "eligibility": "cases with at least 2 wrong concepts",
+      "note": "cannot distinguish 'head ignores this concept' from 'head ignores already-correct concepts'; the decoy arm supplies the missing half"
+    },
+    "targeted_minus_random_v1": {
+      "status": "retained_historical",
+      "reported": "always"
+    },
+    "displacement_matched_symmetry": {
+      "status": "secondary",
+      "description": "the same symmetry contrast with the decoy target level chosen to match the treatment's displacement magnitude, isolating direction from magnitude",
+      "purpose": "tests whether the primary contrast is carried by how far the representation moves rather than by the direction it moves"
+    }
+  },
+
+  "eligibility": {
+    "rule": "case has at least one wrong concept AND at least one already-correct concept, within the bank's annotated concepts",
+    "intersected_with": "data.faithfulness_eligible_mask, the Sec. 5.4 inconsistency policy (option C)",
+    "why_both_arms_non_empty": "a case with no wrong concept has no corrective intervention available; a case with no correct concept has no decoy intervention available",
+    "measured_eligibility_pilot": 0.9494,
+    "measured_eligibility_note": "pilot on the superseded v1 split; the corrected bundle's eligibility is measured by the run and reported beside every estimate"
+  },
+
+  "effect_definitions": {
+    "target_class_loss": "binary cross-entropy of the target class; lower is better",
+    "loss_improvement": "loss_before - loss_after; positive means the intervention reduced target-class loss",
+    "logit": "class-1 logit; LinearHead returns z_w . p + b, NeuralHead returns z1 - z0",
+    "logit_delta": "logit_after - logit_before",
+    "directional_hit": "logit_delta * (2*y_true - 1) > 0",
+    "probability": "class-1 probability from the same trained head",
+    "negligible_threshold": 1e-6,
+    "negligible_threshold_note": "absolute log-loss units; carried unchanged from protocol v1 so the improve/worsen/negligible counts remain comparable across versions",
+    "reported_quantities": ["mean", "median", "sd", "fraction_improved", "fraction_worsened", "fraction_negligible", "directional_hit_rate"]
+  },
+
+  "resampling": {
+    "unit": "case (lesion)",
+    "patient_identifier": "none exists in Derm7pt",
+    "patient_identifier_evidence": "preregistration_v2.md Sec. 5.3: case_id is populated for 27/1011 rows and maps 1:1 to case_num, so it is not a grouping key",
+    "absence_handling": "absence of an identifier is recorded as unavailable, not as evidence of independence",
+    "interval": "95% percentile bootstrap",
+    "n_resamples": 2000,
+    "bootstrap_seed": 0,
+    "random_control_seed": 7,
+    "n_random_controls": 100,
+    "cluster_sensitivity": {
+      "cluster": "dermoscopic directory prefix",
+      "method": "cluster bootstrap resampling prefixes with replacement, then all cases within a drawn prefix",
+      "status": "sensitivity analysis S1, never the primary result",
+      "rationale": "the prefix reaches 0.8218 majority-vote accuracy alone and 79/79 primary test cases share a prefix with train, so lesion-level intervals may understate uncertainty if lesions cluster"
+    }
+  },
+
+  "multiplicity": {
+    "primary_family": {
+      "size": 2,
+      "members": ["AUROC C3 vs C0 (classification)", "corrective_vs_decoy_symmetry"],
+      "correction": "none; both are reported",
+      "fixed_in_advance": true
+    },
+    "secondary_family": {
+      "members": [
+        "A10_exchangeable_single_concept",
+        "targeted_minus_random_v1",
+        "displacement_matched_symmetry"
+      ],
+      "correction": "Holm",
+      "alpha": 0.05
+    },
+    "exploratory_family": {
+      "correction": "none",
+      "handling": "labelled exploratory and excluded from confirmatory claims"
+    }
+  },
+
+  "power": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "sidedness": "two-sided",
+    "mde_formula": "(z_{1-alpha/2} + z_{power}) * SE_bootstrap",
+    "minimum_practically_important_effect": 0.05,
+    "minimum_practically_important_effect_units": "target-class log-loss per eligible case",
+    "delta_min_justification": "chosen before any evaluation of the corrected bundle as a judgment call, not derived from the design pilot; 0.05 log-loss is roughly a 5% relative change in the odds of the predicted class, which is the smallest change that is detectable above a lesion's own annotation noise",
+    "delta_min_disclosure": "the design pilot reported an effect of +0.158, so this threshold is known to be comfortably below it. Recording it does not make the threshold a-priori; the claim being protected is that no threshold, arm definition or exclusion rule will be changed after the corrected-bundle evaluation.",
+    "if_underpowered": "report the limitation. Consider additional data or a justified redesign. Do not lower the standard after inspecting results."
+  },
+
+  "reproducibility": {
+    "all_seeds_fixed": true,
+    "seeds": {"bootstrap": 0, "random_control": 7},
+    "expected_reproducibility": "the intervention path is pure NumPy under fixed seeds and is expected to be bitwise reproducible; this is VERIFIED by running the script twice and diffing, and the measured result is reported whatever it is",
+    "precedent": "preregistration_v2.md Sec. 10.1 A12 falsified a determinism premise once already, so this is stated as something to check, not as an assumption"
+  },
+
+  "gates": {
+    "no_test_set_model_selection": true,
+    "no_model_retraining": true,
+    "v1_control_results_preserved": true,
+    "prior_namespaces_untouched": ["reports/prospective_v1", "experiments/prospective_v1"],
+    "agent_calls_made": 0,
+    "outputs_written_to_namespace": "interventions_v2"
+  }
+}

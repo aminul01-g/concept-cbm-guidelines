@@ -44,6 +44,64 @@ SENSITIVITY_CACHE = cfgmod.CONCEPTS / "sensitivity_cache.json"
 REPEATS = 10
 
 
+def _variant_from_artifact(name: str, row: dict) -> dict:
+    """Rebuild one variant's summary block from the committed artifact, with no backend call.
+
+    The draw-level records are the observation; every summary statistic in this report is a
+    function of them. Recomputing those functions must not require re-sampling the backend,
+    because the backend is not deterministic (A12) -- a fresh run would produce a different
+    artifact and the corrected statistics could never be reproduced against the original.
+    """
+    draws = [dict(d, draw=i) for i, d in enumerate(row["draws"])]
+    valid = [d for d in draws if d["propose_status"] == "ok"]
+    sizes: dict[str, int] = {}
+    for d in valid:
+        key = str(len(d["proposed"]))
+        sizes[key] = sizes.get(key, 0) + 1
+    return {
+        "variant": name,
+        "guideline_supplied": row["guideline_supplied"],
+        "n_draws": len(draws),
+        "n_valid": len(valid),
+        "n_invalid": len(draws) - len(valid),
+        "schema_failure_rate": round((len(draws) - len(valid)) / len(draws), 4) if draws else 0.0,
+        "distinct_selections": sorted({tuple(d["proposed"]) for d in valid}),
+        "size_distribution": sizes,
+        "draws": draws,
+    }
+
+
+def recompute_from_artifact(source: Path | None = None) -> dict:
+    """Recompute every statistic in this report from the committed draws, backend untouched.
+
+    This is the path that repairs defects D4 without spending agent calls. It reads the draw
+    records already on disk, re-derives the summaries, and rewrites the artifact with the
+    corrected ``deterministic`` flag, the A12 supersession note, and the paired agreement
+    figures. The conclusion is recomputed by the same ``_findings`` code path the original
+    run used, so this cannot diverge from it.
+    """
+    path = Path(source) if source is not None else cfgmod.REPORTS / "agent_sensitivity.json"
+    prior = json.loads(path.read_text())
+    results = {name: _variant_from_artifact(name, row)
+               for name, row in prior["variants"].items()}
+    findings = _findings(results)
+    payload = dict(prior)
+    payload.update(
+        variants=results,
+        findings=findings,
+        deterministic=not findings["variants_unstable_against_themselves"],
+        recomputed_without_backend_calls=True,
+        recomputed_note=(
+            "Summary statistics recomputed from the committed draw records; no backend call was "
+            "made. The backend is not deterministic at temperature 0 (A12), so re-running would "
+            "sample a different process and the original draws would no longer be comparable."
+        ),
+    )
+    write_json(payload, path)
+    (cfgmod.REPORTS / "agent_sensitivity.md").write_text(_document(results, findings))
+    return payload
+
+
 def main(force_backend: str | None = None) -> dict:
     cfgmod.ensure_dirs()
     records = load_schema()
@@ -107,15 +165,28 @@ def main(force_backend: str | None = None) -> dict:
             "draws": draws,
         }
 
+    findings = _findings(results)
     payload = {
         "experiment": "agent guideline-sensitivity diagnostic",
         "registered_in": "configs/preregistration.md Sec. 13 A11",
+        "superseded_by": (
+            "configs/preregistration.md Sec. 13 A12. A11's premise -- that repeating an "
+            "identical prompt at temperature 0 is deterministic -- was falsified by this very "
+            "experiment: 8 identical prompts produced 5 distinct outcomes. A12 withdrew A11's "
+            "reason for abandoning repeated draws and required them instead. This artifact was "
+            "first written under A11 and its header was never updated, so it named A11 while "
+            "its own findings block named A12 (defect D4)."
+        ),
         "model": cfgmod.CFG["ollama_model"],
         "temperature": 0.0,
-        "deterministic": True,
+        # Measured, not asserted. A previous revision hard-coded this to True, which asserted
+        # the exact property A12 falsified and which this file's own
+        # `variants_unstable_against_themselves` contradicts. A variant that does not reproduce
+        # its own selection across identical draws is by definition non-deterministic.
+        "deterministic": not findings["variants_unstable_against_themselves"],
         "isolated_cache": str(SENSITIVITY_CACHE.relative_to(ROOT)),
         "variants": results,
-        "findings": _findings(results),
+        "findings": findings,
     }
     write_json(payload, cfgmod.REPORTS / "agent_sensitivity.json")
     print(f"\n[S] wrote {cfgmod.REPORTS / 'agent_sensitivity.json'}")
@@ -163,17 +234,33 @@ def _findings(results: dict[str, dict]) -> dict:
     real, none, perm, dist = modal("real"), modal("none"), modal("permuted"), modal("distractor")
 
     def agreement(a: str, b: str) -> float:
-        """P(the two variants produced the same selection on a given draw), averaged."""
-        by_a = {tuple(d["proposed"]) for d in results[a]["draws"] if d["propose_status"] == "ok"}
-        by_b = {tuple(d["proposed"]) for d in results[b]["draws"] if d["propose_status"] == "ok"}
-        if not by_a or not by_b:
+        """Fraction of draws on which the two variants returned the *same* selection.
+
+        Draws are paired by index: draw ``i`` of variant ``a`` is compared with draw ``i`` of
+        variant ``b``, which is the comparison the pre-registered tests call for.
+
+        The previous implementation did not do this. It built the set of *distinct* selections
+        each variant produced, took their intersection, and reported the fraction of ``a``'s
+        draws falling anywhere in that intersection. That is asymmetric set containment, not
+        agreement: it returns 1.0 whenever ``b`` merely *could* have produced each of ``a``'s
+        selections, however rarely it did, and it is not a probability that the two variants
+        match. It reported ``P(real==none) = 1.0`` where the paired figure is ``0.0``.
+
+        The asymmetry also runs the wrong way for the question being asked, because it is
+        always evaluated with ``a = "real"``: a variant with a broad output set absorbs the
+        real variant entirely regardless of content. Both directions are reported so the
+        asymmetry is visible rather than buried.
+        """
+        draws_a = [d for d in results[a]["draws"] if d["propose_status"] == "ok"]
+        draws_b = [d for d in results[b]["draws"] if d["propose_status"] == "ok"]
+        n = min(len(draws_a), len(draws_b))
+        if n == 0:
             return 0.0
-        shared = by_a & by_b
-        if not shared:
-            return 0.0
-        n = results[a]["n_draws"]
-        return round(sum(1 for d in results[a]["draws"]
-                         if d["propose_status"] == "ok" and tuple(d["proposed"]) in shared) / n, 4)
+        matches = sum(
+            1 for i in range(n)
+            if tuple(draws_a[i]["proposed"]) == tuple(draws_b[i]["proposed"])
+        )
+        return round(matches / n, 4)
 
     failure = {name: row["schema_failure_rate"] for name, row in results.items()}
     total_distinct = {name: len(row["distinct_selections"]) for name, row in results.items()}
@@ -208,12 +295,22 @@ def _findings(results: dict[str, dict]) -> dict:
     return {
         "pre_registered_in": "configs/preregistration.md Sec. 13 A12",
         "repeats_per_variant": next(iter(results.values()))["n_draws"],
+        "agreement_definition": (
+            "paired by draw index: the fraction of draw positions at which the two variants "
+            "returned the same selection. The previously reported values used asymmetric set "
+            "containment instead and are not comparable to these (defect D4)."
+        ),
         "schema_failure_rate_by_variant": failure,
         "distinct_selections_by_variant": total_distinct,
         "variants_unstable_against_themselves": self_unstable,
         "p_real_same_as_none": agreement("real", "none"),
         "p_real_same_as_distractor": agreement("real", "distractor"),
         "p_real_same_as_permuted": agreement("real", "permuted"),
+        "p_real_same_as_criteria_only": agreement("real", "criteria_only"),
+        # Both directions. agreement() is asymmetric under the old definition, so a single
+        # direction cannot distinguish "the sets coincide" from "the sets nest".
+        "p_none_same_as_real": agreement("none", "real"),
+        "p_distractor_same_as_real": agreement("distractor", "real"),
         "real_separates_from_none": real_vs_none_separated,
         "real_separates_from_distractor": real_vs_distractor_separated,
         "conclusion": conclusion,
@@ -306,4 +403,15 @@ def _markdown(results: dict[str, dict], findings: dict) -> list[str]:
 
 
 if __name__ == "__main__":
-    main()
+    if "--recompute" in sys.argv:
+        out = recompute_from_artifact()
+        f = out["findings"]
+        print("[S] recomputed from committed draws, no backend call")
+        print(f"  deterministic = {out['deterministic']} "
+              f"(unstable against themselves = {f['variants_unstable_against_themselves']})")
+        for key in ("p_real_same_as_none", "p_real_same_as_distractor",
+                    "p_real_same_as_permuted", "p_real_same_as_criteria_only"):
+            print(f"  {key:32s} = {f[key]}")
+        print("  conclusion: " + f["conclusion"])
+    else:
+        main()

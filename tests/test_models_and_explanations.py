@@ -77,54 +77,105 @@ class TestExplanationTrace:
         wrapper = models.LinearHead(models.LinearCBM(1.0, 1.0, head))
         return wrapper, p, ["pigment_network", "streaks", "dots_and_globules"]
 
-    def test_trace_has_all_seven_sec_6_7_elements(self, setup):
+    @pytest.fixture
+    def truth(self):
+        return np.array([0, 1, 2])
+
+    def build(self, setup, truth, **kwargs):
         head, p, bank = setup
-        records = load_schema()
-        trace = explain.build_trace(0, 101, head, p, bank, records, 1, np.array([0, 1, 2]))
+        return explain.build_trace(
+            0, 101, head, p, bank, load_schema(), 1, truth, **kwargs
+        )
+
+    def test_trace_has_all_seven_sec_6_7_elements(self, setup, truth):
+        trace = self.build(setup, truth)
         assert set(trace) >= {
             "prediction", "concepts", "guideline_references", "localization",
             "contribution_to_logit", "correction", "limitations",
         }
 
-    def test_localization_is_refused_rather_than_faked(self, setup):
-        head, p, bank = setup
-        trace = explain.build_trace(0, 101, head, p, bank, load_schema(), 1, np.array([0, 1, 2]))
-        assert trace["localization"]["available"] is False
-        assert trace["localization"]["evidence"] is None
-        assert "Sec. 6.6" in trace["localization"]["reason"]
+    def test_localization_is_refused_rather_than_faked(self, setup, truth):
+        """Neither lesion nor attribute localization may be claimed (Sec. 6.6)."""
+        trace = self.build(setup, truth)
+        for level in ("lesion_level", "attribute_level"):
+            assert trace["localization"][level]["available"] is False
+            assert trace["localization"][level]["evidence"] is None
+            assert trace["localization"][level]["reason"]
+        assert "Sec. 6.6" not in trace["localization"]["lesion_level"]["reason"]
+        assert trace["localization"]["distinction_note"]
 
-    def test_every_concept_carries_a_criterion_id(self, setup):
-        head, p, bank = setup
-        trace = explain.build_trace(0, 101, head, p, bank, load_schema(), 1, np.array([0, 1, 2]))
-        assert {r["concept_id"] for r in trace["guideline_references"]} == set(bank)
+    def test_every_concept_carries_a_criterion_id(self, setup, truth):
+        trace = self.build(setup, truth)
+        assert {r["concept_id"] for r in trace["guideline_references"]} == set(setup[2])
         assert all(r["criterion_id"] for r in trace["guideline_references"])
 
-    def test_correction_is_labelled_as_an_intervention(self, setup):
-        head, p, bank = setup
-        trace = explain.build_trace(0, 101, head, p, bank, load_schema(), 1, np.array([0, 1, 2]))
+    def test_correction_is_labelled_as_an_intervention(self, setup, truth):
+        trace = self.build(setup, truth)
         assert "not the model's original output" in trace["correction"]["note"]
 
-    def test_consistency_check_passes_on_a_faithful_trace(self, setup):
+    def test_ground_truth_is_not_shown_as_a_model_output(self, setup, truth):
+        """The dataset annotation is a property of the data, not of the model (Sec. 6.7)."""
+        trace = self.build(setup, truth, diagnosis="melanoma (in situ)")
+        assert "true_label" not in trace["prediction"]
+        assert "diagnosis_text" not in trace["prediction"]
+        assert trace["ground_truth"]["label"] == 1
+        assert trace["ground_truth"]["diagnosis"] == "melanoma (in situ)"
+
+    def test_no_vacuous_field_is_stored(self, setup, truth):
+        """A check that cannot fail is evidence of nothing and is not carried."""
+        trace = self.build(setup, truth)
+        for entry in trace["correction"]["corrections"]:
+            assert "annotated_value_is_correct" not in entry
+        assert "residual" not in trace["contribution_to_logit"]
+
+    def test_consistency_check_passes_on_a_faithful_trace(self, setup, truth):
         head, p, bank = setup
-        trace = explain.build_trace(0, 101, head, p, bank, load_schema(), 1, np.array([0, 1, 2]))
-        report = explain.check_trace_consistency(trace, head, p[:1], bank, 1)
+        report = explain.check_trace_consistency(
+            self.build(setup, truth), head, p[:1], bank, load_schema(), truth, 1
+        )
         assert report["passed"], report["failures"]
 
-    def test_consistency_check_detects_a_doctored_probability(self, setup):
+    def test_consistency_check_detects_a_doctored_probability(self, setup, truth):
         head, p, bank = setup
-        trace = explain.build_trace(0, 101, head, p, bank, load_schema(), 1, np.array([0, 1, 2]))
+        trace = self.build(setup, truth)
         trace["prediction"]["probability_of_melanoma"] += 0.5
-        report = explain.check_trace_consistency(trace, head, p[:1], bank, 1)
+        report = explain.check_trace_consistency(
+            trace, head, p[:1], bank, load_schema(), truth, 1
+        )
         assert not report["passed"]
         assert "probability_recomputes" in report["failures"]
 
-    def test_consistency_check_detects_a_missing_criterion(self, setup):
+    def test_consistency_check_detects_a_missing_criterion(self, setup, truth):
         head, p, bank = setup
-        trace = explain.build_trace(0, 101, head, p, bank, load_schema(), 1, np.array([0, 1, 2]))
+        trace = self.build(setup, truth)
         trace["guideline_references"][0]["criterion_id"] = ""
-        report = explain.check_trace_consistency(trace, head, p[:1], bank, 1)
+        report = explain.check_trace_consistency(
+            trace, head, p[:1], bank, load_schema(), truth, 1
+        )
         assert not report["passed"]
-        assert "every_concept_has_criterion" in report["failures"]
+        assert "guideline_refs_match_schema" in report["failures"]
+
+    def test_consistency_check_detects_a_concept_level_change(self, setup, truth):
+        head, p, bank = setup
+        trace = self.build(setup, truth)
+        trace["concepts"][0]["predicted_level"] = 2
+        report = explain.check_trace_consistency(
+            trace, head, p[:1], bank, load_schema(), truth, 1
+        )
+        assert not report["passed"]
+        assert "concept_levels_match_distribution" in report["failures"]
+
+    def test_consistency_check_detects_a_doctored_contribution(self, setup, truth):
+        """Swapping two per-concept contributions must fail; key-presence is not enough."""
+        head, p, bank = setup
+        trace = self.build(setup, truth)
+        per_concept = trace["contribution_to_logit"]["per_concept"]
+        per_concept[bank[0]], per_concept[bank[1]] = per_concept[bank[1]], per_concept[bank[0]]
+        report = explain.check_trace_consistency(
+            trace, head, p[:1], bank, load_schema(), truth, 1
+        )
+        assert not report["passed"]
+        assert "per_concept_contributions_recompute" in report["failures"]
 
     def test_audit_reports_a_pass_rate(self, setup):
         head, p, bank = setup
@@ -135,6 +186,8 @@ class TestExplanationTrace:
             explain.build_trace(i, i, head, p, bank, records, int(y[i]), truth[i])
             for i in range(12)
         ]
-        audit = explain.audit_traces(traces, head, p, bank, y, sample_size=6, seed=0)
+        audit = explain.audit_traces(traces, head, p, bank, records, truth, y,
+                                      sample_size=6, seed=0)
         assert audit["n_audited"] == 6
         assert 0.0 <= audit["pass_rate"] <= 1.0
+        assert audit["n_checks_per_trace"] > 0

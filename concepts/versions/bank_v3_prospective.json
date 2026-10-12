@@ -1,0 +1,450 @@
+{
+  "schema": "bank_set/v3_prospective",
+  "derived_from": {
+    "artifact": "concepts/versions/bank_v2.json",
+    "schema": "bank_set/v2",
+    "bank_ids": {
+      "C1": "82d9f10a20311ecf",
+      "C2": "4f53cda18c2baa0c",
+      "C3": "58581346485a9d79",
+      "C4": "82d9f10a20311ecf",
+      "X1": "58581346485a9d79",
+      "X2": "747c6fff4eafc144"
+    },
+    "selection_rule": {
+      "C1": "modal_agent_output_bank_over_valid_draws_ties_to_lowest_draw_index",
+      "C2": "modal_agent_output_bank_over_valid_draws_ties_to_lowest_draw_index",
+      "C3": "modal_agent_output_bank_over_valid_draws_ties_to_lowest_draw_index",
+      "C4": "modal_agent_output_bank_over_valid_draws_ties_to_lowest_draw_index",
+      "X1": "modal_agent_output_bank_over_valid_draws_ties_to_lowest_draw_index",
+      "X2": "modal_agent_output_bank_over_valid_draws_ties_to_lowest_draw_index"
+    },
+    "recorded_pruned_banks_superseded": {
+      "C1": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "C2": [],
+      "C3": [
+        "pigment_network",
+        "dots_and_globules",
+        "blue_whitish_veil"
+      ],
+      "C4": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "X1": [
+        "pigment_network",
+        "dots_and_globules",
+        "blue_whitish_veil"
+      ],
+      "X2": [
+        "pigment_network",
+        "blue_whitish_veil",
+        "dots_and_globules"
+      ]
+    }
+  },
+  "agent_calls_made": 0,
+  "case_set": {
+    "note": "corrected for PD-02 (row-offset loader) and PD-06 (clinical-image exclusion)",
+    "splits": {
+      "train": 374,
+      "valid": 80
+    },
+    "encoding_digest": "af9820c4"
+  },
+  "rules": {
+    "R1_near_zero_variance": 0.02,
+    "R2_no_validation_contribution": 0.01,
+    "R3_duplicate_definition": 0.9
+  },
+  "split_dependent_rules_remeasured": [
+    "R1_near_zero_variance",
+    "R2_no_validation_contribution",
+    "R3_duplicate_definition"
+  ],
+  "pruning_inputs": {
+    "blue_whitish_veil": {
+      "modal_share": 0.818182,
+      "entropy_share": 0.474139,
+      "max_correlation": 0.277742,
+      "max_correlation_with": "streaks",
+      "validation_accuracy_gain": 0.0625
+    },
+    "dots_and_globules": {
+      "modal_share": 0.398396,
+      "entropy_share": 1.074975,
+      "max_correlation": 0.217032,
+      "max_correlation_with": "regression_structures",
+      "validation_accuracy_gain": 0.1875
+    },
+    "pigment_network": {
+      "modal_share": 0.393048,
+      "entropy_share": 1.065565,
+      "max_correlation": -0.179778,
+      "max_correlation_with": "vascular_structures",
+      "validation_accuracy_gain": 0.0625
+    },
+    "pigmentation": {
+      "modal_share": 0.596257,
+      "entropy_share": 0.932707,
+      "max_correlation": -0.12167,
+      "max_correlation_with": "dots_and_globules",
+      "validation_accuracy_gain": -0.05
+    },
+    "regression_structures": {
+      "modal_share": 0.751337,
+      "entropy_share": 0.560862,
+      "max_correlation": 0.217032,
+      "max_correlation_with": "dots_and_globules",
+      "validation_accuracy_gain": -0.15
+    },
+    "streaks": {
+      "modal_share": 0.636364,
+      "entropy_share": 0.868317,
+      "max_correlation": 0.277742,
+      "max_correlation_with": "blue_whitish_veil",
+      "validation_accuracy_gain": 0.0
+    },
+    "vascular_structures": {
+      "modal_share": 0.791444,
+      "entropy_share": 0.649664,
+      "max_correlation": 0.201657,
+      "max_correlation_with": "blue_whitish_veil",
+      "validation_accuracy_gain": -0.025
+    }
+  },
+  "conditions": {
+    "C1": {
+      "status": "ok",
+      "unpruned_bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "pruned": {},
+      "reason": "declared prune=False; the full unpruned bank is evaluated"
+    },
+    "C2": {
+      "status": "unevaluable",
+      "unpruned_bank": [
+        "pigmentation"
+      ],
+      "bank": [],
+      "pruned": {
+        "pigmentation": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0500, at or below the predeclared threshold 0.01"
+      },
+      "prune_evidence": {
+        "pigmentation": {
+          "modal_share_train": 0.5963,
+          "validation_accuracy_gain": -0.05,
+          "max_correlation": -0.1217,
+          "gain_sd_bootstrap": 0.0627,
+          "p_fires_under_resampling": 0.8185
+        }
+      }
+    },
+    "C3": {
+      "status": "ok",
+      "unpruned_bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "bank": [
+        "pigment_network",
+        "dots_and_globules",
+        "blue_whitish_veil"
+      ],
+      "pruned": {
+        "streaks": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by 0.0000, at or below the predeclared threshold 0.01",
+        "pigmentation": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0500, at or below the predeclared threshold 0.01",
+        "regression_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.1500, at or below the predeclared threshold 0.01",
+        "vascular_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0250, at or below the predeclared threshold 0.01"
+      },
+      "prune_evidence": {
+        "streaks": {
+          "modal_share_train": 0.6364,
+          "validation_accuracy_gain": 0.0,
+          "max_correlation": 0.2777,
+          "gain_sd_bootstrap": 0.0575,
+          "p_fires_under_resampling": 0.552
+        },
+        "pigmentation": {
+          "modal_share_train": 0.5963,
+          "validation_accuracy_gain": -0.05,
+          "max_correlation": -0.1217,
+          "gain_sd_bootstrap": 0.0627,
+          "p_fires_under_resampling": 0.8185
+        },
+        "regression_structures": {
+          "modal_share_train": 0.7513,
+          "validation_accuracy_gain": -0.15,
+          "max_correlation": 0.217,
+          "gain_sd_bootstrap": 0.0515,
+          "p_fires_under_resampling": 1.0
+        },
+        "vascular_structures": {
+          "modal_share_train": 0.7914,
+          "validation_accuracy_gain": -0.025,
+          "max_correlation": 0.2017,
+          "gain_sd_bootstrap": 0.0405,
+          "p_fires_under_resampling": 0.7815
+        }
+      }
+    },
+    "C4": {
+      "status": "ok",
+      "unpruned_bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "pruned": {},
+      "reason": "declared prune=False; the full unpruned bank is evaluated"
+    },
+    "X1": {
+      "status": "ok",
+      "unpruned_bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "bank": [
+        "pigment_network",
+        "dots_and_globules",
+        "blue_whitish_veil"
+      ],
+      "pruned": {
+        "streaks": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by 0.0000, at or below the predeclared threshold 0.01",
+        "pigmentation": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0500, at or below the predeclared threshold 0.01",
+        "regression_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.1500, at or below the predeclared threshold 0.01",
+        "vascular_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0250, at or below the predeclared threshold 0.01"
+      },
+      "prune_evidence": {
+        "streaks": {
+          "modal_share_train": 0.6364,
+          "validation_accuracy_gain": 0.0,
+          "max_correlation": 0.2777,
+          "gain_sd_bootstrap": 0.0575,
+          "p_fires_under_resampling": 0.552
+        },
+        "pigmentation": {
+          "modal_share_train": 0.5963,
+          "validation_accuracy_gain": -0.05,
+          "max_correlation": -0.1217,
+          "gain_sd_bootstrap": 0.0627,
+          "p_fires_under_resampling": 0.8185
+        },
+        "regression_structures": {
+          "modal_share_train": 0.7513,
+          "validation_accuracy_gain": -0.15,
+          "max_correlation": 0.217,
+          "gain_sd_bootstrap": 0.0515,
+          "p_fires_under_resampling": 1.0
+        },
+        "vascular_structures": {
+          "modal_share_train": 0.7914,
+          "validation_accuracy_gain": -0.025,
+          "max_correlation": 0.2017,
+          "gain_sd_bootstrap": 0.0405,
+          "p_fires_under_resampling": 0.7815
+        }
+      }
+    },
+    "X2": {
+      "status": "ok",
+      "unpruned_bank": [
+        "pigment_network",
+        "blue_whitish_veil",
+        "vascular_structures",
+        "streaks",
+        "pigmentation",
+        "dots_and_globules",
+        "regression_structures"
+      ],
+      "bank": [
+        "pigment_network",
+        "blue_whitish_veil",
+        "dots_and_globules"
+      ],
+      "pruned": {
+        "vascular_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0250, at or below the predeclared threshold 0.01",
+        "streaks": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by 0.0000, at or below the predeclared threshold 0.01",
+        "pigmentation": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.0500, at or below the predeclared threshold 0.01",
+        "regression_structures": "R2_no_validation_contribution: validation concept accuracy exceeds the majority baseline by -0.1500, at or below the predeclared threshold 0.01"
+      },
+      "prune_evidence": {
+        "vascular_structures": {
+          "modal_share_train": 0.7914,
+          "validation_accuracy_gain": -0.025,
+          "max_correlation": 0.2017,
+          "gain_sd_bootstrap": 0.0405,
+          "p_fires_under_resampling": 0.7815
+        },
+        "streaks": {
+          "modal_share_train": 0.6364,
+          "validation_accuracy_gain": 0.0,
+          "max_correlation": 0.2777,
+          "gain_sd_bootstrap": 0.0575,
+          "p_fires_under_resampling": 0.552
+        },
+        "pigmentation": {
+          "modal_share_train": 0.5963,
+          "validation_accuracy_gain": -0.05,
+          "max_correlation": -0.1217,
+          "gain_sd_bootstrap": 0.0627,
+          "p_fires_under_resampling": 0.8185
+        },
+        "regression_structures": {
+          "modal_share_train": 0.7513,
+          "validation_accuracy_gain": -0.15,
+          "max_correlation": 0.217,
+          "gain_sd_bootstrap": 0.0515,
+          "p_fires_under_resampling": 1.0
+        }
+      }
+    }
+  },
+  "banks": {
+    "C1": [
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules",
+      "blue_whitish_veil",
+      "vascular_structures"
+    ],
+    "C2": [],
+    "C3": [
+      "pigment_network",
+      "dots_and_globules",
+      "blue_whitish_veil"
+    ],
+    "C4": [
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules",
+      "blue_whitish_veil",
+      "vascular_structures"
+    ],
+    "X1": [
+      "pigment_network",
+      "dots_and_globules",
+      "blue_whitish_veil"
+    ],
+    "X2": [
+      "pigment_network",
+      "blue_whitish_veil",
+      "dots_and_globules"
+    ]
+  },
+  "unpruned_banks": {
+    "C1": [
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules",
+      "blue_whitish_veil",
+      "vascular_structures"
+    ],
+    "C2": [
+      "pigmentation"
+    ],
+    "C3": [
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules",
+      "blue_whitish_veil",
+      "vascular_structures"
+    ],
+    "C4": [
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules",
+      "blue_whitish_veil",
+      "vascular_structures"
+    ],
+    "X1": [
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules",
+      "blue_whitish_veil",
+      "vascular_structures"
+    ],
+    "X2": [
+      "pigment_network",
+      "blue_whitish_veil",
+      "vascular_structures",
+      "streaks",
+      "pigmentation",
+      "dots_and_globules",
+      "regression_structures"
+    ]
+  },
+  "bank_id": "d99493a887b8f189a8aca7239659fd491d90005c2499b71a4ff4bbea232b6576",
+  "prune_flags_from_registry": {
+    "C1": false,
+    "C2": true,
+    "C3": true,
+    "C4": false,
+    "X1": true,
+    "X2": true
+  }
+}
