@@ -1,89 +1,76 @@
 case_num,derm,diagnosis,y,official_split
-2,NEL/Nel028.jpg,basal cell carcinoma,0,train
-5,NEL/Nel037.jpg,basal cell carcinoma,0,valid
-11,NEL/Nel091.jpg,basal cell carcinoma,0,valid
-21,NML/Nml102.jpg,basal cell carcinoma,0,train
+2,NEL/Nel028.jpg,basal cell carcinoma,0,valid
+5,NEL/Nel037.jpg,basal cell carcinoma,0,train
+6,NEL/Nel039.jpg,basal cell carcinoma,0,valid
+8,NEL/Nel085.jpg,basal cell carcinoma,0,train
 22,NML/Nml104.jpg,basal cell carcinoma,0,train
-33,FAL/Fal096.jpg,basal cell carcinoma,0,train
+40,Fgl/Fgl053.jpg,basal cell carcinoma,0,train
 48,NGL/Ngl090.jpg,blue nevus,0,train
-56,Ael/Ael446.jpg,blue nevus,0,valid
-58,Ael/Ael510.jpg,blue nevus,0,valid
-65,FCL/Fcl088.jpg,blue nevus,0,train
-67,Ggl/Ggl004.jpg,blue nevus,0,train
-69,Fgl/Fgl063.jpg,blue nevus,0,valid
+57,Ael/Ael508.jpg,blue nevus,0,valid
+64,FBL/FBL032.JPG,blue nevus,0,train
+66,FDL/FDL026.JPG,blue nevus,0,train
+69,Fgl/Fgl063.jpg,blue nevus,0,train
 81,NCL/Ncl012.jpg,clark nevus,0,train
 94,NCL/Ncl069.jpg,clark nevus,0,train
+95,NCL/Ncl076.jpg,clark nevus,0,train
 101,NDL/ndl013.jpg,clark nevus,0,train
-105,NDL/Ndl025.jpg,clark nevus,0,train
+108,NDL/Ndl031.jpg,clark nevus,0,train
 118,NGL/Ngl049.jpg,clark nevus,0,train
-121,NGL/Ngl076.jpg,clark nevus,0,valid
+120,NGL/Ngl074.jpg,clark nevus,0,train
 123,NGL/Ngl094.jpg,clark nevus,0,train
-132,NIL/Nil025.jpg,clark nevus,0,valid
-164,NLL/Nll104.jpg,clark nevus,0,valid
-194,Adl/Adl344.jpg,clark nevus,0,valid
-234,A2l/Abl155.jpg,clark nevus,0,train
-235,A2l/Abl147.jpg,clark nevus,0,train
-239,A2l/Abl165.jpg,clark nevus,0,valid
-247,A2l/Abl195.jpg,clark nevus,0,valid
-266,Adl/Adl350.jpg,clark nevus,0,train
-292,Gzl/gzl86.jpg,clark nevus,0,train
-299,Gal/Gal016.jpg,clark nevus,0,train
-318,FAL/Fal072.jpg,clark nevus,0,train
-328,FBL/Fbl022.jpg,clark nevus,0,train
-346,FBL/Fbl092.jpg,clark nevus,0,train
-362,FCL/Fcl036.jpg,clark nevus,0,train
-366,FCL/Fcl050.jpg,clark nevus,0,train
-374,FCL/Fcl096.jpg,clark nevus,0,valid
+125,NHL/Nhl013.jpg,clark nevus,0,train
+132,NIL/Nil025.jpg,clark nevus,0,train
+143,NIL/Nil060.jpg,clark nevus,0,valid
+192,A3l/Acl264.jpg,clark nevus,0,valid
+194,Adl/Adl344.jpg,clark nevus,0,train
+211,Ael/Ael477.jpg,clark nevus,0,valid
+217,A3l/Acl219.jpg,clark nevus,0,valid
+234,A2l/Abl155.jpg,clark nevus,0,valid
+241,A2l/Abl168.jpg,clark nevus,0,train
+248,A3l/Acl215.jpg,clark nevus,0,valid
+262,Adl/Adl335.jpg,clark nevus,0,train
+316,FAL/FAL054.JPG,clark nevus,0,train
+318,FAL/Fal072.jpg,clark nevus,0,valid
+325,FBL/FBL012.JPG,clark nevus,0,train
+330,Fll/Fll023.jpg,clark nevus,0,valid
+346,FBL/Fbl092.jpg,clark nevus,0,valid
+374,FCL/Fcl096.jpg,clark nevus,0,train
 380,FEL/Fel030.jpg,clark nevus,0,train
-386,FEL/Fel072.jpg,clark nevus,0,train
 387,FEL/Fel082.jpg,clark nevus,0,train
 388,FEL/Fel084.jpg,clark nevus,0,train
-401,FFL/Ffl066.jpg,clark nevus,0,train
-415,Ggl/Ggl052.jpg,clark nevus,0,train
-419,Ggl/Ggl074.jpg,clark nevus,0,train
-430,Fll/Fll091.jpg,clark nevus,0,valid
-435,Fgl/Fgl068.jpg,clark nevus,0,valid
+419,Ggl/Ggl074.jpg,clark nevus,0,valid
+422,Ggl/Ggl088.jpg,clark nevus,0,valid
+430,Fll/Fll091.jpg,clark nevus,0,train
 436,Fgl/Fgl072.jpg,clark nevus,0,valid
-437,Fgl/Fgl078.jpg,clark nevus,0,train
-440,Fhl/Fhl034.jpg,clark nevus,0,train
-465,Fml/Fml020.jpg,clark nevus,0,valid
-478,Gal/Gal218.jpg,combined nevus,0,valid
-483,NCL/Ncl027.jpg,congenital nevus,0,train
+440,Fhl/Fhl034.jpg,clark nevus,0,valid
+441,Fhl/Fhl038.jpg,clark nevus,0,train
+464,Fml/Fml010.jpg,clark nevus,0,train
+470,NEL/Nel012.jpg,combined nevus,0,train
+476,A3l/Acl285.jpg,combined nevus,0,train
 487,NEL/Nel010.jpg,congenital nevus,0,train
+490,A2l/Abl193.jpg,congenital nevus,0,train
 494,Gal/Gal062.jpg,congenital nevus,0,train
 503,NFL/Nfl044.jpg,dermal nevus,0,train
-525,FBL/Fbl030.jpg,dermal nevus,0,valid
-532,Fll/Fll089.jpg,dermal nevus,0,train
-533,NFL/Nfl004.jpg,dermatofibroma,0,valid
-538,A3l/Acl209.jpg,dermatofibroma,0,valid
-565,Fhl/Fhl018.jpg,lentigo,0,train
-567,Fml/Fml026.jpg,lentigo,0,train
-570,New/newl010.jpg,lentigo,0,valid
-828,NDL/Ndl091.jpg,melanosis,0,train
-847,FDL/FDL068.JPG,miscellaneous,0,valid
-857,FEL/Fel092.jpg,recurrent nevus,0,train
-860,NBL/Nbl100.jpg,reed or spitz nevus,0,train
-863,NCL/Ncl078.jpg,reed or spitz nevus,0,train
+516,A2l/Abl189.jpg,dermal nevus,0,train
+546,Adl/Adl373.jpg,dermatofibroma,0,train
+559,Gzl/gzl60.jpg,lentigo,0,valid
+828,NDL/Ndl091.jpg,melanosis,0,valid
+847,FDL/FDL068.JPG,miscellaneous,0,train
+857,FEL/Fel092.jpg,recurrent nevus,0,valid
+858,NDL/Ndl075.jpg,reed or spitz nevus,0,train
+860,NBL/Nbl100.jpg,reed or spitz nevus,0,valid
+864,NCL/Ncl093.jpg,reed or spitz nevus,0,train
 870,NDL/Ndl056.jpg,reed or spitz nevus,0,train
-872,NDL/Ndl060.jpg,reed or spitz nevus,0,train
-874,NDL/NDL063.JPG,reed or spitz nevus,0,valid
-884,NGL/Ngl033.jpg,reed or spitz nevus,0,train
-890,NIL/Nil029.jpg,reed or spitz nevus,0,train
-905,Adl/Adl358.jpg,reed or spitz nevus,0,valid
-912,Ael/Ael484.jpg,reed or spitz nevus,0,train
-920,FBL/Fbl040.jpg,reed or spitz nevus,0,train
-922,FEL/Fel038.jpg,reed or spitz nevus,0,train
-927,Fll/Fll077.jpg,reed or spitz nevus,0,train
-928,Ggl/Ggl026.jpg,reed or spitz nevus,0,valid
+886,NGL/Ngl060.jpg,reed or spitz nevus,0,train
+899,NML/Nml094.jpg,reed or spitz nevus,0,train
+914,Gzl/gzl14.jpg,reed or spitz nevus,0,train
+921,FBL/FBL042.JPG,reed or spitz nevus,0,train
+923,FEL/Fel074.jpg,reed or spitz nevus,0,train
+928,Ggl/Ggl026.jpg,reed or spitz nevus,0,train
 934,New/newl030.jpg,reed or spitz nevus,0,train
-938,NEL/Nel023.jpg,seborrheic keratosis,0,valid
-940,NFL/Nfl008.jpg,seborrheic keratosis,0,valid
-957,Ael/Ael488.jpg,seborrheic keratosis,0,valid
-962,Gal/Gal130.jpg,seborrheic keratosis,0,train
-965,FAL/Fal048.jpg,seborrheic keratosis,0,valid
+935,New/newl034.jpg,reed or spitz nevus,0,train
 966,FFL/FFL052.JPG,seborrheic keratosis,0,valid
-968,FDL/Fdl032.jpg,seborrheic keratosis,0,valid
-971,FDL/Fdl074.jpg,seborrheic keratosis,0,train
+969,FDL/Fdl058.jpg,seborrheic keratosis,0,valid
 979,Fhl/Fhl048.jpg,seborrheic keratosis,0,train
-980,Fil/Fil080.jpg,seborrheic keratosis,0,train
-986,NEL/Nel061.jpg,vascular lesion,0,train
+985,NEL/Nel059.jpg,vascular lesion,0,train
+994,NEL/Nel078.jpg,vascular lesion,0,valid

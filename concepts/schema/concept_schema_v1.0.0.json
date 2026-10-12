@@ -16,12 +16,13 @@
         "atypical_or_irregular"
       ],
       "guideline_source": {
-        "guideline": "Seven-point checklist for melanoma",
-        "edition": "summary in configs/guidelines/derm7pt_seven_point.md",
+        "guideline": "dermoscopic (ELM) seven-point checklist for melanoma",
+        "edition": "Argenziano et al. 1998, Arch Dermatol 134(12):1563-1570 (DOI 10.1001/archderm.134.12.1563; PMID 9875194); conditioning text is the summary in configs/guidelines/derm7pt_seven_point.md",
         "criterion_id": "atypical_pigment_network",
         "criterion_name": "Atypical pigment network",
         "source_section": "major criteria",
-        "verified": false
+        "verified": true,
+        "verification_route": "CrossRef exact-identifier lookup 2026-10-11 (title, first author and year all agree); corroborated by PubMed 9875194 and the upstream derm7pt README"
       },
       "visual_evidence": "Network of pigmented lines and holes visible across the lesion.",
       "annotation_source": "Derm7pt meta.csv column 'pigment_network'",
@@ -41,12 +42,13 @@
         "atypical_or_irregular"
       ],
       "guideline_source": {
-        "guideline": "Seven-point checklist for melanoma",
-        "edition": "summary in configs/guidelines/derm7pt_seven_point.md",
+        "guideline": "dermoscopic (ELM) seven-point checklist for melanoma",
+        "edition": "Argenziano et al. 1998, Arch Dermatol 134(12):1563-1570 (DOI 10.1001/archderm.134.12.1563; PMID 9875194); conditioning text is the summary in configs/guidelines/derm7pt_seven_point.md",
         "criterion_id": "irregular_streaks",
         "criterion_name": "Irregular streaks",
         "source_section": "minor criteria",
-        "verified": false
+        "verified": true,
+        "verification_route": "CrossRef exact-identifier lookup 2026-10-11 (title, first author and year all agree); corroborated by PubMed 9875194 and the upstream derm7pt README"
       },
       "visual_evidence": "Radial linear structures at the lesion edge.",
       "annotation_source": "Derm7pt meta.csv column 'streaks'",
@@ -66,12 +68,13 @@
         "atypical_or_irregular"
       ],
       "guideline_source": {
-        "guideline": "Seven-point checklist for melanoma",
-        "edition": "summary in configs/guidelines/derm7pt_seven_point.md",
+        "guideline": "dermoscopic (ELM) seven-point checklist for melanoma",
+        "edition": "Argenziano et al. 1998, Arch Dermatol 134(12):1563-1570 (DOI 10.1001/archderm.134.12.1563; PMID 9875194); conditioning text is the summary in configs/guidelines/derm7pt_seven_point.md",
         "criterion_id": "irregular_pigmentation",
         "criterion_name": "Irregular pigmentation",
         "source_section": "minor criteria",
-        "verified": false
+        "verified": true,
+        "verification_route": "CrossRef exact-identifier lookup 2026-10-11 (title, first author and year all agree); corroborated by PubMed 9875194 and the upstream derm7pt README"
       },
       "visual_evidence": "Relative concentration of pigment across the lesion and its border.",
       "annotation_source": "Derm7pt meta.csv column 'pigmentation'",
@@ -90,12 +93,13 @@
         "present"
       ],
       "guideline_source": {
-        "guideline": "Seven-point checklist for melanoma",
-        "edition": "summary in configs/guidelines/derm7pt_seven_point.md",
+        "guideline": "dermoscopic (ELM) seven-point checklist for melanoma",
+        "edition": "Argenziano et al. 1998, Arch Dermatol 134(12):1563-1570 (DOI 10.1001/archderm.134.12.1563; PMID 9875194); conditioning text is the summary in configs/guidelines/derm7pt_seven_point.md",
         "criterion_id": "regression_structures",
         "criterion_name": "Regression structures",
         "source_section": "minor criteria",
-        "verified": false
+        "verified": true,
+        "verification_route": "CrossRef exact-identifier lookup 2026-10-11 (title, first author and year all agree); corroborated by PubMed 9875194 and the upstream derm7pt README"
       },
       "visual_evidence": "Whitish or bluish areas of structure loss within the lesion.",
       "annotation_source": "Derm7pt meta.csv column 'regression_structures'",
@@ -115,12 +119,13 @@
         "atypical_or_irregular"
       ],
       "guideline_source": {
-        "guideline": "Seven-point checklist for melanoma",
-        "edition": "summary in configs/guidelines/derm7pt_seven_point.md",
+        "guideline": "dermoscopic (ELM) seven-point checklist for melanoma",
+        "edition": "Argenziano et al. 1998, Arch Dermatol 134(12):1563-1570 (DOI 10.1001/archderm.134.12.1563; PMID 9875194); conditioning text is the summary in configs/guidelines/derm7pt_seven_point.md",
         "criterion_id": "irregular_dots_and_globules",
         "criterion_name": "Irregular dots and globules",
         "source_section": "minor criteria",
-        "verified": false
+        "verified": true,
+        "verification_route": "CrossRef exact-identifier lookup 2026-10-11 (title, first author and year all agree); corroborated by PubMed 9875194 and the upstream derm7pt README"
       },
       "visual_evidence": "Round-to-oval pigmented structures, roughly uniform or irregular in size.",
       "annotation_source": "Derm7pt meta.csv column 'dots_and_globules'",
@@ -139,12 +144,13 @@
         "present"
       ],
       "guideline_source": {
-        "guideline": "Seven-point checklist for melanoma",
-        "edition": "summary in configs/guidelines/derm7pt_seven_point.md",
+        "guideline": "dermoscopic (ELM) seven-point checklist for melanoma",
+        "edition": "Argenziano et al. 1998, Arch Dermatol 134(12):1563-1570 (DOI 10.1001/archderm.134.12.1563; PMID 9875194); conditioning text is the summary in configs/guidelines/derm7pt_seven_point.md",
         "criterion_id": "blue_whitish_veil",
         "criterion_name": "Blue-whitish veil",
         "source_section": "major criteria",
-        "verified": false
+        "verified": true,
+        "verification_route": "CrossRef exact-identifier lookup 2026-10-11 (title, first author and year all agree); corroborated by PubMed 9875194 and the upstream derm7pt README"
       },
       "visual_evidence": "Structureless blue-white pigmentation obscuring the lesion.",
       "annotation_source": "Derm7pt meta.csv column 'blue_whitish_veil'",
@@ -164,12 +170,13 @@
         "atypical_or_irregular"
       ],
       "guideline_source": {
-        "guideline": "Seven-point checklist for melanoma",
-        "edition": "summary in configs/guidelines/derm7pt_seven_point.md",
+        "guideline": "dermoscopic (ELM) seven-point checklist for melanoma",
+        "edition": "Argenziano et al. 1998, Arch Dermatol 134(12):1563-1570 (DOI 10.1001/archderm.134.12.1563; PMID 9875194); conditioning text is the summary in configs/guidelines/derm7pt_seven_point.md",
         "criterion_id": "atypical_vascular_pattern",
         "criterion_name": "Atypical vascular pattern",
         "source_section": "major criteria",
-        "verified": false
+        "verified": true,
+        "verification_route": "CrossRef exact-identifier lookup 2026-10-11 (title, first author and year all agree); corroborated by PubMed 9875194 and the upstream derm7pt README"
       },
       "visual_evidence": "Arborizing, dotted, comma, hairpin, linear-irregular or wreath vessels.",
       "annotation_source": "Derm7pt meta.csv column 'vascular_structures'",
