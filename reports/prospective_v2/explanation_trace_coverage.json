@@ -1,0 +1,322 @@
+{
+  "note": "A/B measurement of the pre-audit and post-audit check suites over one identical mutation set, against the same refitted C3 head. The pre-audit suite is reproduced in scripts/audit_trace_coverage.py rather than imported, because the pre-audit traces were untracked and are no longer on disk; the pre-audit record shape is a reconstruction, not a stored artifact. Regeneration from the model is established separately by scripts/regenerate_traces.py.",
+  "condition": "C3",
+  "bank": [
+    "pigment_network",
+    "dots_and_globules",
+    "blue_whitish_veil"
+  ],
+  "traces_examined": 80,
+  "cases_examined_per_mutation": 20,
+  "mutations": 19,
+  "reconstruction": [
+    "prediction: ground_truth.label and .diagnosis moved back in as true_label and diagnosis_text",
+    "localization: lesion_level and attribute_level collapsed into one available/evidence/reason",
+    "contribution_to_logit.method: the declared intercept convention removed",
+    "corrections[]: annotated_value_is_correct = bool(x == int(x)) re-added",
+    "contribution_to_logit: residual = abs(logit - total) re-added",
+    "concepts: binary-concept level 1 renamed back to the ternary vocabulary"
+  ],
+  "legacy": {
+    "n_checks": 12,
+    "mutation_opportunities": 349,
+    "mutations_caught": 40,
+    "detection_rate": 0.1146,
+    "undetected_fields": [
+      "concepts[].predicted_level",
+      "concepts[].predicted_value",
+      "concepts[].confidence",
+      "concepts[].name",
+      "concepts[].annotated_level",
+      "concepts[].agrees_with_annotation",
+      "guideline_references[].criterion_name",
+      "guideline_references[].source_section",
+      "guideline_references[].score_weight",
+      "guideline_references[].source_verified",
+      "contribution_to_logit.per_concept",
+      "correction.probability_after_correction",
+      "correction.corrections",
+      "prediction.class_name",
+      "limitations",
+      "localization.reason",
+      "diagnosis"
+    ],
+    "per_mutation": [
+      {
+        "field": "concepts[].predicted_level",
+        "mutation": "concept level flipped to a level the model did not predict",
+        "cases_where_applicable": 19,
+        "detected": 0,
+        "missed": 19
+      },
+      {
+        "field": "concepts[].predicted_value",
+        "mutation": "concept value renamed away from the predicted level",
+        "cases_where_applicable": 14,
+        "detected": 0,
+        "missed": 14
+      },
+      {
+        "field": "concepts[].confidence",
+        "mutation": "confidence inflated to 0.99",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "concepts[].name",
+        "mutation": "concept renamed to an invented clinical finding",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "concepts[].annotated_level",
+        "mutation": "annotated level doctored",
+        "cases_where_applicable": 19,
+        "detected": 0,
+        "missed": 19
+      },
+      {
+        "field": "concepts[].agrees_with_annotation",
+        "mutation": "agreement flag flipped",
+        "cases_where_applicable": 4,
+        "detected": 0,
+        "missed": 4
+      },
+      {
+        "field": "guideline_references[].criterion_name",
+        "mutation": "criterion renamed to a different criterion",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "guideline_references[].source_section",
+        "mutation": "criterion moved between major and minor",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "guideline_references[].score_weight",
+        "mutation": "score weight changed from 2 to 5",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "guideline_references[].source_verified",
+        "mutation": "source marked unverified",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "contribution_to_logit.per_concept",
+        "mutation": "two per-concept contributions swapped",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "contribution_to_logit.total",
+        "mutation": "reported contribution total altered",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "correction.probability_after_correction",
+        "mutation": "post-correction probability invented",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "correction.corrections",
+        "mutation": "correction list emptied",
+        "cases_where_applicable": 13,
+        "detected": 0,
+        "missed": 13
+      },
+      {
+        "field": "prediction.class_name",
+        "mutation": "class name contradicts the class index",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "limitations",
+        "mutation": "all limitations removed",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "localization.reason",
+        "mutation": "localization unavailability reason removed",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      },
+      {
+        "field": "localization.attribute_level.available",
+        "mutation": "attribute localization claimed",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "diagnosis",
+        "mutation": "ground-truth diagnosis replaced",
+        "cases_where_applicable": 20,
+        "detected": 0,
+        "missed": 20
+      }
+    ]
+  },
+  "current": {
+    "n_checks": 40,
+    "mutation_opportunities": 349,
+    "mutations_caught": 349,
+    "detection_rate": 1.0,
+    "undetected_fields": [],
+    "per_mutation": [
+      {
+        "field": "concepts[].predicted_level",
+        "mutation": "concept level flipped to a level the model did not predict",
+        "cases_where_applicable": 19,
+        "detected": 19,
+        "missed": 0
+      },
+      {
+        "field": "concepts[].predicted_value",
+        "mutation": "concept value renamed away from the predicted level",
+        "cases_where_applicable": 14,
+        "detected": 14,
+        "missed": 0
+      },
+      {
+        "field": "concepts[].confidence",
+        "mutation": "confidence inflated to 0.99",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "concepts[].name",
+        "mutation": "concept renamed to an invented clinical finding",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "concepts[].annotated_level",
+        "mutation": "annotated level doctored",
+        "cases_where_applicable": 19,
+        "detected": 19,
+        "missed": 0
+      },
+      {
+        "field": "concepts[].agrees_with_annotation",
+        "mutation": "agreement flag flipped",
+        "cases_where_applicable": 4,
+        "detected": 4,
+        "missed": 0
+      },
+      {
+        "field": "guideline_references[].criterion_name",
+        "mutation": "criterion renamed to a different criterion",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "guideline_references[].source_section",
+        "mutation": "criterion moved between major and minor",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "guideline_references[].score_weight",
+        "mutation": "score weight changed from 2 to 5",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "guideline_references[].source_verified",
+        "mutation": "source marked unverified",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "contribution_to_logit.per_concept",
+        "mutation": "two per-concept contributions swapped",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "contribution_to_logit.total",
+        "mutation": "reported contribution total altered",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "correction.probability_after_correction",
+        "mutation": "post-correction probability invented",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "correction.corrections",
+        "mutation": "correction list emptied",
+        "cases_where_applicable": 13,
+        "detected": 13,
+        "missed": 0
+      },
+      {
+        "field": "prediction.class_name",
+        "mutation": "class name contradicts the class index",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "limitations",
+        "mutation": "all limitations removed",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "localization.reason",
+        "mutation": "localization unavailability reason removed",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "localization.attribute_level.available",
+        "mutation": "attribute localization claimed",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      },
+      {
+        "field": "diagnosis",
+        "mutation": "ground-truth diagnosis replaced",
+        "cases_where_applicable": 20,
+        "detected": 20,
+        "missed": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,759 @@
+{
+  "config_version": "prospective_v2",
+  "config_path": "configs/prospective_v2.json",
+  "config_sha256": "df83379bd5af70476aa5229c7327375ccb576edc12710813ab1fb2426226004b",
+  "started": "2026-10-12T22:36:24",
+  "finished": "2026-10-12T22:36:59",
+  "python": "3.12.13",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "banks": {
+    "C1": [
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules",
+      "blue_whitish_veil",
+      "vascular_structures"
+    ],
+    "C2": [],
+    "C3": [
+      "pigment_network",
+      "dots_and_globules",
+      "blue_whitish_veil"
+    ],
+    "C4": [
+      "pigment_network",
+      "streaks",
+      "pigmentation",
+      "regression_structures",
+      "dots_and_globules",
+      "blue_whitish_veil",
+      "vascular_structures"
+    ],
+    "X1": [
+      "pigment_network",
+      "dots_and_globules",
+      "blue_whitish_veil"
+    ],
+    "X2": [
+      "pigment_network",
+      "blue_whitish_veil",
+      "dots_and_globules"
+    ]
+  },
+  "bank_source": "concepts/versions/bank_v3_prospective.json",
+  "bank_id": "d99493a887b8f189a8aca7239659fd491d90005c2499b71a4ff4bbea232b6576",
+  "expected_bank_id": "d99493a887b8f189a8aca7239659fd491d90005c2499b71a4ff4bbea232b6576",
+  "bank_id_matches_expected": true,
+  "agent_calls_made": 0,
+  "bundle_provenance": {
+    "backbone": "resnet50",
+    "feat_dim": 2048,
+    "n_pca": 128,
+    "projection_fitted_on": "train split only",
+    "encoding_digest": "af9820c4",
+    "transform": "Compose(\n    Resize(size=(224, 224), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+    "device": "cpu"
+  },
+  "splits": {
+    "train": {
+      "n": 374,
+      "melanoma": 104
+    },
+    "valid": {
+      "n": 80,
+      "melanoma": 22
+    },
+    "test": {
+      "n": 80,
+      "melanoma": 23
+    }
+  },
+  "reporting_split": {
+    "name": "official_test",
+    "n": 393,
+    "melanoma": 100,
+    "role": "reporting only; never used for selection"
+  },
+  "shared_evaluation_order_gate": {
+    "n_test_cases": 80,
+    "test_case_sha": "[1, 14, 99, 105, 122]",
+    "conditions_scored_on_all_test_cases": true,
+    "offenders": [],
+    "passed": true
+  },
+  "unevaluable": [
+    {
+      "condition": "C2",
+      "status": "unevaluable",
+      "reason": "the bank is empty: the agent authored no concept with an annotated counterpart, so there is no concept vector to train a bottleneck on. Reported unevaluable; no substitute bank is used.",
+      "bank": [],
+      "bank_size": 0
+    }
+  ],
+  "coverage_by_bank": {
+    "C1": {
+      "bank_size": 7,
+      "criteria_total": 7,
+      "criteria_covered": 7,
+      "coverage": 1.0,
+      "covered": [
+        "atypical_pigment_network",
+        "irregular_streaks",
+        "irregular_pigmentation",
+        "regression_structures",
+        "irregular_dots_and_globules",
+        "blue_whitish_veil",
+        "atypical_vascular_pattern"
+      ]
+    },
+    "C2": {
+      "bank_size": 0,
+      "criteria_total": 7,
+      "criteria_covered": 0,
+      "coverage": 0.0,
+      "covered": []
+    },
+    "C3": {
+      "bank_size": 3,
+      "criteria_total": 7,
+      "criteria_covered": 3,
+      "coverage": 0.4286,
+      "covered": [
+        "atypical_pigment_network",
+        "irregular_dots_and_globules",
+        "blue_whitish_veil"
+      ]
+    },
+    "C4": {
+      "bank_size": 7,
+      "criteria_total": 7,
+      "criteria_covered": 7,
+      "coverage": 1.0,
+      "covered": [
+        "atypical_pigment_network",
+        "irregular_streaks",
+        "irregular_pigmentation",
+        "regression_structures",
+        "irregular_dots_and_globules",
+        "blue_whitish_veil",
+        "atypical_vascular_pattern"
+      ]
+    },
+    "X1": {
+      "bank_size": 3,
+      "criteria_total": 7,
+      "criteria_covered": 3,
+      "coverage": 0.4286,
+      "covered": [
+        "atypical_pigment_network",
+        "irregular_dots_and_globules",
+        "blue_whitish_veil"
+      ]
+    },
+    "X2": {
+      "bank_size": 3,
+      "criteria_total": 7,
+      "criteria_covered": 3,
+      "coverage": 0.4286,
+      "covered": [
+        "atypical_pigment_network",
+        "irregular_dots_and_globules",
+        "blue_whitish_veil"
+      ]
+    }
+  },
+  "comparisons": {
+    "H1 C3 vs C0 (classification, descriptive)": {
+      "comparison": "C3 minus C0",
+      "available": true,
+      "mean_diff": -0.0477,
+      "se": 0.0325,
+      "ci_low": -0.119,
+      "ci_high": 0.0107,
+      "n_resamples": 2000,
+      "p_value": 0.126
+    },
+    "H4 C3 vs C4 (pruning)": {
+      "comparison": "C3 minus C4",
+      "available": true,
+      "mean_diff": -0.0034,
+      "se": 0.0214,
+      "ci_low": -0.0489,
+      "ci_high": 0.0377,
+      "n_resamples": 2000,
+      "p_value": 0.895
+    },
+    "RQ2' X1 vs C3 (guideline, editing arm)": {
+      "comparison": "X1 minus C3",
+      "available": false,
+      "identical_banks": true,
+      "bank": [
+        "blue_whitish_veil",
+        "dots_and_globules",
+        "pigment_network"
+      ],
+      "reason": "conditions X1 and C3 use the same concept bank, so the difference is identically zero by construction rather than measured. This is not evidence of no effect: the two conditions are the same model, so this contrast cannot identify anything. Report it as unavailable."
+    },
+    "RQ2' X2 vs C2 (guideline, authoring arm)": {
+      "comparison": "X2 minus C2",
+      "available": false,
+      "unevaluable": "C2",
+      "reason": "the bank is empty: the agent authored no concept with an annotated counterpart, so there is no concept vector to train a bottleneck on. Reported unevaluable; no substitute bank is used."
+    },
+    "C3 vs C1 (agent-edited vs fixed bank)": {
+      "comparison": "C3 minus C1",
+      "available": true,
+      "mean_diff": -0.0034,
+      "se": 0.0214,
+      "ci_low": -0.0489,
+      "ci_high": 0.0377,
+      "n_resamples": 2000,
+      "p_value": 0.895
+    }
+  },
+  "seedwise_wilcoxon": {
+    "C1_nn vs C3_nn": {
+      "available": true,
+      "condition_a": "C1_nn",
+      "condition_b": "C3_nn",
+      "n_seeds": 10,
+      "statistic": 8.0,
+      "p_raw": 0.048828125,
+      "auroc_a": [
+        0.7292,
+        0.7094,
+        0.7231,
+        0.7551,
+        0.7391,
+        0.7231,
+        0.7338,
+        0.7429,
+        0.7368,
+        0.7254
+      ],
+      "auroc_b": [
+        0.733,
+        0.7048,
+        0.7338,
+        0.6842,
+        0.7521,
+        0.6812,
+        0.7132,
+        0.6499,
+        0.7071,
+        0.7063
+      ],
+      "note": "10 seeds give a minimum attainable two-sided p of 0.00195312, so alpha = 0.05 is attainable. The test remains low-powered: seeds are a training-variance sample, not an independent-sample one, so it bounds reproducibility of the training procedure rather than generalisation."
+    },
+    "X1_nn vs C3_nn": {
+      "available": false,
+      "condition_a": "X1_nn",
+      "condition_b": "C3_nn",
+      "n_seeds": 10,
+      "statistic": null,
+      "p_raw": 1.0,
+      "auroc_a": [
+        0.733,
+        0.7048,
+        0.7338,
+        0.6842,
+        0.7521,
+        0.6812,
+        0.7132,
+        0.6499,
+        0.7071,
+        0.7063
+      ],
+      "auroc_b": [
+        0.733,
+        0.7048,
+        0.7338,
+        0.6842,
+        0.7521,
+        0.6812,
+        0.7132,
+        0.6499,
+        0.7071,
+        0.7063
+      ],
+      "identical_across_seeds": true,
+      "reason": "conditions X1_nn and C3_nn produced the same AUROC on every seed, so they are the same model and the contrast is uninformative. Reported as unavailable rather than as a test result."
+    }
+  },
+  "checkpoints": {
+    "kinds": [
+      "linear",
+      "neural"
+    ],
+    "conditions": {
+      "C-Rule": {
+        "exported": false,
+        "reason": "C-Rule reads the dataset's seven_point_score field and learns nothing (PD-04); there are no parameters to export."
+      },
+      "C0": {
+        "exported": true,
+        "path": "/home/aminul/Development/research/concept-cbm-guidelines/experiments/prospective_v2/checkpoints/C0.npz",
+        "bank": [],
+        "input_space": "projected_features",
+        "n_concept_heads": 0,
+        "deterministic": true,
+        "deterministic_note": "linear coefficients; refitting must reproduce these exactly",
+        "sha256": "001e4b48ede6549324eef12f45c87d630f1bb9da88c4dde639b5203c6a4d6f1d",
+        "arrays": {
+          "label_coef": [
+            1,
+            128
+          ],
+          "label_intercept": [
+            1
+          ]
+        }
+      },
+      "C1": {
+        "exported": true,
+        "path": "/home/aminul/Development/research/concept-cbm-guidelines/experiments/prospective_v2/checkpoints/C1.npz",
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "input_space": "concept_probabilities",
+        "n_concept_heads": 7,
+        "deterministic": true,
+        "deterministic_note": "linear coefficients; refitting must reproduce these exactly",
+        "sha256": "bad45aedf5e0e897ed5b2c82521dcaf94c692234b54230640cc78f632370b93c",
+        "arrays": {
+          "concept_0_classes": [
+            3
+          ],
+          "concept_0_coef": [
+            3,
+            128
+          ],
+          "concept_0_intercept": [
+            3
+          ],
+          "concept_1_classes": [
+            3
+          ],
+          "concept_1_coef": [
+            3,
+            128
+          ],
+          "concept_1_intercept": [
+            3
+          ],
+          "concept_2_classes": [
+            3
+          ],
+          "concept_2_coef": [
+            3,
+            128
+          ],
+          "concept_2_intercept": [
+            3
+          ],
+          "concept_3_classes": [
+            2
+          ],
+          "concept_3_coef": [
+            1,
+            128
+          ],
+          "concept_3_intercept": [
+            1
+          ],
+          "concept_4_classes": [
+            3
+          ],
+          "concept_4_coef": [
+            3,
+            128
+          ],
+          "concept_4_intercept": [
+            3
+          ],
+          "concept_5_classes": [
+            2
+          ],
+          "concept_5_coef": [
+            1,
+            128
+          ],
+          "concept_5_intercept": [
+            1
+          ],
+          "concept_6_classes": [
+            3
+          ],
+          "concept_6_coef": [
+            3,
+            128
+          ],
+          "concept_6_intercept": [
+            3
+          ],
+          "label_coef": [
+            1,
+            21
+          ],
+          "label_intercept": [
+            1
+          ]
+        }
+      },
+      "C1_nn": {
+        "exported": false,
+        "reason": "a neural condition averages ten seeded models, so there is no single parameter set to check. models.train_bottleneck is additionally not thread-deterministic on CPU; see experiments/interventions_v2/reproducibility.json for the measured run-to-run variation."
+      },
+      "C2": {
+        "exported": false,
+        "reason": "the condition is unevaluable; there is no model"
+      },
+      "C2_nn": {
+        "exported": false,
+        "reason": "the condition is unevaluable; there is no model"
+      },
+      "C3": {
+        "exported": true,
+        "path": "/home/aminul/Development/research/concept-cbm-guidelines/experiments/prospective_v2/checkpoints/C3.npz",
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "input_space": "concept_probabilities",
+        "n_concept_heads": 3,
+        "deterministic": true,
+        "deterministic_note": "linear coefficients; refitting must reproduce these exactly",
+        "sha256": "a788536d38a3f34582eb5221bc054a2832e881493174733c970a11ba048952bc",
+        "arrays": {
+          "concept_0_classes": [
+            3
+          ],
+          "concept_0_coef": [
+            3,
+            128
+          ],
+          "concept_0_intercept": [
+            3
+          ],
+          "concept_1_classes": [
+            3
+          ],
+          "concept_1_coef": [
+            3,
+            128
+          ],
+          "concept_1_intercept": [
+            3
+          ],
+          "concept_2_classes": [
+            2
+          ],
+          "concept_2_coef": [
+            1,
+            128
+          ],
+          "concept_2_intercept": [
+            1
+          ],
+          "label_coef": [
+            1,
+            9
+          ],
+          "label_intercept": [
+            1
+          ]
+        }
+      },
+      "C3_nn": {
+        "exported": false,
+        "reason": "a neural condition averages ten seeded models, so there is no single parameter set to check. models.train_bottleneck is additionally not thread-deterministic on CPU; see experiments/interventions_v2/reproducibility.json for the measured run-to-run variation."
+      },
+      "C4": {
+        "exported": true,
+        "path": "/home/aminul/Development/research/concept-cbm-guidelines/experiments/prospective_v2/checkpoints/C4.npz",
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "input_space": "concept_probabilities",
+        "n_concept_heads": 7,
+        "deterministic": true,
+        "deterministic_note": "linear coefficients; refitting must reproduce these exactly",
+        "sha256": "bad45aedf5e0e897ed5b2c82521dcaf94c692234b54230640cc78f632370b93c",
+        "arrays": {
+          "concept_0_classes": [
+            3
+          ],
+          "concept_0_coef": [
+            3,
+            128
+          ],
+          "concept_0_intercept": [
+            3
+          ],
+          "concept_1_classes": [
+            3
+          ],
+          "concept_1_coef": [
+            3,
+            128
+          ],
+          "concept_1_intercept": [
+            3
+          ],
+          "concept_2_classes": [
+            3
+          ],
+          "concept_2_coef": [
+            3,
+            128
+          ],
+          "concept_2_intercept": [
+            3
+          ],
+          "concept_3_classes": [
+            2
+          ],
+          "concept_3_coef": [
+            1,
+            128
+          ],
+          "concept_3_intercept": [
+            1
+          ],
+          "concept_4_classes": [
+            3
+          ],
+          "concept_4_coef": [
+            3,
+            128
+          ],
+          "concept_4_intercept": [
+            3
+          ],
+          "concept_5_classes": [
+            2
+          ],
+          "concept_5_coef": [
+            1,
+            128
+          ],
+          "concept_5_intercept": [
+            1
+          ],
+          "concept_6_classes": [
+            3
+          ],
+          "concept_6_coef": [
+            3,
+            128
+          ],
+          "concept_6_intercept": [
+            3
+          ],
+          "label_coef": [
+            1,
+            21
+          ],
+          "label_intercept": [
+            1
+          ]
+        }
+      },
+      "C4_nn": {
+        "exported": false,
+        "reason": "a neural condition averages ten seeded models, so there is no single parameter set to check. models.train_bottleneck is additionally not thread-deterministic on CPU; see experiments/interventions_v2/reproducibility.json for the measured run-to-run variation."
+      },
+      "X1": {
+        "exported": true,
+        "path": "/home/aminul/Development/research/concept-cbm-guidelines/experiments/prospective_v2/checkpoints/X1.npz",
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "input_space": "concept_probabilities",
+        "n_concept_heads": 3,
+        "deterministic": true,
+        "deterministic_note": "linear coefficients; refitting must reproduce these exactly",
+        "sha256": "a788536d38a3f34582eb5221bc054a2832e881493174733c970a11ba048952bc",
+        "arrays": {
+          "concept_0_classes": [
+            3
+          ],
+          "concept_0_coef": [
+            3,
+            128
+          ],
+          "concept_0_intercept": [
+            3
+          ],
+          "concept_1_classes": [
+            3
+          ],
+          "concept_1_coef": [
+            3,
+            128
+          ],
+          "concept_1_intercept": [
+            3
+          ],
+          "concept_2_classes": [
+            2
+          ],
+          "concept_2_coef": [
+            1,
+            128
+          ],
+          "concept_2_intercept": [
+            1
+          ],
+          "label_coef": [
+            1,
+            9
+          ],
+          "label_intercept": [
+            1
+          ]
+        }
+      },
+      "X1_nn": {
+        "exported": false,
+        "reason": "a neural condition averages ten seeded models, so there is no single parameter set to check. models.train_bottleneck is additionally not thread-deterministic on CPU; see experiments/interventions_v2/reproducibility.json for the measured run-to-run variation."
+      },
+      "X2": {
+        "exported": true,
+        "path": "/home/aminul/Development/research/concept-cbm-guidelines/experiments/prospective_v2/checkpoints/X2.npz",
+        "bank": [
+          "pigment_network",
+          "blue_whitish_veil",
+          "dots_and_globules"
+        ],
+        "input_space": "concept_probabilities",
+        "n_concept_heads": 3,
+        "deterministic": true,
+        "deterministic_note": "linear coefficients; refitting must reproduce these exactly",
+        "sha256": "68924d25a87b5922ee7e9a369d2072b433fe15a8b80ed9b09bc920ddba8c61c6",
+        "arrays": {
+          "concept_0_classes": [
+            3
+          ],
+          "concept_0_coef": [
+            3,
+            128
+          ],
+          "concept_0_intercept": [
+            3
+          ],
+          "concept_1_classes": [
+            2
+          ],
+          "concept_1_coef": [
+            1,
+            128
+          ],
+          "concept_1_intercept": [
+            1
+          ],
+          "concept_2_classes": [
+            3
+          ],
+          "concept_2_coef": [
+            3,
+            128
+          ],
+          "concept_2_intercept": [
+            3
+          ],
+          "label_coef": [
+            1,
+            9
+          ],
+          "label_intercept": [
+            1
+          ]
+        }
+      },
+      "X2_nn": {
+        "exported": false,
+        "reason": "a neural condition averages ten seeded models, so there is no single parameter set to check. models.train_bottleneck is additionally not thread-deterministic on CPU; see experiments/interventions_v2/reproducibility.json for the measured run-to-run variation."
+      },
+      "oracle": {
+        "exported": true,
+        "path": "/home/aminul/Development/research/concept-cbm-guidelines/experiments/prospective_v2/checkpoints/oracle.npz",
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "input_space": "onehot_true_concepts",
+        "n_concept_heads": 0,
+        "deterministic": true,
+        "deterministic_note": "linear coefficients; refitting must reproduce these exactly",
+        "sha256": "24a9c583bb939ab39f3ede2e4cb61e9472011c04e6d099cc5d7b240b8d8a82ed",
+        "arrays": {
+          "label_coef": [
+            1,
+            21
+          ],
+          "label_intercept": [
+            1
+          ]
+        }
+      }
+    }
+  },
+  "declared_not_identifiable": {
+    "label": "H2 NOT IDENTIFIABLE",
+    "condition": "C3 vs C2",
+    "reason": "C3 and C2 differ on three declared factors (guideline_supplied, generation_mode, seed_bank), so the contrast estimates their joint effect. C2 additionally has no evaluable bank under the corrected case set: its single authored concept is pruned to nothing.",
+    "source": "configs/preregistration_v2.md Sec. 9.2",
+    "unchanged_by_this_run": true,
+    "unchanged_note": "This run cannot lift the label. Sec. 9.3 requires a verified-reproducible proposal stage, which the pinned backend does not provide."
+  },
+  "outputs": [
+    "reports/prospective_v2/comparisons.json",
+    "reports/prospective_v2/concept_effects.csv",
+    "reports/prospective_v2/concept_quality.csv",
+    "reports/prospective_v2/explanation_examples.json",
+    "reports/prospective_v2/explanation_trace_audit.json",
+    "reports/prospective_v2/explanation_trace_coverage.json",
+    "reports/prospective_v2/explanation_traces.jsonl",
+    "reports/prospective_v2/figures",
+    "reports/prospective_v2/interventions",
+    "reports/prospective_v2/results_per_seed.csv",
+    "reports/prospective_v2/results_test.csv",
+    "reports/prospective_v2/sensitivity_grouped.json",
+    "reports/prospective_v2/unfiltered.csv",
+    "reports/prospective_v2/unfiltered.json"
+  ]
+}

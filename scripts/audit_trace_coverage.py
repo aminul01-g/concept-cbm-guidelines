@@ -22,6 +22,7 @@ Run from the repository root::
 
 from __future__ import annotations
 
+import argparse
 import copy
 import json
 import sys
@@ -39,8 +40,9 @@ from concept_cbm import explain as explainmod            # noqa: E402
 from concept_cbm.config import dump_json                 # noqa: E402
 from concept_cbm.schema import concept_ids, load_schema  # noqa: E402
 
-OUT_PATH = ROOT / "reports/prospective_v1/explanation_trace_coverage.json"
+#: Defaults target the Sessions 4-7 run; ``--config`` and ``--out`` redirect them.
 CONFIG = ROOT / "configs/prospective_v1.json"
+OUT_PATH = ROOT / "reports/prospective_v1/explanation_trace_coverage.json"
 CONDITION = "C3"
 
 #: Each entry states the correction that :func:`legacy_schema` inverts, so the reconstruction is
@@ -220,7 +222,17 @@ def measure(
     )
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    global CONFIG, OUT_PATH
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", default=str(CONFIG),
+                        help="run config whose banks and split this reads")
+    parser.add_argument("--out", default=str(OUT_PATH), help="where the measurement is written")
+    args = parser.parse_args(argv)
+
+    CONFIG = ROOT / args.config if not Path(args.config).is_absolute() else Path(args.config)
+    OUT_PATH = ROOT / args.out if not Path(args.out).is_absolute() else Path(args.out)
+
     cfg = json.loads(CONFIG.read_text())
     records = load_schema()
     ids = concept_ids()

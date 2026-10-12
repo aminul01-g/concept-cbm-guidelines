@@ -38,12 +38,12 @@ from concept_cbm import data as datamod                  # noqa: E402
 from concept_cbm import experiments as expmod            # noqa: E402
 from concept_cbm import faithfulness as faithmod         # noqa: E402
 from concept_cbm import metrics as metricsmod            # noqa: E402
+from concept_cbm import provenance as provenancemod      # noqa: E402
 from concept_cbm.schema import concept_ids               # noqa: E402
 
 INTERVENTION_CONFIG = "configs/interventions_v2.json"
 PROSPECTIVE_CONFIG = "configs/prospective_v1.json"
 NAMESPACE = "interventions_v2"
-PROTECTED = ("reports/prospective_v1", "experiments/prospective_v1")
 
 #: Conditions whose interventions are reported, in the order they appear in the table.
 #: C2 and C2_nn are absent because their bank is empty and they are reported ``unevaluable``
@@ -56,17 +56,6 @@ def _write_json(payload, path: Path) -> Path:
     path.write_text(cfgmod.dump_json(payload) + "\n")
     return path
 
-
-def _digest_tree(directory: Path) -> str:
-    """Content digest of a directory, so the protected namespace can be proven untouched."""
-    if not directory.exists():
-        return "missing"
-    sha = hashlib.sha256()
-    for path in sorted(directory.rglob("*")):
-        if path.is_file():
-            sha.update(path.relative_to(directory).as_posix().encode())
-            sha.update(path.read_bytes())
-    return sha.hexdigest()
 
 
 def _family_p_value(label: str, entry: Mapping[str, Any]) -> float:
@@ -101,6 +90,16 @@ def main(argv: list[str] | None = None) -> dict:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default=INTERVENTION_CONFIG)
     parser.add_argument(
+        "--prospective-config", default=PROSPECTIVE_CONFIG,
+        help="the run config whose banks and splits this evaluation reads",
+    )
+    parser.add_argument(
+        "--report-dir", default=None,
+        help=f"output directory (default reports/{NAMESPACE}); a re-run writes elsewhere so the "
+             "earlier run's numbers are retained rather than overwritten",
+    )
+    parser.add_argument("--experiment-dir", default=None)
+    parser.add_argument(
         "--check-reproducible", action="store_true",
         help="re-run the whole evaluation several times and measure run-to-run variation",
     )
@@ -112,14 +111,15 @@ def main(argv: list[str] | None = None) -> dict:
 
     config_path = ROOT / args.config
     config = json.loads(config_path.read_text())
-    prospective = json.loads((ROOT / PROSPECTIVE_CONFIG).read_text())
+    prospective = json.loads((ROOT / args.prospective_config).read_text())
 
-    report_dir = ROOT / "reports" / NAMESPACE
-    experiment_dir = ROOT / "experiments" / NAMESPACE
+    report_dir = ROOT / args.report_dir if args.report_dir else ROOT / "reports" / NAMESPACE
+    experiment_dir = ROOT / args.experiment_dir if args.experiment_dir else ROOT / "experiments" / NAMESPACE
     report_dir.mkdir(parents=True, exist_ok=True)
     experiment_dir.mkdir(parents=True, exist_ok=True)
 
-    protected_before = {name: _digest_tree(ROOT / name) for name in PROTECTED}
+    protected = provenancemod.protected_namespaces(ROOT / args.prospective_config)
+    protected_before = {name: provenancemod.digest_tree(ROOT / name) for name in protected}
     started = dt.datetime.now().isoformat(timespec="seconds")
     print(f"[iv2] config {config_path.name} version={config['config_version']} started {started}")
 
@@ -292,7 +292,7 @@ def main(argv: list[str] | None = None) -> dict:
         config_version=config["config_version"],
         config_path=str(config_path.relative_to(ROOT)),
         config_sha256=hashlib.sha256(config_path.read_bytes()).hexdigest(),
-        prospect_config_sha256=hashlib.sha256((ROOT / PROSPECTIVE_CONFIG).read_bytes()).hexdigest(),
+        prospect_config_sha256=hashlib.sha256((ROOT / args.prospective_config).read_bytes()).hexdigest(),
         registered_in=config["registered_in"],
         analysed_in=config["analysed_in"],
         started=started,
@@ -323,7 +323,7 @@ def main(argv: list[str] | None = None) -> dict:
         conditions=per_condition,
         secondary_family_holm=secondary,
         unevaluable=unevaluable,
-        preserved_namespaces={name: protected_before[name] for name in PROTECTED},
+        preserved_namespaces={name: protected_before[name] for name in protected},
     )
     _write_json(manifest, experiment_dir / "manifest.json")
     _write_json(
@@ -338,9 +338,9 @@ def main(argv: list[str] | None = None) -> dict:
     )
 
     # ---- the protected namespaces must be byte-identical afterwards ----
-    protected_after = {name: _digest_tree(ROOT / name) for name in PROTECTED}
+    protected_after = {name: provenancemod.digest_tree(ROOT / name) for name in protected}
     manifest["preserved_namespaces_verified_after"] = protected_after
-    untouched = all(protected_before[n] == protected_after[n] for n in PROTECTED)
+    untouched = all(protected_before[n] == protected_after[n] for n in protected)
     manifest["preserved_namespaces_untouched"] = untouched
     _write_json(manifest, experiment_dir / "manifest.json")
     print(f"\n[iv2] preserved namespaces untouched: {untouched} {protected_after}")

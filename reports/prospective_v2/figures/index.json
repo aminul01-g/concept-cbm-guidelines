@@ -1,0 +1,76 @@
+{
+  "generated": "2026-10-12T22:39:04",
+  "library": "matplotlib 3.11.2 (already pinned in environment.lock)",
+  "config_path": "configs/prospective_v2.json",
+  "config_sha256": "df83379bd5af70476aa5229c7327375ccb576edc12710813ab1fb2426226004b",
+  "figures": [
+    {
+      "path": "reports/prospective_v2/figures/classification_auroc.png",
+      "derived_from": {
+        "reports/prospective_v2/results_test.csv": "auroc, status, condition"
+      }
+    },
+    {
+      "path": "reports/prospective_v2/figures/faithfulness_endpoints.png",
+      "derived_from": {
+        "reports/prospective_v2/interventions/faithfulness_v2.csv": "v2_symmetry, v2_ci_low/high, v1_paired, v1_ci_low/high"
+      }
+    },
+    {
+      "path": "reports/prospective_v2/figures/concept_quality.png",
+      "derived_from": {
+        "reports/prospective_v2/concept_quality.csv": "accuracy, majority_baseline_accuracy, condition, concept_id"
+      }
+    },
+    {
+      "path": "reports/prospective_v2/figures/grouped_sensitivity.png",
+      "derived_from": {
+        "reports/prospective_v2/sensitivity_grouped.json": "folds, pooled_out_of_fold_auroc",
+        "reports/prospective_v2/results_test.csv": "auroc"
+      }
+    },
+    {
+      "path": "reports/prospective_v2/figures/unfiltered_concept_accuracy.png",
+      "derived_from": {
+        "reports/prospective_v2/unfiltered.json": "results[].concept_accuracy, majority_baseline_accuracy",
+        "reports/prospective_v2/concept_quality.csv": "accuracy"
+      }
+    }
+  ],
+  "superseded": [
+    {
+      "path": "reports/tti_curves.png",
+      "exists": true,
+      "superseded_by": [
+        "reports/prospective_v2/figures/classification_auroc.png",
+        "reports/prospective_v2/figures/faithfulness_endpoints.png",
+        "reports/prospective_v2/figures/concept_quality.png",
+        "reports/prospective_v2/figures/grouped_sensitivity.png",
+        "reports/prospective_v2/figures/unfiltered_concept_accuracy.png"
+      ]
+    },
+    {
+      "path": "reports/tti_v3.png",
+      "exists": true,
+      "superseded_by": [
+        "reports/prospective_v2/figures/classification_auroc.png",
+        "reports/prospective_v2/figures/faithfulness_endpoints.png",
+        "reports/prospective_v2/figures/concept_quality.png",
+        "reports/prospective_v2/figures/grouped_sensitivity.png",
+        "reports/prospective_v2/figures/unfiltered_concept_accuracy.png"
+      ]
+    },
+    {
+      "path": "reports/concept_masking.png",
+      "exists": true,
+      "superseded_by": [
+        "reports/prospective_v2/figures/classification_auroc.png",
+        "reports/prospective_v2/figures/faithfulness_endpoints.png",
+        "reports/prospective_v2/figures/concept_quality.png",
+        "reports/prospective_v2/figures/grouped_sensitivity.png",
+        "reports/prospective_v2/figures/unfiltered_concept_accuracy.png"
+      ]
+    }
+  ],
+  "superseded_note": "The three PNGs committed from the v1 run are retained as history and marked superseded: no script in the tree generates them and they describe the superseded case set. They are not deleted, because deleting a historical artifact is not the same as correcting a current one."
+}

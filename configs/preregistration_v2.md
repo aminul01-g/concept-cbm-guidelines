@@ -504,6 +504,58 @@ protocol and carry no v2 authority.** Summary:
 
 ### 10.2 v2 amendments
 
+#### A16 — 2026-10-12 — the two declared analyses that were never run are run, and the results move to a second namespace. **PRE-EVALUATION.**
+
+**Written before the `prospective_v2` run is executed.** Recorded here as §10.2 requires, with its
+own date and an explicit statement of before/after. Four items, none of which alters a value,
+a threshold, an arm definition or an eligibility rule.
+
+**1. Two pre-registered secondary analyses had never been executed.** §5.3 makes S-f
+mandatory and §6.4 specifies S-g; neither produced an artifact in Sessions 4–7.
+
+| | declared | status before A16 | confusion it invites |
+|---|---|---|---|
+| **S-f** prefix-grouped 5-fold AUROC | §5.3, §6.3 | never run | Session 6 ran a **prefix-cluster bootstrap**, which resamples the existing test split. It does not re-partition the pool, so no prefix is held out. Reading one as the other would claim a confound control that was never imposed. |
+| **S-g** unfiltered option-A-style re-report | §6.4, §6.3 | never run | Option C's selection effect (PD-18) was disclosed but never quantified. |
+
+Both are now executed. **S-f** partitions the filtered pool into 5 folds grouped by directory
+prefix, with the grouping seed **fixed here, before evaluation**, as §5.3 requires. **S-g**
+scores the already-fitted frozen models over the unfiltered pool — official train+valid, PD-06
+exclusion applied, §5.2 filter **disabled** — with **no retraining and no new selection**. Both
+are labelled sensitivity and are never reported as primary.
+
+**2. The results move to a second namespace.** `configs/prospective_v2.json` writes to
+`reports/prospective_v2/` and `experiments/prospective_v2/`. Every value it carries over from
+`configs/prospective_v1.json` is unchanged, so this is the same protocol executed twice, and the
+two runs are therefore comparable. The Session 4–7 outputs are **retained unmodified** and
+digest-protected: `reports/prospective_v1`, `experiments/prospective_v1` and `concepts/historical`
+are checked before and after every writing stage, and a stage that changes one is a failed
+stage. Neither set is overwritten.
+
+**3. Fitted parameters are exported and digest-verified.** `experiments/prospective_v2/checkpoints/`
+holds the per-condition linear coefficients and intercepts and the neural `state_dict`s. On a
+re-run the linear conditions **must** match exactly; the neural conditions are recorded with the
+run-to-run variation already measured (91–110 differing fields, `experiments/interventions_v2/reproducibility.json`)
+rather than asserted equal, because `models.train_bottleneck` is not thread-deterministic on CPU.
+
+**4. Figures are generated.** `scripts/render_figures.py` writes them from
+`reports/prospective_v2/*.csv|json` using the matplotlib already pinned in `environment.lock`.
+The three tracked PNGs from the v1 run have no generator in the tree; they are retained as
+history and marked superseded, not deleted.
+
+**Before or after evaluation.** **BEFORE.** No `prospective_v2` stage has been executed at the
+time of writing. The A14 run (`prospective_v1`) had already been evaluated, and A16 is written
+after it; what makes this prospective is that it precedes every evaluation of the artifacts it
+governs.
+
+**What this amendment does not do.** It does not make RQ2 or H2 identifiable, and it does not
+restore H1's non-inferiority margin. §9.2's binding label stands unchanged. S-f is a sensitivity
+analysis on a grouping key that is not a patient identifier (PD-07), so it bounds the prefix
+confound and not patient clustering. S-g quantifies the selection effect already disclosed by
+PD-18; it does not repair it.
+
+---
+
 #### A15 — 2026-10-11 — the faithfulness control is redesigned after a design audit; the §6.2 endpoint is replaced. **PRE-EVALUATION.**
 
 **Written before any intervention evaluation on the corrected bundle (374/80/80).** Recorded

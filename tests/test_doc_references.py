@@ -26,11 +26,23 @@ import pytest
 PLAN_DELETED_IN = "3b6c87c"
 
 #: SHA-256 of each recovered report, recorded in ``reports/artifact_recovery_log.md``.
+#:
+#: ``reports/reproducibility.md`` is absent on purpose. Session 8 was authorised to re-open it as
+#: a live document so it could carry the final clean-environment record; sections 1-11 are
+#: preserved byte-for-byte as Part A and are guarded separately by
+#: :func:`test_reproducibility_part_a_is_unchanged`. The other two remain pinned: a recovered
+#: original must never drift from history.
 RECOVERED_HASHES = {
-    "reports/reproducibility.md": "6b999587a519241144b49ef2a5be4521cb1c4b13bfb71d78b6b3cb9b9e0251b2",
     "reports/proposal_compliance_audit.md": "36e58a71b949051278124a6753596fa28d663fe1b20f3e65e222f217258d7eab",
     "reports/remediation_plan.md": "f0f32eb813fe519a86fa9a34addd4cf5fde08e43cdedbbed241f32b41ea2be0f",
 }
+
+#: The byte range of ``reports/reproducibility.md`` that is still the recovered original. Part A
+#: ends where Part B begins; the boundary is located by the Part B marker rather than by a line
+#: number written here, so appending to Part B cannot silently invalidate this guard.
+REPRODUCIBILITY_PART_A = "reports/reproducibility.md"
+REPRODUCIBILITY_PART_A_SHA256 = "6b999587a519241144b49ef2a5be4521cb1c4b13bfb71d78b6b3cb9b9e0251b2"
+REPRODUCIBILITY_PART_B_MARKER = "<!-- part-b: session-8 -->"
 
 #: Files whose references to ``IMPLEMENTATION_PLAN.md`` describe the past and are therefore
 #: exempt from the deletion marker. Each row is justified in ``artifact_recovery_log.md`` Sec. 2.2.
@@ -49,8 +61,13 @@ HISTORICAL_RECORDS = {
 SCAN_SUFFIXES = (".md", ".py", ".lock", ".txt", ".ipynb")
 SCAN_ROOTS = ("README.md", "src", "configs", "reports", "scripts", "tests", "environment.lock")
 
-#: ``reports/<name>.md`` references, e.g. ``reports/reproducibility.md``.
-REPORT_REF = re.compile(r"reports/[A-Za-z0-9_]+\.md")
+#: ``reports/<name>.md`` references, e.g. ``reports/reproducibility.md``. The optional nested
+#: path segment matters: Session 6 emitted pointers of the form ``reports/adjudication/<name>.md``
+#: while the documents lived one level up, and this guard could not see them because the filename
+#: was required to follow ``reports/`` immediately. The pointers are fixed in
+#: ``scripts/build_adjudication.py``; the regex below is what would have caught them.
+#: (This comment spells the path without its literal form on purpose: the guard scans this file.)
+REPORT_REF = re.compile(r"reports/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.md")
 
 #: A reference that must name the deleting commit, or live next to an explicit marker.
 PLAN_REF = re.compile(r"IMPLEMENTATION_PLAN")
@@ -89,6 +106,27 @@ def test_recovered_reports_match_recorded_hashes(root: Path) -> None:
         "Recovered reports diverged from history. A recovered original is a historical "
         "record and must not be edited; the values recorded in reports/artifact_recovery_log.md "
         f"are authoritative.\n" + "\n".join(drifted)
+    )
+
+
+def test_reproducibility_part_a_is_unchanged(root: Path) -> None:
+    """Part A of the re-opened reproducibility report is still the recovered original.
+
+    ``reports/reproducibility.md`` left ``RECOVERED_HASHES`` in Session 8 so that it could carry
+    the final clean-environment record. What must not happen is an edit *inside* the recovered
+    text. Everything up to the Part B marker is hashed and must still equal the Session 1 blob.
+    """
+    path = root / REPRODUCIBILITY_PART_A
+    assert path.is_file(), f"{REPRODUCIBILITY_PART_A} is missing"
+    raw = path.read_bytes()
+    marker = REPRODUCIBILITY_PART_B_MARKER.encode()
+    part_a = raw if marker not in raw else raw[: raw.index(marker)]
+    actual = hashlib.sha256(part_a).hexdigest()
+    assert actual == REPRODUCIBILITY_PART_A_SHA256, (
+        f"Part A of {REPRODUCIBILITY_PART_A} was edited: {actual} != {REPRODUCIBILITY_PART_A_SHA256}. "
+        f"Recover the original with `git show e5dc2e1:{REPRODUCIBILITY_PART_A}` and re-append "
+        "Part B. The authorisation recorded in reports/artifact_recovery_log.md Sec. 9 covers "
+        "appending, not rewriting."
     )
 
 

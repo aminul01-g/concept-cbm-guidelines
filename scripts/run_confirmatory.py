@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from concept_cbm import confirmatory as confmod          # noqa: E402
 from concept_cbm import config as cfgmod                 # noqa: E402
 from concept_cbm import data as datamod                  # noqa: E402
+from concept_cbm import experiments as experimentsmod    # noqa: E402
 from concept_cbm import explain as explainmod            # noqa: E402
 from concept_cbm import metrics as metricsmod            # noqa: E402
 from concept_cbm.experiments import ConditionResult      # noqa: E402
@@ -71,6 +72,14 @@ def main(argv: list[str] | None = None) -> dict:
     print(f"[conf] banks from {cfg['banks']['source']} "
           f"(agent calls made: {banks_payload['agent_calls_made']}); seeds={seeds}")
     assert banks_payload["agent_calls_made"] == 0, "the prospective banks must involve no agent calls"
+    expected_bank_id = cfg["banks"].get("expected_bank_id")
+    if expected_bank_id is not None and banks_payload["bank_id"] != expected_bank_id:
+        raise SystemExit(
+            f"[conf] bank id {banks_payload['bank_id']} does not match the expected "
+            f"{expected_bank_id}.\nThe re-derived banks no longer reproduce the frozen bank, so "
+            "the run would be evaluating a different concept set from the one the protocol "
+            "names. Stop and diagnose rather than reporting these numbers."
+        )
 
     # ---- corrected case set, shared bundle ----
     print("[conf] loading corrected splits (PD-02 row offsets, PD-06 exclusion applied)")
@@ -184,6 +193,57 @@ def main(argv: list[str] | None = None) -> dict:
             concept_rows.append(dict(condition=name, **entry))
     pd.DataFrame(concept_rows).to_csv(report_dir / "concept_quality.csv", index=False)
 
+    # S-b requires the majority-class baseline beside every concept metric, and S-e requires the
+    # per-concept masking and correction effects with their n. Both were computed but not written,
+    # so neither declared endpoint had an artifact a reader could check. They are emitted here
+    # from the same fitted predictions the table above reports, not recomputed from anything.
+    quality_rows, effect_rows = [], []
+    for name, res in sorted(evaluable.items()):
+        indices = [ids.index(cid) for cid in res.bank]
+        truth = bundle.levels["test"][:, indices]
+        predicted = experimentsmod.argmax_levels(res.concept_probabilities)
+        report = metricsmod.concept_metrics(predicted, truth, res.bank)
+        masking = res.concept_report.get("masking") or {}
+        for j, cid in enumerate(res.bank):
+            majority_level = int(np.bincount(truth[:, j], minlength=3).argmax())
+            majority_accuracy = float((truth[:, j] == majority_level).mean())
+            accuracy = float(report["per_concept"][j]["accuracy"])
+            effect = masking.get(cid) or {}
+            quality_rows.append(dict(
+                condition=name, concept_id=cid, n=int(len(truth)),
+                accuracy=round(accuracy, 6),
+                f1_macro=round(float(report["per_concept"][j]["f1_macro"]), 6),
+                majority_level=majority_level,
+                majority_baseline_accuracy=round(majority_accuracy, 6),
+                beats_majority_baseline=accuracy > majority_accuracy,
+            ))
+            effect_rows.append(dict(
+                condition=name, concept_id=cid,
+                n=effect.get("n"), mean_loss_improvement=effect.get("mean_loss_improvement"),
+                median_loss_improvement=effect.get("median_loss_improvement"),
+                mean_logit_delta=effect.get("mean_logit_delta"),
+                fraction_improved=effect.get("fraction_improved"),
+                fraction_worsened=effect.get("fraction_worsened"),
+                fraction_negligible=effect.get("fraction_negligible"),
+                directional_hit_rate=effect.get("directional_hit_rate"),
+            ))
+        aggregate = masking.get("ALL") or {}
+        effect_rows.append(dict(
+            condition=name, concept_id="ALL",
+            n=aggregate.get("n"),
+            mean_loss_improvement=aggregate.get("mean_loss_improvement"),
+            median_loss_improvement=aggregate.get("median_loss_improvement"),
+            mean_logit_delta=aggregate.get("mean_logit_delta"),
+            fraction_improved=aggregate.get("fraction_improved"),
+            fraction_worsened=aggregate.get("fraction_worsened"),
+            fraction_negligible=aggregate.get("fraction_negligible"),
+            directional_hit_rate=aggregate.get("directional_hit_rate"),
+        ))
+    pd.DataFrame(quality_rows).to_csv(report_dir / "concept_quality.csv", index=False)
+    pd.DataFrame(effect_rows).to_csv(report_dir / "concept_effects.csv", index=False)
+    print(f"[conf] concept quality: {len(quality_rows)} rows with majority baselines; "
+          f"concept effects: {len(effect_rows)} rows (S-b, S-e)")
+
     # ---- traces (C3, the preregistered bottleneck condition) ----
     if "C3" in evaluable:
         c3 = evaluable["C3"]
@@ -212,6 +272,16 @@ def main(argv: list[str] | None = None) -> dict:
         _write_json(trace_audit, report_dir / "explanation_trace_audit.json")
         print(f"[conf] traces: {len(traces)} written, pass rate {trace_audit['pass_rate']:.2f}")
 
+    # ---- checkpoints: the fitted parameters, not only the numbers they produced ----
+    checkpoint_index = {}
+    if cfg["training"]["checkpoints"]["export"]:
+        checkpoint_dir = ROOT / cfg["training"]["checkpoints"]["directory"]
+        checkpoint_index = confmod.export_checkpoints(all_results, checkpoint_dir)
+        index_path = checkpoint_dir / "index.json"
+        _write_json(checkpoint_index, index_path)
+        print(f"[conf] checkpoints: {len(checkpoint_index['conditions'])} written to "
+              f"{checkpoint_dir.relative_to(ROOT)}")
+
     # ---- manifest ----
     manifest = dict(
         config_version=cfg["config_version"],
@@ -223,6 +293,11 @@ def main(argv: list[str] | None = None) -> dict:
         banks=banks,
         bank_source=cfg["banks"]["source"],
         bank_id=banks_payload["bank_id"],
+        expected_bank_id=cfg["banks"].get("expected_bank_id"),
+        bank_id_matches_expected=(
+            None if cfg["banks"].get("expected_bank_id") is None
+            else banks_payload["bank_id"] == cfg["banks"]["expected_bank_id"]
+        ),
         agent_calls_made=banks_payload["agent_calls_made"],
         bundle_provenance=bundle.provenance,
         splits={
@@ -239,6 +314,7 @@ def main(argv: list[str] | None = None) -> dict:
         coverage_by_bank=coverage,
         comparisons=comparisons,
         seedwise_wilcoxon=seedwise,
+        checkpoints=checkpoint_index,
         declared_not_identifiable=cfg["declared_not_identifiable"],
         outputs=sorted(str(p.relative_to(ROOT)) for p in report_dir.glob("*")),
     )

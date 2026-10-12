@@ -1,0 +1,17 @@
+$ .venv/bin/python scripts/derive_prospective_banks.py
+
+--- stdout ---
+[derive] reading committed v2 generation record (no agent calls)
+[derive] loading corrected splits; test split will not be read
+[derive] train n=374 valid n=80
+[derive] bank id: d99493a887b8f189
+  C1: ok           bank=['pigment_network', 'streaks', 'pigmentation', 'regression_structures', 'dots_and_globules', 'blue_whitish_veil', 'vascular_structures']
+  C2: unevaluable  bank=[]  pruned=['pigmentation']
+  C3: ok           bank=['pigment_network', 'dots_and_globules', 'blue_whitish_veil']  pruned=['pigmentation', 'regression_structures', 'streaks', 'vascular_structures']
+  C4: ok           bank=['pigment_network', 'streaks', 'pigmentation', 'regression_structures', 'dots_and_globules', 'blue_whitish_veil', 'vascular_structures']
+  X1: ok           bank=['pigment_network', 'dots_and_globules', 'blue_whitish_veil']  pruned=['pigmentation', 'regression_structures', 'streaks', 'vascular_structures']
+  X2: ok           bank=['pigment_network', 'blue_whitish_veil', 'dots_and_globules']  pruned=['pigmentation', 'regression_structures', 'streaks', 'vascular_structures']
+[derive] wrote /home/aminul/Development/research/concept-cbm-guidelines/concepts/versions/bank_v3_prospective.json
+
+--- stderr ---
+

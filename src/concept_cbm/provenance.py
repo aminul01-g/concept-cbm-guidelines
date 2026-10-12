@@ -26,6 +26,7 @@ import hashlib
 import json
 import re
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 __all__ = [
@@ -90,6 +91,23 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def sha256_file(path: Path, chunk: int = 1 << 20) -> str:
+    """SHA-256 of a file's bytes, read in chunks so a 100 MB checkpoint costs no more memory.
+
+    Used for every artifact digest in the run manifest. Declared digests are never trusted
+    without recomputing them here: the ResNet-50 weight digest recorded before this function
+    existed was a value declared by a model host, never a locally computed one.
+    """
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        while True:
+            block = handle.read(chunk)
+            if not block:
+                break
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def content_hash(payload: Any) -> str:
     """Stable hash of a JSON-serialisable payload.
 
@@ -103,6 +121,56 @@ def content_hash(payload: Any) -> str:
 
 def utc_now() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+#: Namespace paths that no stage may write. Read from the active run config rather than
+#: hard-coded per script: four scripts each declaring their own tuple is four chances to
+#: protect a different set, and the v1 namespaces must stay protected while a second
+#: prospective namespace is being written alongside them.
+DEFAULT_PROTECTED = ("reports/prospective_v1", "experiments/prospective_v1", "concepts/historical")
+
+
+def digest_tree(directory: Path) -> str:
+    """Content digest of a directory tree, so a protected namespace can be proven untouched.
+
+    Name + content of every file, sorted by relative path. A file that appears, disappears or
+    changes alters the digest, which is the property the guard needs; mtimes and permissions
+    deliberately do not, because rewriting a file byte-identically is not a violation.
+    """
+    digest = hashlib.sha256()
+    for path in sorted(p for p in directory.rglob("*") if p.is_file()):
+        digest.update(str(path.relative_to(directory)).encode())
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def protected_namespaces(config_path: Path | None = None) -> tuple[str, ...]:
+    """The namespaces a stage must leave byte-identical, declared by the active run config."""
+    if config_path is None or not Path(config_path).is_file():
+        return DEFAULT_PROTECTED
+    declared = json.loads(Path(config_path).read_text()).get("outputs", {}).get("protected_namespaces")
+    return tuple(declared) if declared else DEFAULT_PROTECTED
+
+
+def snapshot_protected(config_path: Path | None = None) -> dict[str, str]:
+    """Digest every protected namespace, for a before/after comparison around a stage."""
+    root = Path(config_path).resolve().parents[1] if config_path else Path.cwd()
+    return {name: digest_tree(root / name) for name in protected_namespaces(config_path)}
+
+
+def assert_protected_unchanged(before: dict[str, str], config_path: Path | None = None) -> dict[str, str]:
+    """Raise unless every protected namespace is byte-identical to its ``before`` digest.
+
+    Returns the after-digests so a caller can record both in its own manifest.
+    """
+    after = snapshot_protected(config_path)
+    drifted = [f"{name}: {before[name]} -> {after[name]}" for name in before if before[name] != after[name]]
+    if drifted:
+        raise SystemExit(
+            "protected namespaces changed, which this protocol forbids:\n  "
+            + "\n  ".join(drifted)
+        )
+    return after
 
 
 def _short(digest: str, width: int = 16) -> str:
