@@ -32,14 +32,21 @@ The official test split was executed repeatedly during pipeline debugging and is
 
 | Split | n | melanoma | prevalence |
 |---|---|---|---|
-| train | 431 | 106 | 0.246 |
-| valid | 93 | 23 | 0.247 |
-| test | 91 | 22 | 0.242 |
-| official_test (reporting) | 395 | 100 | 0.253 |
+| train | 374 | 104 | 0.278 |
+| valid | 80 | 22 | 0.275 |
+| test | 80 | 23 | 0.287 |
+| official_test (reporting) | 393 | 100 | 0.254 |
 
 Splits are stratified on the melanoma label and asserted disjoint at construction.
-Resampling unit is the case; on Derm7pt one `case_num` is one lesion, so case-level and
-image-level resampling coincide.
+
+**Resampling unit.** One `case_num` is one lesion, and each case contributes exactly one
+dermoscopic image, so case-level and image-level resampling coincide at the *lesion*
+level; see Sec. 9 for the measurement. They do **not** coincide at the *patient* level:
+Derm7pt carries no patient identifier, so patient-level independence is unverifiable on
+this data. Proposal Sec. 5.5 requires patient-level splits only where reliable
+identifiers exist and Sec. 7.1 requires the resampling unit and its limits to be
+documented. Absence of an identifier is documented as unavailable, not treated as
+evidence of independence.
 
 ## 3. Derm7pt inconsistency decision (Sec. 5.4, MANDATORY before training)
 
@@ -57,11 +64,11 @@ not of any method.
 
 | Scope | Profiles | Inconsistent | Rate | Images | Rate | Hard-bottleneck ceiling |
 |---|---|---|---|---|---|---|
-| Full dataset | 305 | 49 | 16.1% | 304 | 30.1% | **0.9218** |
-| Primary pool (train+valid) | 219 | 32 | 14.6% | 160 | 26.0% | **0.9236** |
-| After the filter | 219 | 0 | 0.0% | 0 | 0.0% | **1.0000** |
+| Full dataset | 305 | 50 | 16.4% | 306 | 30.3% | **0.9209** |
+| Primary pool (train+valid) | 223 | 29 | 13.0% | 146 | 23.7% | **0.9286** |
+| After the filter | 223 | 0 | 0.0% | 0 | 0.0% | **1.0000** |
 
-The measured ceiling of **92.2%** on the full dataset
+The measured ceiling of **92.1%** on the full dataset
 reproduces the ~92% figure the proposal cites from Nápoles, Grau & Salgueiro in
 Sec. 5.1. The citation is accurate; what was missing was any action on it.
 
@@ -74,9 +81,9 @@ apparent rate. The choice is declared here rather than made silently.
 
 | Option | Primary pool n | Melanoma | Hard-bottleneck ceiling |
 |---|---|---|---|
-| A | 615 | 151 | 0.9236 |
-| B | 455 | 79 | 1.0000 |
-| C | 527 | 151 | 1.0000 |
+| A | 616 | 151 | 0.9286 |
+| B | 470 | 82 | 1.0000 |
+| C | 539 | 151 | 1.0000 |
 
 - **B (symmetric)** discards melanoma too: 151 melanoma cases fall to 79. Losing the minority positive class inflates the AUROC standard error
   on a study that has already withdrawn `H1` for insufficient power.
@@ -90,13 +97,13 @@ the sensitivity-oriented clinical prior, which is why Sec. 5.4 defines option C 
 
 ### 3.3 Consequence for the split
 
-Cases removed: **88** (all benign). Melanoma: 151 -> **151**.
+Cases removed: **77** (all benign). Melanoma: 151 -> **151**.
 
 | Split | n | melanoma | prevalence |
 |---|---|---|---|
-| train | 369 | 106 | 0.287 |
-| valid | 79 | 23 | 0.291 |
-| test | 79 | 22 | 0.278 |
+| train | 374 | 104 | 0.278 |
+| valid | 80 | 22 | 0.275 |
+| test | 80 | 23 | 0.287 |
 
 The filter is applied **inside** `build_primary_splits`, before stratification, so the
 manifests describe exactly the cases the study trains and evaluates on. Excluded
@@ -170,3 +177,114 @@ the encoder under-counted by 2 points.
   the explicit table `concept_cbm.data.ENCODING_TABLE`; an unmapped value raises rather
   than defaulting to a level.
 - The Sec. 5.4 option C filter introduces a selection effect, quantified in Sec. 3.5.
+  Consequence not previously recorded: **every concept metric and intervention number
+  in the primary split describes internally-consistent cases only.** None of them is an
+  estimate of raw-data performance, and the primary split cannot be used to reproduce or
+  falsify the inconsistency finding itself.
+- A grouping variable is present in the data but is respected by no split; see Sec. 9.3.
+## 8. Official index-file integrity
+
+`data/Derm7pt/release_v0/meta/{train,valid,test}_indexes.csv` carry a header `indexes`
+and values in the range 0–1010. Two readings
+of those values are possible and only one of them partitions the dataset:
+
+| Reading | Covers every case | Rows referenced but absent from `meta.csv` | Cases in no split |
+|---|---|---|---|
+| value == `case_num` (the pre-Session-4 behaviour) | **no** | 0 | 1011 |
+| value == 0-based row offset (**what the loader now uses**, as upstream `derm7pt/dataset.py` does) | yes | none | none |
+
+`meta.csv` satisfies `case_num == row_index + 1` exactly: **True**. Under the upstream reading the three
+index files partition all 1011 rows exactly once; under the `case_num` reading they do not.
+
+**1339 case-to-split assignments differ between the two
+readings.** Recorded as PD-02 in `reports/protocol_deviation_register.md`.
+
+**This is corrected.** `data.load_metadata` maps official-split membership by positional
+row offset and `data.assert_index_partition` asserts the three files cover every row
+exactly once, so a future change in the released index files fails loudly. Measured:
+
+| Quantity | Pre-Session-4 (`index == case_num`) | Now (`index == row offset`) |
+|---|---|---|
+| Rows loaded | 1010 | **1011** |
+| Official-test melanoma | 100 | **101** |
+| train + valid pool | 615 | **616** |
+
+Because the primary split is a seeded function of the pool, the correction moved
+membership for 438 of the 527 primary cases. **No selection bias flows from it**: the
+correction is a property of the released index files rather than of any observed result,
+and no model, hyperparameter, concept or threshold was ever selected on the official split.
+
+Consequences, still current:
+
+- Every number in `reports/results_test.csv`, `reports/primary_comparisons.json` and
+  `reports/feasibility_gate.json` was produced on the mis-derived pool and is
+  **superseded**. They are not wrong by a rounding margin; they describe a different
+  case set. The v1 artifacts are retained unmodified; the corrected run is in
+  `reports/prospective_v1/`.
+- Sec. 3.1's inconsistency figures differ from the Sec. 5.1 cited figures for exactly
+  this reason: the dropped case is a melanoma whose profile is inconsistent.
+
+**Current case set.** Pool 616 → 609 after the PD-06 non-dermoscopic exclusion → 534
+after the Sec. 5.4 option-C filter. Primary splits **374 / 80 / 80** (melanoma
+104 / 22 / 23); hard-bottleneck ceiling 1.0000.
+
+## 9. Duplicate-image, patient-identity and grouping audit
+
+### 9.1 Duplicates
+
+| Check | Result |
+|---|---|
+| Unique `case_num` | 1011 of 1011 |
+| Duplicate `derm` paths across cases | 0 |
+| Duplicate `clinic` paths across cases | 0 |
+| Duplicate `derm` MD5 across cases | 0 |
+| Duplicate `clinic` MD5 across cases | 0 |
+| `clinic` path == `derm` path | **9** |
+
+No image is shared between two cases. The 9 same-path cases are byte-identical between the two
+columns and are precisely the rows whose `notes` field reads *"Clinical missing and
+replaced with derm"*: `case_num` 565, 800, 824, 827, 833, 834, 839, 844, 851.
+For these cases the file in the `derm` column **is the clinical image**, so they do not
+satisfy the study's own dermoscopy modality definition. The dataset flags them; the
+pipeline does not act on them. Recorded as PD-06.
+
+### 9.2 Patient identity is unavailable
+
+`case_id` is populated for **27 of 1011** rows and
+`notes` for 9. `case_id` parses as a concatenation of the case's own image
+numbers (`case 102` -> `1d171819`, clinic `Ndl017`, derm `Ndl018`), maps one-to-one to
+`case_num`, and carries no patient grouping. It must not be used as a grouping key:
+doing so would yield one group per case, i.e. no grouping at all, while appearing to
+have grouped. Recorded as PD-07.
+
+### 9.3 A grouping variable exists and no split respects it
+
+The directory prefix carries substantial label information:
+
+| Measure | Value |
+|---|---|
+| Distinct prefixes | 35 |
+| Prefix-only majority-vote accuracy | **0.8210** |
+| Prefixes that are 100% one class | 9 of 35 |
+| Prefixes with zero melanoma | A2l, A3l, Fml, NCL, NDL, NEL |
+| Prefixes that are 100% melanoma | FCl, Gbl, NAL |
+| Primary test cases whose prefix also occurs in train | **80 of 80** |
+
+A classifier given nothing but the directory prefix reaches 82.1% accuracy. The model receives pixels only, so this
+is not a claim that the encoder can read the prefix. It is evidence that the prefix
+tracks something clinically meaningful (site, difficulty, era or acquisition batch), that
+no split respects that grouping, and that the effective sample size is smaller than the
+case count. Any prefix-correlated batch effect is shared between train and test, so the
+Sec. 5.4 filter holds the confound constant rather than removing it. Recorded as PD-08.
+
+## 10. Guideline provenance
+
+The criterion weights in `schema.MAJOR_CRITERIA` and the levels in `ENCODING_TABLE` are
+supported by three independent sources: the Argenziano et al. (1998) publication, the
+dataset's own `seven_point_score` field, and the upstream `derm7pt/dataset.py` scoring
+tables. Full audit, including the resolved DOI, in
+`reports/guideline_provenance_audit.md`.
+
+`configs/guidelines/derm7pt_seven_point.md` is a **summary**, and is machine-written by
+`agent.load_guideline` from the `GUIDELINE_TEXT` literal rather than transcribed from the
+publication. It must not be presented as the complete clinical guideline.
