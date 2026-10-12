@@ -659,3 +659,37 @@ wrong without any error being raised.
 | Defects found and fixed | PD-30 … PD-35 |
 | Standing limits unchanged | PD-05 / §9.2 (`H2 NOT IDENTIFIABLE`), PD-07, PD-08, PD-18 |
 | Research classification | **PARTIAL** — every declared endpoint that is computable was computed; the central question is not answerable with this pipeline |
+
+### PD-36 — the documented data command produces the wrong directory layout. **DEFECT, found by the clean-environment reproduction.**
+
+| | |
+|---|---|
+| Class | DEFECT (reproducibility) |
+| Found | Session 8, 2026-10-12, **by the clean-environment run** |
+| Status | **RESOLVED** |
+
+`README.md` §3 and `reports/reproducibility.md` §2 both instruct:
+
+```bash
+mkdir -p data && unzip -q Derm7pt.zip -d data/       # WRONG
+```
+
+The archive's root entry is `release_v0/`, so that command produces **`data/release_v0/`**, while
+the loader reads **`data/Derm7pt/release_v0/`**. The corrected command is:
+
+```bash
+mkdir -p data/Derm7pt && unzip -q Derm7pt.zip -d data/Derm7pt/
+```
+
+Verified by listing the archive (`unzip -l Derm7pt.zip`, first entry `release_v0/`) and by
+running both commands.
+
+**Why it survived seven sessions.** The working copy has `data/Derm7pt/` because it was created
+that way once, by hand, before the command was written down. The command was never executed in a
+tree that did not already have the directory, so it was never wrong *in practice* — only wrong
+as an instruction. The §9 clean-environment check of 2026-10-10 rebuilt the environment but ran
+in the same working tree, so it had the same blind spot.
+
+**This is the strongest available evidence for why a clean-environment reproduction is worth
+running.** Every other artifact in this repository was generated from a working tree that already
+contained everything it needed. This defect is only visible from a tree that does not.

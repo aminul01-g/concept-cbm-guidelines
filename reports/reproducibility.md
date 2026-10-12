@@ -288,3 +288,211 @@ Consequences, stated plainly:
 - **No localization.** Derm7pt ships no lesion masks and no attribute-level region
   annotations, so the trace records localization as explicitly unavailable rather than
   fabricating a substitute (§6.6).
+
+<!-- part-b: session-8 -->
+
+---
+
+# Part B — the final frozen protocol and the clean-environment reproduction
+
+*Part A above is the v1 run record, preserved byte-for-byte from the blob recovered in commit
+`e5dc2e1`. Its sha256 is `6b9995…` and `tests/test_doc_references.py::test_reproducibility_part_a_is_unchanged`
+enforces it byte range by byte range. Part B is appended after that boundary; the authorisation
+to append is recorded in `reports/artifact_recovery_log.md` §9.*
+
+**Written:** 2026-10-12 (Session 8) · **Governs:** `configs/preregistration_v2.md` Part II with
+amendments A13–A16 · **Run ledger:** `reports/experiment_run_manifest.json`
+
+Part A describes the superseded v1 study and is kept because it is history. **This Part is the
+operative record**: it is what `scripts/run_evidence_package.py` executes and what a clean
+environment was measured against. Where the two disagree — and they do, once, in the data command
+— Part B is correct and the divergence is recorded as **PD-36** below.
+
+---
+
+## B1. One command
+
+```bash
+.venv/bin/python scripts/run_evidence_package.py
+```
+
+Fourteen stages, in dependency order, each recorded in `reports/experiment_run_manifest.json`
+whether it succeeded, failed or was interrupted. Measured on this host: **204 s** of stage time in
+the study tree, **264 s** in the clean tree, on CPU. A failing stage does not stop the ledger;
+the remaining stages are still attempted and the failure is recorded with its output.
+
+| # | stage | what it produces |
+|---|---|---|
+| 1 | `bank_derivation` | `concepts/versions/bank_v3_prospective.json` — re-derived from the frozen agent outputs, **zero agent calls**, bank id asserted |
+| 2 | `pruning_audit` | `reports/pruning_audit.json` — the R2 noise floor |
+| 3 | `bank_derivation_after_audit` | the same banks, proving the audit only adds a recorded noise floor |
+| 4 | `confirmatory` | classification results, comparisons, traces, **model checkpoints** |
+| 5 | `interventions` | the A15 primary faithfulness endpoint, the retained v1 endpoint, the A10 secondary, the Holm family |
+| 6 | `traces` | 80 C3 traces rebuilt from the trained model, refusing to write unless the rebuild reproduces the stored outputs |
+| 7 | `trace_coverage` | the mutation-coverage measurement of the trace checks |
+| 8 | `grouped_sensitivity` | **S-f**, the prefix-grouped 5-fold analysis |
+| 9 | `unfiltered_rereport` | **S-g**, the unfiltered re-report |
+| 10 | `adjudication` | H1–H5 and RQ1–RQ5 verdicts, recomputed from artifacts |
+| 11 | `dataset_audit` | the data audit, generated from the data on disk |
+| 12 | `figures` | every figure, generated from the artifacts |
+| 13 | `report` | `reports/prospective_experiment_report.md` and `reports/experiment_status_table.md` |
+| 14 | `tests` | the suite, last, so the documentation guard can see the two generated `.md` deliverables |
+
+`scripts/run_evidence_package.py --list` prints the commands; `--only <stage>…` runs a subset.
+
+---
+
+## B2. The clean-environment reproduction, performed
+
+Not asserted. Performed 2026-10-12 against the tag **`session8-prospective-v2`**, in a tree
+built with `git archive` so that **no untracked file could contribute**:
+
+```bash
+git -C <study> archive session8-prospective-v2 | tar -x -C /home/aminul/Development/research/_s8_cleanenv/repo
+cd /home/aminul/Development/research/_s8_cleanenv/repo
+
+uv venv --python 3.12
+uv pip install --python .venv/bin/python \
+    --index-strategy unsafe-best-match \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    -r environment.lock
+
+mkdir -p data/Derm7pt && unzip -q Derm7pt.zip -d data/Derm7pt/
+.venv/bin/python scripts/run_evidence_package.py --out reports/experiment_run_manifest_clean.json
+```
+
+### B2.1 What matched
+
+| Check | Result |
+|---|---|
+| Python | 3.12.13, both |
+| torch / torchvision / scikit-learn / scipy / numpy / pandas / Pillow / matplotlib | 2.14.1+cpu · 0.29.1+cpu · 1.9.1 · 1.18.1 · 2.5.3 · 3.0.6 · 12.3.0 · 3.11.2 — **identical, all eight** |
+| ResNet-50 `IMAGENET1K_V1` weights, sha256 | `0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a` — **identical, and locally recomputed in both** |
+| Frozen protocol inputs | all 23 hashed, all identical (`environment.lock`, `preregistration_v2.md`, both run configs, `interventions_v2.json`, the bank files, the manifests, the exclusion lists, the SAP) |
+| Stages | **14 / 14 success** in both trees |
+| Test suite | **565 passed** in both |
+| **Model checkpoints** | **7 / 7 linear checkpoints byte-identical** |
+| Linear conditions in `results_test.csv` | **8 / 8 byte-identical row for row** |
+| Classification contrasts in `comparisons.json` | **5 / 5 identical**, including both `UNAVAILABLE` identity markers |
+| 80 explanation traces | identical once `generated_at` is dropped |
+| Trace audit | identical once `regenerated_at` is dropped |
+| Faithfulness rows, linear | **5 / 5 identical** |
+| `sensitivity_grouped.json`, `unfiltered.json` | identical once `started`/`finished` are dropped |
+| `dataset_audit.md`, `concept_quality.png`, `explanation_trace_coverage.json` | byte-identical |
+
+The checkpoint comparison is the strongest single line in this table. It does not compare
+*results*, which a refit could match by luck; it compares **fitted parameters**, so "it is the
+same model" is established rather than inferred.
+
+### B2.2 What did not match, and why
+
+| Artifact | Difference | Cause |
+|---|---|---|
+| `results_test.csv`, `results_per_seed.csv` | `C1_nn` only: `auroc`, `seed_sd` | neural training is not thread-deterministic on CPU |
+| `comparisons.json` | `seedwise_wilcoxon` only | it aggregates per-seed neural AUROCs; the five classification contrasts are identical |
+| `interventions/faithfulness_v2.csv` | 1 of 5 neural rows | same cause |
+| `figures/classification_auroc.png` | differs | the figure plots the neural rows |
+| trace and intervention manifests | timestamp fields | wall clock |
+
+**Nothing linear, and no classification contrast, differs anywhere.** Every discrepancy traces to
+either a wall-clock field or `models.train_bottleneck`. That is the same non-determinism the
+Session 1–7 record documents, measured again on a different tree, and it is why no neural value
+in this study is quoted to four decimals.
+
+### B2.3 What the clean run found that seven sessions had not
+
+**PD-36 — the documented data command is wrong.** Part A §2, and `README.md` until this session,
+instruct `mkdir -p data && unzip -q Derm7pt.zip -d data/`. The archive's root entry is
+`release_v0/`, so that command produces `data/release_v0/`, while the loader reads
+`data/Derm7pt/release_v0/`. The correct command is the one in B2. It survived because the working
+tree has always contained `data/Derm7pt/`, created by hand before the instruction was written
+down; the instruction was never executed in a tree that lacked it. Part A is left unedited —
+a recovered original is a historical record — so **this correction lives in Part B**, and
+`README.md` is fixed.
+
+This is the argument for doing the exercise at all. Every other artifact here was produced from a
+tree that already had everything it needed. This defect is visible only from a tree that does not.
+
+---
+
+## B3. Inputs, and what must be obtained rather than cloned
+
+| Input | How | Verified as |
+|---|---|---|
+| source tree | `git archive session8-prospective-v2` | the tag; the tag's message records what it freezes |
+| `Derm7pt.zip` | **must be obtained** — the archive is gitignored as data, not artifact | sha256 `89a4749e7e43d1c2e73876aaeb867af5b2624e929ee3d1ae7202268588566b54`, 159 112 080 B, 2058 entries |
+| `environment.lock` | in the tag | sha256 `d84562455b531480…` |
+| ResNet-50 `IMAGENET1K_V1` weights | downloaded by torchvision on first use into `~/.cache/torch/hub/checkpoints/` | sha256 `0676ba61…`, **computed locally**, not copied from a host-declared value |
+
+**Network is required for two things and not for the third.** Installing `environment.lock`
+needs PyPI and the PyTorch CPU index; the first ResNet-50 forward pass needs the torchvision
+weights download unless they are already cached. **The run itself needs no network at all**, and
+makes no API call: the prospective protocol calls no model, reads no `concepts/agent_cache.json`,
+and needs no Ollama, no model server and no key. This is the concrete improvement over the v1
+path, which reproduces only with the cache present (§A10) because the backend is not
+deterministic at temperature 0.
+
+**The index flags are not optional.** `--index-strategy unsafe-best-match` is a uv flag that is
+not read from a requirements file, and without it uv refuses to resolve `certifi` from PyPI once
+the PyTorch index is declared. Part A §1 explains why; the command works because the flag is
+carried in the invocation rather than in the file.
+
+---
+
+## B4. Resources, and the limits actually encountered
+
+| | |
+|---|---|
+| host | Arch Linux, kernel 7.2.8-zen1, AMD Ryzen 5 5600G, 12 cores |
+| RAM | 14.91 GiB — **below the proposal's 32 GB minimum.** No stage came close |
+| GPU | **none.** No result here has been observed on a GPU |
+| disk | `/` has 5.6 GB free — too small for a second environment |
+| `/tmp` | a **7.5 GB tmpfs backed by RAM.** A 1.4 GB venv placed there is RAM |
+| where the clean environment went | `/home/aminul/Development/research/_s8_cleanenv/` (227 GB free) |
+
+These are the constraints C1–C3 of the pre-Stage-1 audit, unchanged. They bound the hardware, not
+the results: the whole study is CPU-only by design (`configs/prospective_v1.json` freezes the
+encoder and the device), and the clean run on a second tree is the evidence that nothing depends
+on the first machine's state.
+
+---
+
+## B5. What is still not reproducible, after all of this
+
+1. **The agent stage.** `scripts/generate_banks.py` is deliberately absent from the ledger. The
+   pinned backend gave 5 distinct outputs from 8 identical prompts at temperature 0 (A12), so
+   re-running it would redraw the banks and the audited artifacts would stop describing the
+   study. `concepts/agent_cache.json` remains the only thing that reproduces `bank_v2.json`.
+   **This bounds the study's own contribution, not only its reproduction**: an edit log whose
+   upstream decisions cannot be regenerated is auditable in form but not in substance.
+2. **Neural conditions, to four decimals.** Measured on a second tree, again.
+3. **`C-Rule` as a re-implementation.** It reads the dataset's `seven_point_score` field (PD-04).
+   The field is verified against the published 2/1 weighting on every case; the baseline itself
+   is not an independent algorithm.
+4. **Patient-level independence.** No identifier exists. Recorded as unavailable; the prefix
+   analyses bound the prefix confound and not patient clustering, and no grouping key was
+   fabricated.
+5. **The seed digest.** There is none. Seeds are recorded in the config and in every manifest;
+   torch's CPU kernels are not seed-stable across machines, so a seed here is a label on the run,
+   not a guarantee about the bytes.
+6. **Anything about clinical guidelines.** `H2 NOT IDENTIFIABLE` is a statement about this
+   pipeline at this model scale, unchanged by a successful re-run.
+
+---
+
+## B6. The acceptance gate
+
+`reports/experiment_status_table.md` is generated from the run ledger and the artifacts; it is the
+authoritative status. In summary:
+
+- **PASS** on the declared primary experiments and the reproduction checks. Every stage completed,
+  in both trees, and every linear artifact matches.
+- **PARTIAL** as a research classification, for one reason that no amount of re-running changes:
+  the question the study was built to answer — does guideline conditioning improve a concept bank —
+  is **not identifiable** with this pipeline. `C3` vs `C2` confounds three declared factors, the
+  authoring arm has no evaluable bank, and the single-factor editing-arm contrast returns the same
+  bank with and without the guideline. That is a measured structural limit, recorded as PD-05 and
+  §9.2, and it is reported as a negative result at full strength.
+
+**A green test suite does not establish that the scientific results reproduce.** What establishes
+it is §B2: a second tree, built from a tag, whose fitted parameters are byte-identical.

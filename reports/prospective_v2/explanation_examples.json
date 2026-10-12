@@ -1,6 +1,6 @@
 {
   "note": "Generated from the trained C3 bottleneck by scripts/regenerate_traces.py. Both records are verbatim artifacts; nothing here is written by hand.",
-  "regenerated_at": "2026-10-12T22:37:34",
+  "regenerated_at": "2026-10-12T23:13:35",
   "condition": "C3",
   "bank": [
     "pigment_network",
@@ -13,7 +13,7 @@
       "description": "predicted melanoma",
       "trace": {
         "case_id": 14,
-        "generated_at": "2026-10-12T22:37:33",
+        "generated_at": "2026-10-12T23:13:35",
         "prediction": {
           "class_index": 1,
           "class_name": "melanoma",
@@ -300,7 +300,7 @@
       "description": "predicted benign or non-melanoma",
       "trace": {
         "case_id": 1,
-        "generated_at": "2026-10-12T22:37:33",
+        "generated_at": "2026-10-12T23:13:35",
         "prediction": {
           "class_index": 0,
           "class_name": "benign_or_non_melanoma",

@@ -175,42 +175,72 @@ this run supports the claim that guideline-conditioned agent curation helps.
 
 ## Reproduce
 
+**The whole frozen protocol is one command:**
+
+```bash
+.venv/bin/python scripts/run_evidence_package.py
+```
+
+Fourteen stages in dependency order — bank re-derivation, the classification endpoint, the
+faithfulness endpoints, traces, the two declared sensitivity analyses, the adjudication, the
+figures, the report and the test suite — each recorded in
+`reports/experiment_run_manifest.json` whether it succeeded, failed or was interrupted. A failing
+stage does not stop the ledger. Measured at **204 s** of stage time on CPU.
+
+Set it up first:
+
 ```bash
 # 1. environment
 #    The flags are required: torch==2.14.1+cpu is not on PyPI, and uv's index-priority
 #    rule means the PyTorch index must be declared with --index-strategy to resolve.
-#    Verified in a clean venv; see reports/reproducibility.md Sec. 9.
+#    Verified in a clean tree built from a tag; see reports/reproducibility.md Part B.
 uv venv --python 3.12
 uv pip install --python .venv/bin/python \
     --index-strategy unsafe-best-match \
     --extra-index-url https://download.pytorch.org/whl/cpu \
     -r environment.lock
 
-# 2. agent backend (local, pinned; see configs/preregistration.md Sec. 8)
-ollama pull local/qwen2.5:3b
+# 2. data — place Derm7pt.zip in the repository root, then:
+#    The archive's root entry is release_v0/, so it must be unpacked INTO data/Derm7pt.
+#    The previously documented `unzip -d data/` produced data/release_v0/, which the loader
+#    does not read; it went unnoticed for seven sessions because every working tree already
+#    had the directory. Recorded as PD-36.
+mkdir -p data/Derm7pt && unzip -q Derm7pt.zip -d data/Derm7pt/
 
-# 3. data — place Derm7pt.zip in the repository root
-mkdir -p data && unzip -q Derm7pt.zip -d data/
+# 3. run
+.venv/bin/python scripts/run_evidence_package.py
 
-# 4. run the study
-.venv/bin/python -c "import sys; sys.path.insert(0,'src'); from concept_cbm import pipeline; pipeline.run_study()"
-
-# 5. tests
-.venv/bin/python -m pytest tests/ -q     # 379 passed
+# 4. tests (also stage 14)
+.venv/bin/python -m pytest tests/ -q     # 565 passed
 ```
 
-**Keep `concepts/agent_cache.json`.** The pinned backend is **not deterministic** at
-temperature 0 — 8 identical prompts produced 5 different outcomes, including two schema
-failures, and bank sizes ranged from 1 to 7 concepts. The cache is the only thing making the
-committed banks reproducible. See `reports/reproducibility.md` §10.
+**No model server, no API key and no network at run time.** The prospective protocol makes zero
+agent calls and does not read `concepts/agent_cache.json`. Network is needed only to install the
+lock and, on first use, to fetch the frozen ResNet-50 weights.
+
+The superseded v1 path is retained unchanged and needs more than the above: it calls the agent,
+and therefore needs `ollama pull local/qwen2.5:3b` and the committed `concepts/agent_cache.json`.
+The pinned backend is **not deterministic** at temperature 0 — 8 identical prompts produced 5
+different outcomes — so the cache is the only thing that reproduces the v1 banks.
 
 Or run `concept_cbm_guidelines.ipynb`, a thin driver over the same package.
-Full detail, including what is and is not reproducible, in `reports/reproducibility.md`.
+Full detail, including what is and is not reproducible, in `reports/reproducibility.md`
+(Part A = the v1 record, byte-preserved; Part B = the operative record).
 
-### Run the prospective evaluation
+### Verified in a clean environment
 
-The v1 path (`pipeline.run_study`) reproduces the superseded v1 banks and is retained unchanged.
-The prospective run is three scripts, in order:
+Built from the tag with `git archive`, so no untracked file could contribute, and re-run end to
+end. **All 14 stages succeeded. All eight package versions identical. All 23 frozen protocol
+inputs identical. 7 / 7 fitted model checkpoints byte-identical. 8 / 8 linear conditions
+byte-identical. 5 / 5 classification contrasts identical.** Every artifact that differs does so
+either through a wall-clock field or through `models.train_bottleneck`, which is not
+thread-deterministic on CPU — and which is why no neural value here is quoted to four decimals.
+Full table: `reports/reproducibility.md` §B2.
+
+### The v1 path, retained
+
+`pipeline.run_study` reproduces the superseded v1 banks. The Sessions 4–7 prospective run is the
+same three scripts as below, and both are preserved: the rerun writes to its own namespace.
 
 ```bash
 .venv/bin/python scripts/audit_pruning.py             # R2 noise floor  -> reports/pruning_audit.json
@@ -220,9 +250,23 @@ The prospective run is three scripts, in order:
 
 `derive_prospective_banks.py` makes **zero agent calls**: the agent's unpruned outputs are frozen
 in `bank_v2.json`, and only the deterministic R1/R2/R3 rules are re-run, on statistics measured on
-the corrected case set. `run_confirmatory.py` is parameterised entirely by
-`configs/prospective_v1.json`, written before the run; its parameters are also recorded as
-amendment **A14** in `configs/preregistration_v2.md` §10.2.
+the corrected case set. `run_confirmatory.py` is parameterised entirely by a config written before
+the run; `configs/prospective_v1.json` is registered as amendment **A14** and
+`configs/prospective_v2.json` as **A16** in `configs/preregistration_v2.md` §10.2.
+
+---
+
+## The two deliverables this session added
+
+- **`reports/prospective_experiment_report.md`** — the experiment report, **generated** from the
+  artifacts so that no number in it is hand-typed.
+- **`reports/experiment_status_table.md`** — every objective, question, hypothesis, endpoint and
+  declared-unavailable item, with status *derived from whether the artifact exists*.
+
+Both are written by `scripts/render_experiment_report.py` from
+`reports/experiment_run_manifest.json`. Read
+`reports/prospective_experiment_report.md` §6 before quoting S-f or S-g: **neither behaved the way
+the protocol anticipated**, and the report says so rather than reinterpreting the result.
 
 ---
 

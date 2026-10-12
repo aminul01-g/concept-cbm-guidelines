@@ -1,0 +1,7 @@
+$ .venv/bin/python scripts/compare_result_sets.py
+
+--- stdout ---
+[cmp] wrote reports/result_set_comparison.md (48 lines); 0 condition(s) differ between the two prospective runs
+
+--- stderr ---
+
