@@ -323,7 +323,7 @@ def build_report(config: dict[str, Any], ledger: dict[str, Any]) -> str:
             if row.get("status") != "ok" or not row.get("concept_accuracy"):
                 continue
             primary_acc = next(
-                (r["concept_accuracy_recovered"] for r in unfiltered["side_by_side"]
+                (r["concept_accuracy_primary_test"] for r in unfiltered["side_by_side"]
                  if r["condition"] == row["condition"]), None)
             w(f"| `{row['condition']}` | {_fmt(row['concept_accuracy'])} | "
               f"{_fmt(row['majority_baseline_accuracy'])} | "
@@ -346,9 +346,16 @@ def build_report(config: dict[str, Any], ledger: dict[str, Any]) -> str:
     w("## 7. Explanation traces")
     w("")
     if trace_audit:
-        w(f"- {trace_audit.get('n_traces', '—')} traces, each recomputed over "
-          f"{trace_audit.get('n_checks', '—')} checks; pass rate "
-          f"{trace_audit.get('pass_rate', '—')}.")
+        w(f"- {trace_audit.get('n_audited')} of {trace_audit.get('n_traces_written')} traces "
+          f"audited, each recomputed over {trace_audit.get('n_checks_per_trace')} checks; "
+          f"pass rate {trace_audit.get('pass_rate')}.")
+        reproduction = trace_audit.get("model_reproduction") or {}
+        if reproduction.get("status"):
+            w(f"- **Model reproduction: {reproduction['status']}.** "
+              f"{reproduction.get('exact')} of {reproduction.get('checked')} cases reproduce the "
+              f"stored model outputs bit for bit. Had this failed, the stored traces would not "
+              f"have been produced by the model they name and nothing else about them would be "
+              f"trustworthy.")
     if coverage:
         w(f"- **Mutation coverage**: the pre-audit 12-check suite detected "
           f"{coverage['legacy']['mutations_caught']} of "

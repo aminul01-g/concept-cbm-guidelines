@@ -231,7 +231,6 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
         side_by_side=[
             dict(condition=r["condition"],
                  concept_accuracy_recovered=r.get("concept_accuracy"),
-                 concept_accuracy_primary=r.get("concept_accuracy"),
                  concept_accuracy_primary_test=primary_mean.get(r["condition"]))
             for r in rows if r.get("status") == "ok"
         ],
