@@ -1,0 +1,116 @@
+{
+  "config_version": "prospective_v1",
+  "created": "2026-10-11",
+  "purpose": "Confirmatory evaluation of the re-derived concept banks on the corrected case set. Written BEFORE the evaluation is executed; every value here is fixed for the run and written into the run manifest.",
+  "governs": "src/concept_cbm/confirmatory.py and scripts/run_confirmatory.py",
+  "registered_in": "configs/preregistration_v2.md Sec. 10.2 A14",
+
+  "case_set": {
+    "index_convention": "row_offset",
+    "index_convention_note": "*_indexes.csv are 0-based row offsets into meta.csv, per upstream derm7pt/dataset.py. The loader asserts the three files partition every released row exactly once. Corrects PD-02.",
+    "excluded_non_dermoscopic_case_ids": [565, 800, 824, 827, 833, 834, 839, 844, 851],
+    "excluded_non_dermoscopic_note": "Nine cases carry a clinical image in the dermoscopic column (clinic == derm, byte-identical, dataset note 'Clinical missing and replaced with derm'). Excluded inside split construction. Three are melanoma under the declared binary rule, two of them in the train+valid pool. Corrects PD-06 and reconciles the preregistration_v2 Sec. 4.2 melanoma-count line, which said 1.",
+    "inconsistency_strategy": "C",
+    "inconsistency_filter": "asymmetric",
+    "split_source": "official_train_valid",
+    "split_fractions": [0.7, 0.15, 0.15],
+    "split_seed": 20261010
+  },
+
+  "banks": {
+    "source": "concepts/versions/bank_v3_prospective.json",
+    "source_derivation": "scripts/derive_prospective_banks.py: the predeclared R1/R2/R3 rules re-applied to the recorded unpruned agent outputs of concepts/versions/bank_v2.json, using train/valid statistics measured on the corrected case set.",
+    "agent_calls_made": 0,
+    "agent_call_note": "No model is called. The agent's unpruned outputs are frozen in bank_v2.json; only the deterministic stage downstream of them is re-run, because the committed pruning was measured on a case set that no longer exists.",
+    "prune_flags_source": "configs/conditions/*.json, the declared prune factor per condition",
+    "empty_bank_policy": "unevaluable",
+    "empty_bank_policy_note": "A bank with no concepts has no concept vector and therefore no AUROC. Such a condition is reported as unevaluable with its reason and is excluded from every contrast. No substitute bank is used; the v1 fallback that replaced an empty bank with all seven concepts is not reinstated."
+  },
+
+  "representation": {
+    "backbone": "resnet50",
+    "weights": "IMAGENET1K_V1",
+    "frozen": true,
+    "transform": "Resize((224, 224)), ToTensor, Normalize(mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225])",
+    "n_pca": 128,
+    "projection_fitted_on": "train split only",
+    "shared_across_conditions": true,
+    "shared_note": "One projection is built once and passed to every condition, so the black-box baseline and every bottleneck are scored on identical image representations. Asserted by confirmatory.assert_shared_evaluation_order."
+  },
+
+  "training": {
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "seed_note": "Ten seeds. The previous five could not reach alpha = 0.05: the smallest attainable two-sided Wilcoxon p with n=5 is 0.0625, so every seed-level test was a consistency check rather than a significance test. Ten can.",
+    "seeded_conditions": "every non-empty bank, linear via seed selection and neural via explicit seeds",
+    "linear": {
+      "model": "multinomial logistic regression, one head per concept, then a logistic label head on the concatenated concept distributions",
+      "C_grid": [0.01, 0.1, 1.0, 10.0],
+      "max_iter": 5000,
+      "tuned_on": "validation only",
+      "class_weighting": "none (sklearn default); identical for C0, oracle and every bottleneck"
+    },
+    "neural": {
+      "model": "K x 3 softmax bottleneck, then a linear label head on the flattened bottleneck",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "max_epochs": 200,
+      "patience": 20,
+      "lambda_concept": 1.0,
+      "label_loss": "class-weighted cross-entropy (inverse frequency)",
+      "stopping_rule": "early stopping on validation loss, patience 20",
+      "representative_seed_criterion": "median VALIDATION AUROC",
+      "representative_seed_note": "The v1 pipeline nominated the representative seed by median TEST AUROC. That is a test-set read behind a reporting choice. The nomination is now made on validation; test AUROC is recorded but never selects."
+    },
+    "tuning_budget": "identical across all learned conditions; no condition may tune a quantity another condition does not",
+    "model_selection": "validation only; the test split selects no hyperparameter, no seed, no concept and no model"
+  },
+
+  "endpoints": {
+    "primary_classification": "AUROC C3 vs C0 on the primary test split, paired bootstrap, 2000 resamples over cases",
+    "primary_faithfulness": "mean per-case improvement in target-class loss under ground-truth concept correction minus the mean under a count-matched random correction, paired bootstrap over eligible cases",
+    "secondary": [
+      "H4 pruning: C3 vs C4, the only single-factor contrast remaining",
+      "RQ2' guideline effect within a fixed procedure: X1 vs C3 (editing arm), X2 vs C2 (authoring arm)",
+      "exchangeable single-concept contrast (v1 A10), labelled secondary with its eligibility fraction",
+      "guideline coverage per bank",
+      "per-concept accuracy and macro F1 against the majority baseline"
+    ],
+    "multiplicity": "Holm across planned secondary comparisons, alpha = 0.05",
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 0,
+    "random_control_seed": 7,
+    "n_random_controls": 100
+  },
+
+  "declared_not_identifiable": {
+    "label": "H2 NOT IDENTIFIABLE",
+    "condition": "C3 vs C2",
+    "reason": "C3 and C2 differ on three declared factors (guideline_supplied, generation_mode, seed_bank), so the contrast estimates their joint effect. C2 additionally has no evaluable bank under the corrected case set: its single authored concept is pruned to nothing.",
+    "source": "configs/preregistration_v2.md Sec. 9.2"
+  },
+
+  "outputs": {
+    "namespace": "prospective_v1",
+    "report_dir": "reports/prospective_v1",
+    "experiment_dir": "experiments/prospective_v1",
+    "retains": [
+      "reports/results_test.csv",
+      "reports/primary_comparisons.json",
+      "reports/feasibility_gate.json",
+      "concepts/versions/bank_v1.json",
+      "concepts/versions/bank_v2.json",
+      "concepts/historical/",
+      "concepts/historical/features_v1/"
+    ],
+    "retains_note": "Every v1 and v2 artifact stays exactly as it is. The corrected case set changes which cases are studied, so the earlier numbers describe a different case set and are superseded, not overwritten."
+  },
+
+  "gates": {
+    "no_test_set_model_selection": true,
+    "shared_test_cases_asserted": true,
+    "pruning_train_valid_only": true,
+    "agent_calls_made": 0,
+    "empty_bank_substitution": false
+  }
+}

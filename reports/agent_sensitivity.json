@@ -3,7 +3,7 @@
   "registered_in": "configs/preregistration.md Sec. 13 A11",
   "model": "local/qwen2.5:3b",
   "temperature": 0.0,
-  "deterministic": true,
+  "deterministic": false,
   "isolated_cache": "concepts/sensitivity_cache.json",
   "variants": {
     "real": {
@@ -862,6 +862,7 @@
   "findings": {
     "pre_registered_in": "configs/preregistration.md Sec. 13 A12",
     "repeats_per_variant": 10,
+    "agreement_definition": "paired by draw index: the fraction of draw positions at which the two variants returned the same selection. The previously reported values used asymmetric set containment instead and are not comparable to these (defect D4).",
     "schema_failure_rate_by_variant": {
       "real": 0.0,
       "none": 0.0,
@@ -877,13 +878,18 @@
       "criteria_only": 4
     },
     "variants_unstable_against_themselves": true,
-    "p_real_same_as_none": 1.0,
-    "p_real_same_as_distractor": 0.7,
-    "p_real_same_as_permuted": 0.8,
-    "real_separates_from_none": false,
+    "p_real_same_as_none": 0.0,
+    "p_real_same_as_distractor": 0.4,
+    "p_real_same_as_permuted": 0.1,
+    "p_real_same_as_criteria_only": 0.3,
+    "p_none_same_as_real": 0.0,
+    "p_distractor_same_as_real": 0.4,
+    "real_separates_from_none": true,
     "real_separates_from_distractor": false,
-    "conclusion": "SAMPLING NOISE DOMINATES. A variant does not even reproduce its own selection across independent draws at temperature 0, and the guideline variants' outputs overlap. No guideline effect is detectable at this model scale.",
+    "conclusion": "RESPONDS TO SOME GUIDELINE, NOT TO ITS CONTENT. The real guideline separates from the absent one but not from an unrelated clinical guideline of identical shape.",
     "h2_status": "NOT IDENTIFIABLE. The agent's output is dominated by sampling noise and by prompt position rather than by guideline content, so the constrained and unconstrained arms cannot be separated for a reason attributable to guidance. No claim about the value of guideline conditioning is supported by this pipeline.",
     "scope_limit": "This bounds what can be claimed from THIS pipeline at THIS model scale. It is not evidence that clinical guidelines do not help concept curation."
-  }
+  },
+  "recomputed_without_backend_calls": true,
+  "recomputed_note": "Summary statistics recomputed from the committed draw records; no backend call was made. The backend is not deterministic at temperature 0 (A12), so re-running would sample a different process and the original draws would no longer be comparable."
 }

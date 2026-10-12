@@ -33,14 +33,14 @@ noise. A11's original design was voided for this reason (A12).
 
 | Test | Value | Reading |
 |---|---|---|
-| P(`real` == `none`) | 1.0 | does any guideline change the bank? |
-| P(`real` == `distractor`) | 0.7 | is it *content*? |
-| P(`real` == `permuted`) | 0.8 | is it stable under rotation? |
+| P(`real` == `none`) | 0.0 | does any guideline change the bank? |
+| P(`real` == `distractor`) | 0.4 | is it *content*? |
+| P(`real` == `permuted`) | 0.1 | is it stable under rotation? |
 | variants unstable against themselves | True | how much is sampler noise? |
 
 ## Conclusion
 
-SAMPLING NOISE DOMINATES. A variant does not even reproduce its own selection across independent draws at temperature 0, and the guideline variants' outputs overlap. No guideline effect is detectable at this model scale.
+RESPONDS TO SOME GUIDELINE, NOT TO ITS CONTENT. The real guideline separates from the absent one but not from an unrelated clinical guideline of identical shape.
 
 **H2 status.** NOT IDENTIFIABLE. The agent's output is dominated by sampling noise and by prompt position rather than by guideline content, so the constrained and unconstrained arms cannot be separated for a reason attributable to guidance. No claim about the value of guideline conditioning is supported by this pipeline.
 

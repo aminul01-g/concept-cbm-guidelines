@@ -369,7 +369,16 @@ def coverage_and_redundancy(
 
 def write_json(payload: Any, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, default=_default))
+    # allow_nan=False (defect D3): json.dumps otherwise emits the bare token NaN, which no
+    # conformant JSON parser accepts, so the artifact is silently unreadable outside Python.
+    try:
+        body = json.dumps(payload, indent=2, default=_default, allow_nan=False, ensure_ascii=False)
+    except ValueError as exc:
+        raise ValueError(
+            f"refusing to write non-strict JSON to {path}: {exc}. Use None (JSON null) "
+            "instead of a non-finite float so the artifact is readable by a strict parser."
+        ) from exc
+    path.write_text(body)
     return path
 
 

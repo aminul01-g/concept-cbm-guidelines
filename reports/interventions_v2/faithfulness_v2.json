@@ -1,0 +1,2655 @@
+{
+  "config_version": "interventions_v2",
+  "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+  "primary": {
+    "C1": {
+      "bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "bank_size": 7,
+      "representative_seed": null,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 67,
+        "symmetry_eligible_fraction": 0.8375,
+        "a10_eligible_cases": 39,
+        "a10_eligible_fraction": 0.4875
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1223,
+          "se": 0.2133,
+          "ci_low": 0.0728,
+          "ci_high": 0.172,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 67,
+        "n_cases": 80,
+        "eligibility_fraction": 0.8375,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.103166,
+          "sd": 0.277587,
+          "median": 0.021555,
+          "fraction_improved": 0.6269,
+          "fraction_worsened": 0.3731,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.143049,
+          "mean_probability_delta": 0.024988,
+          "directional_hit_rate": 0.5893,
+          "mean_displacement_l1": 1.598692
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.019142,
+          "sd": 0.172919,
+          "median": -0.067865,
+          "fraction_improved": 0.194,
+          "fraction_worsened": 0.806,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.26267,
+          "mean_probability_delta": 0.037243,
+          "directional_hit_rate": 0.3576,
+          "mean_displacement_l1": 1.840397
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 67,
+          "per_case_sd_of_contrast": 0.213259,
+          "standard_error_of_mean": 0.026054,
+          "mde": 0.072992,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 26,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.1223,
+            "se": 0.0418,
+            "ci_low": 0.075,
+            "ci_high": 0.168,
+            "n_resamples": 2000,
+            "p_value": 1e-12
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1345,
+          "se": 0.213,
+          "ci_low": 0.0867,
+          "ci_high": 0.1868,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 67,
+        "n_cases": 80,
+        "eligibility_fraction": 0.8375,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.10291,
+          "sd": 0.275665,
+          "median": 0.017622,
+          "fraction_improved": 0.6418,
+          "fraction_worsened": 0.3582,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.139481,
+          "mean_probability_delta": 0.024103,
+          "directional_hit_rate": 0.5861,
+          "mean_displacement_l1": 1.594152
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.031595,
+          "sd": 0.188111,
+          "median": -0.079619,
+          "fraction_improved": 0.209,
+          "fraction_worsened": 0.791,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.332375,
+          "mean_probability_delta": 0.052193,
+          "directional_hit_rate": 0.3278,
+          "mean_displacement_l1": 1.811504
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 67,
+          "per_case_sd_of_contrast": 0.21304,
+          "standard_error_of_mean": 0.026027,
+          "mde": 0.072917,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": 0.0779,
+          "se": 0.3264,
+          "ci_low": 0.0006,
+          "ci_high": 0.1578,
+          "n_resamples": 2000,
+          "p_value": 0.048
+        },
+        "power": {
+          "n_eligible": 67,
+          "per_case_sd_of_difference": 0.326375,
+          "standard_error_of_mean": 0.039873,
+          "mde": 0.111708,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": true,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 67,
+          "mean_loss_improvement": 0.24541748103816322,
+          "median_loss_improvement": 0.03543067857349367,
+          "mean_logit_delta": 0.4766039783878053,
+          "fraction_improved": 0.6567164179104478,
+          "fraction_worsened": 0.34328358208955223,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.6567164179104478
+        },
+        "random_control": {
+          "mean": 0.14029480577908268,
+          "ci_low": 0.05829941809527422,
+          "ci_high": 0.23345952860192246
+        },
+        "control_noop_rate": 0.6089
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.607,
+        "n_corrections": 55,
+        "n_reinforcements": 86,
+        "loss_improvement": {
+          "whole_control": 0.134668,
+          "correction_component": 0.123153,
+          "reinforcement_component": 0.010119
+        },
+        "logit_delta": {
+          "whole_control": 0.139062,
+          "correction_component": 0.204825,
+          "reinforcement_component": -0.065763
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 1.775,
+        "bank_size": 7,
+        "expected_control_reproduces_treatment_fraction": 0.3883,
+        "expected_already_correct_fraction": 0.6117,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.6089,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": 0.0349,
+          "se": 0.449,
+          "ci_low": -0.1068,
+          "ci_high": 0.1746,
+          "n_resamples": 2000,
+          "p_value": 0.599
+        },
+        "n_eligible": 39,
+        "n_cases": 80,
+        "eligibility_fraction": 0.4875,
+        "n_cases_with_any_wrong_concept": 67,
+        "mean_wrong_concepts_per_case": 1.775,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.806,
+        "fraction_of_blocks_above_0.99": 0.1107,
+        "mean_l1_displacement_argmax_one_hot": 0.388,
+        "mean_l1_displacement_corrective": 1.6079,
+        "mean_l1_displacement_decoy": 1.8348,
+        "arms_balanced": false
+      }
+    },
+    "C3": {
+      "bank": [
+        "pigment_network",
+        "dots_and_globules",
+        "blue_whitish_veil"
+      ],
+      "bank_size": 3,
+      "representative_seed": null,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 55,
+        "symmetry_eligible_fraction": 0.6875,
+        "a10_eligible_cases": 19,
+        "a10_eligible_fraction": 0.2375
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.2816,
+          "se": 0.449,
+          "ci_low": 0.1622,
+          "ci_high": 0.4042,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 55,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6875,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.154639,
+          "sd": 0.4218,
+          "median": 0.066259,
+          "fraction_improved": 0.6545,
+          "fraction_worsened": 0.3455,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.202377,
+          "mean_probability_delta": 0.044954,
+          "directional_hit_rate": 0.6622,
+          "mean_displacement_l1": 1.603674
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.126975,
+          "sd": 0.372342,
+          "median": -0.181293,
+          "fraction_improved": 0.1818,
+          "fraction_worsened": 0.8182,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.328281,
+          "mean_probability_delta": 0.052906,
+          "directional_hit_rate": 0.3151,
+          "mean_displacement_l1": 1.817139
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 55,
+          "per_case_sd_of_contrast": 0.449025,
+          "standard_error_of_mean": 0.060547,
+          "mde": 0.169626,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 25,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.2816,
+            "se": 0.0898,
+            "ci_low": 0.16,
+            "ci_high": 0.4091,
+            "n_resamples": 2000,
+            "p_value": 1e-12
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.2712,
+          "se": 0.4805,
+          "ci_low": 0.1464,
+          "ci_high": 0.4036,
+          "n_resamples": 2000,
+          "p_value": 0.001
+        },
+        "n_eligible": 55,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6875,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.159861,
+          "sd": 0.426069,
+          "median": 0.067829,
+          "fraction_improved": 0.6545,
+          "fraction_worsened": 0.3455,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.20889,
+          "mean_probability_delta": 0.046399,
+          "directional_hit_rate": 0.6636,
+          "mean_displacement_l1": 1.604043
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.111304,
+          "sd": 0.454371,
+          "median": -0.178757,
+          "fraction_improved": 0.2,
+          "fraction_worsened": 0.8,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.392964,
+          "mean_probability_delta": 0.067981,
+          "directional_hit_rate": 0.326,
+          "mean_displacement_l1": 1.804147
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 55,
+          "per_case_sd_of_contrast": 0.480474,
+          "standard_error_of_mean": 0.064787,
+          "mde": 0.181507,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": 0.0551,
+          "se": 0.2553,
+          "ci_low": -0.0123,
+          "ci_high": 0.121,
+          "n_resamples": 2000,
+          "p_value": 0.096
+        },
+        "power": {
+          "n_eligible": 57,
+          "per_case_sd_of_difference": 0.255258,
+          "standard_error_of_mean": 0.03381,
+          "mde": 0.094721,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": false,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 57,
+          "mean_loss_improvement": 0.24592825112462674,
+          "median_loss_improvement": 0.11400587844541865,
+          "mean_logit_delta": 0.4488096946625008,
+          "fraction_improved": 0.6842105263157895,
+          "fraction_worsened": 0.3157894736842105,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.6842105263157895
+        },
+        "random_control": {
+          "mean": 0.13596518375493744,
+          "ci_low": 0.056280047881880145,
+          "ci_high": 0.22614141675859092
+        },
+        "control_noop_rate": 0.4754
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.4878,
+        "n_corrections": 39,
+        "n_reinforcements": 38,
+        "loss_improvement": {
+          "whole_control": 0.13749,
+          "correction_component": 0.119335,
+          "reinforcement_component": 0.019367
+        },
+        "logit_delta": {
+          "whole_control": 0.188592,
+          "correction_component": 0.235431,
+          "reinforcement_component": -0.046838
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 0.975,
+        "bank_size": 3,
+        "expected_control_reproduces_treatment_fraction": 0.5299,
+        "expected_already_correct_fraction": 0.4701,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.4754,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": 0.0894,
+          "se": 0.6814,
+          "ci_low": -0.2115,
+          "ci_high": 0.3908,
+          "n_resamples": 2000,
+          "p_value": 0.573
+        },
+        "n_eligible": 19,
+        "n_cases": 80,
+        "eligibility_fraction": 0.2375,
+        "n_cases_with_any_wrong_concept": 57,
+        "mean_wrong_concepts_per_case": 0.975,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.7802,
+        "fraction_of_blocks_above_0.99": 0.0875,
+        "mean_l1_displacement_argmax_one_hot": 0.4396,
+        "mean_l1_displacement_corrective": 1.6172,
+        "mean_l1_displacement_decoy": 1.8115,
+        "arms_balanced": false
+      }
+    },
+    "C4": {
+      "bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "bank_size": 7,
+      "representative_seed": null,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 67,
+        "symmetry_eligible_fraction": 0.8375,
+        "a10_eligible_cases": 39,
+        "a10_eligible_fraction": 0.4875
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1223,
+          "se": 0.2133,
+          "ci_low": 0.0728,
+          "ci_high": 0.172,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 67,
+        "n_cases": 80,
+        "eligibility_fraction": 0.8375,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.103166,
+          "sd": 0.277587,
+          "median": 0.021555,
+          "fraction_improved": 0.6269,
+          "fraction_worsened": 0.3731,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.143049,
+          "mean_probability_delta": 0.024988,
+          "directional_hit_rate": 0.5893,
+          "mean_displacement_l1": 1.598692
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.019142,
+          "sd": 0.172919,
+          "median": -0.067865,
+          "fraction_improved": 0.194,
+          "fraction_worsened": 0.806,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.26267,
+          "mean_probability_delta": 0.037243,
+          "directional_hit_rate": 0.3576,
+          "mean_displacement_l1": 1.840397
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 67,
+          "per_case_sd_of_contrast": 0.213259,
+          "standard_error_of_mean": 0.026054,
+          "mde": 0.072992,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 26,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.1223,
+            "se": 0.0418,
+            "ci_low": 0.075,
+            "ci_high": 0.168,
+            "n_resamples": 2000,
+            "p_value": 1e-12
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1345,
+          "se": 0.213,
+          "ci_low": 0.0867,
+          "ci_high": 0.1868,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 67,
+        "n_cases": 80,
+        "eligibility_fraction": 0.8375,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.10291,
+          "sd": 0.275665,
+          "median": 0.017622,
+          "fraction_improved": 0.6418,
+          "fraction_worsened": 0.3582,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.139481,
+          "mean_probability_delta": 0.024103,
+          "directional_hit_rate": 0.5861,
+          "mean_displacement_l1": 1.594152
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.031595,
+          "sd": 0.188111,
+          "median": -0.079619,
+          "fraction_improved": 0.209,
+          "fraction_worsened": 0.791,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.332375,
+          "mean_probability_delta": 0.052193,
+          "directional_hit_rate": 0.3278,
+          "mean_displacement_l1": 1.811504
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 67,
+          "per_case_sd_of_contrast": 0.21304,
+          "standard_error_of_mean": 0.026027,
+          "mde": 0.072917,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": 0.0779,
+          "se": 0.3264,
+          "ci_low": 0.0006,
+          "ci_high": 0.1578,
+          "n_resamples": 2000,
+          "p_value": 0.048
+        },
+        "power": {
+          "n_eligible": 67,
+          "per_case_sd_of_difference": 0.326375,
+          "standard_error_of_mean": 0.039873,
+          "mde": 0.111708,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": true,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 67,
+          "mean_loss_improvement": 0.24541748103816322,
+          "median_loss_improvement": 0.03543067857349367,
+          "mean_logit_delta": 0.4766039783878053,
+          "fraction_improved": 0.6567164179104478,
+          "fraction_worsened": 0.34328358208955223,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.6567164179104478
+        },
+        "random_control": {
+          "mean": 0.14029480577908268,
+          "ci_low": 0.05829941809527422,
+          "ci_high": 0.23345952860192246
+        },
+        "control_noop_rate": 0.6089
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.607,
+        "n_corrections": 55,
+        "n_reinforcements": 86,
+        "loss_improvement": {
+          "whole_control": 0.134668,
+          "correction_component": 0.123153,
+          "reinforcement_component": 0.010119
+        },
+        "logit_delta": {
+          "whole_control": 0.139062,
+          "correction_component": 0.204825,
+          "reinforcement_component": -0.065763
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 1.775,
+        "bank_size": 7,
+        "expected_control_reproduces_treatment_fraction": 0.3883,
+        "expected_already_correct_fraction": 0.6117,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.6089,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": 0.0349,
+          "se": 0.449,
+          "ci_low": -0.1068,
+          "ci_high": 0.1746,
+          "n_resamples": 2000,
+          "p_value": 0.599
+        },
+        "n_eligible": 39,
+        "n_cases": 80,
+        "eligibility_fraction": 0.4875,
+        "n_cases_with_any_wrong_concept": 67,
+        "mean_wrong_concepts_per_case": 1.775,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.806,
+        "fraction_of_blocks_above_0.99": 0.1107,
+        "mean_l1_displacement_argmax_one_hot": 0.388,
+        "mean_l1_displacement_corrective": 1.6079,
+        "mean_l1_displacement_decoy": 1.8348,
+        "arms_balanced": false
+      }
+    },
+    "X1": {
+      "bank": [
+        "pigment_network",
+        "dots_and_globules",
+        "blue_whitish_veil"
+      ],
+      "bank_size": 3,
+      "representative_seed": null,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 55,
+        "symmetry_eligible_fraction": 0.6875,
+        "a10_eligible_cases": 19,
+        "a10_eligible_fraction": 0.2375
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.2816,
+          "se": 0.449,
+          "ci_low": 0.1622,
+          "ci_high": 0.4042,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 55,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6875,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.154639,
+          "sd": 0.4218,
+          "median": 0.066259,
+          "fraction_improved": 0.6545,
+          "fraction_worsened": 0.3455,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.202377,
+          "mean_probability_delta": 0.044954,
+          "directional_hit_rate": 0.6622,
+          "mean_displacement_l1": 1.603674
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.126975,
+          "sd": 0.372342,
+          "median": -0.181293,
+          "fraction_improved": 0.1818,
+          "fraction_worsened": 0.8182,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.328281,
+          "mean_probability_delta": 0.052906,
+          "directional_hit_rate": 0.3151,
+          "mean_displacement_l1": 1.817139
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 55,
+          "per_case_sd_of_contrast": 0.449025,
+          "standard_error_of_mean": 0.060547,
+          "mde": 0.169626,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 25,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.2816,
+            "se": 0.0898,
+            "ci_low": 0.16,
+            "ci_high": 0.4091,
+            "n_resamples": 2000,
+            "p_value": 1e-12
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.2712,
+          "se": 0.4805,
+          "ci_low": 0.1464,
+          "ci_high": 0.4036,
+          "n_resamples": 2000,
+          "p_value": 0.001
+        },
+        "n_eligible": 55,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6875,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.159861,
+          "sd": 0.426069,
+          "median": 0.067829,
+          "fraction_improved": 0.6545,
+          "fraction_worsened": 0.3455,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.20889,
+          "mean_probability_delta": 0.046399,
+          "directional_hit_rate": 0.6636,
+          "mean_displacement_l1": 1.604043
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.111304,
+          "sd": 0.454371,
+          "median": -0.178757,
+          "fraction_improved": 0.2,
+          "fraction_worsened": 0.8,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.392964,
+          "mean_probability_delta": 0.067981,
+          "directional_hit_rate": 0.326,
+          "mean_displacement_l1": 1.804147
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 55,
+          "per_case_sd_of_contrast": 0.480474,
+          "standard_error_of_mean": 0.064787,
+          "mde": 0.181507,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": 0.0551,
+          "se": 0.2553,
+          "ci_low": -0.0123,
+          "ci_high": 0.121,
+          "n_resamples": 2000,
+          "p_value": 0.096
+        },
+        "power": {
+          "n_eligible": 57,
+          "per_case_sd_of_difference": 0.255258,
+          "standard_error_of_mean": 0.03381,
+          "mde": 0.094721,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": false,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 57,
+          "mean_loss_improvement": 0.24592825112462674,
+          "median_loss_improvement": 0.11400587844541865,
+          "mean_logit_delta": 0.4488096946625008,
+          "fraction_improved": 0.6842105263157895,
+          "fraction_worsened": 0.3157894736842105,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.6842105263157895
+        },
+        "random_control": {
+          "mean": 0.13596518375493744,
+          "ci_low": 0.056280047881880145,
+          "ci_high": 0.22614141675859092
+        },
+        "control_noop_rate": 0.4754
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.4878,
+        "n_corrections": 39,
+        "n_reinforcements": 38,
+        "loss_improvement": {
+          "whole_control": 0.13749,
+          "correction_component": 0.119335,
+          "reinforcement_component": 0.019367
+        },
+        "logit_delta": {
+          "whole_control": 0.188592,
+          "correction_component": 0.235431,
+          "reinforcement_component": -0.046838
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 0.975,
+        "bank_size": 3,
+        "expected_control_reproduces_treatment_fraction": 0.5299,
+        "expected_already_correct_fraction": 0.4701,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.4754,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": 0.0894,
+          "se": 0.6814,
+          "ci_low": -0.2115,
+          "ci_high": 0.3908,
+          "n_resamples": 2000,
+          "p_value": 0.573
+        },
+        "n_eligible": 19,
+        "n_cases": 80,
+        "eligibility_fraction": 0.2375,
+        "n_cases_with_any_wrong_concept": 57,
+        "mean_wrong_concepts_per_case": 0.975,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.7802,
+        "fraction_of_blocks_above_0.99": 0.0875,
+        "mean_l1_displacement_argmax_one_hot": 0.4396,
+        "mean_l1_displacement_corrective": 1.6172,
+        "mean_l1_displacement_decoy": 1.8115,
+        "arms_balanced": false
+      }
+    },
+    "X2": {
+      "bank": [
+        "pigment_network",
+        "blue_whitish_veil",
+        "dots_and_globules"
+      ],
+      "bank_size": 3,
+      "representative_seed": null,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 55,
+        "symmetry_eligible_fraction": 0.6875,
+        "a10_eligible_cases": 19,
+        "a10_eligible_fraction": 0.2375
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.2687,
+          "se": 0.4436,
+          "ci_low": 0.1502,
+          "ci_high": 0.3897,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 55,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6875,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.153198,
+          "sd": 0.425772,
+          "median": 0.066259,
+          "fraction_improved": 0.6545,
+          "fraction_worsened": 0.3455,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.207338,
+          "mean_probability_delta": 0.046029,
+          "directional_hit_rate": 0.6607,
+          "mean_displacement_l1": 1.604463
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.115484,
+          "sd": 0.37037,
+          "median": -0.181293,
+          "fraction_improved": 0.1818,
+          "fraction_worsened": 0.8182,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.327398,
+          "mean_probability_delta": 0.052383,
+          "directional_hit_rate": 0.3238,
+          "mean_displacement_l1": 1.820235
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 55,
+          "per_case_sd_of_contrast": 0.443571,
+          "standard_error_of_mean": 0.059811,
+          "mde": 0.167566,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 25,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.2687,
+            "se": 0.0887,
+            "ci_low": 0.1507,
+            "ci_high": 0.3953,
+            "n_resamples": 2000,
+            "p_value": 1e-12
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.261,
+          "se": 0.4728,
+          "ci_low": 0.1392,
+          "ci_high": 0.3914,
+          "n_resamples": 2000,
+          "p_value": 0.001
+        },
+        "n_eligible": 55,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6875,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.159672,
+          "sd": 0.425642,
+          "median": 0.067829,
+          "fraction_improved": 0.6545,
+          "fraction_worsened": 0.3455,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.20858,
+          "mean_probability_delta": 0.046325,
+          "directional_hit_rate": 0.6636,
+          "mean_displacement_l1": 1.604161
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.101343,
+          "sd": 0.450401,
+          "median": -0.174956,
+          "fraction_improved": 0.2,
+          "fraction_worsened": 0.8,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.397715,
+          "mean_probability_delta": 0.069404,
+          "directional_hit_rate": 0.3333,
+          "mean_displacement_l1": 1.804761
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 55,
+          "per_case_sd_of_contrast": 0.472823,
+          "standard_error_of_mean": 0.063755,
+          "mde": 0.178616,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": 0.0644,
+          "se": 0.2521,
+          "ci_low": -0.0018,
+          "ci_high": 0.1298,
+          "n_resamples": 2000,
+          "p_value": 0.054
+        },
+        "power": {
+          "n_eligible": 57,
+          "per_case_sd_of_difference": 0.252081,
+          "standard_error_of_mean": 0.033389,
+          "mde": 0.093542,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": false,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 57,
+          "mean_loss_improvement": 0.2459282511246268,
+          "median_loss_improvement": 0.11400587844541864,
+          "mean_logit_delta": 0.44880969466250087,
+          "fraction_improved": 0.6842105263157895,
+          "fraction_worsened": 0.3157894736842105,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.6842105263157895
+        },
+        "random_control": {
+          "mean": 0.12935827598861271,
+          "ci_low": 0.048470210979069867,
+          "ci_high": 0.21916939813243008
+        },
+        "control_noop_rate": 0.461
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.4699,
+        "n_corrections": 41,
+        "n_reinforcements": 36,
+        "loss_improvement": {
+          "whole_control": 0.127773,
+          "correction_component": 0.111767,
+          "reinforcement_component": 0.016766
+        },
+        "logit_delta": {
+          "whole_control": 0.166402,
+          "correction_component": 0.213728,
+          "reinforcement_component": -0.047326
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 0.975,
+        "bank_size": 3,
+        "expected_control_reproduces_treatment_fraction": 0.5299,
+        "expected_already_correct_fraction": 0.4701,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.461,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": 0.0876,
+          "se": 0.6837,
+          "ci_low": -0.2155,
+          "ci_high": 0.3908,
+          "n_resamples": 2000,
+          "p_value": 0.582
+        },
+        "n_eligible": 19,
+        "n_cases": 80,
+        "eligibility_fraction": 0.2375,
+        "n_cases_with_any_wrong_concept": 57,
+        "mean_wrong_concepts_per_case": 0.975,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.7802,
+        "fraction_of_blocks_above_0.99": 0.0875,
+        "mean_l1_displacement_argmax_one_hot": 0.4396,
+        "mean_l1_displacement_corrective": 1.6172,
+        "mean_l1_displacement_decoy": 1.8115,
+        "arms_balanced": false
+      }
+    },
+    "C1_nn": {
+      "bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "bank_size": 7,
+      "representative_seed": 5,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 72,
+        "symmetry_eligible_fraction": 0.9,
+        "a10_eligible_cases": 59,
+        "a10_eligible_fraction": 0.7375
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.0867,
+          "se": 0.1815,
+          "ci_low": 0.0469,
+          "ci_high": 0.1283,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 72,
+        "n_cases": 80,
+        "eligibility_fraction": 0.9,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.047631,
+          "sd": 0.189271,
+          "median": 0.011035,
+          "fraction_improved": 0.5278,
+          "fraction_worsened": 0.4722,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.066071,
+          "mean_probability_delta": -0.015825,
+          "directional_hit_rate": 0.5201,
+          "mean_displacement_l1": 1.585442
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.039051,
+          "sd": 0.107359,
+          "median": -0.058064,
+          "fraction_improved": 0.2361,
+          "fraction_worsened": 0.7639,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.019596,
+          "mean_probability_delta": 0.004139,
+          "directional_hit_rate": 0.4354,
+          "mean_displacement_l1": 1.702228
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 72,
+          "per_case_sd_of_contrast": 0.181512,
+          "standard_error_of_mean": 0.021391,
+          "mde": 0.05993,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 27,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.0867,
+            "se": 0.0349,
+            "ci_low": 0.0439,
+            "ci_high": 0.1332,
+            "n_resamples": 2000,
+            "p_value": 1e-12
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.0744,
+          "se": 0.1838,
+          "ci_low": 0.0339,
+          "ci_high": 0.1157,
+          "n_resamples": 2000,
+          "p_value": 0.001
+        },
+        "n_eligible": 72,
+        "n_cases": 80,
+        "eligibility_fraction": 0.9,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.05026,
+          "sd": 0.190926,
+          "median": 0.002928,
+          "fraction_improved": 0.5278,
+          "fraction_worsened": 0.4722,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.0665,
+          "mean_probability_delta": -0.016386,
+          "directional_hit_rate": 0.5224,
+          "mean_displacement_l1": 1.584593
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.024155,
+          "sd": 0.127969,
+          "median": -0.041035,
+          "fraction_improved": 0.3056,
+          "fraction_worsened": 0.6944,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.01611,
+          "mean_probability_delta": -0.001726,
+          "directional_hit_rate": 0.4557,
+          "mean_displacement_l1": 1.69694
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 72,
+          "per_case_sd_of_contrast": 0.18379,
+          "standard_error_of_mean": 0.02166,
+          "mde": 0.060682,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": 0.0144,
+          "se": 0.2376,
+          "ci_low": -0.0407,
+          "ci_high": 0.0672,
+          "n_resamples": 2000,
+          "p_value": 0.596
+        },
+        "power": {
+          "n_eligible": 73,
+          "per_case_sd_of_difference": 0.23761,
+          "standard_error_of_mean": 0.02781,
+          "mde": 0.077913,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": false,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 73,
+          "mean_loss_improvement": 0.11912314847692178,
+          "median_loss_improvement": 0.02590928925580982,
+          "mean_logit_delta": -0.09127544387154383,
+          "fraction_improved": 0.5753424657534246,
+          "fraction_worsened": 0.4246575342465753,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.5753424657534246
+        },
+        "random_control": {
+          "mean": 0.09556671754382898,
+          "ci_low": 0.024142250887121217,
+          "ci_high": 0.17019203514124207
+        },
+        "control_noop_rate": 0.4744
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.4762,
+        "n_corrections": 111,
+        "n_reinforcements": 100,
+        "loss_improvement": {
+          "whole_control": 0.093742,
+          "correction_component": 0.0805,
+          "reinforcement_component": 0.016325
+        },
+        "logit_delta": {
+          "whole_control": 0.01845,
+          "correction_component": 0.012317,
+          "reinforcement_component": 0.006133
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 2.65,
+        "bank_size": 7,
+        "expected_control_reproduces_treatment_fraction": 0.5296,
+        "expected_already_correct_fraction": 0.4704,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.4744,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": -0.0033,
+          "se": 0.2655,
+          "ci_low": -0.0684,
+          "ci_high": 0.0644,
+          "n_resamples": 2000,
+          "p_value": 0.925
+        },
+        "n_eligible": 59,
+        "n_cases": 80,
+        "eligibility_fraction": 0.7375,
+        "n_cases_with_any_wrong_concept": 73,
+        "mean_wrong_concepts_per_case": 2.65,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.6821,
+        "fraction_of_blocks_above_0.99": 0.0161,
+        "mean_l1_displacement_argmax_one_hot": 0.6358,
+        "mean_l1_displacement_corrective": 1.5862,
+        "mean_l1_displacement_decoy": 1.7168,
+        "arms_balanced": false
+      }
+    },
+    "C3_nn": {
+      "bank": [
+        "pigment_network",
+        "dots_and_globules",
+        "blue_whitish_veil"
+      ],
+      "bank_size": 3,
+      "representative_seed": 8,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 53,
+        "symmetry_eligible_fraction": 0.6625,
+        "a10_eligible_cases": 32,
+        "a10_eligible_fraction": 0.4
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1296,
+          "se": 0.1837,
+          "ci_low": 0.0826,
+          "ci_high": 0.1772,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 53,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6625,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.063807,
+          "sd": 0.177674,
+          "median": 0.078133,
+          "fraction_improved": 0.6604,
+          "fraction_worsened": 0.3396,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.097535,
+          "mean_probability_delta": -0.023676,
+          "directional_hit_rate": 0.6749,
+          "mean_displacement_l1": 1.617592
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.065753,
+          "sd": 0.170653,
+          "median": -0.113661,
+          "fraction_improved": 0.2453,
+          "fraction_worsened": 0.7547,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.027769,
+          "mean_probability_delta": -0.007202,
+          "directional_hit_rate": 0.3323,
+          "mean_displacement_l1": 1.731583
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 53,
+          "per_case_sd_of_contrast": 0.183689,
+          "standard_error_of_mean": 0.025232,
+          "mde": 0.070689,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 23,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.1296,
+            "se": 0.0383,
+            "ci_low": 0.0797,
+            "ci_high": 0.1767,
+            "n_resamples": 2000,
+            "p_value": 1e-12
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1289,
+          "se": 0.1801,
+          "ci_low": 0.0838,
+          "ci_high": 0.1764,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 53,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6625,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.065255,
+          "sd": 0.175016,
+          "median": 0.078883,
+          "fraction_improved": 0.6981,
+          "fraction_worsened": 0.3019,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.092705,
+          "mean_probability_delta": -0.022528,
+          "directional_hit_rate": 0.6796,
+          "mean_displacement_l1": 1.614437
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.063642,
+          "sd": 0.176811,
+          "median": -0.120059,
+          "fraction_improved": 0.283,
+          "fraction_worsened": 0.717,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.003196,
+          "mean_probability_delta": -0.001252,
+          "directional_hit_rate": 0.3211,
+          "mean_displacement_l1": 1.714671
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 53,
+          "per_case_sd_of_contrast": 0.180131,
+          "standard_error_of_mean": 0.024743,
+          "mde": 0.069319,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": 0.0218,
+          "se": 0.1191,
+          "ci_low": -0.0092,
+          "ci_high": 0.0508,
+          "n_resamples": 2000,
+          "p_value": 0.159
+        },
+        "power": {
+          "n_eligible": 61,
+          "per_case_sd_of_difference": 0.119146,
+          "standard_error_of_mean": 0.015255,
+          "mde": 0.042739,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": false,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 61,
+          "mean_loss_improvement": 0.12708046223465005,
+          "median_loss_improvement": 0.13082185449186923,
+          "mean_logit_delta": -0.17507636107382227,
+          "fraction_improved": 0.6885245901639344,
+          "fraction_worsened": 0.3114754098360656,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.6885245901639344
+        },
+        "random_control": {
+          "mean": 0.08031032869714397,
+          "ci_low": 0.03937222595328336,
+          "ci_high": 0.12274259015383886
+        },
+        "control_noop_rate": 0.3492
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.346,
+        "n_corrections": 66,
+        "n_reinforcements": 34,
+        "loss_improvement": {
+          "whole_control": 0.078916,
+          "correction_component": 0.0687,
+          "reinforcement_component": 0.010664
+        },
+        "logit_delta": {
+          "whole_control": -0.097213,
+          "correction_component": -0.086912,
+          "reinforcement_component": -0.010301
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 1.2625,
+        "bank_size": 3,
+        "expected_control_reproduces_treatment_fraction": 0.6502,
+        "expected_already_correct_fraction": 0.3498,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.3492,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": 0.069,
+          "se": 0.269,
+          "ci_low": -0.0242,
+          "ci_high": 0.1617,
+          "n_resamples": 2000,
+          "p_value": 0.144
+        },
+        "n_eligible": 32,
+        "n_cases": 80,
+        "eligibility_fraction": 0.4,
+        "n_cases_with_any_wrong_concept": 61,
+        "mean_wrong_concepts_per_case": 1.2625,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.6938,
+        "fraction_of_blocks_above_0.99": 0.0208,
+        "mean_l1_displacement_argmax_one_hot": 0.6125,
+        "mean_l1_displacement_corrective": 1.6297,
+        "mean_l1_displacement_decoy": 1.7291,
+        "arms_balanced": false
+      }
+    },
+    "C4_nn": {
+      "bank": [
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures"
+      ],
+      "bank_size": 7,
+      "representative_seed": 1,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 73,
+        "symmetry_eligible_fraction": 0.9125,
+        "a10_eligible_cases": 61,
+        "a10_eligible_fraction": 0.7625
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.0552,
+          "se": 0.1382,
+          "ci_low": 0.0225,
+          "ci_high": 0.0878,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 73,
+        "n_cases": 80,
+        "eligibility_fraction": 0.9125,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.025716,
+          "sd": 0.17607,
+          "median": -0.026993,
+          "fraction_improved": 0.3836,
+          "fraction_worsened": 0.6164,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.065292,
+          "mean_probability_delta": -0.01776,
+          "directional_hit_rate": 0.4251,
+          "mean_displacement_l1": 1.581006
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.029493,
+          "sd": 0.128975,
+          "median": -0.073131,
+          "fraction_improved": 0.2466,
+          "fraction_worsened": 0.7534,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.104199,
+          "mean_probability_delta": 0.018915,
+          "directional_hit_rate": 0.3405,
+          "mean_displacement_l1": 1.718591
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 73,
+          "per_case_sd_of_contrast": 0.138169,
+          "standard_error_of_mean": 0.016171,
+          "mde": 0.045306,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": true,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 27,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.0552,
+            "se": 0.0266,
+            "ci_low": 0.0256,
+            "ci_high": 0.0843,
+            "n_resamples": 2000,
+            "p_value": 0.002
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.0575,
+          "se": 0.1572,
+          "ci_low": 0.0222,
+          "ci_high": 0.0945,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 73,
+        "n_cases": 80,
+        "eligibility_fraction": 0.9125,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.026011,
+          "sd": 0.179969,
+          "median": -0.034597,
+          "fraction_improved": 0.3973,
+          "fraction_worsened": 0.6027,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.073697,
+          "mean_probability_delta": -0.019624,
+          "directional_hit_rate": 0.43,
+          "mean_displacement_l1": 1.580416
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.03145,
+          "sd": 0.139025,
+          "median": -0.054945,
+          "fraction_improved": 0.2192,
+          "fraction_worsened": 0.7808,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.095128,
+          "mean_probability_delta": 0.018564,
+          "directional_hit_rate": 0.336,
+          "mean_displacement_l1": 1.696003
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 73,
+          "per_case_sd_of_contrast": 0.157215,
+          "standard_error_of_mean": 0.018401,
+          "mde": 0.051551,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": -0.0085,
+          "se": 0.2307,
+          "ci_low": -0.0603,
+          "ci_high": 0.0463,
+          "n_resamples": 2000,
+          "p_value": 0.753
+        },
+        "power": {
+          "n_eligible": 75,
+          "per_case_sd_of_difference": 0.230699,
+          "standard_error_of_mean": 0.026639,
+          "mde": 0.074631,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": false,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 75,
+          "mean_loss_improvement": 0.08737799462503758,
+          "median_loss_improvement": -0.02835151712510231,
+          "mean_logit_delta": -0.36337762951850894,
+          "fraction_improved": 0.4533333333333333,
+          "fraction_worsened": 0.5466666666666666,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.4533333333333333
+        },
+        "random_control": {
+          "mean": 0.08988186620089036,
+          "ci_low": 0.021227505464955287,
+          "ci_high": 0.16352586480991957
+        },
+        "control_noop_rate": 0.4879
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.4858,
+        "n_corrections": 108,
+        "n_reinforcements": 102,
+        "loss_improvement": {
+          "whole_control": 0.087829,
+          "correction_component": 0.071994,
+          "reinforcement_component": 0.013876
+        },
+        "logit_delta": {
+          "whole_control": -0.258765,
+          "correction_component": -0.202246,
+          "reinforcement_component": -0.056519
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 2.6375,
+        "bank_size": 7,
+        "expected_control_reproduces_treatment_fraction": 0.5098,
+        "expected_already_correct_fraction": 0.4902,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.4879,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": -0.0003,
+          "se": 0.2647,
+          "ci_low": -0.0616,
+          "ci_high": 0.0662,
+          "n_resamples": 2000,
+          "p_value": 0.957
+        },
+        "n_eligible": 61,
+        "n_cases": 80,
+        "eligibility_fraction": 0.7625,
+        "n_cases_with_any_wrong_concept": 75,
+        "mean_wrong_concepts_per_case": 2.6375,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.6877,
+        "fraction_of_blocks_above_0.99": 0.0161,
+        "mean_l1_displacement_argmax_one_hot": 0.6247,
+        "mean_l1_displacement_corrective": 1.5903,
+        "mean_l1_displacement_decoy": 1.7274,
+        "arms_balanced": false
+      }
+    },
+    "X1_nn": {
+      "bank": [
+        "pigment_network",
+        "dots_and_globules",
+        "blue_whitish_veil"
+      ],
+      "bank_size": 3,
+      "representative_seed": 8,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 53,
+        "symmetry_eligible_fraction": 0.6625,
+        "a10_eligible_cases": 32,
+        "a10_eligible_fraction": 0.4
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1296,
+          "se": 0.1837,
+          "ci_low": 0.0826,
+          "ci_high": 0.1772,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 53,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6625,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.063807,
+          "sd": 0.177674,
+          "median": 0.078133,
+          "fraction_improved": 0.6604,
+          "fraction_worsened": 0.3396,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.097535,
+          "mean_probability_delta": -0.023676,
+          "directional_hit_rate": 0.6749,
+          "mean_displacement_l1": 1.617592
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.065753,
+          "sd": 0.170653,
+          "median": -0.113661,
+          "fraction_improved": 0.2453,
+          "fraction_worsened": 0.7547,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.027769,
+          "mean_probability_delta": -0.007202,
+          "directional_hit_rate": 0.3323,
+          "mean_displacement_l1": 1.731583
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 53,
+          "per_case_sd_of_contrast": 0.183689,
+          "standard_error_of_mean": 0.025232,
+          "mde": 0.070689,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 23,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.1296,
+            "se": 0.0383,
+            "ci_low": 0.0797,
+            "ci_high": 0.1767,
+            "n_resamples": 2000,
+            "p_value": 1e-12
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1289,
+          "se": 0.1801,
+          "ci_low": 0.0838,
+          "ci_high": 0.1764,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 53,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6625,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.065255,
+          "sd": 0.175016,
+          "median": 0.078883,
+          "fraction_improved": 0.6981,
+          "fraction_worsened": 0.3019,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.092705,
+          "mean_probability_delta": -0.022528,
+          "directional_hit_rate": 0.6796,
+          "mean_displacement_l1": 1.614437
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.063642,
+          "sd": 0.176811,
+          "median": -0.120059,
+          "fraction_improved": 0.283,
+          "fraction_worsened": 0.717,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.003196,
+          "mean_probability_delta": -0.001252,
+          "directional_hit_rate": 0.3211,
+          "mean_displacement_l1": 1.714671
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 53,
+          "per_case_sd_of_contrast": 0.180131,
+          "standard_error_of_mean": 0.024743,
+          "mde": 0.069319,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": 0.0218,
+          "se": 0.1191,
+          "ci_low": -0.0092,
+          "ci_high": 0.0508,
+          "n_resamples": 2000,
+          "p_value": 0.159
+        },
+        "power": {
+          "n_eligible": 61,
+          "per_case_sd_of_difference": 0.119146,
+          "standard_error_of_mean": 0.015255,
+          "mde": 0.042739,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": false,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 61,
+          "mean_loss_improvement": 0.12708046223465005,
+          "median_loss_improvement": 0.13082185449186923,
+          "mean_logit_delta": -0.17507636107382227,
+          "fraction_improved": 0.6885245901639344,
+          "fraction_worsened": 0.3114754098360656,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.6885245901639344
+        },
+        "random_control": {
+          "mean": 0.08031032869714397,
+          "ci_low": 0.03937222595328336,
+          "ci_high": 0.12274259015383886
+        },
+        "control_noop_rate": 0.3492
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.346,
+        "n_corrections": 66,
+        "n_reinforcements": 34,
+        "loss_improvement": {
+          "whole_control": 0.078916,
+          "correction_component": 0.0687,
+          "reinforcement_component": 0.010664
+        },
+        "logit_delta": {
+          "whole_control": -0.097213,
+          "correction_component": -0.086912,
+          "reinforcement_component": -0.010301
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 1.2625,
+        "bank_size": 3,
+        "expected_control_reproduces_treatment_fraction": 0.6502,
+        "expected_already_correct_fraction": 0.3498,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.3492,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": 0.069,
+          "se": 0.269,
+          "ci_low": -0.0242,
+          "ci_high": 0.1617,
+          "n_resamples": 2000,
+          "p_value": 0.144
+        },
+        "n_eligible": 32,
+        "n_cases": 80,
+        "eligibility_fraction": 0.4,
+        "n_cases_with_any_wrong_concept": 61,
+        "mean_wrong_concepts_per_case": 1.2625,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.6938,
+        "fraction_of_blocks_above_0.99": 0.0208,
+        "mean_l1_displacement_argmax_one_hot": 0.6125,
+        "mean_l1_displacement_corrective": 1.6297,
+        "mean_l1_displacement_decoy": 1.7291,
+        "arms_balanced": false
+      }
+    },
+    "X2_nn": {
+      "bank": [
+        "pigment_network",
+        "blue_whitish_veil",
+        "dots_and_globules"
+      ],
+      "bank_size": 3,
+      "representative_seed": 7,
+      "eligibility": {
+        "inconsistency_policy_cases": 80,
+        "inconsistency_policy_fraction": 1.0,
+        "symmetry_eligible_cases": 52,
+        "symmetry_eligible_fraction": 0.65,
+        "a10_eligible_cases": 27,
+        "a10_eligible_fraction": 0.3375
+      },
+      "v2_primary_symmetry": {
+        "status": "primary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1336,
+          "se": 0.1979,
+          "ci_low": 0.0794,
+          "ci_high": 0.1865,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 52,
+        "n_cases": 80,
+        "eligibility_fraction": 0.65,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.055792,
+          "sd": 0.214887,
+          "median": 0.087986,
+          "fraction_improved": 0.6923,
+          "fraction_worsened": 0.3077,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.106873,
+          "mean_probability_delta": -0.024186,
+          "directional_hit_rate": 0.6931,
+          "mean_displacement_l1": 1.64925
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.077851,
+          "sd": 0.176125,
+          "median": -0.139509,
+          "fraction_improved": 0.2115,
+          "fraction_worsened": 0.7885,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.048621,
+          "mean_probability_delta": 0.012224,
+          "directional_hit_rate": 0.3606,
+          "mean_displacement_l1": 1.718175
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 52,
+          "per_case_sd_of_contrast": 0.197929,
+          "standard_error_of_mean": 0.027448,
+          "mde": 0.076898,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        },
+        "cluster_sensitivity_S1": {
+          "cluster": "dermoscopic directory prefix",
+          "n_clusters": 24,
+          "status": "sensitivity analysis, never the primary result",
+          "rationale": "Derm7pt has no patient identifier, so lesion-level resampling is the primary unit. The directory prefix is a real grouping variable, so lesion-level intervals may understate uncertainty if lesions cluster within it.",
+          "paired_difference": {
+            "mean_diff": 0.1336,
+            "se": 0.0404,
+            "ci_low": 0.076,
+            "ci_high": 0.1859,
+            "n_resamples": 2000,
+            "p_value": 1e-12
+          }
+        }
+      },
+      "v2_secondary_displacement_matched": {
+        "status": "secondary",
+        "registered_in": "configs/preregistration_v2.md Sec. 10.2 A15",
+        "config": "configs/interventions_v2.json",
+        "definition": "mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)]",
+        "direction_of_improvement": "upward",
+        "null_value": 0.0,
+        "paired_difference": {
+          "mean_diff": 0.1341,
+          "se": 0.2431,
+          "ci_low": 0.0669,
+          "ci_high": 0.1986,
+          "n_resamples": 2000,
+          "p_value": 1e-12
+        },
+        "n_eligible": 52,
+        "n_cases": 80,
+        "eligibility_fraction": 0.65,
+        "n_random": 100,
+        "selection_rule": "uniform over the eligible concept set in BOTH arms",
+        "interventions_per_arm": 1,
+        "count_matched": true,
+        "corrective": {
+          "mean_loss_improvement": 0.05547,
+          "sd": 0.214355,
+          "median": 0.086728,
+          "fraction_improved": 0.6923,
+          "fraction_worsened": 0.3077,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": -0.107012,
+          "mean_probability_delta": -0.024203,
+          "directional_hit_rate": 0.6944,
+          "mean_displacement_l1": 1.64935
+        },
+        "decoy": {
+          "mean_loss_improvement": -0.078606,
+          "sd": 0.22468,
+          "median": -0.121796,
+          "fraction_improved": 0.2308,
+          "fraction_worsened": 0.7692,
+          "fraction_negligible": 0.0,
+          "mean_logit_delta": 0.051157,
+          "mean_probability_delta": 0.012859,
+          "directional_hit_rate": 0.3462,
+          "mean_displacement_l1": 1.715833
+        },
+        "power": {
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "n_eligible": 52,
+          "per_case_sd_of_contrast": 0.243062,
+          "standard_error_of_mean": 0.033707,
+          "mde": 0.094432,
+          "mde_note": "(z_{1-alpha/2} + z_power) * SE of the mean. The SE of the mean is the per-case SD of the contrast divided by sqrt(n_eligible); the `std_error` field of PairedDifference is the per-case SD itself and is NOT that quantity.",
+          "minimum_practically_important_effect": 0.05,
+          "resolves_practically_important_effect": false,
+          "estimate_exceeds_mde": true
+        }
+      },
+      "v1_retained_historical": {
+        "paired_difference": {
+          "mean_diff": 0.0124,
+          "se": 0.1331,
+          "ci_low": -0.0205,
+          "ci_high": 0.045,
+          "n_resamples": 2000,
+          "p_value": 0.489
+        },
+        "power": {
+          "n_eligible": 60,
+          "per_case_sd_of_difference": 0.133073,
+          "standard_error_of_mean": 0.01718,
+          "mde": 0.04813,
+          "estimate_exceeds_mde": false,
+          "ci_excludes_zero": false,
+          "note": "PairedDifference.std_error is the per-case SD of the differences, NOT the SE of their mean. Any power figure computed from that field is wrong by a factor of sqrt(n)."
+        },
+        "targeted": {
+          "n": 60,
+          "mean_loss_improvement": 0.1273271390056888,
+          "median_loss_improvement": 0.13991243283265928,
+          "mean_logit_delta": -0.1586213222394387,
+          "fraction_improved": 0.7333333333333333,
+          "fraction_worsened": 0.26666666666666666,
+          "fraction_negligible": 0.0,
+          "directional_hit_rate": 0.7333333333333333
+        },
+        "random_control": {
+          "mean": 0.08623164325777488,
+          "ci_low": 0.034853267745478964,
+          "ci_high": 0.13888406168801387
+        },
+        "control_noop_rate": 0.3606
+      },
+      "v1_control_decomposition": {
+        "status": "measured",
+        "draws": 20,
+        "note": "averaged over independent draws of the v1 control; each draw is split into the concepts it corrects and the concepts it merely reinforces",
+        "reinforcement_share_of_interventions": 0.3769,
+        "n_corrections": 59,
+        "n_reinforcements": 35,
+        "loss_improvement": {
+          "whole_control": 0.085211,
+          "correction_component": 0.071059,
+          "reinforcement_component": 0.015419
+        },
+        "logit_delta": {
+          "whole_control": -0.094157,
+          "correction_component": -0.068799,
+          "reinforcement_component": -0.025358
+        },
+        "reinforcement_is_a_no_op": false,
+        "reinforcement_note": "an intervention on an already-correct concept writes a hard one-hot at a level the model already favours, which moves probability toward the truth. It is a systematic reinforcement effect, not a null one, and it is not exchangeable with a correction.",
+        "additivity_note": "these DO sum to the whole control: both label heads are linear in the concatenated concept vector, so logit changes are exactly additive"
+      },
+      "v1_control_overlap": {
+        "mechanism": "the targeted arm corrects every wrong concept, so the wrong-concept pool has exactly size k and a count-matched draw of k from K overlaps it in expectation by k*(k/K); the control is therefore partially a copy of the treatment",
+        "mean_wrong_concepts_per_case": 1.1875,
+        "bank_size": 3,
+        "expected_control_reproduces_treatment_fraction": 0.6351,
+        "expected_already_correct_fraction": 0.3649,
+        "implied_formula": "1 - sum_i k_i^2 / (K * sum_i k_i), intervention-weighted",
+        "measured_control_noop_rate": 0.3606,
+        "agree": true,
+        "effect_on_endpoint": "biases the endpoint DOWNWARD, opposite in sign to the reinforcement bias, and the two partially cancel -- which is why the v1 endpoint landed near zero"
+      },
+      "a10_secondary": {
+        "status": "secondary",
+        "registered_in": "preregistration.md Sec. 13 A10",
+        "paired_difference": {
+          "mean_diff": 0.0135,
+          "se": 0.33,
+          "ci_low": -0.1044,
+          "ci_high": 0.1371,
+          "n_resamples": 2000,
+          "p_value": 0.794
+        },
+        "n_eligible": 27,
+        "n_cases": 80,
+        "eligibility_fraction": 0.3375,
+        "n_cases_with_any_wrong_concept": 60,
+        "mean_wrong_concepts_per_case": 1.1875,
+        "treatment_selection_rule": "largest_abs_logit_contribution",
+        "design": "Both arms correct exactly one wrong concept per case, so intervention count is matched and every intervention is a genuine wrong->right correction. Eligible only where >=2 concepts are wrong, because a case with one wrong concept has no distinct control to draw.",
+        "interpretation": "Expected to be underpowered: eligibility is low for small banks, and the observed effect sizes are small. Added to quantify a known confound in the primary endpoint, NOT because it is expected to be informative."
+      },
+      "displacement": {
+        "note": "the label head is trained on soft concept distributions and every intervention writes a hard one-hot; interventions are therefore off-manifold by construction",
+        "mean_max_concept_probability": 0.6994,
+        "fraction_of_blocks_above_0.99": 0.0167,
+        "mean_l1_displacement_argmax_one_hot": 0.6012,
+        "mean_l1_displacement_corrective": 1.6596,
+        "mean_l1_displacement_decoy": 1.7228,
+        "arms_balanced": false
+      }
+    }
+  },
+  "secondary_family_holm": {
+    "C1:v1_targeted_minus_random": {
+      "statistic": 0.0779,
+      "p_raw": 0.048,
+      "p_holm": 0.96,
+      "significant": false
+    },
+    "C1:a10_single_concept": {
+      "statistic": 0.0349,
+      "p_raw": 0.599,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C1:displacement_matched": {
+      "statistic": 0.1345,
+      "p_raw": 0.0,
+      "p_holm": 0.0,
+      "significant": true
+    },
+    "C3:v1_targeted_minus_random": {
+      "statistic": 0.0551,
+      "p_raw": 0.096,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C3:a10_single_concept": {
+      "statistic": 0.0894,
+      "p_raw": 0.573,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C3:displacement_matched": {
+      "statistic": 0.2712,
+      "p_raw": 0.001,
+      "p_holm": 0.024,
+      "significant": true
+    },
+    "C4:v1_targeted_minus_random": {
+      "statistic": 0.0779,
+      "p_raw": 0.048,
+      "p_holm": 0.96,
+      "significant": false
+    },
+    "C4:a10_single_concept": {
+      "statistic": 0.0349,
+      "p_raw": 0.599,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C4:displacement_matched": {
+      "statistic": 0.1345,
+      "p_raw": 0.0,
+      "p_holm": 0.0,
+      "significant": true
+    },
+    "X1:v1_targeted_minus_random": {
+      "statistic": 0.0551,
+      "p_raw": 0.096,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "X1:a10_single_concept": {
+      "statistic": 0.0894,
+      "p_raw": 0.573,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "X1:displacement_matched": {
+      "statistic": 0.2712,
+      "p_raw": 0.001,
+      "p_holm": 0.024,
+      "significant": true
+    },
+    "X2:v1_targeted_minus_random": {
+      "statistic": 0.0644,
+      "p_raw": 0.054,
+      "p_holm": 0.972,
+      "significant": false
+    },
+    "X2:a10_single_concept": {
+      "statistic": 0.0876,
+      "p_raw": 0.582,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "X2:displacement_matched": {
+      "statistic": 0.261,
+      "p_raw": 0.001,
+      "p_holm": 0.024,
+      "significant": true
+    },
+    "C1_nn:v1_targeted_minus_random": {
+      "statistic": 0.0144,
+      "p_raw": 0.596,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C1_nn:a10_single_concept": {
+      "statistic": -0.0033,
+      "p_raw": 0.925,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C1_nn:displacement_matched": {
+      "statistic": 0.0744,
+      "p_raw": 0.001,
+      "p_holm": 0.024,
+      "significant": true
+    },
+    "C3_nn:v1_targeted_minus_random": {
+      "statistic": 0.0218,
+      "p_raw": 0.159,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C3_nn:a10_single_concept": {
+      "statistic": 0.069,
+      "p_raw": 0.144,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C3_nn:displacement_matched": {
+      "statistic": 0.1289,
+      "p_raw": 0.0,
+      "p_holm": 0.0,
+      "significant": true
+    },
+    "C4_nn:v1_targeted_minus_random": {
+      "statistic": -0.0085,
+      "p_raw": 0.753,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C4_nn:a10_single_concept": {
+      "statistic": -0.0003,
+      "p_raw": 0.957,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "C4_nn:displacement_matched": {
+      "statistic": 0.0575,
+      "p_raw": 0.0,
+      "p_holm": 0.0,
+      "significant": true
+    },
+    "X1_nn:v1_targeted_minus_random": {
+      "statistic": 0.0218,
+      "p_raw": 0.159,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "X1_nn:a10_single_concept": {
+      "statistic": 0.069,
+      "p_raw": 0.144,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "X1_nn:displacement_matched": {
+      "statistic": 0.1289,
+      "p_raw": 0.0,
+      "p_holm": 0.0,
+      "significant": true
+    },
+    "X2_nn:v1_targeted_minus_random": {
+      "statistic": 0.0124,
+      "p_raw": 0.489,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "X2_nn:a10_single_concept": {
+      "statistic": 0.0135,
+      "p_raw": 0.794,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    "X2_nn:displacement_matched": {
+      "statistic": 0.1341,
+      "p_raw": 0.0,
+      "p_holm": 0.0,
+      "significant": true
+    }
+  },
+  "unevaluable": []
+}

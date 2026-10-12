@@ -1,0 +1,55 @@
+{
+  "check": "numeric_payload_across_repeated_independent_runs",
+  "n_passes": 4,
+  "n_fields_compared": 1405,
+  "pairwise": [
+    {
+      "pass_a": 0,
+      "pass_b": 1,
+      "n_differing": 110,
+      "n_differing_linear": 0,
+      "n_differing_neural": 110
+    },
+    {
+      "pass_a": 0,
+      "pass_b": 2,
+      "n_differing": 110,
+      "n_differing_linear": 0,
+      "n_differing_neural": 110
+    },
+    {
+      "pass_a": 0,
+      "pass_b": 3,
+      "n_differing": 108,
+      "n_differing_linear": 0,
+      "n_differing_neural": 108
+    },
+    {
+      "pass_a": 1,
+      "pass_b": 2,
+      "n_differing": 104,
+      "n_differing_linear": 0,
+      "n_differing_neural": 104
+    },
+    {
+      "pass_a": 1,
+      "pass_b": 3,
+      "n_differing": 106,
+      "n_differing_linear": 0,
+      "n_differing_neural": 106
+    },
+    {
+      "pass_a": 2,
+      "pass_b": 3,
+      "n_differing": 91,
+      "n_differing_linear": 0,
+      "n_differing_neural": 91
+    }
+  ],
+  "worst_case_differing_linear": 0,
+  "worst_case_differing_neural": 110,
+  "linear_conditions_deterministic": true,
+  "verdict": "LINEAR conditions are bitwise reproducible: zero differing fields across 6 independent run pairs. NEURAL conditions are NOT reliably reproducible: worst case 110 differing fields, and the nondeterminism is intermittent (some run pairs match exactly). The intervention path is pure NumPy under fixed seeds and is deterministic given a model; the source is models.train_bottleneck, whose torch thread scheduling is not deterministic. preregistration_v2 Sec. 10.1 A12 already falsified a determinism premise in this project, so a single matching pair is NOT accepted as evidence of determinism -- the gate is zero differing across ALL pairs.",
+  "gate": "PASS: linear conditions reproduce exactly",
+  "note": "measured across repeated runs, not assumed from a single pair"
+}

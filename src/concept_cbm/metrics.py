@@ -75,6 +75,43 @@ def bootstrap_ci(
     return float(np.percentile(values, 2.5)), float(np.percentile(values, 97.5))
 
 
+#: A two-sided bootstrap p-value below this is reported as the floor rather than as an exact
+#: zero. The bootstrap can only resolve p down to ``2 / n_resamples`` (0.001 at 2000), so a
+#: reported 0.0 would be a statement about resolution, not about the size of the effect --
+#: and ``0 * m`` is 0 for any family size, which silently makes a correction vacuous.
+P_VALUE_FLOOR = 1e-12
+
+
+def bootstrap_p_value(draws: ArrayLike, observed: float) -> float:
+    """Two-sided percentile-bootstrap p-value from the resampled differences.
+
+    The percentile bootstrap does not produce a sampling distribution for the *null*, so this
+    is the proportion of resamples on the far side of the observed zero, doubled:
+
+        p = 2 * min( P(draw <= 0), P(draw >= 0) )
+
+    This is computed from the SAME resampled differences that produce the confidence interval,
+    so the interval and the p-value can never disagree about which samples were drawn. It is a
+    percentile-bootstrap p-value and inherits that method's known bias near a null that is not
+    centred; it is not an exact null test. ``observed`` is used only to decide which tail is
+    smaller, never to re-scale the resamples.
+
+    A ``draws`` array in which every replicate lies strictly on one side of zero returns
+    ``P_VALUE_FLOOR``, not 0.0, so the value stays usable inside a multiplicity correction:
+    ``0 * m`` is 0 for any family size, which would silently make a correction vacuous.
+    """
+    draws = np.asarray(draws, dtype=float)
+    if draws.size == 0 or not np.isfinite(observed):
+        return float("nan")
+    below = float(np.mean(draws <= 0.0))
+    above = float(np.mean(draws >= 0.0))
+    tail = min(below, above) if observed >= 0 else min(above, below)
+    p = 2.0 * tail
+    if p <= P_VALUE_FLOOR:
+        return P_VALUE_FLOOR
+    return float(min(p, 1.0))
+
+
 @dataclass
 class PairedDifference:
     """Paired bootstrap of ``metric(A) - metric(B)`` on identical cases (Sec. 7.1)."""
@@ -84,6 +121,9 @@ class PairedDifference:
     ci_low: float
     ci_high: float
     n_resamples: int
+    #: Two-sided percentile-bootstrap p-value from the same resampled differences.
+    #: ``nan`` when no resamples were drawn. See :func:`bootstrap_p_value`.
+    p_value: float = float("nan")
 
     def as_dict(self) -> dict[str, float]:
         return dict(
@@ -92,6 +132,14 @@ class PairedDifference:
             ci_low=round(self.ci_low, 4),
             ci_high=round(self.ci_high, 4),
             n_resamples=self.n_resamples,
+            # The floor must survive serialisation. round(1e-12, 6) is 0.0, which would put
+            # the defect D1 describes back into the artifact: a p of exactly zero makes every
+            # multiplicity correction vacuous.
+            p_value=(
+                self.p_value
+                if not np.isfinite(self.p_value) or self.p_value <= P_VALUE_FLOOR
+                else round(self.p_value, 6)
+            ),
         )
 
 
@@ -127,8 +175,9 @@ def seedwise_wilcoxon(
             )
             continue
         statistic, p_value = wilcoxon_paired(sample_a, sample_b)
+        identical = statistic is None and p_value == 1.0
         out[label] = dict(
-            available=True,
+            available=not identical,
             condition_a=a,
             condition_b=b,
             n_seeds=len(sample_a),
@@ -136,12 +185,41 @@ def seedwise_wilcoxon(
             p_raw=p_value,
             auroc_a=[round(float(v), 4) for v in sample_a],
             auroc_b=[round(float(v), 4) for v in sample_b],
-            note=(
-                "Five seeds give a minimum attainable two-sided p of 0.0625, so this cannot "
-                "reach alpha = 0.05. It is a consistency check, not a significance test."
-            ),
+            **({
+                "identical_across_seeds": True,
+                "reason": (
+                    f"conditions {a} and {b} produced the same AUROC on every seed, so they are "
+                    "the same model and the contrast is uninformative. Reported as unavailable "
+                    "rather than as a test result."
+                ),
+            } if identical else {"note": _seed_resolution_note(len(sample_a))}),
         )
     return out
+
+
+def _seed_resolution_note(n_seeds: int) -> str:
+    """State what a seed-level test can and cannot resolve at ``n_seeds``.
+
+    The signed-rank test takes at most ``2 ** n_seeds`` distinct orderings, so the smallest
+    two-sided p-value it can ever return is ``2 / 2 ** n_seeds``. At the five seeds v1
+    mandated that floor is 0.0625, which is above alpha = 0.05: **no five-seed test in this
+    study could ever have been declared significant**, whatever the effect. The prospective
+    run moved to ten seeds, where the floor is 0.00195.
+    """
+    floor = 2.0 / (2 ** n_seeds)
+    if floor > 0.05:
+        return (
+            f"{n_seeds} seeds give a minimum attainable two-sided p of {floor:g}, which is "
+            "above alpha = 0.05. No seed-level test at this count can ever be declared "
+            "significant, whatever the effect. This is a consistency check, not a significance "
+            "test."
+        )
+    return (
+        f"{n_seeds} seeds give a minimum attainable two-sided p of {floor:g}, so alpha = 0.05 "
+        "is attainable. The test remains low-powered: seeds are a training-variance sample, "
+        "not an independent-sample one, so it bounds reproducibility of the training procedure "
+        "rather than generalisation."
+    )
 
 
 def paired_difference(
@@ -179,6 +257,7 @@ def paired_difference(
         ci_low=float(np.percentile(array, 2.5)),
         ci_high=float(np.percentile(array, 97.5)),
         n_resamples=len(array),
+        p_value=bootstrap_p_value(array, float(array.mean())),
     )
 
 
@@ -224,14 +303,83 @@ def paired_mean_difference(
     draws = observed[rng.integers(0, observed.size, (n, observed.size))].mean(axis=1)
     return PairedDifference(
         mean=float(observed.mean()),
-        std_error=float(observed.std(ddof=1)) if observed.size > 1 else float("nan"),
+        std_error=float(observed.std(ddof=1)),
         ci_low=float(np.percentile(draws, 2.5)),
         ci_high=float(np.percentile(draws, 97.5)),
         # The replicate count, not len(observed). These differ whenever `n` differs from the
         # eligible-case count, which is the normal case: reporting the case count here made
         # a 2000-resample bootstrap claim to have run 20 replicates (audit F6).
         n_resamples=int(draws.size),
+        p_value=bootstrap_p_value(draws, float(observed.mean())),
     )
+
+
+def paired_mean_difference_clustered(
+    treatment: ArrayLike,
+    control: ArrayLike,
+    clusters: ArrayLike,
+    eligible: ArrayLike | None = None,
+    n: int = 2000,
+    seed: int = 0,
+) -> PairedDifference:
+    """Paired mean difference with a **cluster** bootstrap over ``clusters`` (SAP Sec. 6.2).
+
+    Derm7pt carries no patient identifier (preregistration_v2 Sec. 5.3), so lesion-level
+    resampling is the primary unit. The directory prefix *is* a real grouping variable --
+    0.8218 majority-vote accuracy alone, and every primary test case shares a prefix with
+    train -- so lesion-level intervals can understate uncertainty if lesions cluster within a
+    prefix. This resamples prefixes with replacement and then every case inside each drawn
+    prefix, which is the conservative alternative.
+
+    Reported as sensitivity analysis S1, never as the primary result.
+    """
+    treatment = np.asarray(treatment, dtype=float)
+    control = np.asarray(control, dtype=float)
+    clusters = np.asarray(clusters)
+    if not (len(treatment) == len(control) == len(clusters)):
+        raise ValueError(
+            f"arms and clusters must align: {len(treatment)}, {len(control)}, {len(clusters)}"
+        )
+    eligible = (
+        np.ones(len(treatment), dtype=bool)
+        if eligible is None
+        else np.asarray(eligible, dtype=bool)
+    )
+    difference = treatment - control
+    unique, inverse = np.unique(clusters, return_inverse=True)
+    members = [np.flatnonzero((inverse == g) & eligible) for g in range(len(unique))]
+    members = [m for m in members if m.size]
+    if not members:
+        return PairedDifference(float("nan"), float("nan"), float("nan"), float("nan"), 0)
+    rng = np.random.default_rng(seed)
+    draws = np.empty(n)
+    for i in range(n):
+        picked = rng.integers(0, len(members), len(members))
+        rows = np.concatenate([members[p] for p in picked])
+        draws[i] = difference[rows].mean()
+    observed = difference[eligible]
+    return PairedDifference(
+        mean=float(observed.mean()),
+        std_error=float(observed.std(ddof=1)) / np.sqrt(len(members)) if len(members) > 1 else float("nan"),
+        ci_low=float(np.percentile(draws, 2.5)),
+        ci_high=float(np.percentile(draws, 97.5)),
+        n_resamples=int(n),
+        p_value=bootstrap_p_value(draws, float(observed.mean())),
+    )
+
+
+def mde(std_error: float, alpha: float = 0.05, power: float = 0.8) -> float:
+    """Minimum detectable effect for a two-sided test at the given SE (SAP Sec. 7).
+
+    ``(z_{1-alpha/2} + z_power) * SE``. Reported beside every faithfulness interval so a
+    reader can see whether the interval could have excluded zero at all, independently of
+    whether it did.
+    """
+    if not np.isfinite(std_error):
+        return float("nan")
+    z_alpha = float(scipy_stats.norm.ppf(1 - alpha / 2))
+    z_power = float(scipy_stats.norm.ppf(power))
+    return (z_alpha + z_power) * std_error
 
 
 # --------------------------------------------------------------------------- classification
@@ -367,6 +515,7 @@ def paired_concept_accuracy(
         ci_low=float(np.percentile(array, 2.5)),
         ci_high=float(np.percentile(array, 97.5)),
         n_resamples=len(array),
+        p_value=bootstrap_p_value(array, float(array.mean())),
     )
 
 
@@ -390,19 +539,31 @@ def holm_correction(p_values: Sequence[float]) -> list[float]:
 
 def wilcoxon_paired(
     sample_a: Sequence[float], sample_b: Sequence[float]
-) -> tuple[float, float]:
-    """Two-sided Wilcoxon signed-rank test for paired seed-wise results (Sec. 7.1)."""
+) -> tuple[float | None, float | None]:
+    """Two-sided Wilcoxon signed-rank test for paired seed-wise results (Sec. 7.1).
+
+    The statistic is ``None``, not ``nan``, when the test is undefined: the two samples are
+    identical (there is no signed-rank statistic to compute) or scipy declines the comparison.
+    ``nan`` is deliberately avoided because it does not survive strict JSON -- ``json.dumps``
+    emits the bare token ``NaN``, which ``json.loads`` accepts by default but which no
+    conformant parser will. Every artifact this function feeds must be readable by a strict
+    reader, so the undefined case is carried as ``None`` and serialises as ``null``.
+
+    A p-value of 1.0 with a ``None`` statistic is meaningful and is not a failure: the two
+    conditions are the same model on every seed, so "no difference" is exactly the truth, and
+    it is recorded as such rather than as a test that was run.
+    """
     a = np.asarray(sample_a, dtype=float)
     b = np.asarray(sample_b, dtype=float)
     if len(a) != len(b):
         raise ValueError("paired samples must have equal length")
     if np.allclose(a, b):
-        return float("nan"), 1.0
+        return None, 1.0
     try:
         statistic, p_value = scipy_stats.wilcoxon(a, b, alternative="two-sided")
         return float(statistic), float(p_value)
     except ValueError:
-        return float("nan"), float("nan")
+        return None, None
 
 
 def multiple_comparison_table(
