@@ -36,8 +36,21 @@ ANNOTATED_CONCEPT_IDS: tuple[str, ...] = (
 )
 
 #: Score weight of each criterion in the seven-point checklist. Argenziano et al. (1998)
-#: assign 2 points to each major criterion and 1 to each minor criterion. CITATION
-#: UNVERIFIED -- see IMPLEMENTATION_PLAN.md Sec. 7.
+#: assign 2 points to each major criterion and 1 to each minor criterion.
+#:
+#: CITATION VERIFIED 2026-10-11 -- DOI 10.1001/archderm.134.12.1563, PMID 9875194,
+#: Arch Dermatol 1998;134(12):1563-1570. Resolved by exact-identifier lookup and recorded in
+#: ``reports/citation_verification.json`` (key "Argenziano", VERIFIED). The weighting is
+#: independently confirmed twice over: by the dataset's own ``seven_point_score`` field, whose
+#: residual after the six non-vascular contributions is exactly +2 for ``dotted`` and
+#: ``linear irregular`` and exactly 0 for every other vascular subtype; and by the upstream
+#: ``derm7pt/dataset.py`` per-level scoring tables.
+#:
+#: NOTE: the 1998 paper is the *dermoscopic* (epiluminescence microscopy) checklist. A distinct
+#: naked-eye seven-point checklist originating with MacKie/Glasgow uses different features. Always
+#: name the edition; see ``reports/guideline_provenance_audit.md``.
+#: IMPLEMENTATION_PLAN.md Sec. 7 carried the same pointer before it was deleted in 3b6c87c;
+#: see reports/artifact_recovery_log.md.
 MAJOR_CRITERIA: frozenset[str] = frozenset(
     {"atypical_pigment_network", "blue_whitish_veil", "atypical_vascular_pattern"}
 )
@@ -46,6 +59,48 @@ MAJOR_CRITERIA: frozenset[str] = frozenset(
 def criterion_weight(criterion_id: str) -> int:
     """Points contributed by a seven-point criterion."""
     return 2 if criterion_id in MAJOR_CRITERIA else 1
+
+
+#: Surface forms an *authored* concept name may take for the same underlying concept.
+#:
+#: This exists for exactly one procedure: projecting a freely-authored concept bank onto the
+#: set of concepts the dataset actually annotates, so that an unconstrained arm can be scored
+#: at all. It is never shown to a model. Its purpose and its constraints are:
+#:
+#: * it is FIXED BEFORE any generation and is not tuned afterwards, because tuning an alias
+#:   list until a particular bank's concepts match is the same as inserting concepts by hand;
+#: * it is identical for every condition, so it cannot favour one arm;
+#: * a concept with no alias hit is reported as unmatched rather than force-matched, and is
+#:   recorded as such in the audit log.
+#:
+#: The aliases restate published criterion vocabulary. That is acceptable precisely because the
+#: matcher is a fixed post-hoc projection and not part of any model's input: the unconstrained
+#: arm never sees a guideline term, a candidate list, or an alias.
+CONCEPT_MATCH_ALIASES: dict[str, tuple[str, ...]] = {
+    "pigment_network": ("pigment network", "network of pigment", "pigmentary network", "network"),
+    "streaks": ("streaks", "radial streaming", "radial streaks", "streaking", "pseudopods"),
+    "pigmentation": ("pigmentation", "pigment distribution", "colour distribution",
+                     "color distribution", "pigment pattern"),
+    "regression_structures": ("regression", "regression structures", "regression areas",
+                              "regression structures present", "white structures", "blue areas"),
+    "dots_and_globules": ("dots and globules", "dots", "globules", "dots & globules",
+                          "round to oval structures", "globular structures"),
+    "blue_whitish_veil": ("blue white veil", "blue whitish veil", "blue-white veil",
+                          "veil", "structureless blue white area", "blue white area"),
+    "vascular_structures": ("vascular structures", "vascular pattern", "blood vessels",
+                            "vessels", "atypical vascular pattern", "vascular morphology"),
+}
+
+
+def match_aliases(concept_id: str) -> tuple[str, ...]:
+    """Every surface form ``concept_id`` may be recognised by, longest first.
+
+    Longest-first ordering makes the exact-name pass deterministic: a bank containing both
+    "blue white veil" and "veil" resolves to the more specific form rather than to whichever
+    entry happens to be tested first.
+    """
+    record_aliases = CONCEPT_MATCH_ALIASES.get(concept_id, ())
+    return tuple(sorted({concept_id.replace("_", " "), *record_aliases}, key=lambda s: (-len(s), s)))
 
 
 @dataclass(frozen=True)
@@ -58,6 +113,9 @@ class GuidelineSource:
     criterion_name: str
     source_section: str
     verified: bool = False
+    #: How ``verified`` was established, or why it could not be. Set when the citation is
+    #: resolved by exact identifier; absent means the provenance was never independently checked.
+    verification_route: str | None = None
 
     def as_text(self) -> str:
         return f"{self.guideline} ({self.edition}), {self.criterion_name} [{self.source_section}]"
@@ -128,13 +186,33 @@ class ConceptRecord:
 
 
 def _source(criterion_id: str, name: str, section: str) -> GuidelineSource:
+    """Provenance for one checklist criterion.
+
+    ``verified`` became true on 2026-10-11 when the checklist citation resolved by exact
+    identifier to DOI 10.1001/archderm.134.12.1563 (PMID 9875194). Until then this field was
+    ``False`` on every concept, which is why it is set from one place: flipping it per record
+    would let the seven drift apart, and a concept claiming verified provenance that its
+    guideline does not support is worse than one claiming none.
+
+    ``edition`` names the *dermoscopic* (ELM) checklist explicitly. A distinct naked-eye
+    seven-point checklist exists with different features; conflating the two is a substantive
+    error, not a naming preference. See ``reports/guideline_provenance_audit.md``.
+    """
     return GuidelineSource(
-        guideline="Seven-point checklist for melanoma",
-        edition="summary in configs/guidelines/derm7pt_seven_point.md",
+        guideline="dermoscopic (ELM) seven-point checklist for melanoma",
+        edition=(
+            "Argenziano et al. 1998, Arch Dermatol 134(12):1563-1570 "
+            "(DOI 10.1001/archderm.134.12.1563; PMID 9875194); "
+            "conditioning text is the summary in configs/guidelines/derm7pt_seven_point.md"
+        ),
         criterion_id=criterion_id,
         criterion_name=name,
         source_section=section,
-        verified=False,
+        verified=True,
+        verification_route=(
+            "CrossRef exact-identifier lookup 2026-10-11 (title, first author and year all "
+            "agree); corroborated by PubMed 9875194 and the upstream derm7pt README"
+        ),
     )
 
 

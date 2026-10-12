@@ -3,22 +3,39 @@
 The proposal specifies seven stages. This module implements all of them:
 
 1. Guideline ingestion      -- :func:`load_guideline`
-2. Candidate generation     -- ``propose`` (LLM); this stage was entirely absent before
-3. Schema validation        -- :func:`validate_candidates`
-4. Redundancy review        -- ``review`` (LLM) + :func:`redundancy_statistics`
+2. Candidate generation     -- :func:`author_concepts` (unconstrained arm) and
+                                :func:`edit_bank` (guideline-conditioned arm)
+3. Schema validation        -- :func:`validate_candidates`, :func:`validate_edited_bank`
+4. Redundancy review        -- :func:`redundancy_statistics`
 5. Validation-driven pruning-- :func:`apply_pruning_rules` (deterministic rules, train/valid only)
 6. Human audit              -- :func:`audit_sample` (flagged when no reviewer is available)
-7. Versioned logging        -- :func:`write_edit_log` in the Appendix B schema
+7. Versioned logging        -- :func:`build_audit_log` (Appendix B, schema v2)
 
 Stage 5 is deliberately *not* delegated to the LLM. Sec. 6.4 Step 5 requires pruning to
 follow "predefined training/validation rules", and Sec. 6.8 E forbids using test-set
 intervention outcomes to select concepts.
 
-**On O2's five actions.** Sec. 2.2 names propose / accept / revise / reject / prune. Four are
-implemented. ``revise`` is not, because no revision occurs -- see the note on
-:data:`ACTIONS`. Logging a stage-4 flag as ``revise`` would record a decision that never
-happened in the one artifact whose purpose is to let a reader check exactly that
-(audit F4).
+**Two generations of this module, and why both are here.**
+
+The *selection* pipeline (:func:`curate_bank` -- propose / review / prune over a closed
+candidate list) is the v1 implementation. It is retained unchanged because the committed v1
+banks, logs and the guideline-sensitivity diagnostic all refer to it, and those artifacts are
+historical results. Its central defect is measured in ``reports/agent_workflow_audit.md``:
+withholding the guideline text does not make its arm unconstrained, because the candidate list
+is the guideline's criteria and the prompt still asks for coverage of "the guideline's
+criteria". The *authoring* and *editing* stages below exist because that defect cannot be
+repaired by deleting a string.
+
+The *prospective* pipeline is: :func:`author_concepts` for an unconstrained arm that is given
+no guideline, no candidate list and no criterion names, and :func:`edit_bank` for a
+guideline-conditioned arm that edits a given bank and may ``accept``, ``revise`` or ``reject``
+each concept. Both are driven by ``conditions.py`` and logged through the v2 schema.
+
+**On the five actions.** Sec. 2.2 names propose / accept / revise / reject / prune. All five
+are implemented. ``revise`` exists only because :func:`edit_bank` gives the model a real
+revision path: a revision returns replacement content that is applied to the record and logged
+with its before/after pair. A stage-4 concern that no rule acted on is logged as ``flag``, not
+as ``revise`` (audit F4), and ``flag`` remains available for the v1 pipeline only.
 """
 
 from __future__ import annotations
@@ -28,20 +45,23 @@ import hashlib
 import json
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 import numpy as np
 
 from . import config as cfgmod
+from .provenance import CallRecord, redact_structure
 from .schema import (
+    CONCEPT_MATCH_ALIASES,
     SCHEMA_VERSION,
     ConceptRecord,
     GuidelineSource,
     concept_ids as _schema_concept_ids,
     criterion_weight,
     load_schema,
+    match_aliases,
 )
 
 EDIT_LOG_FIELDS = (
@@ -49,19 +69,52 @@ EDIT_LOG_FIELDS = (
     "concept_name", "definition", "criterion_id", "source_section", "reason", "bank_version",
 )
 
+#: The Appendix B edit-log schema, version 2.
+#:
+#: v1 recorded eleven fields, of which three were not what their names claimed:
+#: ``prompt_or_config_hash`` was the first 16 hex of the SHA-256 of the *guideline file*, so a
+#: row's "prompt hash" did not change when the prompt changed and two different prompts
+#: shared one hash; ``definition`` was the schema's definition, identical on every row for a
+#: concept and therefore carrying no information about the decision; and no row recorded which
+#: model produced the decision, which condition it belonged to, or which bank version came out.
+#: See ``reports/agent_workflow_audit.md`` for the field-by-field defect list.
+#:
+#: v2 makes the required provenance explicit and separates authority from action: ``action`` is
+#: what happened, ``decided_by`` is who decided it. An agent proposal and an accepted research
+#: artifact are distinguished by ``is_research_artifact``, which is true only for concepts that
+#: entered the final bank.
+EDIT_LOG_FIELDS_V2: tuple[str, ...] = (
+    "timestamp", "condition", "decision_id", "action", "decided_by", "concept_id", "concept_name",
+    "before", "after", "reason", "criterion_id", "source_section", "rule_id",
+    "input_bank_version", "output_bank_version", "model_id", "model_version",
+    "prompt_hash", "config_hash", "seed", "proposal_call_id", "is_research_artifact",
+)
+
 #: Actions an edit-log row may carry.
 #:
-#: O2 (Sec. 2.2) and Sec. 6.4 Step 3 name five actions, including ``revise``. ``revise`` is
-#: **not** declared here because no revision occurs: no LLM call is made, and no definition,
-#: criterion mapping or allowed-value set is changed. The previous log emitted ``revise`` for
-#: concepts that stage 4 flagged and the pruning rules declined to remove, which recorded a
-#: decision that never happened in the artifact that is the sole evidence for Contribution 2
-#: (audit F4). ``flag`` records exactly what occurs: the review stage raised a concern that a
-#: deterministic rule then resolved by keeping the concept.
+#: ``revise`` is declared here because :func:`edit_bank` provides the real revision path that
+#: was missing when the v1 log emitted it for a decision that never happened (audit F4): the
+#: model returns replacement definition text, the text is applied to the record, and the row
+#: carries both sides. :func:`build_audit_log` rejects a ``revise`` row whose before and after
+#: are identical, so the declaration cannot be reused to record a non-revision.
 #:
-#: ``revise`` should be added back when, and only when, a real revision path exists -- an LLM
-#: call that returns modified content which is then applied and logged.
-ACTIONS = ("propose", "accept", "flag", "reject", "prune")
+#: ``flag`` remains for the v1 pipeline, where the review stage raises a concern that a
+#: deterministic rule then resolves by keeping the concept.
+ACTIONS = ("propose", "accept", "revise", "reject", "prune", "flag")
+
+#: Actions the prospective pipeline may emit. ``flag`` is v1-only: :func:`edit_bank` gives the
+#: model no stage whose outcome is a concern-without-action, so a flag in a v2 log means the
+#: pipeline was called the wrong way round.
+ACTIONS_V2 = ("propose", "accept", "revise", "reject", "prune")
+
+#: The v1 Appendix B schema, retained because ``concepts/historical/edits_v1.jsonl`` is written
+#: against it and :func:`build_edit_log` still produces it for the v1 pipeline. See the note on
+#: :data:`EDIT_LOG_FIELDS_V2` for why it was superseded.
+EDIT_LOG_FIELDS = (
+    "timestamp", "model_version", "prompt_or_config_hash", "action", "concept_id",
+    "concept_name", "definition", "criterion_id", "source_section", "reason", "bank_version",
+)
+
 
 GUIDELINE_TEXT = """Seven-point checklist for melanoma (summary).
 
@@ -80,6 +133,60 @@ A total score of 3 or more is consistent with melanoma. Redundant criteria shoul
 merged or pruned. CITATION UNVERIFIED: verify against Argenziano et al. (1998) before
 publication.
 """
+
+#: Citation state of the checklist this text summarises.
+#:
+#: The citation is RESOLVED: Argenziano G, Fabbrocini G, Carli P, De Giorgi V, Sammarco E,
+#: Delfino M. "Epiluminescence Microscopy for the Diagnosis of Doubtful Melanocytic Skin
+#: Lesions." Arch Dermatol 1998;134(12):1563-1570. DOI 10.1001/archderm.134.12.1563,
+#: PMID 9875194. Verified by exact-identifier lookup 2026-10-11; see
+#: ``reports/citation_verification.json`` and ``reports/guideline_provenance_audit.md``.
+#:
+#: WHY THE "CITATION UNVERIFIED" MARKER IS STILL IN :data:`GUIDELINE_TEXT`.
+#:
+#: The marker is now stale -- it is a note-to-self that the citation has since been resolved.
+#: It is nevertheless still embedded in the conditioning text, because removing it changes the
+#: propose-prompt hash and therefore invalidates every entry in ``concepts/agent_cache.json``.
+#: Per preregistration amendment A12, that cache is the ONLY thing making the committed banks
+#: reproducible: the backend is nondeterministic at temperature 0 (8 identical prompts produced
+#: 5 distinct outcomes), so without the cache the bank may be 5 or 7 concepts, or a schema
+#: failure.
+#:
+#: Deleting the marker without re-running the agent would therefore trade a stale string for an
+#: unreproducible bank. The marker is removed as part of the v2 conditioning-text remediation
+#: (``configs/preregistration_v2.md`` Sec. 4.4 and Sec. 9.1), which re-runs the agent and
+#: regenerates the cache in the same change. Until then it stands, and this constant is the
+#: record of why.
+#:
+#: Two further properties of the text, both load-bearing and both easily misread:
+#:
+#: 1. "Redundant criteria should be merged or pruned" is an INSTRUCTION TO THE AGENT, not
+#:    clinical content. It is what the pruning stage does. ``DISTRACTOR_GUIDELINE`` carries the
+#:    identical sentence, so it does not discriminate between the guideline and distractor arms.
+#: 2. The text gives criterion NAMES only -- no definitions. The operational definitions in
+#:    ``concept_schema_v1.0.0.json`` are this study's construction, not a transcription of the
+#:    publication, and the atypical-vessel rule (atypical iff ``dotted`` or ``linear
+#:    irregular``) is dataset-derived rather than guideline-derived.
+CITATION_STATE = {
+    "guideline": "dermoscopic (ELM) seven-point checklist for melanoma",
+    "citation": (
+        "Argenziano G, Fabbrocini G, Carli P, De Giorgi V, Sammarco E, Delfino M. "
+        "Epiluminescence Microscopy for the Diagnosis of Doubtful Melanocytic Skin Lesions. "
+        "Arch Dermatol 1998;134(12):1563-1570."
+    ),
+    "doi": "10.1001/archderm.134.12.1563",
+    "pmid": "9875194",
+    "verified": True,
+    "verified_on": "2026-10-11",
+    "route": "CrossRef exact-identifier lookup; corroborated by PubMed 9875194",
+    "marker_in_conditioning_text": True,
+    "marker_removal_requires": (
+        "regenerating concepts/agent_cache.json in the same change (preregistration A12)"
+    ),
+    "is_summary": True,
+    "contains_criterion_definitions": False,
+    "audit": "reports/guideline_provenance_audit.md",
+}
 
 
 # --------------------------------------------------------------------------- stage 1
@@ -910,3 +1017,674 @@ def validation_accuracy_gain(
         predicted = head.predict(z_valid)
         gains[cid] = float((predicted == y_valid).mean()) - baseline
     return gains
+
+
+# ===========================================================================
+# PROSPECTIVE PIPELINE
+#
+# Everything above this line is the v1 selection pipeline. Everything below
+# implements the repaired agent: two genuinely distinct generation procedures,
+# each returning a complete, independently auditable record of what it did.
+# ===========================================================================
+
+
+# --------------------------------------------------------------------------- model identity
+
+
+def backend_model_identity(backend: str, model: str) -> dict[str, str | None]:
+    """Best available identity for a backend's model: id, version and content digest.
+
+    "Model version when available" is a real requirement, not a formality: an unpinned local
+    model is a mutable file behind a tag, and ``ollama_model="local/qwen2.5:3b"`` names nothing
+    that distinguishes today's weights from next month's. When the backend exposes a content
+    digest it is recorded; when it does not, the field is ``None`` and that is reported rather
+    than filled with a guess.
+    """
+    if backend == "ollama":
+        import urllib.request
+
+        url = cfgmod.CFG["ollama_url"]
+        try:
+            with urllib.request.urlopen(url.rstrip("/") + "/api/tags", timeout=5) as response:
+                tags = json.loads(response.read()).get("models", [])
+        except Exception:                                     # noqa: BLE001 - identity is best-effort
+            return {"model_id": model, "model_version": None, "model_digest": None}
+        stem = model.split(":")[0]
+        for entry in tags:
+            if entry.get("name", "").split(":")[0] == stem or entry.get("name") == model:
+                details = entry.get("details", {}) or {}
+                return {
+                    "model_id": entry.get("name", model),
+                    "model_version": details.get("parameter_size") and
+                                     f"{details.get('parameter_size')}/{details.get('quantization_level')}",
+                    "model_digest": entry.get("digest"),
+                }
+        return {"model_id": model, "model_version": None, "model_digest": None}
+    if backend == "hf":
+        return {"model_id": model, "model_version": None, "model_digest": None}
+    # gemini and any other hosted backend: the id is versioned by the server.
+    return {"model_id": model, "model_version": model, "model_digest": None}
+
+
+# --------------------------------------------------------------------------- call with record
+
+
+@dataclass
+class CallOutcome:
+    """The result of one stage's LLM request, with every attempt retained."""
+
+    result: Any | None
+    status: str
+    reason_codes: dict[str, str]
+    call: CallRecord
+    attempts: list[CallRecord]
+
+    @property
+    def ok(self) -> bool:
+        return self.result is not None
+
+
+def call_with_record(
+    prompt: str,
+    parser: Callable[[str], tuple[Any, dict[str, str], str]],
+    *,
+    condition: str,
+    stage: str,
+    draw_index: int,
+    backend: str | None = None,
+    model_override: str | None = None,
+    input_bank_version: str,
+    attempts: int = 1,
+    purpose: str = "",
+    cache: dict[str, str] | None = None,
+    cache_path: Path | None = None,
+) -> CallOutcome:
+    """Issue one request and return a :class:`CallOutcome` carrying full provenance.
+
+    ``attempts`` > 1 re-requests after a schema failure. Every attempt is recorded, not just the
+    one that succeeded: a stage that needed three requests to produce a valid partition is a
+    different finding from a stage that needed one, and the log must show which it was.
+
+    ``cache=None`` (the default) means every call is a fresh draw. That is what an independent
+    repeat requires; sharing the v1 response cache would make K "draws" into K reads of one
+    response, which is the error pre-registration A12 exists to prevent.
+    """
+    backend = backend or cfgmod.CFG["agent_backend"]
+    identity = backend_model_identity(backend, model_override or BACKEND_MODEL[backend]())
+    decoding: dict[str, Any] = {
+        "temperature": 0.0,
+        "max_tokens": 768,
+        "backend": backend,
+        "model_id": identity["model_id"],
+        "seed": cfgmod.CFG["seed"] if backend == "hf" else None,
+    }
+    recorded: list[CallRecord] = []
+    status, result, reasons = "no_response", None, {}
+
+    for attempt in range(1, max(1, attempts) + 1):
+        key = _cache_key(backend, model_override, prompt)
+        if cache is not None and key in cache:
+            raw, source = cache[key], "cache"
+            error = None
+        elif backend == "ollama" and not ollama_ready(model_override or BACKEND_MODEL["ollama"]()):
+            raw, source, error = None, "offline", "ollama: model not pulled"
+        else:
+            started = dt.datetime.now()
+            try:
+                raw = call_backend(backend, prompt, model_override)
+                source, error = backend, None
+            except Exception as exc:                          # noqa: BLE001 - recorded, not raised
+                raw, source = None, "offline"
+                error = f"{backend}_error: {type(exc).__name__}: {exc}"
+            latency_ms = (dt.datetime.now() - started).total_seconds() * 1000.0
+            if raw is None:
+                record = CallRecord.build(
+                    condition=condition, stage=stage, draw_index=draw_index, backend=backend,
+                    model_id=identity["model_id"], prompt=prompt, config=decoding,
+                    input_bank_version=input_bank_version, response=None,
+                    validation_status="no_response", validation_error=error, attempt=attempt,
+                    model_version=identity["model_version"], model_digest=identity["model_digest"],
+                    temperature=decoding["temperature"], seed=decoding["seed"],
+                    max_tokens=decoding["max_tokens"], purpose=purpose, latency_ms=latency_ms,
+                )
+                recorded.append(record)
+                status, result = error or "no_response", None
+                continue
+            if cache is not None:
+                cache[key] = raw
+                if cache_path is not None:
+                    cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    cache_path.write_text(json.dumps(cache, indent=1))
+        if raw is None:
+            continue
+        parsed, reason_map, parse_status = parser(raw)
+        record = CallRecord.build(
+            condition=condition, stage=stage, draw_index=draw_index, backend=source,
+            model_id=identity["model_id"], prompt=prompt, config=decoding,
+            input_bank_version=input_bank_version, response=raw,
+            validation_status=parse_status, validation_error=None if parsed is not None else parse_status,
+            attempt=attempt, model_version=identity["model_version"],
+            model_digest=identity["model_digest"], temperature=decoding["temperature"],
+            seed=decoding["seed"], max_tokens=decoding["max_tokens"], purpose=purpose,
+            latency_ms=latency_ms,
+        )
+        recorded.append(record)
+        if parsed is not None:
+            return CallOutcome(parsed, parse_status, reason_map, record, recorded)
+        status, result, reasons = parse_status, None, reason_map
+
+    last = recorded[-1] if recorded else CallRecord.build(
+        condition=condition, stage=stage, draw_index=draw_index, backend=backend,
+        model_id=identity["model_id"], prompt=prompt, config=decoding,
+        input_bank_version=input_bank_version, response=None, validation_status=status,
+        validation_error=status, attempt=1, model_version=identity["model_version"],
+        model_digest=identity["model_digest"], purpose=purpose,
+    )
+    return CallOutcome(result, status, reasons, last, recorded)
+
+
+# --------------------------------------------------------------------------- stage 2A: authoring
+
+
+#: Task description shown to the unconstrained arm.
+#:
+#: It states the task and the imaging modality and nothing else. It deliberately does NOT
+#: enumerate visual features, mention a checklist, scoring, criteria, or the number seven, and
+#: it does not offer a candidate list. Every one of those was a leak in the v1 unconstrained
+#: arm: the candidate list was the guideline's criteria under different names, and the prompt
+#: asked for coverage of "the guideline's criteria" while claiming no guideline was supplied.
+UNCONSTRAINED_TASK_DESCRIPTION = (
+    "You are designing the concept bottleneck for an image classifier. The classifier is given a "
+    "single dermoscopic image of a skin lesion and must decide whether the lesion is melanoma. "
+    "The bottleneck between the image and the label must be a set of discrete visual properties "
+    "that a clinician could read off the image, each of which the classifier predicts as its own "
+    "output before any label is used."
+)
+
+
+def build_author_prompt(
+    target_range: tuple[int, int] = (3, 9),
+    guideline: str | None = None,
+) -> str:
+    """Stage 2A: free-form concept authoring, optionally guideline-conditioned.
+
+    ``guideline=None`` is condition C2: the output budget is a range rather than a number,
+    because naming the exact count a guideline happens to contain would hand this arm the
+    answer, and asking for "as many as you like" produces banks too large to compare against a
+    curated one.
+
+    ``guideline`` supplied is the ablation arm X2, which is what separates the effect of the
+    guideline from the effect of the difference in editing procedure between C2 and C3.
+    """
+    low, high = target_range
+    if guideline:
+        opening = (
+            f"{UNCONSTRAINED_TASK_DESCRIPTION}\n\n"
+            "You are additionally given the following clinical guideline. Author the concept "
+            "bank that this guideline implies.\n\n"
+            f"Clinical guideline:\n{guideline}"
+        )
+        closing = "Author the concepts this guideline requires, using your own wording for each."
+    else:
+        opening = UNCONSTRAINED_TASK_DESCRIPTION
+        closing = (
+            "Rely on your own dermoscopic judgement rather than on any assumed reference "
+            "system for this task."
+        )
+    return f"""{opening}
+
+Propose between {low} and {high} concepts.
+
+For each concept give:
+  name        a short noun phrase naming the visual property
+  description what a clinician must be able to see for the property to be recorded
+  levels      the ordered categories the property can take, from "absent" or the normal case
+              through to the abnormal case
+  rationale   why this property would help distinguish melanoma from other lesions
+
+{closing}
+
+Respond with JSON only, no markdown, in exactly this shape:
+{{"concepts": [{{"name": "...", "description": "...", "levels": ["absent", "normal", "abnormal"], "rationale": "..."}}]}}
+
+Worked structural example (the contents are illustrative only):
+{{"concepts": [{{"name": "example property", "description": "what would be seen",
+   "levels": ["absent", "present"], "rationale": "why it helps"}}]}}"""
+
+
+def parse_authoring(raw: str, target_range: tuple[int, int] = (3, 9)) -> tuple[list[dict[str, str]] | None, dict[str, str], str]:
+    """Validate an authoring response.
+
+    Rejects, rather than repairs: a non-JSON body, a missing or non-list ``concepts``, an item
+    that is not an object, a missing/blank ``name``, a duplicate name, a count outside the
+    requested range, or any name that is not a non-empty string. Repairing a bank that does not
+    obey its output contract would make the resulting bank partly the parser's work.
+    """
+    low, high = target_range
+    try:
+        obj = json.loads(_strip_fence(raw))
+    except json.JSONDecodeError:
+        return None, {}, "json_decode_error"
+    items = obj.get("concepts") if isinstance(obj, dict) else None
+    if not isinstance(items, list) or not items:
+        return None, {}, "bad_structure"
+    if not all(isinstance(item, dict) for item in items):
+        return None, {}, "bad_items"
+    if not all(isinstance(item.get("name"), str) and item["name"].strip() for item in items):
+        return None, {}, "missing_name"
+    names = [item["name"].strip() for item in items]
+    normalised = [_normalise_name(n) for n in names]
+    if len(set(normalised)) != len(normalised):
+        return None, {}, "duplicates"
+    if not low <= len(items) <= high:
+        return None, {}, "count_out_of_range"
+    concepts = [
+        {
+            "name": item["name"].strip(),
+            "description": str(item.get("description", "")).strip(),
+            "levels": [str(level).strip() for level in item.get("levels", [])],
+            "rationale": str(item.get("rationale", "")).strip(),
+        }
+        for item in items
+    ]
+    return concepts, {item["name"]: item["rationale"] for item in concepts}, "ok"
+
+
+def _normalise_name(name: str) -> str:
+    """Lower-case, strip punctuation, collapse whitespace. Used for exact-match comparison."""
+    return " ".join(re.sub(r"[^a-z0-9 ]+", " ", name.lower()).split())
+
+
+#: Token overlap required before a fuzzy match is accepted.
+#:
+#: Fixed before generation and identical for every condition. At 0.5 two single-token names
+#: must be identical and anything more permissive requires genuine shared vocabulary; a lower
+#: value starts matching "blue white veil" to "blue areas", which is a clinical judgement this
+#: matcher is not entitled to make.
+MATCH_THRESHOLD = 0.5
+
+
+def match_authored_to_annotations(
+    authored: Sequence[Mapping[str, Any]],
+    records: Mapping[str, ConceptRecord],
+    threshold: float = MATCH_THRESHOLD,
+) -> list[dict[str, Any]]:
+    """Project authored concepts onto the annotated pool, recording the evidence for each.
+
+    The pass order is declared, not tuned:
+
+    1. **exact** -- the normalised authored name equals a declared alias of a schema concept.
+    2. **token_overlap** -- Jaccard similarity over content tokens against the best alias of
+       each concept, accepted at or above ``threshold``. Ties break by schema order.
+    3. **unmatched** -- nothing above the threshold. Reported as unmatched, never force-fitted.
+
+    Unmatched is a legitimate and informative outcome: a concept the model invents that the
+    dataset does not annotate cannot be supervised, so it cannot enter an evaluated bank. That
+    is a property of the annotation resource, not of the concept, and it is reported as such
+    rather than resolved by widening the matcher until everything matches.
+    """
+    claimed: set[str] = set()
+    out: list[dict[str, Any]] = []
+    for item in authored:
+        name = str(item.get("name", "")).strip()
+        normalised = _normalise_name(name)
+        tokens = set(normalised.split())
+        exact = next(
+            (cid for cid in _SCHEMA_ORDER if cid not in claimed and normalised and normalised in
+             {_normalise_name(a) for a in match_aliases(cid)}),
+            None,
+        )
+        match_id, method, score = None, "unmatched", 0.0
+        if exact is not None:
+            match_id, method, score = exact, "exact", 1.0
+        else:
+            best, best_score = None, 0.0
+            for cid in _SCHEMA_ORDER:
+                if cid in claimed:
+                    continue
+                for alias in match_aliases(cid):
+                    alias_tokens = set(_normalise_name(alias).split())
+                    union = tokens | alias_tokens
+                    jaccard = len(tokens & alias_tokens) / len(union) if union else 0.0
+                    if jaccard > best_score:
+                        best, best_score = cid, jaccard
+            if best is not None and best_score >= threshold:
+                match_id, method, score = best, "token_overlap", round(best_score, 4)
+        if match_id is not None:
+            claimed.add(match_id)
+        record = records.get(match_id) if match_id else None
+        out.append({
+            "authored_name": name,
+            "authored_description": str(item.get("description", "")),
+            "authored_levels": list(item.get("levels", [])),
+            "rationale": str(item.get("rationale", "")),
+            "matched_concept_id": match_id,
+            "match_method": method,
+            "match_score": score,
+            "matched_name": record.name if record else None,
+            "criterion_id": record.guideline_source.criterion_id if record else None,
+            "source_section": record.guideline_source.source_section if record else None,
+        })
+    return out
+
+
+def author_concepts(
+    records: Mapping[str, ConceptRecord] | None = None,
+    guideline: str | None = None,
+    *,
+    condition: str,
+    backend: str | None = None,
+    model_override: str | None = None,
+    input_bank_version: str,
+    draw_index: int = 0,
+    attempts: int = 3,
+    target_range: tuple[int, int] = (3, 9),
+    cache: dict[str, str] | None = None,
+    cache_path: Path | None = None,
+) -> tuple[list[dict[str, Any]], CallOutcome]:
+    """Stage 2A: author a bank from the task description, optionally guideline-conditioned.
+
+    Returns ``(matches, outcome)``. ``matches`` is empty when the stage failed; the failure is
+    carried in ``outcome.status`` and in the call record rather than being papered over with a
+    substitute bank.
+    """
+    prompt = build_author_prompt(target_range, guideline)
+    outcome = call_with_record(
+        prompt, lambda raw: parse_authoring(raw, target_range),
+        condition=condition, stage="author", draw_index=draw_index,
+        backend=backend, model_override=model_override, input_bank_version=input_bank_version,
+        attempts=attempts, purpose="author a concept bank", cache=cache, cache_path=cache_path,
+    )
+    if not outcome.ok:
+        return [], outcome
+    return match_authored_to_annotations(outcome.result, records or load_schema()), outcome
+
+
+# --------------------------------------------------------------------------- stage 2B: editing
+
+
+def build_edit_prompt(
+    records: Mapping[str, ConceptRecord],
+    bank: Sequence[str],
+    guideline: str | None = None,
+) -> str:
+    """Stage 2B: editing an existing bank, with or without guideline conditioning.
+
+    The model is given the bank and must return one decision per concept. This is an *editing*
+    procedure, not a selection procedure: ``revise`` is available and returns replacement
+    definition text, which is what makes the v2 ``revise`` action a real action rather than a
+    relabelling.
+
+    ``guideline=None`` produces the ablation arm X1. Its wording is not a deletion of the
+    guideline sentence -- it is a different instruction, because "cover the guideline" is
+    meaningless when no guideline exists, and leaving it in place would reintroduce exactly the
+    leak that made the v1 unconstrained arm unusable.
+    """
+    rows = "\n".join(
+        f"- {cid} | {records[cid].name} | {records[cid].definition} | allowed levels: "
+        f"{', '.join(records[cid].allowed_values)}"
+        for cid in bank
+    )
+    names = json.dumps(list(bank))
+
+    if guideline:
+        opening = (
+            "You are curating the concept bank of a concept bottleneck model that classifies "
+            "dermoscopic lesions as melanoma or not.\n\n"
+            f"Clinical guideline:\n{guideline}\n\n"
+            "Candidate concepts, already annotated in the dataset:"
+        )
+        priority = (
+            "Guideline coverage and compactness both matter, but guideline coverage comes "
+            "first: the bank is evaluated on how much of the guideline it represents."
+        )
+    else:
+        opening = (
+            "You are curating the concept bank of a concept bottleneck model that classifies "
+            "dermoscopic lesions as melanoma or not. No clinical guideline is supplied; use "
+            "your own judgement.\n\n"
+            "Candidate concepts, already annotated in the dataset:"
+        )
+        priority = (
+            "Keep the bank informative and compact on its own terms. There is no external "
+            "checklist to satisfy."
+        )
+
+    return f"""{opening}
+{rows}
+
+Decide, for EACH concept, one of:
+  accept   the concept belongs in the bank as written
+  revise   the concept belongs but its definition is wrong or too vague; supply a replacement
+           definition. The allowed levels are fixed by the dataset annotation and must NOT
+           change.
+  reject   the concept does not belong in the bank
+
+{priority}
+
+HARD RULE: the "decisions" list must contain every one of these concept ids exactly once, no
+more and no fewer:
+{names}
+
+Respond with JSON only, no markdown, in exactly this shape:
+{{"decisions": [{{"id": "concept_id", "action": "accept|revise|reject", "reason": "...",
+   "definition": "replacement definition, only for revise"}}]}}
+
+Worked structural example listing all ids:
+{{"decisions": [{{"id": "pigment_network", "action": "accept", "reason": "..."}},
+   {{"id": "streaks", "action": "revise", "reason": "...",
+    "definition": "replacement text"}}]}}"""
+
+
+EDIT_ACTIONS = ("accept", "revise", "reject")
+
+
+def parse_edits(raw: str, bank: Sequence[str]) -> tuple[list[dict[str, str]] | None, dict[str, str], str]:
+    """Validate an editing response as a strict partition of the bank.
+
+    Same partition discipline as :func:`parse_proposal`: every concept exactly once, no
+    overlaps, no inventions, no omissions. A ``revise`` without a replacement definition is
+    rejected as ``missing_definition`` rather than applied as a bare acknowledgement, because
+    accepting one would log a revision that changed nothing.
+    """
+    try:
+        obj = json.loads(_strip_fence(raw))
+    except json.JSONDecodeError:
+        return None, {}, "json_decode_error"
+    decisions = obj.get("decisions") if isinstance(obj, dict) else None
+    if not isinstance(decisions, list):
+        return None, {}, "bad_structure"
+    if not all(isinstance(item, dict) and "id" in item for item in decisions):
+        return None, {}, "bad_items"
+    ids = [item["id"] for item in decisions]
+    if not all(isinstance(cid, str) for cid in ids):
+        return None, {}, "bad_types"
+    if len(set(ids)) != len(ids):
+        return None, {}, "duplicates"
+    if sorted(ids) != sorted(bank):
+        return None, {}, "not_a_partition"
+    cleaned: list[dict[str, str]] = []
+    for item in decisions:
+        action = str(item.get("action", "")).strip().lower()
+        if action not in EDIT_ACTIONS:
+            return None, {}, "bad_action"
+        definition = str(item.get("definition", "")).strip()
+        if action == "revise" and not definition:
+            return None, {}, "missing_definition"
+        cleaned.append({
+            "id": item["id"],
+            "action": action,
+            "reason": str(item.get("reason", "")).strip(),
+            "definition": definition,
+        })
+    return cleaned, {c["id"]: c["reason"] for c in cleaned}, "ok"
+
+
+@dataclass
+class EditOutcome:
+    """Result of the editing stage, already validated against the schema."""
+
+    bank: list[str]
+    actions: dict[str, str]
+    reasons: dict[str, str]
+    revisions: dict[str, str]
+    outcome: CallOutcome
+    invalid: dict[str, str]
+    #: Concepts the model marked ``revise`` whose replacement text was identical to the
+    #: current definition. Applying them changes nothing, so they are recorded as proposals
+    #: and the concept is accepted -- never as revisions, which by definition changed something.
+    no_op_revisions: dict[str, str] = field(default_factory=dict)
+
+
+def validate_edited_bank(
+    records: Mapping[str, ConceptRecord],
+    bank: Sequence[str],
+    edits: Sequence[Mapping[str, str]],
+) -> EditOutcome | None:
+    """Apply edits and re-derive the bank, running the schema checks that can fail.
+
+    Four checks, all of which reject or downgrade rather than repair:
+
+    * **schema** -- each surviving record must still satisfy ``ConceptRecord.validate``;
+    * **source reference** -- a revision may not move a concept onto a different guideline
+      criterion, and a concept with no verifiable criterion cannot enter the bank;
+    * **duplicate** -- two survivors may not resolve to the same normalised definition, which
+      is the case a curation stage can create and a schema check alone would not catch;
+    * **no-op revision** -- a ``revise`` whose replacement text equals the definition already
+      in force changes nothing. It is downgraded to ``accept`` and reported, because logging
+      it as a revision would be the F4 failure in a new place.
+
+    Returns ``None`` only if the stage itself could not be parsed; otherwise failures travel in
+    ``invalid`` and ``no_op_revisions`` so the caller cannot mistake them for clean success.
+    """
+    actions = {edit["id"]: edit["action"] for edit in edits}
+    reasons = {edit["id"]: edit["reason"] for edit in edits}
+    proposed = {edit["id"]: edit["definition"] for edit in edits if edit["action"] == "revise"}
+
+    no_op = {cid: text for cid, text in proposed.items()
+             if text == records[cid].definition}
+    revisions = {cid: text for cid, text in proposed.items() if cid not in no_op}
+    for cid in no_op:
+        actions[cid] = "accept"
+        reasons[cid] = (
+            f"{reasons.get(cid, '')} (the model asked to revise this concept but supplied "
+            f"exactly the definition already in force, so nothing changed)".strip()
+        )
+
+    invalid: dict[str, str] = {}
+    survivors: list[ConceptRecord] = []
+    for cid in bank:
+        record = records[cid]
+        if actions[cid] == "reject":
+            continue
+        candidate = replace(record, definition=revisions.get(cid, record.definition))
+        try:
+            candidate.validate()
+        except ValueError as exc:
+            invalid[cid] = f"schema_validation_failed: {exc}"
+            continue
+        source = candidate.guideline_source
+        if not source.criterion_id or not source.verified:
+            invalid[cid] = "source_reference_check_failed: criterion missing or unverified"
+            continue
+        survivors.append(candidate)
+
+    seen: dict[str, str] = {}
+    for candidate in survivors:
+        key = _normalise_name(candidate.definition)
+        if key in seen:
+            invalid[candidate.concept_id] = (
+                f"duplicate_definition_check_failed: identical definition to {seen[key]}"
+            )
+            continue
+        seen[key] = candidate.concept_id
+    kept = [c for c in survivors if c.concept_id not in invalid]
+    return EditOutcome(
+        bank=[c.concept_id for c in kept],
+        actions=actions,
+        reasons=reasons,
+        revisions=revisions,
+        outcome=None,          # type: ignore[arg-type]
+        invalid=invalid,
+        no_op_revisions=no_op,
+    )
+
+
+def edit_bank(
+    records: Mapping[str, ConceptRecord] | None = None,
+    guideline: str | None = None,
+    *,
+    condition: str,
+    bank: Sequence[str] | None = None,
+    backend: str | None = None,
+    model_override: str | None = None,
+    input_bank_version: str,
+    draw_index: int = 0,
+    attempts: int = 3,
+    cache: dict[str, str] | None = None,
+    cache_path: Path | None = None,
+) -> EditOutcome:
+    """Stage 2B end to end: request, validate, apply.
+
+    ``guideline=None`` runs the ablation arm X1. :func:`build_edit_prompt` supplies the matching
+    instruction, so the unguided arm is a different declared procedure rather than the guided
+    arm with a paragraph deleted.
+    """
+    records = records or load_schema()
+    bank = list(bank or _schema_concept_ids())
+    prompt = build_edit_prompt(records, bank, guideline)
+    outcome = call_with_record(
+        prompt, lambda raw: parse_edits(raw, bank),
+        condition=condition, stage="edit", draw_index=draw_index, backend=backend,
+        model_override=model_override, input_bank_version=input_bank_version, attempts=attempts,
+        purpose="edit a concept bank", cache=cache, cache_path=cache_path,
+    )
+    if not outcome.ok:
+        return EditOutcome(bank=[], actions={}, reasons={}, revisions={}, outcome=outcome,
+                           invalid={cid: f"edit_stage_failed: {outcome.status}" for cid in bank})
+    edited = validate_edited_bank(records, bank, outcome.result)
+    assert edited is not None          # the checks above signal failure through `invalid`
+    edited.outcome = outcome
+    return edited
+
+
+# --------------------------------------------------------------------------- v2 audit log
+
+
+@dataclass
+class AuditLogV2:
+    """Rows in the Appendix B v2 schema, with field and transition checks on insert."""
+
+    rows: list[dict[str, Any]]
+
+    def add(self, **fields: Any) -> None:
+        missing = [f for f in EDIT_LOG_FIELDS_V2 if f not in fields]
+        if missing:
+            raise ValueError(f"v2 edit-log row missing {missing}")
+        extra = set(fields) - set(EDIT_LOG_FIELDS_V2)
+        if extra:
+            raise ValueError(f"v2 edit-log row has fields outside the schema: {sorted(extra)}")
+        action = fields["action"]
+        if action not in ACTIONS_V2:
+            raise ValueError(f"action {action!r} not in {ACTIONS_V2}")
+        if fields["decided_by"] not in {"agent", "rule", "human"}:
+            raise ValueError(f"decided_by {fields['decided_by']!r} is not agent/rule/human")
+        if action == "revise" and fields["before"] == fields["after"]:
+            raise ValueError(
+                "a revise row must record a real change: before and after are identical, so this "
+                "would log a revision that did not happen"
+            )
+        if fields["decided_by"] == "agent" and not fields["proposal_call_id"]:
+            raise ValueError("an agent decision must name the call that proposed it")
+        if fields["decided_by"] == "human" and "reviewer" not in str(fields["reason"]).lower():
+            raise ValueError("a human decision must name its reviewer in the reason")
+        self.rows.append({f: redact_structure(fields[f]) for f in EDIT_LOG_FIELDS_V2})
+
+    def to_jsonl(self) -> str:
+        return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in self.rows)
+
+
+def write_audit_log(log: AuditLogV2, path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(log.to_jsonl())
+    return path

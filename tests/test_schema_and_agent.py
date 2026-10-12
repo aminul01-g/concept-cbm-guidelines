@@ -283,22 +283,47 @@ class TestHumanAudit:
 class TestEditLogFidelity:
     """Audit F4: the edit log must record only what actually happened.
 
-    `concepts/edits.jsonl` is the sole evidence for Contribution 2 (auditable agent editing).
-    A row saying `action: revise` tells a reader the concept's content was revised. In the
-    committed baseline run, two such rows were emitted with no LLM call and no content
-    change.
+    `concepts/historical/edits_v1.jsonl` is the sole evidence for Contribution 2 (auditable agent
+    editing). A row saying `action: revise` told a reader the concept's content was revised. In
+    the committed baseline run, two such rows were emitted with no LLM call and no content
+    change, so `revise` was removed from the declared actions.
+
+    It is now declared again, because `agent.edit_bank` gives the model a real revision path:
+    a `revise` returns replacement definition text which is applied to the record and logged
+    with its before/after pair. The guard against the original failure is no longer the absence
+    of the action but a check that a `revise` row changed something. Both the before and the
+    after of that check are asserted below.
     """
 
-    def test_revise_is_not_a_declared_action(self):
-        assert "revise" not in agent.ACTIONS
-        assert "flag" in agent.ACTIONS
+    def test_revise_is_declared_again_because_a_real_revision_path_exists(self):
+        assert "revise" in agent.ACTIONS
+        assert all(action in agent.ACTIONS
+                   for action in ("propose", "accept", "revise", "reject", "prune"))
 
-    def test_row_rejects_an_undeclared_action(self, records):
-        with pytest.raises(ValueError, match="not in"):
-            agent._row_for(
-                records["pigment_network"], timestamp="t", model_version="m", prompt_hash="h",
-                action="revise", reason="never happened", bank_version="v1",
-            )
+    def test_a_revise_row_whose_content_did_not_change_is_refused(self, records):
+        """The original F4 failure, now caught at write time rather than prevented by omission."""
+        log = agent.AuditLogV2(rows=[])
+        call = agent.CallRecord.build(
+            condition="C3", stage="edit", draw_index=0, backend="ollama", model_id="m",
+            prompt="P", config={"temperature": 0.0}, input_bank_version="seed:1",
+            response="{}", validation_status="ok", validation_error=None)
+        with pytest.raises(ValueError, match="real change"):
+            log.add(**{field: None for field in agent.EDIT_LOG_FIELDS_V2} | {
+                "timestamp": "t", "condition": "C3", "decision_id": "d", "action": "revise",
+                "decided_by": "agent", "concept_id": "pigment_network",
+                "concept_name": "Pigment network", "before": "same", "after": "same",
+                "reason": "the model said revise", "criterion_id": "c", "source_section": "s",
+                "input_bank_version": "seed:1", "output_bank_version": "C3:x",
+                "model_id": "m", "model_version": "v", "prompt_hash": "p", "config_hash": "c",
+                "seed": None, "proposal_call_id": call.call_id, "is_research_artifact": True,
+            })
+
+    def test_the_v1_log_is_preserved_unchanged_as_the_evidence_for_f4(self, project_root):
+        """F4 is a finding about a committed artifact. Overwriting it would erase the finding."""
+        path = project_root / "concepts" / "historical" / "edits_v1.jsonl"
+        assert path.exists()
+        rows = [json.loads(line) for line in path.read_text().strip().splitlines()]
+        assert rows and all(r["action"] in agent.ACTIONS for r in rows)
 
     def test_a_flagged_but_retained_concept_is_logged_as_flag(self, records):
         result = agent.CurationResult(

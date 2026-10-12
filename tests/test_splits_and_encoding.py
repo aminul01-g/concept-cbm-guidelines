@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from concept_cbm import data, features
+from concept_cbm import config as cfg, data, features
 from concept_cbm.data import (
     ENCODING_TABLE,
     assert_no_missing_concepts,
@@ -142,12 +142,14 @@ class TestSplits:
     def test_splits_cover_the_whole_pool(self, split_frame, meta):
         """Every *retained* pool case is in exactly one split (Sec. 5.4, 5.5).
 
-        The pool is no longer the whole official train+valid set: strategy C removes
-        conflicting benign cases before stratification, so the split frame is a subset of
-        the pool, not equal to it.
+        The pool is no longer the whole official train+valid set: the PD-06 non-dermoscopic
+        exclusion removes the nine clinical-image cases (Sec. 4.2), then strategy C removes
+        conflicting benign cases before stratification, so the split frame is a subset of the
+        pool, not equal to it.
         """
         pool = meta[meta["official_split"].isin(("train", "valid"))]
-        retained, _ = data.apply_inconsistency_filter(pool)
+        retained, _ = data.apply_non_dermoscopic_filter(pool)
+        retained, _ = data.apply_inconsistency_filter(retained)
         assert len(split_frame) == len(retained)
         assert set(split_frame["case_num"]) == set(retained["case_num"])
         assert set(split_frame["case_num"]) <= set(pool["case_num"])
@@ -343,9 +345,31 @@ class TestInconsistencyGate:
             assert name in audit["per_split"]
 
     def test_filter_runs_before_splitting(self, split_frame, meta):
-        """Manifest counts must describe the cases actually studied (remediation 3.4)."""
-        retained, _ = data.apply_inconsistency_filter(self.pool(meta))
+        """Manifest counts must describe the cases actually studied (remediation 3.4).
+
+        Both filters run inside ``build_primary_splits`` -- the PD-06 non-dermoscopic exclusion
+        (Sec. 4.2) and the Sec. 5.4 inconsistency filter -- so the split frame is exactly the
+        analysed population and the manifests cannot describe a different one.
+        """
+        pool = meta[meta["official_split"].isin(("train", "valid"))]
+        retained, _ = data.apply_non_dermoscopic_filter(pool)
+        retained, _ = data.apply_inconsistency_filter(retained)
         assert set(split_frame["case_num"]) == set(retained["case_num"])
+
+    def test_non_dermoscopic_cases_are_absent_from_the_splits(self, split_frame, meta):
+        """PD-06: a clinical photograph never enters the analysis population."""
+        excluded = set(cfg.CFG["excluded_non_dermoscopic_case_ids"])
+        assert not (set(split_frame["case_num"]) & excluded), (
+            "a PD-06 clinical-image case entered the primary splits"
+        )
+        # and the exclusion is documented in the audit that ships with the manifests
+        frame, audit = data.build_primary_splits_with_audit(
+            meta, (0.70, 0.15, 0.15), 20261010
+        )
+        assert audit["non_dermoscopic_exclusion"]["n_excluded"] == 7, (
+            "seven of the nine PD-06 cases are in the train+valid pool (two are in the official "
+            "test split); the audit must record the seven that were removed from the pool"
+        )
 
     def test_all_melanoma_present_in_every_split(self, split_frame):
         for name in ("train", "valid", "test"):

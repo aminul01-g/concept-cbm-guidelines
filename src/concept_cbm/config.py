@@ -16,6 +16,32 @@ import torch
 BACKBONE = "resnet50"
 FEAT_DIM = 2048
 
+
+def dump_json(payload: Any, *, indent: int | None = 2, default: Any = str) -> str:
+    """Serialise to JSON that any conformant reader can parse.
+
+    ``json.dumps`` writes the bare tokens ``NaN``, ``Infinity`` and ``-Infinity`` for
+    non-finite floats. Python's own ``json.loads`` accepts them, so a defect stays invisible
+    in-tree, but JSON has no such literals and a strict reader rejects the whole file. Two
+    released artifacts were unreadable for exactly this reason: a seed-wise Wilcoxon on two
+    conditions that agreed on every seed returned ``NaN`` for its statistic and it was written
+    straight through (defect D3).
+
+    A missing value must therefore be ``None`` -- ``null`` -- not a non-finite float. This
+    helper makes that a hard error at the point of serialisation, naming the offending key, so
+    the failure surfaces where the value was produced rather than at some later consumer.
+    """
+    try:
+        return json.dumps(
+            payload, indent=indent, default=default, allow_nan=False,
+            ensure_ascii=False,
+        )
+    except ValueError as exc:
+        raise ValueError(
+            f"refusing to write non-strict JSON: {exc}. Replace the non-finite value with None "
+            "(JSON null) at its source so the artifact is readable by a strict parser."
+        ) from exc
+
 CFG: dict[str, Any] = dict(
     # --- reproducibility -------------------------------------------------
     seed=0,
@@ -43,6 +69,14 @@ CFG: dict[str, Any] = dict(
     # data/manifests/split_summary.json and reports/dataset_audit.md Sec. 6.
     inconsistency_strategy="C",        # "A" raw + soft | "B" symmetric | "C" asymmetric | "D" dual
     inconsistency_filter="asymmetric",  # how inconsistent profiles are removed
+    # --- non-dermoscopic cases (PD-06; preregistration_v2.md Sec. 4.2) ---
+    # Nine cases carry a clinical image in the dermoscopic column: clinic == derm byte-for-byte
+    # with notes "Clinical missing and replaced with derm". This is a dermoscopy study, so they
+    # are excluded from the analysis population, applied inside split construction. Disclosed in
+    # every report per Sec. 4.2. Under the loader's binary rule three of the nine are melanoma
+    # (case 800 and the two 824/827 "melanoma metastasis"), not the one recorded in Sec. 4.2;
+    # see reports/comparability_audit.md and reports/protocol_deviation_register.md PD-06.
+    excluded_non_dermoscopic_case_ids=[565, 800, 824, 827, 833, 834, 839, 844, 851],
     # --- neural bottleneck ----------------------------------------------
     batch_size=64,
     lr=1e-3,
@@ -54,7 +88,9 @@ CFG: dict[str, Any] = dict(
     n_random_controls=100,          # matched random interventions, Sec. 6.8 C
     random_control_seed=7,
     neutral_level="typical_or_regular",  # prespecified reference for categorical concepts
-    # --- gate tolerance (Sec. 3.2 of IMPLEMENTATION_PLAN.md) -------------
+    # --- gate tolerance (decision D2; preregistration.md Sec. 5-6) -------
+    # IMPLEMENTATION_PLAN.md Sec. 3.2 (deleted in 3b6c87c) held the original
+    # rationale; see reports/artifact_recovery_log.md.
     # Derived from the MEASURED paired bootstrap SE, not from the abandoned
     # 0.02 non-inferiority margin. Re-measured and written by report.gate().
     gate_tolerance=None,
@@ -110,7 +146,7 @@ def write_config(config: dict[str, Any] | None = None) -> Path:
     """Persist the configuration next to the results."""
     CONFIGS.mkdir(parents=True, exist_ok=True)
     path = CONFIGS / "config.json"
-    path.write_text(json.dumps(config if config is not None else CFG, indent=2, default=str))
+    path.write_text(dump_json(config if config is not None else CFG))
     return path
 
 
