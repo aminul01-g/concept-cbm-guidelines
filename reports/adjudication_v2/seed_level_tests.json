@@ -3,16 +3,16 @@
     {
       "comparison": "C1_nn vs C3_nn (prospective, 10 seeds)",
       "n_seeds": 10,
-      "mean_difference": 0.03171,
-      "sd_of_differences": 0.03182,
-      "se_of_mean_difference": 0.01006,
-      "n_positive": 9,
-      "n_negative": 1,
+      "mean_difference": 0.02599,
+      "sd_of_differences": 0.03443,
+      "se_of_mean_difference": 0.01089,
+      "n_positive": 8,
+      "n_negative": 2,
       "n_tied": 0,
-      "signed_rank_statistic": 3.0,
-      "p_signed_rank": 0.009765625,
-      "p_sign_test": 0.021484,
-      "tests_agree_at_alpha_0_05": true,
+      "signed_rank_statistic": 7.0,
+      "p_signed_rank": 0.037109375,
+      "p_sign_test": 0.109375,
+      "tests_agree_at_alpha_0_05": false,
       "resolution": {
         "n_seeds": 10,
         "min_attainable_two_sided_p": 0.001953125,
@@ -20,7 +20,7 @@
         "seeds_needed_for_always_significant_at_5_seeds": 6,
         "note": "With 10 seeds the smallest two-sided signed-rank p-value is 0.00195312. Alpha = 0.05 is attainable, but seeds sample training variance rather than cases, so the test bounds reproducibility of the training procedure and not generalisation to new lesions."
       },
-      "interpretation": "Both tests agree at alpha = 0.05.",
+      "interpretation": "The signed-rank test and the sign test disagree about the same data",
       "caveat": "Seeds resample the training procedure, not the case set. A seed-level test bounds whether the procedure reproduces, and cannot bound how the model would perform on new lesions."
     }
   ]

@@ -1,9 +1,9 @@
 $ .venv/bin/python scripts/render_experiment_report.py --config configs/prospective_v2.json
 
 --- stdout ---
-[rep] wrote reports/prospective_experiment_report.md (153 lines)
+[rep] wrote reports/prospective_experiment_report.md (154 lines)
 [rep] wrote reports/experiment_status_table.md (120 lines)
-[rep] wrote reports/experiment_run_manifest.md (149 lines)
+[rep] wrote reports/experiment_run_manifest.md (150 lines)
 
 --- stderr ---
 

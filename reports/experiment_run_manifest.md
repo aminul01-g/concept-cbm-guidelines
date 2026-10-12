@@ -1,17 +1,18 @@
 # Experiment Run Manifest
 
-**Generated:** 2026-10-12T23:38:38 · **Session:** 8 -- full prospective rerun and clean-environment reproducibility
+**Generated:** 2026-10-12T23:46:44 · **Session:** 8 -- full prospective rerun and clean-environment reproducibility
 **Source of truth:** `reports/experiment_run_manifest.json` — this file is rendered from it.
 
 ## 1. Identity
 
 | | |
 |---|---|
-| commit | `b04bd28d1b074922847cf340b1b390c48523193e` |
-| describe | `session8-prospective-v2-2-gb04bd28` |
+| commit | `bca0ca3b218e8d26e29c6be6e9b4df285e269178` |
+| describe | `session8-prospective-v2-3-gbca0ca3` |
 | branch | `main` |
-| working tree dirty at run time | **True** — 26 path(s) |
-| **source** dirty | **False** — every file the run read is committed; uncommitted paths are this run's own outputs |
+| working tree dirty at run time | **True** — 34 path(s) |
+| — of which source | `scripts/render_experiment_report.py`, `scripts/run_unfiltered_rereport.py`
+| **source** dirty | **True** — the run cannot be reproduced from its commit: uncommitted source: `scripts/render_experiment_report.py`, `scripts/run_unfiltered_rereport.py` |
 | run config | `configs/prospective_v2.json` sha256 `df83379bd5af7047…` |
 | registered as | configs/preregistration_v2.md Sec. 10.2 A16 |
 | agent calls made | **0** — No stage in this ledger calls a model. scripts/generate_banks.py is deliberately absent: the pinned backend is not deterministic at temperature 0 (A12), so re-running it would redraw the banks the audited artifacts describe. |
@@ -28,19 +29,19 @@
 
 | # | stage | status | exit | seconds | log |
 |---|---|---|---|---|---|
-| 1 | `bank_derivation` | **success** | 0 | 4.642 | `experiments/prospective_v2/logs/bank_derivation.log` |
-| 2 | `pruning_audit` | **success** | 0 | 5.515 | `experiments/prospective_v2/logs/pruning_audit.log` |
-| 3 | `bank_derivation_after_audit` | **success** | 0 | 4.671 | `experiments/prospective_v2/logs/bank_derivation_after_audit.log` |
-| 4 | `confirmatory` | **success** | 0 | 36.13 | `experiments/prospective_v2/logs/confirmatory.log` |
-| 5 | `interventions` | **success** | 0 | 23.803 | `experiments/prospective_v2/logs/interventions.log` |
-| 6 | `traces` | **success** | 0 | 4.948 | `experiments/prospective_v2/logs/traces.log` |
-| 7 | `trace_coverage` | **success** | 0 | 5.101 | `experiments/prospective_v2/logs/trace_coverage.log` |
-| 8 | `grouped_sensitivity` | **success** | 0 | 13.651 | `experiments/prospective_v2/logs/grouped_sensitivity.log` |
-| 9 | `unfiltered_rereport` | **success** | 0 | 5.055 | `experiments/prospective_v2/logs/unfiltered_rereport.log` |
-| 10 | `adjudication` | **success** | 0 | 48.46 | `experiments/prospective_v2/logs/adjudication.log` |
-| 11 | `dataset_audit` | **success** | 0 | 3.778 | `experiments/prospective_v2/logs/dataset_audit.log` |
-| 12 | `figures` | **success** | 0 | 4.665 | `experiments/prospective_v2/logs/figures.log` |
-| 13 | `result_set_comparison` | **success** | 0 | 3.558 | `experiments/prospective_v2/logs/result_set_comparison.log` |
+| 1 | `bank_derivation` | **success** | 0 | 5.0 | `experiments/prospective_v2/logs/bank_derivation.log` |
+| 2 | `pruning_audit` | **success** | 0 | 5.596 | `experiments/prospective_v2/logs/pruning_audit.log` |
+| 3 | `bank_derivation_after_audit` | **success** | 0 | 4.995 | `experiments/prospective_v2/logs/bank_derivation_after_audit.log` |
+| 4 | `confirmatory` | **success** | 0 | 39.151 | `experiments/prospective_v2/logs/confirmatory.log` |
+| 5 | `interventions` | **success** | 0 | 25.699 | `experiments/prospective_v2/logs/interventions.log` |
+| 6 | `traces` | **success** | 0 | 5.394 | `experiments/prospective_v2/logs/traces.log` |
+| 7 | `trace_coverage` | **success** | 0 | 5.506 | `experiments/prospective_v2/logs/trace_coverage.log` |
+| 8 | `grouped_sensitivity` | **success** | 0 | 15.755 | `experiments/prospective_v2/logs/grouped_sensitivity.log` |
+| 9 | `unfiltered_rereport` | **success** | 0 | 5.756 | `experiments/prospective_v2/logs/unfiltered_rereport.log` |
+| 10 | `adjudication` | **success** | 0 | 51.336 | `experiments/prospective_v2/logs/adjudication.log` |
+| 11 | `dataset_audit` | **success** | 0 | 3.981 | `experiments/prospective_v2/logs/dataset_audit.log` |
+| 12 | `figures` | **success** | 0 | 4.965 | `experiments/prospective_v2/logs/figures.log` |
+| 13 | `result_set_comparison` | **success** | 0 | 3.82 | `experiments/prospective_v2/logs/result_set_comparison.log` |
 
 Every stage ran as a subprocess. A failing stage is recorded with its output and the run continues, so a ledger that lists only successes is indistinguishable from one where nothing failed.
 

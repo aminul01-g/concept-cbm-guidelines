@@ -1,6 +1,6 @@
 # Prospective Experiment Report
 
-**Generated:** 2026-10-12T23:38:44 · **Session:** 8 · **Config:** `prospective_v2` (`configs/preregistration_v2.md Sec. 10.2 A16`)
+**Generated:** 2026-10-12T23:46:50 · **Session:** 8 · **Config:** `prospective_v2` (`configs/preregistration_v2.md Sec. 10.2 A16`)
 
 **Generated from artifacts.** Every value below is read from the JSON/CSV this run wrote; none is typed in. Regenerate with `.venv/bin/python scripts/render_experiment_report.py`.
 
@@ -33,7 +33,7 @@ Derived from the official train+valid pool with the §5.4 inconsistency filter (
 | `C4` | 7 | 0.7002 | — | 0.7464 | 1.000 |
 | `X1` | 3 | 0.6972 | — | 0.6750 | 0.429 |
 | `X2` | 3 | 0.6972 | — | 0.6750 | 0.429 |
-| `C1_nn` | 7 | 0.7437 | 0.0095 | 0.6214 | 1.000 |
+| `C1_nn` | 7 | 0.7346 | 0.0128 | 0.6089 | 1.000 |
 | `C3_nn` | 3 | 0.7231 | 0.0297 | 0.5792 | 0.429 |
 | `C4_nn` | 7 | 0.7391 | 0.0123 | 0.6232 | 1.000 |
 | `X1_nn` | 3 | 0.7231 | 0.0297 | 0.5792 | 0.429 |
@@ -62,7 +62,7 @@ Derived from the official train+valid pool with the §5.4 inconsistency filter (
 | `C4` | +0.1223 | [+0.0728, +0.1720] | 0.838 | +0.1032 | -0.0191 |
 | `X1` | +0.2816 | [+0.1622, +0.4042] | 0.688 | +0.1546 | -0.1270 |
 | `X2` | +0.2687 | [+0.1502, +0.3897] | 0.688 | +0.1532 | -0.1155 |
-| `C1_nn` | +0.0867 | [+0.0469, +0.1283] | 0.900 | +0.0476 | -0.0391 |
+| `C1_nn` | +0.0624 | [+0.0270, +0.0992] | 0.912 | +0.0360 | -0.0265 |
 | `C3_nn` | +0.1296 | [+0.0826, +0.1772] | 0.662 | +0.0638 | -0.0658 |
 | `C4_nn` | +0.0552 | [+0.0225, +0.0878] | 0.912 | +0.0257 | -0.0295 |
 | `X1_nn` | +0.1296 | [+0.0826, +0.1772] | 0.662 | +0.0638 | -0.0658 |
@@ -111,9 +111,9 @@ The filter removed 75 cases, of which 0 are melanoma.
 
 | condition | concept accuracy, recovered (n=75) | majority baseline | concept accuracy, primary test (n=80) |
 |---|---|---|---|
-| `C1` | 0.6381 | 0.7048 | 0.6381 |
-| `C3` | 0.5200 | 0.6533 | 0.5200 |
-| `C4` | 0.6381 | 0.7048 | 0.6381 |
+| `C1` | 0.6381 | 0.7048 | 0.7464 |
+| `C3` | 0.5200 | 0.6533 | 0.6750 |
+| `C4` | 0.6381 | 0.7048 | 0.7464 |
 
 **This is the selection effect of PD-18, quantified.** Restoring the inconsistent cases drops concept accuracy for every arm below its primary-test value and, for `C1`/`C4`, **below the majority-class baseline** — on cases no model ever saw.
 
@@ -121,7 +121,8 @@ The filter removed 75 cases, of which 0 are melanoma.
 
 ## 7. Explanation traces
 
-- — traces, each recomputed over — checks; pass rate 1.0.
+- 80 of 80 traces audited, each recomputed over 40 checks; pass rate 1.0.
+- **Model reproduction: verified.** 80 of 80 cases reproduce the stored model outputs bit for bit. Had this failed, the stored traces would not have been produced by the model they name and nothing else about them would be trustworthy.
 - **Mutation coverage**: the pre-audit 12-check suite detected 40 of 349 displayed-field mutations; the current 40-check suite detected 349 of 349.
 - A suite that cannot fail is evidence of nothing. The earlier "20/20 automated checks pass" was twelve weak checks, not evidence of trace accuracy.
 - **The manual accuracy audit is still unperformed.** H5's second clause — that each concept really maps to the criterion it cites — is a human judgement and is the only route to closing it.
