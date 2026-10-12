@@ -64,6 +64,13 @@ class ConditionResult:
     hyperparams: dict[str, Any] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
     representative_seed: int | None = None
+    #: The fitted estimator itself, retained so it can be exported as a checkpoint. Held as an
+    #: opaque object: nothing downstream may re-fit or mutate it, and the only supported use is
+    #: ``confirmatory.export_checkpoints`` serialising its parameters.
+    label_model: Any = None
+    #: What ``label_model`` consumes: ``projected_features`` for C0, ``concept_probabilities``
+    #: for a bottleneck, ``onehot_true_concepts`` for the oracle ceiling.
+    label_model_input: str | None = None
 
 
 # --------------------------------------------------------------------------- baselines

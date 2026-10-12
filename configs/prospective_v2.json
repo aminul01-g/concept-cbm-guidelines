@@ -1,0 +1,184 @@
+{
+  "config_version": "prospective_v2",
+  "created": "2026-10-12",
+  "supersedes": "configs/prospective_v1.json",
+  "supersedes_note": "Every value carried over from v1 is unchanged, so the two runs are the same protocol executed twice. What differs is the output namespace, the two declared analyses that v1 never executed (S-f, S-g), and the checkpoint and figure exports. configs/prospective_v1.json is retained unmodified and its outputs in reports/prospective_v1/ and experiments/prospective_v1/ are preserved; this run writes elsewhere, so neither set is overwritten.",
+  "purpose": "Full prospective rerun under the frozen protocol (preregistration v2, A13/A14/A15), plus the two declared secondary analyses that were never executed. Registered as amendment A16, pre-evaluation.",
+  "governs": "src/concept_cbm/confirmatory.py and scripts/run_confirmatory.py, scripts/run_grouped_sensitivity.py, scripts/run_unfiltered_rereport.py, scripts/run_evidence_package.py",
+  "registered_in": "configs/preregistration_v2.md Sec. 10.2 A16",
+
+  "case_set": {
+    "index_convention": "row_offset",
+    "index_convention_note": "Identical to v1. Unchanged by this amendment; the corrected case set is the one A14 established.",
+    "excluded_non_dermoscopic_case_ids": [565, 800, 824, 827, 833, 834, 839, 844, 851],
+    "excluded_non_dermoscopic_note": "Identical to v1. Nine cases carry a clinical image in the dermoscopic column; three are melanoma under the declared binary rule, two of them in the train+valid pool (PD-06).",
+    "inconsistency_strategy": "C",
+    "inconsistency_filter": "asymmetric",
+    "split_source": "official_train_valid",
+    "split_fractions": [0.7, 0.15, 0.15],
+    "split_seed": 20261010
+  },
+
+  "banks": {
+    "source": "concepts/versions/bank_v3_prospective.json",
+    "source_derivation": "scripts/derive_prospective_banks.py: the predeclared R1/R2/R3 rules re-applied to the recorded unpruned agent outputs of concepts/versions/bank_v2.json, using train/valid statistics measured on the corrected case set.",
+    "expected_bank_id": "d99493a887b8f189a8aca7239659fd491d90005c2499b71a4ff4bbea232b6576",
+    "expected_bank_id_note": "The re-derivation is a VERIFICATION, not a new bank. scripts/run_evidence_package.py asserts this id; a mismatch means the pruning rules no longer reproduce the frozen bank and the run is void.",
+    "agent_calls_made": 0,
+    "agent_call_note": "No model is called. The agent's unpruned outputs are frozen in bank_v2.json and only the deterministic stage downstream of them is re-run.",
+    "prune_flags_source": "configs/conditions/*.json, the declared prune factor per condition",
+    "empty_bank_policy": "unevaluable",
+    "empty_bank_policy_note": "A bank with no concepts has no concept vector and therefore no AUROC. Such a condition is reported as unevaluable with its reason and is excluded from every contrast. No substitute bank is used."
+  },
+
+  "representation": {
+    "backbone": "resnet50",
+    "weights": "IMAGENET1K_V1",
+    "frozen": true,
+    "transform": "Resize((224, 224)), ToTensor, Normalize(mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225])",
+    "n_pca": 128,
+    "projection_fitted_on": "train split only",
+    "shared_across_conditions": true,
+    "shared_note": "One projection is built once and passed to every condition. Asserted by confirmatory.assert_shared_evaluation_order.",
+    "weights_provenance": "Downloaded by torchvision on first use into ~/.cache/torch/hub/checkpoints/. The local SHA-256 is computed and recorded by scripts/run_evidence_package.py; no declared digest is trusted without recomputation."
+  },
+
+  "training": {
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "seed_note": "Identical to v1. Ten seeds; five cannot attain alpha = 0.05 because the smallest attainable two-sided Wilcoxon p with n=5 is 0.0625.",
+    "seeded_conditions": "every non-empty bank, linear via seed selection and neural via explicit seeds",
+    "linear": {
+      "model": "multinomial logistic regression, one head per concept, then a logistic label head on the concatenated concept distributions",
+      "C_grid": [0.01, 0.1, 1.0, 10.0],
+      "max_iter": 5000,
+      "tuned_on": "validation only",
+      "class_weighting": "none (sklearn default); identical for C0, oracle and every bottleneck"
+    },
+    "neural": {
+      "model": "K x 3 softmax bottleneck, then a linear label head on the flattened bottleneck",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "max_epochs": 200,
+      "patience": 20,
+      "lambda_concept": 1.0,
+      "label_loss": "class-weighted cross-entropy (inverse frequency)",
+      "stopping_rule": "early stopping on validation loss, patience 20",
+      "representative_seed_criterion": "median VALIDATION AUROC",
+      "representative_seed_note": "A14: the v1 pipeline nominated by median test AUROC, which is a test-set read behind a reporting choice."
+    },
+    "tuning_budget": "identical across all learned conditions; no condition may tune a quantity another condition does not",
+    "model_selection": "validation only; the test split selects no hyperparameter, no seed, no concept and no model",
+    "checkpoints": {
+      "export": true,
+      "directory": "experiments/prospective_v2/checkpoints",
+      "contents": "per-condition fitted parameters: linear heads (coefficients and intercepts, per concept head and for the label head) and neural heads (state_dict)",
+      "verify_on_rerun": true,
+      "expected": "linear conditions are bitwise deterministic and must match exactly; neural conditions are not thread-deterministic on CPU and are recorded with their measured run-to-run variation rather than asserted equal"
+    }
+  },
+
+  "endpoints": {
+    "primary_classification": "AUROC C3 vs C0 on the primary test split, paired bootstrap, 2000 resamples over cases",
+    "primary_faithfulness": "corrective-vs-decoy symmetry contrast (A15), configs/interventions_v2.json; the v1 targeted-minus-random endpoint is retained and still reported under its own name",
+    "secondary": [
+      "H4 pruning: C3 vs C4, the only single-factor contrast remaining",
+      "RQ2' guideline effect within a fixed procedure: X1 vs C3 (editing arm), X2 vs C2 (authoring arm)",
+      "exchangeable single-concept contrast (v1 A10), labelled secondary with its eligibility fraction",
+      "guideline coverage per bank",
+      "per-concept accuracy and macro F1 against the majority baseline"
+    ],
+    "multiplicity": "Holm across planned secondary comparisons, alpha = 0.05",
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 0,
+    "random_control_seed": 7,
+    "n_random_controls": 100
+  },
+
+  "sensitivity": {
+    "S-f": {
+      "name": "prefix-grouped 5-fold AUROC",
+      "declared_in": "configs/preregistration_v2.md Sec. 5.3 and Sec. 6.3 item S-f",
+      "previously_run": false,
+      "why": "Preregistration Sec. 5.3 makes it mandatory. Session 6 ran a cluster BOOTSTRAP, which resamples the existing test split; this is a different analysis, which re-partitions the pool so that no prefix appears in both train and test.",
+      "group_key": "first path component of the derm path (the directory prefix; 0.8218 majority-vote accuracy alone, 9 of 35 prefixes single-class)",
+      "n_folds": 5,
+      "grouping_seed": 20261012,
+      "grouping_seed_note": "Fixed here, BEFORE evaluation, as Sec. 5.3 requires. Recorded in the run manifest and in reports/experiment_run_manifest.json so it cannot be chosen after seeing a result.",
+      "arms": ["C0", "C3"],
+      "arms_note": "The primary classification endpoint is C3 vs C0 (Sec. 6.1); the sensitivity repeats exactly that endpoint under the grouped partition. C1, C2, C4 and the neural variants are not repeated: the point is the confound, not the condition sweep.",
+      "retuning": "each fold runs the identical linear grid on that fold's validation portion, validation-only, as the primary run does",
+      "label": "sensitivity; never reported as a primary result"
+    },
+    "S-g": {
+      "name": "unfiltered (option-A-style) re-report of the headline metrics",
+      "declared_in": "configs/preregistration_v2.md Sec. 6.4 and Sec. 6.3 item S-g",
+      "previously_run": false,
+      "pool": "the unfiltered primary pool: official train+valid, PD-06 exclusion applied, Sec. 5.2 inconsistency filter DISABLED",
+      "retraining": "none; the already-fitted frozen models are scored over the recovered cases",
+      "arms": ["C-Rule", "oracle", "C0", "C1", "C3", "C4"],
+      "label": "*_unfiltered; never pooled with the primary numbers",
+      "precommitted_expectation": "the unfiltered AUROC will be LOWER than the filtered AUROC, by an amount attributable partly to the reinstated hard-bottleneck ceiling (0.9218) and partly to the restored benign cases",
+      "precommitted_expectation_note": "Sec. 6.4 fixed this before evaluation so that a HIGHER unfiltered number cannot later be read as a discovery. It is reported whether or not it holds."
+    },
+    "S1": {
+      "name": "prefix-clustered bootstrap",
+      "status": "already executed in Session 6 and reported in reports/statistical_analysis_report.md Sec. 6",
+      "note": "Distinct from S-f. Listed here so the status table cannot read as though only one cluster analysis exists."
+    }
+  },
+
+  "figures": {
+    "generator": "scripts/render_figures.py",
+    "library": "matplotlib==3.11.2, already pinned in environment.lock",
+    "derived_from": ["reports/prospective_v2/results_test.csv", "reports/interventions_v2/faithfulness_v2.csv", "reports/prospective_v2/sensitivity.json", "reports/prospective_v2/unfiltered.json"],
+    "superseded": ["reports/tti_curves.png", "reports/tti_v3.png", "reports/concept_masking.png"],
+    "superseded_note": "The three tracked PNGs date from the v1 run and no script in the tree generates them. They are retained as history and marked superseded; the replacements are generated from machine-readable output."
+  },
+
+  "declared_not_identifiable": {
+    "label": "H2 NOT IDENTIFIABLE",
+    "condition": "C3 vs C2",
+    "reason": "C3 and C2 differ on three declared factors (guideline_supplied, generation_mode, seed_bank), so the contrast estimates their joint effect. C2 additionally has no evaluable bank under the corrected case set: its single authored concept is pruned to nothing.",
+    "source": "configs/preregistration_v2.md Sec. 9.2",
+    "unchanged_by_this_run": true,
+    "unchanged_note": "This run cannot lift the label. Sec. 9.3 requires a verified-reproducible proposal stage, which the pinned backend does not provide."
+  },
+
+  "outputs": {
+    "namespace": "prospective_v2",
+    "report_dir": "reports/prospective_v2",
+    "experiment_dir": "experiments/prospective_v2",
+    "run_manifest": "reports/experiment_run_manifest.json",
+    "log_dir": "experiments/prospective_v2/logs",
+    "retains": [
+      "reports/prospective_v1/",
+      "experiments/prospective_v1/",
+      "reports/results_test.csv",
+      "reports/primary_comparisons.json",
+      "reports/feasibility_gate.json",
+      "concepts/versions/bank_v1.json",
+      "concepts/versions/bank_v2.json",
+      "concepts/versions/bank_v3_prospective.json",
+      "concepts/historical/",
+      "reports/reproducibility_prospective.md"
+    ],
+    "retains_note": "Every v1, v2 and Sessions-4-7 artifact stays exactly as it is. The two prospective sets are compared in reports/prospective_experiment_report.md and neither is overwritten.",
+    "protected_namespaces": [
+      "reports/prospective_v1",
+      "experiments/prospective_v1",
+      "concepts/historical"
+    ],
+    "protected_namespaces_note": "Digest-checked before and after every stage that writes, by scripts/run_evidence_package.py. A stage that changes one is a failed stage."
+  },
+
+  "gates": {
+    "no_test_set_model_selection": true,
+    "shared_test_cases_asserted": true,
+    "pruning_train_valid_only": true,
+    "agent_calls_made": 0,
+    "empty_bank_substitution": false,
+    "bank_id_must_match_expected": true,
+    "protected_namespaces_unchanged": true
+  }
+}

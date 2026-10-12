@@ -28,6 +28,11 @@ a uniform classification.
 | DISCLOSURE | 5 | PD-17 … PD-21 |
 | **BLOCKED** | **1** | **PD-05** |
 
+**Extended in Sessions 3 and 8.** PD-22 … PD-28 (Session 3, agent workflow repair) and
+PD-29 … PD-35 (Session 8, prospective rerun) follow below; the counts above are the Session 2
+census and are left as recorded rather than rewritten. `reports/experiment_status_table.md`
+recomputes the totals from this file on every run.
+
 ---
 
 ## DEFECT
@@ -544,3 +549,113 @@ worked around: the rules were pre-declared, and re-specifying them after observi
 they remove would invalidate the pre-registered H4 pruning contrast. The reported draw is
 selected on the **agent's output before pruning** so that the selection rule cannot itself be
 decided by R2. See `reports/concept_bank_comparison.md` §4.
+
+---
+
+## Session 8 — prospective rerun, missing declared analyses, and clean-environment reproduction
+
+### PD-29 — two pre-registered analyses had never been executed. **DEFECT, corrected.**
+
+| | |
+|---|---|
+| Class | DEFECT (protocol execution) |
+| Found | Session 8, 2026-10-12 |
+| Corrected | Session 8, 2026-10-12, under amendment **A16** |
+| Status | **RESOLVED for S-f; PARTIAL for S-g** |
+
+`configs/preregistration_v2.md` §5.3 makes S-f *mandatory* ("**Mandatory sensitivity analysis
+(S1)**") and §6.4 specifies S-g, yet neither produced an artifact through Session 7. A declared
+analysis with no artifact is a declaration, not a result, and the acceptance gate asks whether
+the declared experiments are complete — so both were run in Session 8.
+
+The confusion this was most likely to cause: **S-f was never run, and a cluster bootstrap had
+taken its place.** Session 6 ran a prefix-clustered bootstrap, which resamples the existing
+80-case test split and therefore leaves every test case sharing a prefix with train — exactly the
+overlap S-f exists to remove. Reading one as the other would claim a confound control that was
+never imposed.
+
+**S-f is now run** (`reports/prospective_v2/sensitivity_grouped.json`): 534 cases, 34 prefixes,
+5 folds, no prefix spanning a fold boundary, grouping seed `20261012` fixed before evaluation.
+**The pre-registered expectation did not hold.** §5.3 anticipated a materially *lower* grouped
+AUROC; both arms rose instead (C0 0.7452 → 0.7682, C3 0.6972 → 0.7907 pooled out-of-fold). The
+comparison is not like-for-like — 534 pooled out-of-fold predictions against one 80-case split —
+so the rise is most plausibly evaluation size, and **no claim is made that the prefix confound is
+absent**. What is stable is the *contrast*: `C3 − C0` = −0.0304 [−0.0650, +0.0043] out of fold
+against −0.0477 [−0.1190, +0.0107] on the primary split. S-f bounds the prefix confound, not
+patient clustering, because there is no patient identifier (PD-07) and none was fabricated.
+
+**S-g is only half executable, and the report says so.** The 75 cases the filter removed are
+**all benign** — option C retains 100% of melanoma by construction — so an AUROC over them is
+undefined, and the 609-case unfiltered pool contains the 374 training cases, so scoring it
+in-sample inflates every arm. What is reported is the part that survives both facts: per-concept
+accuracy on the 75 recovered cases, all of them outside every primary split. This is the
+selection effect of PD-18, quantified — concept accuracy falls from 0.7464/0.6750 (`C1`/`C3`) on
+the primary test split to **0.6381/0.5200** on the recovered cases, and for `C1`/`C4` that is
+**below the majority-class baseline** (0.7048). **The pre-committed expectation of §6.4 is
+recorded and reported as not evaluable**, and no substitute comparison is presented as though it
+answered it.
+
+### PD-30 — a stray nested clone was tracked as a gitlink. **DEFECT, resolved.**
+
+`concept-cbm-guidelines/` was a separate clone of the GitHub remote, present in the working tree
+since 2026-10-10 and tracked in the index as a **gitlink** (mode `160000`) with **no
+`.gitmodules` entry**, so `git status` reported it as clean and never listed it as untracked.
+Removed from the index and deleted; identity recorded in
+`reports/artifact_recovery_log.md` §8 so the removal is reversible. Nothing in the study depended
+on it, and it would have been swept into any `git add -A` archive commit.
+
+### PD-31 — the adjudication emitted pointers to files that do not exist. **DEFECT, corrected.**
+
+`scripts/build_adjudication.py` wrote `analysis="reports/adjudication/<name>.md#hN"` while the
+documents live at `reports/<name>.md`. Ten of the ten hypothesis and question pointers dangled,
+and the guard meant to catch them could not see them: the regex was
+`reports/[A-Za-z0-9_]+\.md`, which cannot match a path containing a subdirectory. Fixed at the
+source (the pointers) and in the guard (the regex), and the Session 6 bundle was regenerated so
+the pointers are valid there too. Recorded as **PD-31** rather than silently patched.
+
+### PD-32 — `comparability_audit.md` §9 recorded a sensitivity analysis as not yet run. **DEFECT, corrected.**
+
+The comparability gate table said *"patient-level independence — BLOCKED (limitation) … S1 not
+yet run"*, which was true when written and false after Session 6 ran the prefix-clustered
+bootstrap. Corrected in Session 8 to distinguish the bootstrap (run) from the grouped 5-fold split
+(then not run, now run under PD-29).
+
+### PD-33 — S-b and S-e were computed but never written. **DEFECT, corrected.**
+
+§6.3 declares **S-b** (per-concept accuracy and macro F1 *with the majority-class baseline
+printed alongside*) and **S-e** (per-concept masking and correction effects *with `n`*). The
+values existed in memory and `results_test.csv` carried only the all-concepts aggregate, so
+neither declared endpoint had an artifact a reader could check. Both are now emitted: 
+`reports/prospective_v2/concept_quality.csv` carries the majority baseline and a
+`beats_majority_baseline` flag per concept, and `reports/prospective_v2/concept_effects.csv`
+carries the per-concept masking effects with `n`. Computed from the same fitted predictions the
+results table reports, not recomputed from anything.
+
+### PD-34 — the first implementation of S-g produced an in-sample number. **DEFECT, caught and corrected.**
+
+The first version scored all 609 unfiltered-pool cases, which returns AUROC 0.86–0.93 for every
+arm against 0.70 on the primary split. That is not an improvement; it is the 374 training cases
+being scored by models fitted on them. The rejected variant and its measured values are
+published under `rejected_variants` in `reports/prospective_v2/unfiltered.json` so the error is on
+the record rather than repeated quietly. Caught before it reached any report.
+
+### PD-35 — a checkpoint round-trip was wrong in a way that looked plausible. **DEFECT, caught by verification.**
+
+Exporting fitted parameters and reading them back disagreed with the fitted model by up to
+**0.164** in class-1 probability. Two causes, both silent: a concept observed at only two levels
+is fitted by sklearn with a **single coefficient row and a sigmoid**, not a one-row softmax
+(whose softmax is identically 1), and the level block must be `n_levels` wide rather than
+`coef.shape[0]`. With both fixed the round-trip agrees to **2e-7**, sklearn's own tolerance. Had
+the checkpoint export been written and never read back, an S-g computed from it would have been
+wrong without any error being raised.
+
+---
+
+## Session 8 summary
+
+| | |
+|---|---|
+| Declared analyses now executed | S-f (complete), S-g (half; the rest recorded as not evaluable) |
+| Defects found and fixed | PD-30 … PD-35 |
+| Standing limits unchanged | PD-05 / §9.2 (`H2 NOT IDENTIFIABLE`), PD-07, PD-08, PD-18 |
+| Research classification | **PARTIAL** — every declared endpoint that is computable was computed; the central question is not answerable with this pipeline |

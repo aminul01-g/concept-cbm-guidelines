@@ -252,7 +252,23 @@ single concept (`pigmentation`), which R2 then removes.
 | No test-set model selection | **PASS** — seed nomination moved to validation |
 | Empty banks never substituted | **PASS** — `C2` reported unevaluable |
 | Statistical justification of the −0.01 threshold | **FAIL (reported)** — 5/7 decisions unresolved; consequence measured as 0.003 AUROC, CI spanning zero |
-| Patient-level independence | **BLOCKED (limitation)** — no identifier exists; prefix confound present; S1 not yet run |
+| Patient-level independence | **BLOCKED (limitation)** — no identifier exists; prefix confound present |
+
+> **Correction, Session 8 (PD-32).** This row previously read *"S1 not yet run"*. It was true
+> when written and false twice over by the time Session 8 read it. **Session 6 ran the
+> prefix-clustered bootstrap** — `reports/statistical_analysis_report.md` §6, which resamples the
+> existing test split and reports its intervals beside the primary ones. **Session 8 then ran the
+> grouped 5-fold re-partition** (S-f, preregistration §5.3) that this row was actually waiting
+> for: `reports/prospective_v2/sensitivity_grouped.json`, 534 cases, no prefix spanning a fold
+> boundary.
+>
+> The two are different analyses and neither substitutes for the other. Neither lifts the
+> limitation: Derm7pt carries **no patient identifier**, so both bound the *prefix* confound and
+> not patient clustering. The registered expectation for S-f — that a grouped AUROC would be
+> materially lower — did not hold; see `reports/prospective_experiment_report.md` §6.1, where
+> both arms rise and the rise is attributed to evaluation size rather than to the confound being
+> absent. The row stays **BLOCKED**: nothing here establishes patient-level independence, and
+> absence of an identifier is recorded as unavailable rather than as evidence.
 
 **Overall: PASS** on the gate the task sets — architecture matches the declared model, splits and
 training procedures are comparable, and pruning is validation-driven. **BLOCKED** on two items that

@@ -1,0 +1,51 @@
+{
+  "generated_by": "scripts/build_adjudication.py",
+  "started": "2026-10-12T22:38:05",
+  "finished": "2026-10-12T22:38:55",
+  "python": "3.12.13",
+  "numpy": "2.5.3",
+  "case_set": {
+    "train": 374,
+    "valid": 80,
+    "test": 80,
+    "melanoma_test": 23
+  },
+  "bundle_provenance": {
+    "backbone": "resnet50",
+    "feat_dim": 2048,
+    "n_pca": 128,
+    "projection_fitted_on": "train split only",
+    "encoding_digest": "af9820c4",
+    "transform": "Compose(\n    Resize(size=(224, 224), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+    "device": "cpu"
+  },
+  "no_retraining": true,
+  "analysis_parameters": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 0
+  },
+  "protected_namespaces": {
+    "reports/prospective_v1": "f327fb27d340546a8fc6875abca234bb96940f7f31934de8c00af18ad74125fe",
+    "experiments/prospective_v1": "ccac75a34f53d95336ddc176162ba972f653156cf63eebe8397907b2c2252cc1",
+    "concepts/historical": "0d04cba189080d9e3df0af7f0c4df9ca20be28a6040501f1e0b45f73ee2cfefe"
+  },
+  "protected_namespaces_verified_unchanged": true,
+  "verdict_categories": [
+    "confirmed",
+    "not_confirmed",
+    "rejected_by_evidence",
+    "not_identifiable",
+    "not_testable_under_the_original_protocol",
+    "inconclusive_due_to_insufficient_precision"
+  ],
+  "outputs": [
+    "h2_analysis.json",
+    "hypothesis_detail.json",
+    "hypothesis_verdicts.json",
+    "reproduction.csv",
+    "rq_verdicts.json",
+    "seed_level_tests.json",
+    "seed_resolution.json",
+    "verdicts.csv"
+  ]
+}

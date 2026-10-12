@@ -1,0 +1,43 @@
+$ .venv/bin/python scripts/run_confirmatory.py --config configs/prospective_v2.json
+
+--- stdout ---
+[conf] config prospective_v2.json version=prospective_v2 started 2026-10-12T22:36:24
+[conf] banks from concepts/versions/bank_v3_prospective.json (agent calls made: 0); seeds=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[conf] loading corrected splits (PD-02 row offsets, PD-06 exclusion applied)
+[conf] train n=374 valid n=80 test n=80; projection=128 PCA fitted on train only; backbone=resnet50
+[conf] evaluating 6 declared banks (linear) and 6 neural variants
+[conf] C2: UNEVALUABLE -- the bank is empty: the agent authored no concept with an annotated counterpart, so there i
+[conf] shared-test-case gate: passed=True (n_test=80)
+[conf] concept quality: 46 rows with majority baselines; concept effects: 56 rows (S-b, S-e)
+[conf] traces: 80 written, pass rate 1.00
+[conf] checkpoints: 15 written to experiments/prospective_v2/checkpoints
+
+prospective_v2.json results:
+condition      status  bank_size  auroc  balanced_accuracy  sensitivity  specificity  seed_sd                                                                                                                                                                                               note  concept_accuracy  mask_drop_loss  faithfulness_paired   faithfulness_ci  faithfulness_exch_secondary  faithfulness_exch_eligibility
+   C-Rule          ok          0 0.9443             0.7719       1.0000       0.5439      NaN                                      the dataset's own seven_point_score, applied to the test split; no learning (Sec. 6.5: this is the dataset's annotation, not a re-implementation of the rule)               NaN             NaN                  NaN               NaN                          NaN                            NaN
+   oracle          ok          7 0.9416             0.8387       0.7826       0.8947      NaN                                                                                                                                    ceiling for a perfect bottleneck; not an experimental condition               NaN             NaN                  NaN               NaN                          NaN                            NaN
+       C0          ok          0 0.7452             0.6297       0.4348       0.8246      NaN                                                                                                                                       direct image-to-label path; no concept bottleneck (Sec. 6.3)               NaN             NaN                  NaN               NaN                          NaN                            NaN
+       C1          ok          7 0.7002             0.6476       0.3478       0.9474      NaN                                                                                                                                                                                                NaN            0.7464         -0.0419               0.0779  [0.0006, 0.1578]                       0.0349                         0.4875
+       C2 unevaluable          0    NaN                NaN          NaN          NaN      NaN          the bank is empty: the agent authored no concept with an annotated counterpart, so there is no concept vector to train a bottleneck on. Reported unevaluable; no substitute bank is used.               NaN             NaN                  NaN               NaN                          NaN                            NaN
+       C3          ok          3 0.6972             0.6693       0.3913       0.9474      NaN                                                                                                                                                                                                NaN            0.6750         -0.0607               0.0551 [-0.0123, 0.1210]                       0.0894                         0.2375
+       C4          ok          7 0.7002             0.6476       0.3478       0.9474      NaN                                                                                                                                                                                                NaN            0.7464         -0.0419               0.0779  [0.0006, 0.1578]                       0.0349                         0.4875
+       X1          ok          3 0.6972             0.6693       0.3913       0.9474      NaN                                                                                                                                                                                                NaN            0.6750         -0.0607               0.0551 [-0.0123, 0.1210]                       0.0894                         0.2375
+       X2          ok          3 0.6972             0.6693       0.3913       0.9474      NaN                                                                                                                                                                                                NaN            0.6750         -0.0607               0.0644 [-0.0018, 0.1298]                       0.0876                         0.2375
+    C1_nn          ok          7 0.7330             0.6903       0.6087       0.7719   0.0127 concept metrics and interventions use seed 5, chosen by median validation AUROC (test AUROC 0.7231); the reported class probability is the mean across 10 seeds; seed AUROC range [0.7094, 0.7551]            0.6214         -0.0654               0.0144 [-0.0407, 0.0672]                      -0.0033                         0.7375
+    C2_nn unevaluable          0    NaN                NaN          NaN          NaN      NaN                                                                               the bank is empty, so no neural bottleneck can be trained over it. Reported unevaluable; no substitute bank is used.               NaN             NaN                  NaN               NaN                          NaN                            NaN
+    C3_nn          ok          3 0.7231             0.6381       0.5217       0.7544   0.0297 concept metrics and interventions use seed 8, chosen by median validation AUROC (test AUROC 0.7071); the reported class probability is the mean across 10 seeds; seed AUROC range [0.6499, 0.7521]            0.5792         -0.0433               0.0218 [-0.0092, 0.0508]                       0.0690                         0.4000
+    C4_nn          ok          7 0.7391             0.6903       0.6087       0.7719   0.0123 concept metrics and interventions use seed 1, chosen by median validation AUROC (test AUROC 0.7544); the reported class probability is the mean across 10 seeds; seed AUROC range [0.7231, 0.7551]            0.6232         -0.0862              -0.0085 [-0.0603, 0.0463]                      -0.0003                         0.7625
+    X1_nn          ok          3 0.7231             0.6381       0.5217       0.7544   0.0297 concept metrics and interventions use seed 8, chosen by median validation AUROC (test AUROC 0.7071); the reported class probability is the mean across 10 seeds; seed AUROC range [0.6499, 0.7521]            0.5792         -0.0433               0.0218 [-0.0092, 0.0508]                       0.0690                         0.4000
+    X2_nn          ok          3 0.7292             0.6598       0.5652       0.7544   0.0089 concept metrics and interventions use seed 7, chosen by median validation AUROC (test AUROC 0.7193); the reported class probability is the mean across 10 seeds; seed AUROC range [0.7071, 0.7384]            0.6042         -0.0361               0.0124 [-0.0205, 0.0450]                       0.0135                         0.3375
+
+comparisons:
+  H1 C3 vs C0 (classification, descriptive): -0.0477 [-0.1190, +0.0107]
+  H4 C3 vs C4 (pruning): -0.0034 [-0.0489, +0.0377]
+  RQ2' X1 vs C3 (guideline, editing arm): NOT AVAILABLE -- conditions X1 and C3 use the same concept bank, so the difference is identically
+  RQ2' X2 vs C2 (guideline, authoring arm): NOT AVAILABLE -- the bank is empty: the agent authored no concept with an annotated counterpart, 
+  C3 vs C1 (agent-edited vs fixed bank): -0.0034 [-0.0489, +0.0377]
+
+[conf] wrote /home/aminul/Development/research/concept-cbm-guidelines/reports/prospective_v2/ and /home/aminul/Development/research/concept-cbm-guidelines/experiments/prospective_v2/manifest.json
+
+--- stderr ---
+

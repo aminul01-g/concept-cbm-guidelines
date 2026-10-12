@@ -1,0 +1,15 @@
+$ .venv/bin/python scripts/regenerate_traces.py --config configs/prospective_v2.json --trace-dir reports/prospective_v2
+
+--- stdout ---
+[traces] rebuilding C3 from cached features (no backbone pass)
+[traces] 80 traces rebuilt; bank=['pigment_network', 'dots_and_globules', 'blue_whitish_veil']
+[traces] model reproduction: 80/80 cases reproduce the stored model outputs exactly
+[traces] schema correction landed: True; binary concepts in the bank: ['blue_whitish_veil']
+[traces] consistency: 80/80 traces pass 40 checks each
+[traces] narrative:   80/80 pass 6 checks each
+[traces] wrote reports/prospective_v2/explanation_traces.jsonl
+[traces] wrote reports/prospective_v2/explanation_trace_audit.json
+[traces] wrote reports/prospective_v2/explanation_examples.json
+
+--- stderr ---
+

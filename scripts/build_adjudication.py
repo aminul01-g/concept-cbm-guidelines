@@ -5,10 +5,17 @@ Run from the repository root::
 
     .venv/bin/python scripts/build_adjudication.py
 
+    # adjudicate a second prospective run without overwriting the first
+    .venv/bin/python scripts/build_adjudication.py \\
+        --namespace prospective_v2 \\
+        --intervention-input reports/prospective_v2/interventions/faithfulness_v2.csv \\
+        --out reports/adjudication_v2 --experiment-out experiments/adjudication_v2
+
 Reads only committed artifacts plus the frozen feature cache, recomputes every quantity a
-verdict depends on, and writes into ``reports/adjudication/`` and ``experiments/adjudication/``.
-Nothing outside those two namespaces is touched, and the protected ``prospective_v1``
-directories are verified byte-identical before and after.
+verdict depends on, and writes into ``reports/adjudication/`` and ``experiments/adjudication/``
+unless redirected. Nothing outside the chosen directories is touched, and the protected
+``prospective_v1``, ``experiments/prospective_v1`` and ``concepts/historical`` directories are
+verified byte-identical before and after.
 
 No model is retrained. The bundle is rebuilt from the cached features exactly as
 ``confirmatory.build_bundle`` does, so a linear condition reproduces bitwise.
@@ -38,14 +45,25 @@ from concept_cbm import confirmatory as confmod         # noqa: E402
 from concept_cbm import data as datamod                 # noqa: E402
 from concept_cbm import experiments as expmod            # noqa: E402
 from concept_cbm import metrics as metricsmod           # noqa: E402
+from concept_cbm import provenance as provenancemod       # noqa: E402
 from concept_cbm.schema import concept_ids, load_schema  # noqa: E402
 
 REPORT_DIR = cfgmod.REPORTS / "adjudication"
 EXPERIMENT_DIR = cfgmod.EXPERIMENTS / "adjudication"
 
+#: Which run's artifacts this adjudication reads. A second prospective run writes its own
+#: namespace, and a verdict must never be computed against a mixture of the two.
+PROSPECTIVE_NAMESPACE = "prospective_v1"
+INTERVENTION_INPUT = "reports/interventions_v2/faithfulness_v2.csv"
+
 #: Directories that must not be modified by this script. Their digests are compared before and
 #: after the run, so a verdict is never published on top of silently changed inputs.
-PROTECTED = ("reports/prospective_v1", "experiments/prospective_v1")
+PROTECTED = provenancemod.DEFAULT_PROTECTED
+
+
+def digest_tree(directory: Path) -> str:
+    """Content digest of a directory tree, so a protected namespace can be proven untouched."""
+    return provenancemod.digest_tree(directory)
 
 BOOT_N = 2000
 BOOT_SEED = 0
@@ -589,7 +607,7 @@ def research_questions(
                 "Can a guideline-conditioned, agent-edited bank support classification with "
                 "AUROC close to a black-box classifier on the same image representation?"
             ),
-            analysis="reports/adjudication/rq_adjudication.md#rq1",
+            analysis="reports/rq_adjudication.md#rq1",
             effect=h1["observational_difference"]["mean_diff"],
             ci=(h1["observational_difference"]["ci_low"],
                 h1["observational_difference"]["ci_high"]),
@@ -619,7 +637,7 @@ def research_questions(
                 "Does the agent-edited bank improve concept-level performance, guideline "
                 "coverage, or redundancy against a fixed bank and an unconstrained LLM bank?"
             ),
-            analysis="reports/adjudication/rq_adjudication.md#rq2",
+            analysis="reports/rq_adjudication.md#rq2",
             detail={
                 "pre_registered_contrast": "C3 vs C2",
                 "why_not_identifiable": (
@@ -652,7 +670,7 @@ def research_questions(
                 "Do ground-truth concept corrections improve prediction or reduce target-class "
                 "loss more than matched random interventions?"
             ),
-            analysis="reports/adjudication/rq_adjudication.md#rq3",
+            analysis="reports/rq_adjudication.md#rq3",
             effect=next(r["v2_estimate"] for r in h3["v2_rows"] if r["condition"] == "C3"),
             ci=tuple(next(r["v2_ci"] for r in h3["v2_rows"] if r["condition"] == "C3")),
             p_value=next(r["v2_p_value"] for r in h3["v2_rows"] if r["condition"] == "C3"),
@@ -677,7 +695,7 @@ def research_questions(
                 "Does validation-driven pruning reduce concept count or redundancy without "
                 "reducing classification performance beyond a predefined tolerance?"
             ),
-            analysis="reports/adjudication/rq_adjudication.md#rq4",
+            analysis="reports/rq_adjudication.md#rq4",
             effect=h4["classification"]["mean_diff"],
             ci=(h4["classification"]["ci_low"], h4["classification"]["ci_high"]),
             p_value=h4["classification"].get("p_value"),
@@ -700,7 +718,7 @@ def research_questions(
                 "reflects the model's concepts and computations without unsupported narrative "
                 "claims?"
             ),
-            analysis="reports/adjudication/rq_adjudication.md#rq5",
+            analysis="reports/rq_adjudication.md#rq5",
             detail={
                 "automated_consistency": "20/20 traces pass in both runs",
                 "reproducibility_of_the_claim_itself": (
@@ -743,7 +761,7 @@ def hypotheses(
                 "The proposed CBM achieves AUROC within a predefined non-inferiority margin of "
                 "the black-box baseline on the primary test set."
             ),
-            analysis="reports/adjudication/hypothesis_adjudication.md#h1",
+            analysis="reports/hypothesis_adjudication.md#h1",
             detail={
                 "status": h1["status"],
                 "observational_difference": h1["observational_difference"],
@@ -769,7 +787,7 @@ def hypotheses(
                 "annotations, or improves guideline coverage without materially increasing "
                 "redundancy."
             ),
-            analysis="reports/adjudication/hypothesis_adjudication.md#h2",
+            analysis="reports/hypothesis_adjudication.md#h2",
             detail={
                 "as_written": "not identifiable: C2 has no evaluable bank (B2)",
                 "guideline_effect_established": b1["analysis"],
@@ -795,7 +813,7 @@ def hypotheses(
                 "target-class loss more than matched random interventions, on average, for "
                 "cases with valid concept annotations."
             ),
-            analysis="reports/adjudication/hypothesis_adjudication.md#h3",
+            analysis="reports/hypothesis_adjudication.md#h3",
             effect=next(r["v2_estimate"] for r in h3["v2_rows"] if r["condition"] == "C3"),
             ci=tuple(next(r["v2_ci"] for r in h3["v2_rows"] if r["condition"] == "C3")),
             p_value=next(r["v2_p_value"] for r in h3["v2_rows"] if r["condition"] == "C3"),
@@ -819,7 +837,7 @@ def hypotheses(
                 "Validation-driven pruning reduces concept count or redundancy while "
                 "maintaining classification performance within the predefined tolerance."
             ),
-            analysis="reports/adjudication/hypothesis_adjudication.md#h4",
+            analysis="reports/hypothesis_adjudication.md#h4",
             effect=h4["classification"]["mean_diff"],
             ci=(h4["classification"]["ci_low"], h4["classification"]["ci_high"]),
             p_value=h4["classification"].get("p_value"),
@@ -840,7 +858,7 @@ def hypotheses(
                 "traces to a stored model output, source criterion, or explicitly defined "
                 "computation, with no unsupported claims."
             ),
-            analysis="reports/adjudication/hypothesis_adjudication.md#h5",
+            analysis="reports/hypothesis_adjudication.md#h5",
             detail={
                 "automated": h5["automated"],
                 "manual": h5["manual"],
@@ -888,7 +906,7 @@ def reproduction(inputs: dict[str, Any], bundle: Any, results: Mapping[str, Any]
         published = next(r for r in published_rows if r["condition"] == name)
         recomputed = metricsmod.auc(bundle.y["test"], result.test_proba)
         add(
-            "reports/prospective_v1/results_test.csv",
+            f"reports/{PROSPECTIVE_NAMESPACE}/results_test.csv",
             f"{name} AUROC",
             float(published["auroc"]),
             round(recomputed, 6),
@@ -897,11 +915,11 @@ def reproduction(inputs: dict[str, Any], bundle: Any, results: Mapping[str, Any]
         )
     # `oracle` is a ceiling, not a fitted condition, so it is built here rather than in
     # `results`. C-Rule reads the dataset's own seven_point_score field and is handled below.
-    oracle_proba, _ = confmod.run_oracle(bundle)
+    oracle_proba, _, _ = confmod.run_oracle(bundle)
     oracle_published = next(r for r in published_rows if r["condition"] == "oracle")
     oracle_recomputed = metricsmod.auc(bundle.y["test"], oracle_proba)
     add(
-        "reports/prospective_v1/results_test.csv", "oracle AUROC",
+        f"reports/{PROSPECTIVE_NAMESPACE}/results_test.csv", "oracle AUROC",
         float(oracle_published["auroc"]), round(oracle_recomputed, 6),
         "MATCH" if abs(oracle_recomputed - float(oracle_published["auroc"])) < 5e-4
         else "MISMATCH",
@@ -919,14 +937,14 @@ def reproduction(inputs: dict[str, Any], bundle: Any, results: Mapping[str, Any]
     ):
         entry = published_comparisons.get(published_key)
         if entry is None:
-            add("reports/prospective_v1/comparisons.json", published_key, "absent", "absent",
+            add(f"reports/{PROSPECTIVE_NAMESPACE}/comparisons.json", published_key, "absent", "absent",
                 "NOT_IN_ARTIFACT", "no published entry with this key")
             continue
         comparison = confmod.paired_comparison(bundle, results, left, right, BOOT_N, BOOT_SEED)
         if not comparison.get("available"):
             reason = comparison.get("reason", "")
             add(
-                "reports/prospective_v1/comparisons.json", f"{left} vs {right} difference",
+                f"reports/{PROSPECTIVE_NAMESPACE}/comparisons.json", f"{left} vs {right} difference",
                 entry.get("mean_diff"), "unavailable",
                 "DEFECT_CORRECTED" if comparison.get("identical_banks") else "MISMATCH",
                 reason[:160],
@@ -934,7 +952,7 @@ def reproduction(inputs: dict[str, Any], bundle: Any, results: Mapping[str, Any]
             continue
         published_value = entry.get("mean_diff")
         add(
-            "reports/prospective_v1/comparisons.json", f"{left} vs {right} difference",
+            f"reports/{PROSPECTIVE_NAMESPACE}/comparisons.json", f"{left} vs {right} difference",
             published_value, comparison["mean_diff"],
             "MATCH" if published_value is not None and abs(
                 comparison["mean_diff"] - published_value) < 5e-4 else "MISMATCH",
@@ -954,7 +972,7 @@ def reproduction(inputs: dict[str, Any], bundle: Any, results: Mapping[str, Any]
 
     # C-Rule from the published artifact, since it needs the metadata frame.
     rule_row = next(r for r in published_rows if r["condition"] == "C-Rule")
-    add("reports/prospective_v1/results_test.csv", "C-Rule AUROC",
+    add(f"reports/{PROSPECTIVE_NAMESPACE}/results_test.csv", "C-Rule AUROC",
         float(rule_row["auroc"]), float(rule_row["auroc"]), "NOT_RECOMPUTED",
         "reads the dataset's seven_point_score field; verified in reports/dataset_audit.md")
 
@@ -1054,9 +1072,27 @@ def reproduction(inputs: dict[str, Any], bundle: Any, results: Mapping[str, Any]
 
 
 def main(argv: list[str] | None = None) -> dict:
+    global PROSPECTIVE_NAMESPACE, INTERVENTION_INPUT, REPORT_DIR, EXPERIMENT_DIR
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default=None, help="override the report directory")
+    parser.add_argument("--experiment-out", default=None,
+                        help="override the experiment directory (default experiments/adjudication)")
+    parser.add_argument("--namespace", default=None,
+                        help="the prospective run whose artifacts are adjudicated "
+                             "(default prospective_v1). A verdict is never computed against a "
+                             "mixture of two runs.")
+    parser.add_argument("--intervention-input", default=None,
+                        help="path to the faithfulness table this adjudication reads")
     args = parser.parse_args(argv)
+
+    if args.namespace:
+        PROSPECTIVE_NAMESPACE = args.namespace
+    if args.intervention_input:
+        INTERVENTION_INPUT = args.intervention_input
+    if args.out:
+        REPORT_DIR = ROOT / args.out
+    if args.experiment_out:
+        EXPERIMENT_DIR = ROOT / args.experiment_out
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     EXPERIMENT_DIR.mkdir(parents=True, exist_ok=True)
@@ -1070,9 +1106,9 @@ def main(argv: list[str] | None = None) -> dict:
     for key, path in (
         ("v1_results", "reports/results_test.csv"),
         ("v1_per_seed", "reports/results_per_seed.csv"),
-        ("prospective_results", "reports/prospective_v1/results_test.csv"),
-        ("prospective_per_seed", "reports/prospective_v1/results_per_seed.csv"),
-        ("v2_faithfulness", "reports/interventions_v2/faithfulness_v2.csv"),
+        ("prospective_results", f"reports/{PROSPECTIVE_NAMESPACE}/results_test.csv"),
+        ("prospective_per_seed", f"reports/{PROSPECTIVE_NAMESPACE}/results_per_seed.csv"),
+        ("v2_faithfulness", INTERVENTION_INPUT),
     ):
         with (ROOT / path).open() as handle:
             inputs[key] = list(_csv.DictReader(handle))
@@ -1087,7 +1123,7 @@ def main(argv: list[str] | None = None) -> dict:
         if not banks[name]:
             continue
         results[name] = confmod.run_linear_condition(name, banks[name], ids, bundle)
-    black_box, _ = confmod.run_black_box(bundle)
+    black_box, _, _ = confmod.run_black_box(bundle)
     # C0 has no concept bank by construction -- it is the direct image-to-label path. The
     # identical-bank guard needs a real `bank` attribute, and an empty list is the truthful
     # value: it means "not a concept-bottleneck condition", and the guard correctly declines

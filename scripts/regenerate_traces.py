@@ -42,12 +42,11 @@ from concept_cbm import explain as explainmod            # noqa: E402
 from concept_cbm.config import dump_json                 # noqa: E402
 from concept_cbm.schema import concept_ids, load_schema  # noqa: E402
 
+#: Defaults target the Sessions 4-7 run. ``--config`` and ``--trace-dir`` redirect both, so a
+#: second run regenerates into its own namespace instead of overwriting the first run's traces.
 CONFIG = ROOT / "configs/prospective_v1.json"
 CONDITION = "C3"
 TRACE_DIR = ROOT / "reports/prospective_v1"
-TRACE_PATH = TRACE_DIR / "explanation_traces.jsonl"
-AUDIT_PATH = TRACE_DIR / "explanation_trace_audit.json"
-EXAMPLE_PATH = TRACE_DIR / "explanation_examples.json"
 
 #: Stored fields removed by this audit, and why. Each could not fail or contradicted its source.
 REMOVED_FIELDS = {
@@ -152,10 +151,21 @@ def compare(stored: dict, fresh: dict) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global CONFIG, TRACE_DIR
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true",
                         help="rebuild and audit without writing any artifact")
+    parser.add_argument("--config", default=str(CONFIG),
+                        help="run config whose banks and split this reads")
+    parser.add_argument("--trace-dir", default=str(TRACE_DIR),
+                        help="directory the traces and audits are written to")
     args = parser.parse_args(argv)
+
+    CONFIG = ROOT / args.config if not Path(args.config).is_absolute() else Path(args.config)
+    TRACE_DIR = ROOT / args.trace_dir if not Path(args.trace_dir).is_absolute() else Path(args.trace_dir)
+    TRACE_PATH = TRACE_DIR / "explanation_traces.jsonl"
+    AUDIT_PATH = TRACE_DIR / "explanation_trace_audit.json"
+    EXAMPLE_PATH = TRACE_DIR / "explanation_examples.json"
 
     cfg = json.loads(CONFIG.read_text())
     records = load_schema()

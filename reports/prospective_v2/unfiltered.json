@@ -1,0 +1,244 @@
+{
+  "analysis": "S-g unfiltered re-report",
+  "declared_in": "configs/preregistration_v2.md Sec. 6.4 and Sec. 6.3 item S-g",
+  "registered_in": "configs/preregistration_v2.md Sec. 10.2 A16",
+  "label": "*_unfiltered; never pooled with the primary numbers",
+  "config_path": "configs/prospective_v2.json",
+  "config_sha256": "6ad0042eb6df5adb1a13955e70bd9dc73851e0b3bd80d0a665ad906a8beb76ef",
+  "started": "2026-10-12T22:37:59",
+  "finished": "2026-10-12T22:38:01",
+  "python": "3.12.13",
+  "pool": {
+    "source": "the unfiltered primary pool: official train+valid, PD-06 exclusion applied, Sec. 5.2 inconsistency filter DISABLED",
+    "n": 609,
+    "melanoma": 149,
+    "n_filtered": 534,
+    "n_recovered": 75,
+    "recovered_melanoma": 0,
+    "non_dermoscopic_excluded": 7
+  },
+  "what_is_and_is_not_computable": {
+    "auroc_on_recovered": "UNDEFINED. All 75 recovered cases are benign -- option C retains 100% of melanoma by construction -- so there is no positive class and no ranking to measure.",
+    "auroc_on_whole_unfiltered_pool": "REJECTED. The pool contains the 374 primary training cases, so scoring it in-sample inflates every arm. The measured values are published under `rejected_variants` with this reason, not as results.",
+    "concept_quality_on_recovered": "COMPUTED AND REPORTED. Needs no positive class, and all 75 cases are outside every primary split, so the models have never seen them.",
+    "recovered_cases_are_out_of_sample": true
+  },
+  "hard_bottleneck_ceiling": {
+    "unfiltered_pool": 0.9294,
+    "filtered_primary_split": 1.0,
+    "full_dataset": 0.9209,
+    "forced_misclassifications": 43,
+    "profiles_inconsistent": 28,
+    "note": "the filtered split's ceiling is 1.0000 by construction: the Sec. 5.2 filter removes exactly the cases that would violate it. That is why the primary split cannot reproduce or falsify the inconsistency finding."
+  },
+  "results": [
+    {
+      "condition": "C-Rule",
+      "status": "not_applicable",
+      "reason": "C-Rule has no concept head; the dataset's score field cannot be scored for concept accuracy"
+    },
+    {
+      "condition": "oracle",
+      "status": "not_applicable",
+      "reason": "the onehot_true_concepts head produces no concept distribution to score against the annotations"
+    },
+    {
+      "condition": "C0",
+      "status": "not_applicable",
+      "reason": "the projected_features head produces no concept distribution to score against the annotations"
+    },
+    {
+      "condition": "C1",
+      "status": "ok",
+      "bank_size": 7,
+      "checkpoint_sha256": "bad45aedf5e0e897ed5b2c82521dcaf94c692234b54230640cc78f632370b93c",
+      "concept_accuracy": 0.638095,
+      "concept_f1_macro": 0.379388,
+      "majority_baseline_accuracy": 0.704762,
+      "per_concept": [
+        {
+          "concept_id": "pigment_network",
+          "accuracy": 0.493333,
+          "f1_macro": 0.437529,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "streaks",
+          "accuracy": 0.666667,
+          "f1_macro": 0.58771,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "pigmentation",
+          "accuracy": 0.52,
+          "f1_macro": 0.353283,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "regression_structures",
+          "accuracy": 0.773333,
+          "f1_macro": 0.394667,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "dots_and_globules",
+          "accuracy": 0.346667,
+          "f1_macro": 0.207826,
+          "majority_level": 2
+        },
+        {
+          "concept_id": "blue_whitish_veil",
+          "accuracy": 0.72,
+          "f1_macro": 0.350497,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "vascular_structures",
+          "accuracy": 0.946667,
+          "f1_macro": 0.324201,
+          "majority_level": 0
+        }
+      ]
+    },
+    {
+      "condition": "C3",
+      "status": "ok",
+      "bank_size": 3,
+      "checkpoint_sha256": "a788536d38a3f34582eb5221bc054a2832e881493174733c970a11ba048952bc",
+      "concept_accuracy": 0.52,
+      "concept_f1_macro": 0.331951,
+      "majority_baseline_accuracy": 0.653333,
+      "per_concept": [
+        {
+          "concept_id": "pigment_network",
+          "accuracy": 0.493333,
+          "f1_macro": 0.437529,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "streaks",
+          "accuracy": 0.346667,
+          "f1_macro": 0.207826,
+          "majority_level": 2
+        },
+        {
+          "concept_id": "pigmentation",
+          "accuracy": 0.72,
+          "f1_macro": 0.350497,
+          "majority_level": 0
+        }
+      ]
+    },
+    {
+      "condition": "C4",
+      "status": "ok",
+      "bank_size": 7,
+      "checkpoint_sha256": "bad45aedf5e0e897ed5b2c82521dcaf94c692234b54230640cc78f632370b93c",
+      "concept_accuracy": 0.638095,
+      "concept_f1_macro": 0.379388,
+      "majority_baseline_accuracy": 0.704762,
+      "per_concept": [
+        {
+          "concept_id": "pigment_network",
+          "accuracy": 0.493333,
+          "f1_macro": 0.437529,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "streaks",
+          "accuracy": 0.666667,
+          "f1_macro": 0.58771,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "pigmentation",
+          "accuracy": 0.52,
+          "f1_macro": 0.353283,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "regression_structures",
+          "accuracy": 0.773333,
+          "f1_macro": 0.394667,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "dots_and_globules",
+          "accuracy": 0.346667,
+          "f1_macro": 0.207826,
+          "majority_level": 2
+        },
+        {
+          "concept_id": "blue_whitish_veil",
+          "accuracy": 0.72,
+          "f1_macro": 0.350497,
+          "majority_level": 0
+        },
+        {
+          "concept_id": "vascular_structures",
+          "accuracy": 0.946667,
+          "f1_macro": 0.324201,
+          "majority_level": 0
+        }
+      ]
+    }
+  ],
+  "concept_accuracy_primary_test": {
+    "C1": 0.746429,
+    "C1_nn": 0.621429,
+    "C3": 0.675,
+    "C3_nn": 0.579167,
+    "C4": 0.746429,
+    "C4_nn": 0.623214,
+    "X1": 0.675,
+    "X1_nn": 0.579167,
+    "X2": 0.675,
+    "X2_nn": 0.604167
+  },
+  "side_by_side": [
+    {
+      "condition": "C1",
+      "concept_accuracy_recovered": 0.638095,
+      "concept_accuracy_primary": 0.638095,
+      "concept_accuracy_primary_test": 0.746429
+    },
+    {
+      "condition": "C3",
+      "concept_accuracy_recovered": 0.52,
+      "concept_accuracy_primary": 0.52,
+      "concept_accuracy_primary_test": 0.675
+    },
+    {
+      "condition": "C4",
+      "concept_accuracy_recovered": 0.638095,
+      "concept_accuracy_primary": 0.638095,
+      "concept_accuracy_primary_test": 0.746429
+    }
+  ],
+  "precommitted_expectation": "the unfiltered AUROC will be LOWER than the filtered AUROC, by an amount attributable partly to the reinstated hard-bottleneck ceiling (0.9218) and partly to the restored benign cases",
+  "precommitted_expectation_status": "NOT EVALUABLE as written. Sec. 6.4 predicted an AUROC comparison between the filtered and unfiltered pools; neither pool yields a valid AUROC (see `what_is_and_is_not_computable`). The expectation is recorded, its evaluation is reported as not evaluable, and no substitute comparison is presented as though it answered it.",
+  "rejected_variants": [
+    {
+      "variant": "AUROC over the 609-case unfiltered pool, scored in-sample",
+      "reason": "the pool contains the 374 primary training cases; every arm is inflated by having been fitted on most of what it is scored on",
+      "measured_auroc": {
+        "C0": 0.898774,
+        "C1": 0.866939,
+        "C3": 0.861657,
+        "C4": 0.866939,
+        "oracle": 0.928429,
+        "C-Rule": 0.925832
+      },
+      "measured_in_the_first_implementation_of_this_script": true,
+      "why_recorded": "published so the error is on the record and cannot be repeated silently; the numbers are not a performance estimate"
+    }
+  ],
+  "no_retraining": true,
+  "no_retraining_note": "Every arm is scored from experiments/prospective_v2/checkpoints, written by the primary run. The projection is refitted from the primary TRAIN split only, which is a deterministic function of that split and yields the identical object.",
+  "protected_namespaces": {
+    "reports/prospective_v1": "1818a7558aff38b13a1e56e8ca74b2b6cf1350e77a661c29fa5e18e1c8593bc3",
+    "experiments/prospective_v1": "8141fa49be7d18cdf7d1b0d6895aaceca0308eba211428472e536060ddb4f746",
+    "concepts/historical": "922049bf4b245e547264d3cbdab7744882463ac0346058888d0fcca35e46b9be"
+  },
+  "protected_namespaces_unchanged": true
+}

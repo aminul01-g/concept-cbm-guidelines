@@ -38,7 +38,7 @@ import torch
 from sklearn.linear_model import LogisticRegression
 
 from . import config as cfgmod
-from . import experiments, faithfulness, features, metrics, models
+from . import experiments, faithfulness, features, metrics, models, provenance
 from .schema import concept_ids
 
 LEVELS = 3
@@ -154,7 +154,7 @@ def assert_shared_evaluation_order(
 # --------------------------------------------------------------------------- baselines
 
 
-def run_black_box(bundle: EvaluationBundle) -> tuple[np.ndarray, dict[str, Any]]:
+def run_black_box(bundle: EvaluationBundle) -> tuple[np.ndarray, dict[str, Any], LogisticRegression]:
     """C0. Direct image-to-label on the same projected features every other condition uses.
 
     Shares the bundle's ``z`` verbatim, so the black-box and the bottlenecks are scored on
@@ -164,7 +164,8 @@ def run_black_box(bundle: EvaluationBundle) -> tuple[np.ndarray, dict[str, Any]]
     c = models.tune_c(bundle.z["train"], bundle.y["train"], bundle.z["valid"], bundle.y["valid"])
     head = LogisticRegression(C=c, max_iter=5000).fit(bundle.z["train"], bundle.y["train"])
     proba = head.predict_proba(bundle.z["test"])[:, 1]
-    return proba, dict(C_label=c, input="projected image features (no bottleneck)", n_params=None)
+    return (proba, dict(C_label=c, input="projected image features (no bottleneck)", n_params=None),
+            head)
 
 
 def run_rule_baseline(bundle: EvaluationBundle, primary: Mapping[str, Any]) -> np.ndarray:
@@ -172,7 +173,7 @@ def run_rule_baseline(bundle: EvaluationBundle, primary: Mapping[str, Any]) -> n
     return primary["test"].frame["seven_point_score"].fillna(0).to_numpy(dtype=float)
 
 
-def run_oracle(bundle: EvaluationBundle) -> tuple[np.ndarray, dict[str, Any]]:
+def run_oracle(bundle: EvaluationBundle) -> tuple[np.ndarray, dict[str, Any], LogisticRegression]:
     """Ceiling for a perfect bottleneck: a label model on the *true* concept levels.
 
     Not an experimental condition. It is the number a bottleneck could reach if every concept head
@@ -184,7 +185,7 @@ def run_oracle(bundle: EvaluationBundle) -> tuple[np.ndarray, dict[str, Any]]:
     test = models.onehot_levels(bundle.levels["test"])
     c = models.tune_c(train, bundle.y["train"], valid, bundle.y["valid"])
     head = LogisticRegression(C=c, max_iter=5000).fit(train, bundle.y["train"])
-    return head.predict_proba(test)[:, 1], dict(C_label=c)
+    return head.predict_proba(test)[:, 1], dict(C_label=c), head
 
 
 # --------------------------------------------------------------------------- linear bottleneck
@@ -212,9 +213,11 @@ def run_linear_condition(
             name=name, bank=bank,
             reason=f"bank names concepts absent from the schema: {missing}",
         )
-    return experiments.run_linear_cbm(
+    result = experiments.run_linear_cbm(
         name, bank, concept_id_list, bundle.levels, bundle.z, bundle.y
     )
+    result.label_model_input = "concept_probabilities"
+    return result
 
 
 # --------------------------------------------------------------------------- neural bottleneck
@@ -359,15 +362,17 @@ def evaluate_conditions(
     unevaluable: list[Unevaluable] = []
 
     # --- baselines (every condition is scored on the same y["test"]) ---
-    proba, hp = run_black_box(bundle)
+    proba, hp, black_box_model = run_black_box(bundle)
     all_results["C0"] = experiments.ConditionResult(
         name="C0", bank=[], is_concept_based=False, test_proba=proba, hyperparams=hp,
+        label_model=black_box_model, label_model_input="projected_features",
         notes=["direct image-to-label path; no concept bottleneck (Sec. 6.3)"],
     )
-    oracle_proba, oracle_hp = run_oracle(bundle)
+    oracle_proba, oracle_hp, oracle_model = run_oracle(bundle)
     all_results["oracle"] = experiments.ConditionResult(
         name="oracle", bank=list(concept_id_list), is_concept_based=True,
         test_proba=oracle_proba, hyperparams=oracle_hp,
+        label_model=oracle_model, label_model_input="onehot_true_concepts",
         notes=["ceiling for a perfect bottleneck; not an experimental condition"],
     )
 
@@ -496,3 +501,196 @@ def coverage_by_bank(
             covered=covered,
         )
     return out
+
+# --------------------------------------------------------------------------- checkpoints
+
+#: What a checkpoint can hold. ``linear`` is bitwise deterministic on CPU and is the one this
+#: study relies on; ``neural`` is recorded for completeness with the caveat that
+#: ``models.train_bottleneck`` is not thread-deterministic there (measured: 91-110 differing
+#: fields per run pair, ``experiments/interventions_v2/reproducibility.json``).
+CHECKPOINT_KINDS = ("linear", "neural")
+
+
+def export_checkpoints(
+    results: Mapping[str, Any],
+    directory: Path,
+) -> dict[str, Any]:
+    """Write every fitted condition's parameters to ``directory`` and return a digest index.
+
+    A run that leaves only its *results* behind cannot be checked: refitting and comparing
+    numbers catches a change in the reported metric, but not a change in the model that produced
+    it. Exporting the parameters makes "the model is the same model" a checkable claim.
+
+    ``.npz`` rather than pickle. A pickle is executable content whose meaning depends on the
+    library versions that wrote it; a ``.npz`` is an array container, and the index records which
+    key is which array so the file is interpretable without this module.
+
+    Conditions with nothing to export -- ``C-Rule`` (it reads a dataset field) and the neural
+    variants (no single fitted model is nominated; ten seeds are averaged) -- are recorded with
+    ``exported: false`` and a reason, never omitted. A silently absent checkpoint would read as
+    "checked and identical".
+    """
+    directory.mkdir(parents=True, exist_ok=True)
+    index: dict[str, Any] = {"kinds": list(CHECKPOINT_KINDS), "conditions": {}}
+
+    for name, result in sorted(results.items()):
+        if isinstance(result, Unevaluable):
+            index["conditions"][name] = dict(
+                exported=False, reason="the condition is unevaluable; there is no model")
+            continue
+        if result.name.endswith("_nn"):
+            index["conditions"][name] = dict(
+                exported=False,
+                reason="a neural condition averages ten seeded models, so there is no single "
+                       "parameter set to check. models.train_bottleneck is additionally not "
+                       "thread-deterministic on CPU; see experiments/interventions_v2/"
+                       "reproducibility.json for the measured run-to-run variation.",
+            )
+            continue
+        if name == "C-Rule":
+            index["conditions"][name] = dict(
+                exported=False,
+                reason="C-Rule reads the dataset's seven_point_score field and learns nothing "
+                       "(PD-04); there are no parameters to export.")
+            continue
+
+        arrays: dict[str, np.ndarray] = {}
+        heads = result.concept_heads or []
+        for j, (kind, head) in enumerate(heads):
+            if kind == "const":
+                arrays[f"concept_{j}_const"] = np.asarray(head, dtype=float)
+            else:
+                arrays[f"concept_{j}_coef"] = np.asarray(head.coef_, dtype=float)
+                arrays[f"concept_{j}_intercept"] = np.asarray(head.intercept_, dtype=float)
+                arrays[f"concept_{j}_classes"] = np.asarray(head.classes_, dtype=int)
+        logistic = result.label_model
+        if logistic is None and heads:
+            logistic = getattr(getattr(result.head, "cbm", result.head), "label_head", None)
+        if logistic is None:
+            index["conditions"][name] = dict(
+                exported=False, reason="no fitted label model is attached to this condition")
+            continue
+        arrays["label_coef"] = np.asarray(logistic.coef_, dtype=float)
+        arrays["label_intercept"] = np.asarray(logistic.intercept_, dtype=float)
+
+        path = directory / f"{name}.npz"
+        np.savez(path, **arrays)
+        index["conditions"][name] = dict(
+            exported=True,
+            path=str(path),
+            bank=list(result.bank),
+            input_space=result.label_model_input or (
+                "concept_probabilities" if heads else "projected_features"),
+            n_concept_heads=len(heads),
+            deterministic=True,
+            deterministic_note="linear coefficients; refitting must reproduce these exactly",
+            sha256=provenance.sha256_file(path),
+            arrays={k: list(np.shape(v)) for k, v in sorted(arrays.items())},
+        )
+    return index
+
+
+def load_checkpoint(directory: Path, name: str) -> dict[str, np.ndarray]:
+    """Read a checkpoint written by :func:`export_checkpoints`."""
+    path = Path(directory) / f"{name}.npz"
+    if not path.is_file():
+        raise FileNotFoundError(f"no checkpoint for {name} at {path}")
+    with np.load(path) as data:
+        return {key: data[key] for key in data.files}
+
+
+def apply_checkpoint(
+    arrays: Mapping[str, np.ndarray],
+    x: np.ndarray,
+    input_space: str,
+    levels: np.ndarray | None = None,
+    n_levels: int = 3,
+) -> np.ndarray:
+    """Class-1 probability for ``x`` from a stored checkpoint.
+
+    Reimplements exactly the forward pass the checkpoint came from, from the stored coefficients
+    and nothing else: no fitting, no split, no tuning. That is what lets the S-g unfiltered
+    re-report be produced from the frozen parameters while the recovered cases are scored by a
+    model that never saw them.
+
+    ``input_space`` records what the label head consumes:
+
+    * ``projected_features`` -- C0, applied straight to the projected image features;
+    * ``onehot_true_concepts`` -- the oracle ceiling, applied to one-hot true concept levels;
+    * ``concept_probabilities`` -- a bottleneck: one normalised block per concept head, then the
+      label head on the concatenation.
+    """
+    if input_space == "projected_features":
+        return _logistic(arrays, x)
+    if input_space == "onehot_true_concepts":
+        if levels is None:
+            raise ValueError("the oracle checkpoint consumes one-hot true levels; pass levels=")
+        return _logistic(arrays, models.onehot_levels(levels, n_levels))
+    if input_space != "concept_probabilities":
+        raise ValueError(f"unknown checkpoint input space {input_space!r}")
+
+    concepts = sorted(
+        int(key.split("_")[1]) for key in arrays
+        if key.startswith("concept_") and key.endswith("_coef")
+    )
+    blocks = []
+    for j in concepts:
+        if f"concept_{j}_const" in arrays:
+            blocks.append(np.tile(arrays[f"concept_{j}_const"], (len(x), 1)))
+            continue
+        coef, intercept = arrays[f"concept_{j}_coef"], arrays[f"concept_{j}_intercept"]
+        classes = arrays[f"concept_{j}_classes"].astype(int)
+        logits = x @ coef.T + intercept
+        block = np.zeros((len(x), n_levels))
+        # sklearn parameterises a two-class head with a single coefficient row and a sigmoid,
+        # not a one-row softmax, whose softmax is identically 1. A concept observed at only two
+        # levels takes this branch, and getting it wrong makes the third level's probability 0
+        # for every case while looking otherwise plausible.
+        if coef.shape[0] == 1:
+            positive = 1.0 / (1.0 + np.exp(-logits[:, 0]))
+            block[:, classes[1]] = positive
+            block[:, classes[0]] = 1.0 - positive
+        else:
+            block[:, classes] = _softmax(logits)
+        blocks.append(block)
+    probabilities = _normalize_concepts(np.concatenate(blocks, axis=1), len(x), n_levels)
+    return _logistic(arrays, probabilities)
+
+
+def _logistic(arrays: Mapping[str, np.ndarray], x: np.ndarray) -> np.ndarray:
+    """Class-1 probability from a stored binary logistic head."""
+    logit = x @ arrays["label_coef"][0] + arrays["label_intercept"][0]
+    return 1.0 / (1.0 + np.exp(-logit))
+
+
+def _softmax(logits: np.ndarray) -> np.ndarray:
+    shifted = logits - logits.max(axis=1, keepdims=True)
+    exponent = np.exp(shifted)
+    return exponent / exponent.sum(axis=1, keepdims=True)
+
+
+def _normalize_concepts(matrix: np.ndarray, n_rows: int, n_levels: int = 3) -> np.ndarray:
+    """Per-concept block renormalisation, matching ``models.normalize_concepts``."""
+    blocks = matrix.reshape(n_rows, -1, n_levels)
+    totals = blocks.sum(axis=2, keepdims=True)
+    totals[totals == 0] = 1.0
+    return (blocks / totals).reshape(n_rows, -1)
+
+
+def compare_checkpoints(directory: Path, index: Mapping[str, Any]) -> dict[str, Any]:
+    """Re-digest the stored checkpoints against the index a previous run wrote.
+
+    Returns one row per condition. A ``mismatch`` here means the file on disk is not the file the
+    index describes, which is a different failure from a metric moving and is reported as such.
+    """
+    rows: dict[str, Any] = {}
+    for name, recorded in (index.get("conditions") or {}).items():
+        path = Path(recorded["path"])
+        if not path.is_absolute():
+            path = directory / path.name
+        actual = provenance.sha256_file(path) if path.is_file() else None
+        rows[name] = dict(
+            sha256_recorded=recorded["sha256"], sha256_now=actual,
+            match=actual == recorded["sha256"],
+        )
+    return rows

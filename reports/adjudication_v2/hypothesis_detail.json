@@ -1,0 +1,416 @@
+{
+  "H1": {
+    "analysis": "H1 -- non-inferiority, retrospective description plus prospective sizing",
+    "status": "margin withdrawn before testing; never tested, never met, never failed",
+    "observational_difference": {
+      "comparison": "C3 minus C0",
+      "available": true,
+      "mean_diff": -0.0477,
+      "se": 0.0325,
+      "ci_low": -0.119,
+      "ci_high": 0.0107,
+      "n_resamples": 2000,
+      "p_value": 0.126
+    },
+    "n_test_cases": 80,
+    "n_melanoma": 23,
+    "per_case_sd_of_auroc_difference": 0.2959,
+    "prospective_margin_sizing": {
+      "0.02": {
+        "margin": 0.02,
+        "alpha": 0.05,
+        "power": 0.8,
+        "sidedness": "one-sided",
+        "observed_difference": -0.0477,
+        "ci_low": -0.119,
+        "se_of_mean": 0.03309,
+        "per_case_sd": 0.2959,
+        "n_observed": 80,
+        "n_required_for_80pct_power": 1354,
+        "margin_attainable_at_this_n": false,
+        "outcome": "refuted",
+        "statement": "The observed difference (-0.0477) is already beyond -margin (--0.0200), so a non-inferiority claim at this margin is refuted by the point estimate itself and no additional sample size could rescue it.",
+        "failure_to_demonstrate_is_not_inferiority": "A study that fails to demonstrate non-inferiority has not shown the methods differ. Distinguishing 'inconclusive' from 'refuted' is the entire point of a one-sided design; collapsing them reports a precision failure as a result."
+      },
+      "0.05": {
+        "margin": 0.05,
+        "alpha": 0.05,
+        "power": 0.8,
+        "sidedness": "one-sided",
+        "observed_difference": -0.0477,
+        "ci_low": -0.119,
+        "se_of_mean": 0.03309,
+        "per_case_sd": 0.2959,
+        "n_observed": 80,
+        "n_required_for_80pct_power": 217,
+        "margin_attainable_at_this_n": false,
+        "outcome": "not_demonstrated_inconclusive",
+        "statement": "The point estimate (-0.0477) clears -margin but the lower bound (-0.1190) does not. Non-inferiority is NOT demonstrated. This is a precision failure, not evidence of inferiority: the data remain consistent with the two methods being equivalent within the margin.",
+        "failure_to_demonstrate_is_not_inferiority": "A study that fails to demonstrate non-inferiority has not shown the methods differ. Distinguishing 'inconclusive' from 'refuted' is the entire point of a one-sided design; collapsing them reports a precision failure as a result."
+      },
+      "0.10": {
+        "margin": 0.1,
+        "alpha": 0.05,
+        "power": 0.8,
+        "sidedness": "one-sided",
+        "observed_difference": -0.0477,
+        "ci_low": -0.119,
+        "se_of_mean": 0.03309,
+        "per_case_sd": 0.2959,
+        "n_observed": 80,
+        "n_required_for_80pct_power": 54,
+        "margin_attainable_at_this_n": true,
+        "outcome": "not_demonstrated_inconclusive",
+        "statement": "The point estimate (-0.0477) clears -margin but the lower bound (-0.1190) does not. Non-inferiority is NOT demonstrated. This is a precision failure, not evidence of inferiority: the data remain consistent with the two methods being equivalent within the margin.",
+        "failure_to_demonstrate_is_not_inferiority": "A study that fails to demonstrate non-inferiority has not shown the methods differ. Distinguishing 'inconclusive' from 'refuted' is the entire point of a one-sided design; collapsing them reports a precision failure as a result."
+      },
+      "0.15": {
+        "margin": 0.15,
+        "alpha": 0.05,
+        "power": 0.8,
+        "sidedness": "one-sided",
+        "observed_difference": -0.0477,
+        "ci_low": -0.119,
+        "se_of_mean": 0.03309,
+        "per_case_sd": 0.2959,
+        "n_observed": 80,
+        "n_required_for_80pct_power": 24,
+        "margin_attainable_at_this_n": true,
+        "outcome": "demonstrated",
+        "statement": "The lower 95% bound (-0.1190) lies above -margin (--0.1500), so non-inferiority is demonstrated at this margin.",
+        "failure_to_demonstrate_is_not_inferiority": "A study that fails to demonstrate non-inferiority has not shown the methods differ. Distinguishing 'inconclusive' from 'refuted' is the entire point of a one-sided design; collapsing them reports a precision failure as a result."
+      }
+    },
+    "smallest_attainable_margin_at_this_n": "0.10",
+    "conclusion": "No margin below 0.10 AUROC was ever attainable at n=80. The original 0.02 margin would have required about 1354 cases at this precision, against 80 available. The withdrawal is vindicated on grounds stronger than the ones originally given, which rested on a post-hoc measurement.",
+    "mandatory_wording": "The 0.02 AUROC margin was withdrawn before testing. The observed C3-C0 difference is -0.0477 (95% CI -0.1190 to +0.0107). It is false to say the margin was tested, that H1 was met, that it failed, or that the margin was not reached.",
+    "failure_versus_inferiority": "At the withdrawn margin the point estimate lies beyond -0.02, so a non-inferiority claim at that margin would be refuted rather than merely unproven. At a 0.05 margin the point estimate clears -0.05 but the lower bound does not, which is a precision failure and NOT evidence of inferiority. The two are reported separately because they mean opposite things."
+  },
+  "H3": {
+    "analysis": "H3 -- intervention faithfulness under A15, v1 endpoint retained",
+    "primary_endpoint": "corrective_vs_decoy_symmetry (A15), direction upward, null 0",
+    "v2_rows": [
+      {
+        "condition": "C1",
+        "v2_estimate": 0.1223,
+        "v2_ci": [
+          0.0728,
+          0.172
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 67,
+        "v2_eligibility_fraction": 0.8375,
+        "v2_cluster_ci": [
+          0.075,
+          0.168
+        ],
+        "v2_mde": 0.072992,
+        "v2_resolves_delta_min": false,
+        "v1_estimate": 0.0779,
+        "v1_ci": [
+          0.0006,
+          0.1578
+        ],
+        "v1_p_value": 0.048
+      },
+      {
+        "condition": "C3",
+        "v2_estimate": 0.2816,
+        "v2_ci": [
+          0.1622,
+          0.4042
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 55,
+        "v2_eligibility_fraction": 0.6875,
+        "v2_cluster_ci": [
+          0.16,
+          0.4091
+        ],
+        "v2_mde": 0.169626,
+        "v2_resolves_delta_min": false,
+        "v1_estimate": 0.0551,
+        "v1_ci": [
+          -0.0123,
+          0.121
+        ],
+        "v1_p_value": 0.096
+      },
+      {
+        "condition": "C4",
+        "v2_estimate": 0.1223,
+        "v2_ci": [
+          0.0728,
+          0.172
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 67,
+        "v2_eligibility_fraction": 0.8375,
+        "v2_cluster_ci": [
+          0.075,
+          0.168
+        ],
+        "v2_mde": 0.072992,
+        "v2_resolves_delta_min": false,
+        "v1_estimate": 0.0779,
+        "v1_ci": [
+          0.0006,
+          0.1578
+        ],
+        "v1_p_value": 0.048
+      },
+      {
+        "condition": "X1",
+        "v2_estimate": 0.2816,
+        "v2_ci": [
+          0.1622,
+          0.4042
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 55,
+        "v2_eligibility_fraction": 0.6875,
+        "v2_cluster_ci": [
+          0.16,
+          0.4091
+        ],
+        "v2_mde": 0.169626,
+        "v2_resolves_delta_min": false,
+        "v1_estimate": 0.0551,
+        "v1_ci": [
+          -0.0123,
+          0.121
+        ],
+        "v1_p_value": 0.096
+      },
+      {
+        "condition": "X2",
+        "v2_estimate": 0.2687,
+        "v2_ci": [
+          0.1502,
+          0.3897
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 55,
+        "v2_eligibility_fraction": 0.6875,
+        "v2_cluster_ci": [
+          0.1507,
+          0.3953
+        ],
+        "v2_mde": 0.167566,
+        "v2_resolves_delta_min": false,
+        "v1_estimate": 0.0644,
+        "v1_ci": [
+          -0.0018,
+          0.1298
+        ],
+        "v1_p_value": 0.054
+      },
+      {
+        "condition": "C1_nn",
+        "v2_estimate": 0.0867,
+        "v2_ci": [
+          0.0469,
+          0.1283
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 72,
+        "v2_eligibility_fraction": 0.9,
+        "v2_cluster_ci": [
+          0.0439,
+          0.1332
+        ],
+        "v2_mde": 0.05993,
+        "v2_resolves_delta_min": false,
+        "v1_estimate": 0.0144,
+        "v1_ci": [
+          -0.0407,
+          0.0672
+        ],
+        "v1_p_value": 0.596
+      },
+      {
+        "condition": "C3_nn",
+        "v2_estimate": 0.1296,
+        "v2_ci": [
+          0.0826,
+          0.1772
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 53,
+        "v2_eligibility_fraction": 0.6625,
+        "v2_cluster_ci": [
+          0.0797,
+          0.1767
+        ],
+        "v2_mde": 0.070689,
+        "v2_resolves_delta_min": false,
+        "v1_estimate": 0.0218,
+        "v1_ci": [
+          -0.0092,
+          0.0508
+        ],
+        "v1_p_value": 0.159
+      },
+      {
+        "condition": "C4_nn",
+        "v2_estimate": 0.0552,
+        "v2_ci": [
+          0.0225,
+          0.0878
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 73,
+        "v2_eligibility_fraction": 0.9125,
+        "v2_cluster_ci": [
+          0.0256,
+          0.0843
+        ],
+        "v2_mde": 0.045306,
+        "v2_resolves_delta_min": true,
+        "v1_estimate": -0.0085,
+        "v1_ci": [
+          -0.0603,
+          0.0463
+        ],
+        "v1_p_value": 0.753
+      },
+      {
+        "condition": "X1_nn",
+        "v2_estimate": 0.1296,
+        "v2_ci": [
+          0.0826,
+          0.1772
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 53,
+        "v2_eligibility_fraction": 0.6625,
+        "v2_cluster_ci": [
+          0.0797,
+          0.1767
+        ],
+        "v2_mde": 0.070689,
+        "v2_resolves_delta_min": false,
+        "v1_estimate": 0.0218,
+        "v1_ci": [
+          -0.0092,
+          0.0508
+        ],
+        "v1_p_value": 0.159
+      },
+      {
+        "condition": "X2_nn",
+        "v2_estimate": 0.1336,
+        "v2_ci": [
+          0.0794,
+          0.1865
+        ],
+        "v2_p_value": 1e-12,
+        "v2_excludes_zero": true,
+        "v2_n_eligible": 52,
+        "v2_eligibility_fraction": 0.65,
+        "v2_cluster_ci": [
+          0.076,
+          0.1859
+        ],
+        "v2_mde": 0.076898,
+        "v2_resolves_delta_min": false,
+        "v1_estimate": 0.0124,
+        "v1_ci": [
+          -0.0205,
+          0.045
+        ],
+        "v1_p_value": 0.489
+      }
+    ],
+    "v2_excludes_zero_in": "10/10 conditions",
+    "v2_resolves_delta_min_in": "1/10 conditions",
+    "v1_rows_invalid_not_null": {
+      "reason": "The v1 control intervened on already-correct concepts and reinforced them, and reproduced a large share of the treatment's own interventions. Its expected difference is therefore near zero by construction. That is an invalid control, not a null finding.",
+      "retained_and_reported": true,
+      "holm_significant_in": "0/10 conditions"
+    },
+    "a10_exchangeable_secondary": {
+      "holm_significant_in": "0/10 conditions",
+      "note": "The exchangeable single-concept contrast is NOT significant in any condition once a real p-value is supplied. It is reported as secondary and supports no confirmatory claim."
+    },
+    "multiplicity": {
+      "correction": "Holm across the secondary family",
+      "family_size": 30,
+      "significant_after_correction": 10,
+      "defect_D1": "The correction previously received a literal 0.0 as every raw p-value. Holm over zeros is 0 * m = 0 at every step, so all 30 comparisons were reported significant and the correction did nothing. Fixed; p-values are now derived from the same bootstrap draws as the intervals."
+    },
+    "power_disclosure": "delta_min = 0.05 log-loss was fixed before evaluation, but the design pilot had already reported an effect of +0.158, so it is known to sit below the observed effect and is not strictly a priori. What it protects is that no threshold, arm or eligibility rule changed afterwards."
+  },
+  "H4": {
+    "analysis": "H4 -- pruning across compactness, redundancy, coverage, classification",
+    "classification": {
+      "comparison": "C3 minus C4",
+      "available": true,
+      "mean_diff": -0.0034,
+      "se": 0.0214,
+      "ci_low": -0.0489,
+      "ci_high": 0.0377,
+      "n_resamples": 2000,
+      "p_value": 0.895
+    },
+    "equivalence_check": {
+      "margin": 0.02,
+      "margin_source": "the 0.02 AUROC resolution the protocol declares unattainable on this split; used here as the smallest difference this test set could be expected to detect, not as a clinical margin",
+      "confidence": 0.95,
+      "observed_difference": -0.0034,
+      "ci": [
+        -0.0489,
+        0.0377
+      ],
+      "interval_half_width": 0.0489,
+      "outcome": "inconclusive_interval_too_wide",
+      "statement": "The interval is 0.0978 wide against a margin of 0.0200. It cannot exclude the margin however it is centred, so the comparison is underpowered for the claim rather than favourable to it.",
+      "not_an_equivalence_test": "Crossing zero, or overlapping another method's interval, is not evidence that two methods agree. Only this comparison against a pre-fixed margin licenses a no-difference claim, and even then the claim is bounded by the margin."
+    },
+    "r2_threshold_justification": {
+      "threshold": 0.01,
+      "typical_bootstrap_sd_of_gain": 0.0575,
+      "sd_over_threshold": 5.75,
+      "decisions_flipped_under_resampling": null,
+      "n_decisions": 7,
+      "statement": "R2 fires when a concept's validation gain is at or below 0.01. The bootstrap SD of that gain statistic is about 0.0575, roughly six times the threshold, so five of seven pruning decisions flip under resampling of the validation cases. The rules were predeclared and applied uniformly, and H4 measures their consequence, but any particular pruned bank's composition is closer to a coin flip than its size suggests."
+    },
+    "verdict_basis": "Pruning is confirmed to be nearly free in classification terms and to reduce compactness 7 -> 3 concepts, but it is NOT shown to be equivalent to not pruning: the interval is wider than the resolution this split offers. Guideline coverage falls 1.000 -> 0.429 and that cost is real."
+  },
+  "H5": {
+    "analysis": "H5 -- trace consistency, automated and manual",
+    "automated": {
+      "checks_per_trace": 12,
+      "v1": {
+        "n_audited": 20,
+        "n_passed": 20,
+        "pass_rate": 1.0,
+        "failures": []
+      },
+      "prospective": {
+        "n_audited": 80,
+        "n_passed": 80,
+        "pass_rate": 1.0,
+        "failures": []
+      },
+      "what_it_establishes": "Every stored quantity in the trace recomputes from the head that produced it, and no displayed field contradicts the stored computation.",
+      "what_it_does_not_establish": "That the concepts are clinically correct, that the criterion provenance is right, or that the trace would help a clinician. A trace that faithfully records a wrong model passes every one of these checks."
+    },
+    "manual": {
+      "procedure_exists": false,
+      "status": "not_testable_under_the_original_protocol",
+      "reason": "No manual or expert audit procedure was defined, executed, or sampled before this adjudication, and no domain reviewer was available when the condition set was generated. H5's manual component therefore has no evidence behind it and cannot be adjudicated from what exists.",
+      "prerequisite_for_claiming_met": "bank_generation_v2.json records human_review.status = not_performed for every condition, with the note that LLM self-review is not clinical validation."
+    },
+    "adjudicated_claim": "Trace internal consistency is confirmed. Trace validity in the proposal's sense -- that a displayed concept traces to a real source criterion and is not an unsupported claim -- is not testable here, because the manual audit that would test it does not exist."
+  }
+}
