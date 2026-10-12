@@ -1,0 +1,58 @@
+# The v1 "unconstrained" propose prompt, verbatim
+
+Regenerate with:
+
+```python
+import sys; sys.path.insert(0, 'src')
+from concept_cbm import agent
+from concept_cbm.schema import load_schema
+records = load_schema()
+agent._PRECEDENCE_CACHE = {cid: 0.5 for cid in records}
+print(agent.build_propose_prompt(records, agent._PRECEDENCE_CACHE, None))
+```
+
+`agent.build_propose_prompt` is retained unchanged from v1; it is still exercised by
+`pipeline.run_study` and by `scripts/agent_sensitivity.py`. This file is the evidence for
+finding F-A2 in `reports/agent_workflow_audit.md` §4: with `guideline=None` the prompt still
+asks for coverage of "the guideline's criteria" and still supplies the guideline's seven
+criteria as a closed candidate list with the full set as the worked example.
+
+Prevalence is shown as 50% because `_PRECEDENCE_CACHE` is stubbed here; the real prompt
+carries measured training prevalences, which do not affect the argument.
+
+---
+
+```text
+You are curating a concept bank for a concept bottleneck model that classifies dermoscopic lesions as melanoma or not.
+
+No clinical guideline is supplied. Use your own judgement.
+
+Candidate concepts, each annotated in the dataset:
+- pigment_network (Pigment network; non-absent in 50% of training cases)
+- streaks (Streaks; non-absent in 50% of training cases)
+- pigmentation (Pigmentation; non-absent in 50% of training cases)
+- regression_structures (Regression structures; non-absent in 50% of training cases)
+- dots_and_globules (Dots and globules; non-absent in 50% of training cases)
+- blue_whitish_veil (Blue-whitish veil; non-absent in 50% of training cases)
+- vascular_structures (Vascular structures; non-absent in 50% of training cases)
+
+Select the concepts that belong in the bank, aiming for the SMALLEST set that still covers
+the guideline's criteria. Reject a concept when it is not identifiable from a dermoscopic
+image, when it carries no discriminative information, or when it restates a criterion that
+another selected concept already covers. Prefer a compact bank over a complete one: a
+criterion that is already represented need not be represented twice.
+
+Note that a later, deterministic stage performs formal pruning. Your job here is to produce a
+compact candidate set, not to justify keeping everything.
+
+HARD RULE: the "select" and "reject" lists together must contain every one of these names
+exactly once, no more and no fewer:
+["pigment_network", "streaks", "pigmentation", "regression_structures", "dots_and_globules", "blue_whitish_veil", "vascular_structures"]
+
+Respond with JSON only, no markdown, in exactly this shape. Include a "reason" for every
+rejected concept:
+{"select": ["name"], "reject": [{"name": "name", "reason": "..."}]}
+
+Worked example listing all seven names:
+{"select": ["pigment_network", "streaks", "pigmentation", "regression_structures", "dots_and_globules", "blue_whitish_veil", "vascular_structures"], "reject": []}
+```

@@ -1,0 +1,25 @@
+{
+  "condition_id": "C3",
+  "version": "2.0.0",
+  "label": "Guideline-conditioned agent-edited bank, pruned",
+  "generation_mode": "edit",
+  "guideline_supplied": true,
+  "seed_bank": "all_annotated",
+  "prune": true,
+  "arm_group": "EDIT_GUIDELINE",
+  "draws": 10,
+  "backend": "ollama",
+  "model_id": "local/qwen2.5:3b",
+  "temperature": 0.0,
+  "seed": null,
+  "attempts": 3,
+  "target_range": [3, 9],
+  "role": "primary",
+  "estimand": "concept-level performance and guideline coverage of a bank edited by an agent conditioned on the verified guideline",
+  "procedure": "Stage 2B, then stage 5. The agent receives the conditioning text in configs/guidelines/derm7pt_seven_point.md and the full annotated candidate bank with each concept's name, definition and allowed levels, and must return exactly one decision per concept: accept, reject, or revise with replacement definition text. Accepted and revised concepts then pass the schema check, the source-reference check (a criterion must exist and be verified) and the duplicate-definition check. The predeclared pruning rules R1/R2/R3 then run on train/valid statistics only.",
+  "limitations": [
+    "The seed bank handed to the agent is C1, so C3 is an editing condition by construction and cannot speak to concepts outside the annotation pool.",
+    "Revisions may not change a concept's allowed levels, because those levels are fixed by the dataset column. A revision therefore sharpens a definition, it cannot introduce a new granularity.",
+    "This arm's draws are shared with C4: C3 and C4 differ only in whether pruning ran, which is what makes the pruning contrast clean."
+  ]
+}

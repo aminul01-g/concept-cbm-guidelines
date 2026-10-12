@@ -1,0 +1,29 @@
+{
+  "artifact_set": "v1 (historical)",
+  "preserved_on": "2026-10-11",
+  "reason": "Banks and logs produced by the v1 pipeline before the agent-workflow repair. Retained unchanged as a historical result; the v1 C2 and C3 banks are identical, which is a finding reported in reports/agent_workflow_audit.md, not a defect to be silently overwritten.",
+  "files": {
+    "bank_v1.json": {
+      "sha256": "08a1ce51bfbb22d78823cd93112c26b946f3dcefed5571f53968069ccf5b249d",
+      "bytes": 952
+    },
+    "edits_v1.jsonl": {
+      "sha256": "6a246eb374e6847f1315be924b0d6a5aa2a6f493603f9e897047ccefbb2e224b",
+      "bytes": 7119
+    },
+    "agent_log_v1.jsonl": {
+      "sha256": "5f92f8d9c784282ba0001e4caec93799421c5256a32e4c74c596d08b3d7b3807",
+      "bytes": 12582
+    },
+    "agent_cache_v1.json": {
+      "sha256": "017e6bd85d0dc7b375e11e10f171126bd29f14d4b0428d5e78a3a668abb04d93",
+      "bytes": 6716
+    }
+  },
+  "notes": {
+    "bank_v1.json": "C1=7 concepts, C2=2, C3=2 (identical set to C2, different order), C4=5.",
+    "edits_v1.jsonl": "Constrained (C3) arm only. No rows exist for the unconstrained (C2) arm.",
+    "agent_log_v1.jsonl": "Stale: records ornith-1.5:9b review calls from 2026-10-10 under the pre-v1 keep/prune schema; superseded by concepts/edits.jsonl.",
+    "agent_cache_v1.json": "Response cache keyed by sha256(backend + model + prompt)."
+  }
+}

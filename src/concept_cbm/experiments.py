@@ -1,8 +1,19 @@
 """Experimental conditions (final proposal Sec. 6.5) and the Sec. 7.2 primary endpoint.
 
-Conditions, all on identical splits and the same frozen encoder:
+.. warning::
 
-===============  ==================================================================
+   **This module evaluates the v1 banks and is retained as the historical path.**
+   ``pipeline.run_study`` reproduces ``concepts/versions/bank_v1.json``, whose ``C2`` was
+   guideline-derived by construction -- see ``reports/agent_workflow_audit.md`` §4 and
+   ``configs/preregistration_v2.md`` §10.2 A13. The repaired generation procedures live in
+   ``conditions.py`` and are run by ``scripts/generate_banks.py``; they write to ``bank_v2.json``
+   and are **not** yet wired into this module, because doing so would silently replace a
+   historical result with a new one. Any condition table produced from this module is a v1
+   result and must be labelled as such.
+
+Conditions in the v1 pipeline, all on identical splits and the same frozen encoder:
+
+==============  ==================================================================
 ``C0``           black-box probe on the image features, no concept bottleneck
 ``C1``           fixed guideline bank: every annotated checklist concept
 ``C2``           unconstrained LLM bank, pruned: same pipeline with guideline text withheld
@@ -11,14 +22,12 @@ Conditions, all on identical splits and the same frozen encoder:
 ``C-Rule``       the published seven-point score applied directly, no learning
 ``oracle``       logistic model on the *true* three-level concepts (ceiling, not a condition)
 ``*_nn``         neural softmax bottleneck variants, averaged over seeds
-===============  ==================================================================
+==============  ==================================================================
 
-C2 differs from C3 only in whether the guideline text was supplied: both run the identical
-proposal, review and pruning pipeline, so their contrast isolates guideline conditioning.
-C4 differs from C3 only in whether pruning ran, so their contrast isolates pruning (H4).
-Keeping the contrasts clean is why C2 is pruned -- an unpruned C2 would have compared
-"guideline conditioned and pruned" against "unconstrained and unpruned", confounding two
-factors (audit F8.4).
+In the v1 pipeline ``C2`` differs from ``C3`` only in whether the guideline text was supplied,
+which is what the contrast was intended to isolate. Measurement showed it does not: the
+candidate list, the instruction and the worked example were guideline-derived in both arms, and
+the two banks came out identical. See the warning above.
 """
 
 from __future__ import annotations
