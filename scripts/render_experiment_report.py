@@ -39,6 +39,9 @@ from concept_cbm import provenance as provenancemod  # noqa: E402
 
 DEFAULT_CONFIG = "configs/prospective_v2.json"
 
+#: Bound in :func:`main` so the renderers can name the ledger they read.
+args_global: argparse.Namespace | None = None
+
 #: Items the proposal declares that this design cannot deliver. Each carries the reason and the
 #: report that establishes it; :func:`_availability` verifies the *absence* of the artifact so a
 #: status of ``unavailable`` can never be printed for something that was quietly produced.
@@ -616,12 +619,148 @@ def _register_summary():
     return [(cls, per_class.get(cls, 0), open_per_class.get(cls, 0)) for cls in order]
 
 
+
+def build_ledger_markdown(config: dict[str, Any], ledger: dict[str, Any]) -> str:
+    """A readable rendering of the run ledger.
+
+    The JSON is the artifact; this is the same content in a form a reader can scan without a JSON
+    viewer, and it is generated from that JSON rather than maintained beside it. A hand-kept
+    summary of a run ledger is a summary that drifts.
+    """
+    out: list[str] = []
+    w = out.append
+    w("# Experiment Run Manifest")
+    w("")
+    w(f"**Generated:** {ledger['generated']} · **Session:** {ledger['session']}")
+    w(f"**Source of truth:** `{args_global.ledger}` — this file is rendered from it.")
+    w("")
+    w("## 1. Identity")
+    w("")
+    git = ledger.get("git") or {}
+    w("| | |")
+    w("|---|---|")
+    w(f"| commit | `{git.get('commit')}` |")
+    w(f"| describe | `{git.get('describe')}` |")
+    w(f"| branch | `{git.get('branch')}` |")
+    w(f"| working tree dirty at run time | **{git.get('dirty')}** — "
+      f"{len(git.get('dirty_paths') or [])} path(s) |")
+    if git.get("source_dirty_paths"):
+        w(f"| — of which source | " + ", ".join(f"`{p}`" for p in git["source_dirty_paths"][:8]))
+    w(f"| **source** dirty | **{git.get('source_dirty')}** — "
+      f"{'the run cannot be reproduced from its commit: uncommitted source: ' + ', '.join('`%s`' % p for p in (git.get('source_dirty_paths') or [])[:6]) if git.get('source_dirty') else 'every file the run read is committed; uncommitted paths are this run\'s own outputs'} |")
+    w(f"| run config | `{ledger['run_config']['path']}` "
+      f"sha256 `{ledger['run_config']['sha256'][:16]}…` |")
+    w(f"| registered as | {ledger['registered_amendment']} |")
+    w(f"| agent calls made | **{ledger['agent_calls_made']}** — {ledger['agent_calls_note']} |")
+    w("")
+
+    w("## 2. Outcome")
+    w("")
+    counts = ledger["stage_status_counts"]
+    w(f"**{counts}** · ledger is {'partial (written before the report stage)' if ledger.get('partial') else 'final'}")
+    w("")
+    verdict = ledger["classification"]
+    w(f"- **Verdict:** {verdict['verdict']}")
+    w(f"- **Why:** {verdict['reason']}")
+    w(f"- **Research classification:** {verdict['research_classification']}")
+    w("")
+
+    w("## 3. Stages, in order")
+    w("")
+    w("| # | stage | status | exit | seconds | log |")
+    w("|---|---|---|---|---|---|")
+    for index, row in enumerate(ledger["stages"], 1):
+        w(f"| {index} | `{row['stage']}` | **{row['status']}** | {row['returncode']} | "
+          f"{row['duration_seconds']} | `{row['log']}` |")
+    w("")
+    w("Every stage ran as a subprocess. A failing stage is recorded with its output and the run "
+      "continues, so a ledger that lists only successes is indistinguishable from one where "
+      "nothing failed.")
+    w("")
+    w("| stage | why it exists |")
+    w("|---|---|")
+    for row in ledger["stages"]:
+        w(f"| `{row['stage']}` | {row['why']} |")
+    w("")
+
+    w("## 4. Frozen protocol inputs")
+    w("")
+    w(ledger["frozen_inputs_note"])
+    w("")
+    w("| input | sha256 |")
+    w("|---|---|")
+    for path, digest in sorted(ledger["frozen_inputs"].items()):
+        w(f"| `{path}` | `{digest[:24]}…` |" if digest else f"| `{path}` | **ABSENT** |")
+    w("")
+
+    w("## 5. Environment")
+    w("")
+    environment = ledger["environment"]
+    w("| | |")
+    w("|---|---|")
+    w(f"| python | {environment['python']} |")
+    w(f"| platform | {environment['platform']['system']} "
+      f"{environment['platform']['release']} {environment['platform']['machine']} |")
+    w(f"| cpu cores | {environment['cpu_count']} |")
+    w(f"| device | `{environment['device']}` — {environment['gpu_note']} |")
+    for name, version in environment["packages"].items():
+        w(f"| {name} | {version} |")
+    w(f"| `environment.lock` sha256 | `{environment['environment_lock_sha256'][:24]}…` |")
+    weights = environment.get("backbone_weights")
+    if weights:
+        w(f"| ResNet-50 weights | sha256 `{weights['sha256']}` |")
+        w(f"| — bytes | {weights['bytes']} |")
+        w(f"| — provenance | {weights['provenance']} |")
+    w(f"| network at run time | **{environment['network_required_at_run_time']}** — "
+      f"needed for: {environment['network_required_for']} |")
+    w(f"| agent backend required | **{environment['agent_backend_required']}** — "
+      f"{environment['agent_backend_note']} |")
+    w("")
+
+    w("## 6. Model checkpoints")
+    w("")
+    checkpoints = ledger["checkpoints"]
+    if not checkpoints.get("available"):
+        w(f"**Not verified:** {checkpoints.get('reason')}")
+    else:
+        w(f"`{checkpoints['directory']}/index.json` — "
+          f"**{checkpoints['n_matching']} of {checkpoints['n_exported']}** exported linear "
+          f"checkpoints re-digest to their recorded value.")
+        w("")
+        w("| condition | exported | sha256 | matches | note |")
+        w("|---|---|---|---|---|")
+        for name, record in sorted(checkpoints["conditions"].items()):
+            if record.get("exported"):
+                w(f"| `{name}` | yes | `{record['sha256_recorded'][:16]}…` | "
+                  f"**{record['match']}** | linear coefficients; refitting must reproduce "
+                  f"them exactly |")
+            else:
+                w(f"| `{name}` | no | — | — | {record['reason']} |")
+    w("")
+
+    w("## 7. Protected namespaces")
+    w("")
+    protected = ledger["protected_namespaces"]
+    w(f"**Unchanged: {protected['unchanged']}.** Digest before and after every writing stage; a "
+      "stage that alters one is a failed stage.")
+    w("")
+    w("| namespace | sha256 |")
+    w("|---|---|")
+    for name, digest in protected["before"].items():
+        w(f"| `{name}` | `{digest[:24]}…` |")
+    w("")
+    w(ledger["declared_not_identifiable"]["reason"])
+    w("")
+    return "\n".join(out) + "\n"
+
+
 def main(argv: list[str] | None = None) -> dict[str, Any]:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default=DEFAULT_CONFIG)
     parser.add_argument("--ledger", default="reports/experiment_run_manifest.json")
     parser.add_argument("--report", default="reports/prospective_experiment_report.md")
     parser.add_argument("--status", default="reports/experiment_status_table.md")
+    parser.add_argument("--ledger-md", default="reports/experiment_run_manifest.md")
     args = parser.parse_args(argv)
 
     config = json.loads((ROOT / args.config).read_text())
@@ -632,13 +771,19 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
             "report is generated from the run ledger so that a failed stage cannot be written "
             "around."
         )
+    global args_global
+    args_global = args
     report = build_report(config, ledger)
     status = build_status_table(config, ledger)
+    manifest_md = build_ledger_markdown(config, ledger)
     (ROOT / args.report).write_text(report)
     (ROOT / args.status).write_text(status)
+    (ROOT / args.ledger_md).write_text(manifest_md)
     print(f"[rep] wrote {args.report} ({len(report.splitlines())} lines)")
     print(f"[rep] wrote {args.status} ({len(status.splitlines())} lines)")
-    return dict(report=len(report.splitlines()), status=len(status.splitlines()))
+    print(f"[rep] wrote {args.ledger_md} ({len(manifest_md.splitlines())} lines)")
+    return dict(report=len(report.splitlines()), status=len(status.splitlines()),
+                manifest=len(manifest_md.splitlines()))
 
 
 if __name__ == "__main__":

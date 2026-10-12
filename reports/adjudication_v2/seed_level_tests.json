@@ -3,9 +3,9 @@
     {
       "comparison": "C1_nn vs C3_nn (prospective, 10 seeds)",
       "n_seeds": 10,
-      "mean_difference": 0.02401,
-      "sd_of_differences": 0.03636,
-      "se_of_mean_difference": 0.0115,
+      "mean_difference": 0.02508,
+      "sd_of_differences": 0.03519,
+      "se_of_mean_difference": 0.01113,
       "n_positive": 7,
       "n_negative": 3,
       "n_tied": 0,
