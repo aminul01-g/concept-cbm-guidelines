@@ -15,10 +15,10 @@
       "detail": {
         "comparison": "C3 minus C0",
         "black_box_auroc": 0.7452,
-        "bottleneck_auroc": 0.7391,
+        "bottleneck_auroc": 0.7437,
         "rule_auroc": 0.9443,
-        "gap_to_published_rule": 0.2052,
-        "finding": "The bottleneck trails the black-box probe by -0.0477 with an interval that includes zero, so the probe and the bottleneck are not distinguished on 80 cases. The interval is too wide to support 'close to', and 'close to' was never given a margin. Separately and decisively, every bottleneck trails the dataset's own seven-point score by 0.2052, which is far outside any interval computed here."
+        "gap_to_published_rule": 0.2006,
+        "finding": "The bottleneck trails the black-box probe by -0.0477 with an interval that includes zero, so the probe and the bottleneck are not distinguished on 80 cases. The interval is too wide to support 'close to', and 'close to' was never given a margin. Separately and decisively, every bottleneck trails the dataset's own seven-point score by 0.2006, which is far outside any interval computed here."
       }
     },
     {

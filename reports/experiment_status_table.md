@@ -1,6 +1,6 @@
 # Experiment Status Table
 
-**Generated:** 2026-10-12T23:35:18 · **Session:** 8 · **Config:** `prospective_v2`
+**Generated:** 2026-10-12T23:38:44 · **Session:** 8 · **Config:** `prospective_v2`
 
 Status is derived, not asserted: an item is `complete` only when its artifact exists. Definitions: **complete** = artifact produced by a stage that succeeded in the run ledger; **partial** = a weaker form is available and the limitation is stated; **not executed** = declared in the protocol with no artifact; **unavailable** = the design cannot produce it, with the reason; **not identifiable** = measured as a structural limit.
 
@@ -116,5 +116,5 @@ The full register is `reports/protocol_deviation_register.md` (36 entries). Clas
 | stage `result_set_comparison` | **success** | `experiments/prospective_v2/logs/result_set_comparison.log` |
 | model checkpoints | complete | `experiments/prospective_v2/checkpoints/index.json` — 7 of 7 linear checkpoints re-digest identically |
 | protected namespaces | verified unchanged | `reports/prospective_v1`, `experiments/prospective_v1`, `concepts/historical` |
-| clean-environment rerun | see `reports/reproducibility.md` Part B | built from `git archive session8-prospective-v2-1-g21f8dd8`, so no untracked file can contribute; 13 of 13 stages completed at the moment this report was generated (the ledger records the rest; the report and test stages run after it by design), and 7/7 linear checkpoints reproduced byte-identically in a second tree |
+| clean-environment rerun | see `reports/reproducibility.md` Part B | built from `git archive session8-prospective-v2-2-gb04bd28`, so no untracked file can contribute; 13 of 13 stages completed at the moment this report was generated (the ledger records the rest; the report and test stages run after it by design), and 7/7 linear checkpoints reproduced byte-identically in a second tree |
 
