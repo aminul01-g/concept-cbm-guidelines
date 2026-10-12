@@ -1,7 +1,7 @@
 $ .venv/bin/python scripts/run_unfiltered_rereport.py --config configs/prospective_v2.json
 
 --- stdout ---
-[s-g] prospective_v2.json started 2026-10-12T23:13:57
+[s-g] prospective_v2.json started 2026-10-12T23:29:53
 [s-g] unfiltered n=609 filtered n=534 recovered n=75 (melanoma in recovered: 0)
 [s-g] C1     concept_acc=0.6381 f1_macro=0.3794 majority=0.7048
 [s-g] C3     concept_acc=0.5200 f1_macro=0.3320 majority=0.6533

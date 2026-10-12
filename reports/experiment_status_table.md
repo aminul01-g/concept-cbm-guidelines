@@ -1,6 +1,6 @@
 # Experiment Status Table
 
-**Generated:** 2026-10-12T23:15:05 · **Session:** 8 · **Config:** `prospective_v2`
+**Generated:** 2026-10-12T23:31:03 · **Session:** 8 · **Config:** `prospective_v2`
 
 Status is derived, not asserted: an item is `complete` only when its artifact exists. Definitions: **complete** = artifact produced by a stage that succeeded in the run ledger; **partial** = a weaker form is available and the limitation is stated; **not executed** = declared in the protocol with no artifact; **unavailable** = the design cannot produce it, with the reason; **not identifiable** = measured as a structural limit.
 

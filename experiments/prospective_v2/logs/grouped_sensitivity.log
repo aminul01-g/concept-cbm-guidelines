@@ -1,7 +1,7 @@
 $ .venv/bin/python scripts/run_grouped_sensitivity.py --config configs/prospective_v2.json
 
 --- stdout ---
-[s-f] prospective_v2.json n_folds=5 grouping_seed=20261012 started 2026-10-12T23:13:43
+[s-f] prospective_v2.json n_folds=5 grouping_seed=20261012 started 2026-10-12T23:29:39
 [s-f] pool n=534 melanoma=149 prefixes=34
 [s-f] fold 0: n=106 melanoma=26 C0=0.748558 C3=0.767308
 [s-f] fold 1: n=96 melanoma=35 C0=0.698829 C3=0.767213
