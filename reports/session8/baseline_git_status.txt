@@ -1,0 +1,93 @@
+ M README.md
+ M concept_cbm_guidelines.ipynb
+ M concepts/schema/concept_schema_v1.0.0.json
+ M data/manifests/excluded_inconsistent_cases.csv
+ M data/manifests/official_splits.csv
+ M data/manifests/primary_splits.csv
+ M data/manifests/split_summary.json
+ M reports/agent_sensitivity.json
+ M reports/agent_sensitivity.md
+ M reports/citation_verification.json
+ M reports/dataset_audit.md
+ M reports/novelty_search.md
+ M scripts/agent_sensitivity.py
+ M scripts/make_dataset_audit.py
+ M scripts/verify_citations.py
+ M src/concept_cbm/agent.py
+ M src/concept_cbm/config.py
+ M src/concept_cbm/data.py
+ M src/concept_cbm/experiments.py
+ M src/concept_cbm/explain.py
+ M src/concept_cbm/faithfulness.py
+ M src/concept_cbm/metrics.py
+ M src/concept_cbm/pipeline.py
+ M src/concept_cbm/report.py
+ M src/concept_cbm/schema.py
+ M tests/test_metrics_stats.py
+ M tests/test_models_and_explanations.py
+ M tests/test_schema_and_agent.py
+ M tests/test_splits_and_encoding.py
+?? concepts/edits_v2.jsonl
+?? concepts/historical/
+?? concepts/provenance/
+?? concepts/versions/bank_v2.json
+?? concepts/versions/bank_v3_prospective.json
+?? configs/conditions/
+?? configs/interventions_v2.json
+?? configs/preregistration_v2.md
+?? configs/prospective_v1.json
+?? data/manifests/excluded_non_dermoscopic_cases.csv
+?? experiments/adjudication/
+?? experiments/interventions_v2/
+?? experiments/prospective_v1/
+?? reports/adjudication/
+?? reports/agent_workflow_audit.md
+?? reports/agent_workflow_audit_prompt_v1.txt
+?? reports/annotation_eligibility.md
+?? reports/artifact_recovery_log.md
+?? reports/bank_generation_v2.json
+?? reports/comparability_audit.md
+?? reports/concept_bank_comparison.md
+?? reports/explanation_trace_audit.md
+?? reports/faithfulness_design_audit.md
+?? reports/guideline_provenance_audit.md
+?? reports/hypothesis_adjudication.md
+?? reports/interventions_v2/
+?? reports/localization_evaluation.md
+?? reports/model_architecture_audit.md
+?? reports/original_results_reproduction.md
+?? reports/proposal_compliance_audit.md
+?? reports/prospective_v1/
+?? reports/protocol_deviation_register.md
+?? reports/pruning_audit.json
+?? reports/remediation_plan.md
+?? reports/reproducibility.md
+?? reports/reproducibility_prospective.md
+?? reports/research_recovery_baseline.md
+?? reports/rq_adjudication.md
+?? reports/session8/
+?? reports/statistical_analysis_plan.md
+?? reports/statistical_analysis_report.md
+?? scripts/audit_pruning.py
+?? scripts/audit_trace_coverage.py
+?? scripts/build_adjudication.py
+?? scripts/compare_banks.py
+?? scripts/derive_prospective_banks.py
+?? scripts/generate_banks.py
+?? scripts/regenerate_traces.py
+?? scripts/run_confirmatory.py
+?? scripts/run_intervention_audit.py
+?? src/concept_cbm/adjudication.py
+?? src/concept_cbm/conditions.py
+?? src/concept_cbm/confirmatory.py
+?? src/concept_cbm/prospective.py
+?? src/concept_cbm/provenance.py
+?? tests/test_adjudication.py
+?? tests/test_agent_provenance.py
+?? tests/test_condition_generation.py
+?? tests/test_condition_registry.py
+?? tests/test_confirmatory_evaluation.py
+?? tests/test_doc_references.py
+?? tests/test_intervention_design_v2.py
+?? tests/test_provenance_and_integrity.py
+?? tests/test_trace_validation.py
