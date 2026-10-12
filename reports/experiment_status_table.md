@@ -1,6 +1,6 @@
 # Experiment Status Table
 
-**Generated:** 2026-10-12T22:39:08 · **Session:** 8 · **Config:** `prospective_v2`
+**Generated:** 2026-10-12T23:15:05 · **Session:** 8 · **Config:** `prospective_v2`
 
 Status is derived, not asserted: an item is `complete` only when its artifact exists. Definitions: **complete** = artifact produced by a stage that succeeded in the run ledger; **partial** = a weaker form is available and the limitation is stated; **not executed** = declared in the protocol with no artifact; **unavailable** = the design cannot produce it, with the reason; **not identifiable** = measured as a structural limit.
 
@@ -67,11 +67,11 @@ Status is derived, not asserted: an item is `complete` only when its artifact ex
 
 ## 5. Deviations, defects and disclosures
 
-The full register is `reports/protocol_deviation_register.md` (35 entries). Classes and status at a glance:
+The full register is `reports/protocol_deviation_register.md` (36 entries). Classes and status at a glance:
 
 | class | entries | open |
 |---|---|---|
-| DEFECT | 15 | 3 |
+| DEFECT | 16 | 3 |
 | DEVIATION | 5 | 3 |
 | POST-HOC | 7 | 0 |
 | DISCLOSURE | 8 | 0 |
@@ -113,9 +113,8 @@ The full register is `reports/protocol_deviation_register.md` (35 entries). Clas
 | stage `adjudication` | **success** | `experiments/prospective_v2/logs/adjudication.log` |
 | stage `dataset_audit` | **success** | `experiments/prospective_v2/logs/dataset_audit.log` |
 | stage `figures` | **success** | `experiments/prospective_v2/logs/figures.log` |
-| stage `report` | **success** | `experiments/prospective_v2/logs/report.log` |
-| stage `tests` | **success** | `experiments/prospective_v2/logs/tests.log` |
+| stage `result_set_comparison` | **success** | `experiments/prospective_v2/logs/result_set_comparison.log` |
 | model checkpoints | complete | `experiments/prospective_v2/checkpoints/index.json` — 7 of 7 linear checkpoints re-digest identically |
 | protected namespaces | verified unchanged | `reports/prospective_v1`, `experiments/prospective_v1`, `concepts/historical` |
-| clean-environment rerun | see `reports/reproducibility.md` Part B | built from `git archive sessions-0-7-frozen`, so no untracked file can contribute |
+| clean-environment rerun | see `reports/reproducibility.md` Part B | built from `git archive session8-prospective-v2`, so no untracked file can contribute; 13 of 13 stages completed at the moment this report was generated (the ledger records the rest; the report and test stages run after it by design), and 7/7 linear checkpoints reproduced byte-identically in a second tree |
 

@@ -8,8 +8,8 @@
   "grouping_seed_note": "Fixed here, BEFORE evaluation, as Sec. 5.3 requires. Recorded in the run manifest and in reports/experiment_run_manifest.json so it cannot be chosen after seeing a result.",
   "config_path": "configs/prospective_v2.json",
   "config_sha256": "6ad0042eb6df5adb1a13955e70bd9dc73851e0b3bd80d0a665ad906a8beb76ef",
-  "started": "2026-10-12T22:37:44",
-  "finished": "2026-10-12T22:37:55",
+  "started": "2026-10-12T23:13:43",
+  "finished": "2026-10-12T23:13:53",
   "python": "3.12.13",
   "pool": {
     "source": "official train+valid, PD-06 exclusion applied, Sec. 5.2 option C applied",

@@ -3,13 +3,22 @@
 **Written:** 2026-10-11 (Session 4)
 **Governs:** `scripts/audit_pruning.py`, `scripts/derive_prospective_banks.py`,
 `scripts/run_confirmatory.py`
-**Companion:** `reports/reproducibility.md` (the v1/v2 record, preserved byte-identical)
+**Companion:** `reports/reproducibility.md` — Part A is this run's v1-era record, preserved
+byte-for-byte; **Part B (Session 8) is the operative clean-environment record** and supersedes
+this document on everything about how a rerun is executed and verified.
 
 The corrected case set invalidates every v1 number: PD-02 moved 438 of 527 primary cases and PD-06
 removed nine clinical photographs. The v1 artifacts are retained unmodified; this document records
 how the corrected run is executed and what about it is deterministic.
 
 ---
+
+> **Superseded in part (Session 8).** This document records how the Sessions 4–7
+> `prospective_v1` run was executed and what was deterministic *at that time*. It remains the
+> record of that run. For the rerun, for the two declared analyses that had never been executed
+> when this file was written (S-f, S-g), and for the clean-environment verification, read
+> `reports/reproducibility.md` Part B and `reports/prospective_experiment_report.md`. Nothing
+> below was rewritten: a run record is history.
 
 ## 1. Order matters
 

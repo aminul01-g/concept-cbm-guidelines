@@ -172,6 +172,16 @@ STAGES: tuple[dict[str, Any], ...] = (
         why="every figure in the evidence package, generated from machine-readable output",
     ),
     dict(
+        name="result_set_comparison",
+        command=[PYTHON, "scripts/compare_result_sets.py"],
+        produces=["reports/result_set_comparison.md"],
+        reads=["reports/results_test.csv", "reports/prospective_v1/results_test.csv",
+               "reports/prospective_v2/results_test.csv"],
+        why="places the v1, prospective_v1 and prospective_v2 sets side by side without "
+            "overwriting any of them, so the rerun can be compared with the historical result "
+            "rather than replacing it",
+    ),
+    dict(
         name="report",
         command=[PYTHON, "scripts/render_experiment_report.py", "--config", CONFIG],
         produces=["reports/prospective_experiment_report.md",
@@ -241,6 +251,26 @@ def tree_digests(directory: Path) -> dict[str, str]:
         str(p.relative_to(directory)): provenancemod.sha256_file(p)
         for p in sorted(directory.rglob("*")) if p.is_file()
     }
+
+
+def _git_state() -> dict[str, Any]:
+    """Which commit and tag this run executed from.
+
+    Recorded because a reproduction is a claim about *a tree*, and a tree without an identity is
+    not one: the clean-environment check builds itself from this value.
+    """
+    def git(*args: str) -> str | None:
+        try:
+            result = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True,
+                                    text=True, timeout=30)
+            return result.stdout.strip() if result.returncode == 0 else None
+        except Exception:  # noqa: BLE001 -- recorded, never silently dropped
+            return None
+    return dict(commit=git("rev-parse", "HEAD"),
+                describe=git("describe", "--tags", "--always"),
+                branch=git("rev-parse", "--abbrev-ref", "HEAD"),
+                dirty=bool(git("status", "--porcelain")),
+                note="a dirty tree means the run did not come from exactly this commit")
 
 
 def environment() -> dict[str, Any]:
@@ -387,20 +417,22 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
     rows = []
     ledger_path = out_path
     for index, stage in enumerate(stages, 1):
+        if stage["name"] in ("report",):
+            # Two-phase write, BEFORE the stage runs. The report is generated FROM this ledger, so
+            # the ledger must already describe this run's stages. Writing it after the report stage
+            # would leave the report reading the previous run's manifest, which is a stale claim
+            # about the current state by exactly one stage. The final manifest is rewritten below
+            # with this run's own row for the report stage included.
+            _write_ledger(ledger_path, config_path, args, rows, config,
+                          protected_before, started, partial=True)
+            print(f"[pkg]   ledger written for the report stage to read "
+                  f"({len(rows)} stages so far)")
         print(f"[pkg] {index}/{len(stages)} {stage['name']} ...", flush=True)
         row = run_stage(stage, log_dir)
         rows.append(row)
         print(f"[pkg] {stage['name']}: {row['status']} ({row['duration_seconds']}s)")
         if row["status"] != "success":
             print(f"[pkg]   {row['stderr_tail'].strip().splitlines()[-1] if row['stderr_tail'].strip() else 'missing outputs: ' + ', '.join(row['missing_outputs'])}")
-        if stage["name"] in ("report",):
-            # Two-phase write. The report is generated FROM this ledger, so the ledger has to
-            # exist before the report stage runs; without this the report would describe the
-            # previous run, and its "run status" line would be stale by construction. The final
-            # manifest is rewritten below with this run's own rows for every stage.
-            _write_ledger(ledger_path, config_path, args, rows, config,
-                          protected_before, started, partial=True)
-            print("[pkg]   ledger written for the report stage to read")
 
     protected_after = provenancemod.snapshot_protected(config_path)
     counts: dict[str, int] = {}
@@ -444,6 +476,7 @@ def _write_ledger(out_path: Path, config_path: Path, args: argparse.Namespace,
             "under the protocol that is committed. A null means the path is absent, not that "
             "the digest was skipped."
         ),
+        git=_git_state(),
         environment=environment(),
         stages=rows,
         stage_status_counts=counts,

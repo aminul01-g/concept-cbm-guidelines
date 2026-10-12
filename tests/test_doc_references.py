@@ -115,12 +115,16 @@ def test_reproducibility_part_a_is_unchanged(root: Path) -> None:
     ``reports/reproducibility.md`` left ``RECOVERED_HASHES`` in Session 8 so that it could carry
     the final clean-environment record. What must not happen is an edit *inside* the recovered
     text. Everything up to the Part B marker is hashed and must still equal the Session 1 blob.
+
+    Trailing whitespace is stripped before hashing because the recovered blob ends without a
+    newline and appending Part B necessarily inserts a separator. Without the strip, adding a
+    blank line would fail this test while changing nothing a reader could see.
     """
     path = root / REPRODUCIBILITY_PART_A
     assert path.is_file(), f"{REPRODUCIBILITY_PART_A} is missing"
     raw = path.read_bytes()
     marker = REPRODUCIBILITY_PART_B_MARKER.encode()
-    part_a = raw if marker not in raw else raw[: raw.index(marker)]
+    part_a = (raw if marker not in raw else raw[: raw.index(marker)]).rstrip()
     actual = hashlib.sha256(part_a).hexdigest()
     assert actual == REPRODUCIBILITY_PART_A_SHA256, (
         f"Part A of {REPRODUCIBILITY_PART_A} was edited: {actual} != {REPRODUCIBILITY_PART_A_SHA256}. "

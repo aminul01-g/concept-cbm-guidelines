@@ -168,10 +168,20 @@ class TestRunLedger:
 
         declared = [stage["name"] for stage in module.STAGES]
         recorded = [row["stage"] for row in ledger["stages"]]
-        assert recorded == declared, (
-            "the ledger does not cover the declared stage list in order; a stage that was never "
-            "run must still appear, with its status"
-        )
+        if ledger.get("partial"):
+            # A partial ledger is written *before* the report stage so the report can read it;
+            # it therefore covers a prefix, and only a prefix, of the declared list.
+            assert declared[: len(recorded)] == recorded, (
+                f"the partial ledger is not a prefix of the declared stage list: {recorded}"
+            )
+            assert "report" not in recorded and "tests" not in recorded, (
+                "a partial ledger written before the report stage must not already claim it"
+            )
+        else:
+            assert recorded == declared, (
+                "the final ledger does not cover the declared stage list in order; a stage that "
+                "was never run must still appear, with its status"
+            )
 
     def test_the_agent_stage_is_absent_and_said_to_be_absent(self, ledger) -> None:
         commands = " ".join(row["command"] for row in ledger["stages"])
@@ -335,6 +345,46 @@ class TestSensitivityAnalyses:
             "if the recovered cases contained melanoma, the S-g AUROC would be computable and "
             "the report's claim that it is not would be wrong"
         )
+
+
+class TestResultSetComparison:
+    """The comparison must be able to disagree with the historical result, so it must not
+    overwrite it."""
+
+    COMPARISON = ROOT / "reports/result_set_comparison.md"
+
+    def test_all_three_result_sets_still_exist(self) -> None:
+        for rel in ("reports/results_test.csv",
+                    "reports/prospective_v1/results_test.csv",
+                    "reports/prospective_v2/results_test.csv"):
+            assert (ROOT / rel).is_file(), f"{rel} was removed by the comparison"
+
+    def test_the_comparison_reports_the_v1_change_separately_from_reproduction(self) -> None:
+        text = self.COMPARISON.read_text()
+        assert "superseded" in text
+        assert "Not a correctness claim" in text, (
+            "agreement between two runs is a determinism statement; presenting it as evidence "
+            "of correctness would be the same category of error as the withdrawn non-inferiority "
+            "margin"
+        )
+
+    def test_the_comparison_states_which_conditions_differ(self) -> None:
+        import csv
+
+        text = self.COMPARISON.read_text()
+        def auroc(path, condition):
+            rows = list(csv.DictReader((ROOT / path).open()))
+            row = next((r for r in rows if r["condition"] == condition), None)
+            return None if row is None or row.get("status") == "unevaluable" else row["auroc"]
+
+        for condition in ("C1", "C3", "C4", "C0"):
+            previous = auroc("reports/prospective_v1/results_test.csv", condition)
+            current = auroc("reports/prospective_v2/results_test.csv", condition)
+            assert previous == current, (
+                f"{condition} differs between prospective_v1 ({previous}) and prospective_v2 "
+                f"({current}); the report must say so rather than claim exact reproduction"
+            )
+            assert f"| `{condition}` |" in text
 
 
 class TestDocumentedSupersedence:

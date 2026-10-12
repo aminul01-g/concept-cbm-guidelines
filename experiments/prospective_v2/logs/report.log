@@ -2,7 +2,7 @@ $ .venv/bin/python scripts/render_experiment_report.py --config configs/prospect
 
 --- stdout ---
 [rep] wrote reports/prospective_experiment_report.md (153 lines)
-[rep] wrote reports/experiment_status_table.md (121 lines)
+[rep] wrote reports/experiment_status_table.md (120 lines)
 
 --- stderr ---
 
