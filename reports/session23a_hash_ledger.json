@@ -1,0 +1,144 @@
+{
+  "schema": "session23a_hash_ledger/v1",
+  "session": "23A",
+  "title": "Session 23A remediation and evidence reconciliation hash ledger",
+  "created": "2026-10-18",
+  "entry_git_head": "54f2a254b2a779192dee8e50b5dc1182698e9f31",
+  "hash_algorithm": "sha256",
+  "conventions": {
+    "deliverables": "files added by session 23A; full hashes taken after final write, before the final verifier and full-suite runs",
+    "modified_files": "tracked files edited by session 23A; old hash from git HEAD, new hash after edit",
+    "evidence_inputs": "existing tree files read by the remediation; 16-char sha256 prefixes, matching the session-22 ledger convention",
+    "re_derivation_outputs": "scratch artifacts produced under /tmp/opencode/s23a (outside the repository by design); cited by hash so the session's recomputations remain checkable",
+    "self_exclusion": "the ledger does not hash itself; the execution report listed below was final before the recorded runs, and no edit followed them",
+    "frozen_artifacts": "frozen v2 artifacts are preserved byte-identically; defects inside them are evidence and are not rewritten"
+  },
+  "entry_pinned_files": {
+    "reports/final_research_verdict.md": "35049392653df54dedf1ebcb111f58da8da060d9a14ef2a61a8d94ded3d33c55",
+    "reports/experiment_status_table.md": "fcea126f103ccb18e66db02a98a7bb548e123a57261e6cdb83b422978fcc3b78",
+    "environment.lock": "1017473f771127cd99624a0a5a8283a69beb1634f0efce98ede17595aa315f21",
+    "README.md": "b1fd8af9724b62cb9bb2ace75294ad33558e351142771af4e161ba1943903261",
+    "reports/session20_gate_assessment.json": "90c940f02ec167bbe320b267dd6e0c82da07083fc2460d5e1be3093148c4f5a3",
+    "reports/session21_faithfulness_results.json": "604848682b8b0cdedfd97acd5a15a0eecfa563626db5b80b019480cffa9b1b7c"
+  },
+  "frozen_artifacts_verified": {
+    "reports/adjudication_v2/h2_analysis.json": "ca857d1fb9ebaf10a50e9901359cc1eff808c0402ad750aec7918ddb354c470c",
+    "reports/prospective_v2/sensitivity_grouped.json": "206896665a9eedfa537d06199f0323cdc64c696b15e1826298e57fc495bb1cd4",
+    "reports/prospective_v2/comparisons.json": "58bbdbb08084032afc3db648dcc3ff9c6f69f6e45e028995fa6d799a35842361"
+  },
+  "deliverables": {
+    "reports/session23a_issue_remediation.md": "4991616f9f72079e203e8716cfed4886e911a13f335460d6bd45ab6813359b2f",
+    "reports/session23a_claim_corrections.json": "ee99828a7924be3cd457904f054a2ee9f0a813520e13b66056634c8f497573ef",
+    "reports/session23a_execution_report.md": "c67542538b7e3a87580e9acfe4f288bc33737d424efa1c4a017b2e0c9627c0ba",
+    "reports/session23a_sensitivity_grouped_aligned.json": "cc3adb63aad69622db43d3b7c5d78929ac6d748f6bc9bba87b16c429b98ab29e",
+    "scripts/session23a_remediation_verify.py": "942ecf9a0cfb6442a9a2f4eb17d7cb98c28018f19d25d34c9ee94305ebc7c6de",
+    "tests/test_session23a_remediation.py": "7c1b28295dbe324146ba07041da3de4e0adf2772cdc956bd658fcecf7e8706ad",
+    "summary23a.md": "b6a46b2b7ecc81d653299feef6f3343164636a6ee3e22116f7f8255a2f959251"
+  },
+  "modified_files": {
+    "scripts/build_adjudication.py": {
+      "old_sha256": "d490661a75574366ed981379370140015e0ec637fab0c2b84940ca1843a6518b",
+      "new_sha256": "1013df048c6e3d49d6e313a814265fec3456b8266098dc5d46a60738b333850b",
+      "finding": "R1"
+    },
+    "scripts/render_experiment_report.py": {
+      "old_sha256": "7514303d815495cf9c3a144188d91919544e5951cd0953a98f3b0ad852240115",
+      "new_sha256": "358b48b0a3bd5880769df8ef46572628e7522d12d3f51d6b90cb9d51da8281a4",
+      "finding": "R4"
+    },
+    "scripts/run_grouped_sensitivity.py": {
+      "old_sha256": "4aebc825831e259b29986223cdf3143d1dfa2f8cd5ef93b31f58d5c582f125b9",
+      "new_sha256": "228a689848fc8df5b551a52088d1f91c099bf82f050bc714bf1bcd4df6ed66da",
+      "finding": "R6"
+    },
+    "scripts/run_intervention_audit.py": {
+      "old_sha256": "13310c8f0ce1b4b486c6eda3405eda623290c7672bf42e759a86db35c1b17b07",
+      "new_sha256": "3be5dcb717604c0b2996f6068800c8c489272c69bef75e1e7d1bd2f57b87f7b9",
+      "finding": "R7c"
+    }
+  },
+  "evidence_inputs": {
+    "experiments/prospective_v2/checkpoints/C0.npz": "001e4b48ede65493",
+    "experiments/prospective_v2/checkpoints/C1.npz": "bad45aedf5e0e897",
+    "experiments/prospective_v2/checkpoints/C3.npz": "a788536d38a3f345",
+    "experiments/prospective_v2/checkpoints/C4.npz": "bad45aedf5e0e897",
+    "experiments/prospective_v2/checkpoints/X1.npz": "a788536d38a3f345",
+    "experiments/prospective_v2/checkpoints/X2.npz": "68924d25a87b5922",
+    "experiments/prospective_v2/checkpoints/oracle.npz": "24a9c583bb939ab3",
+    "experiments/prospective_v2/checkpoints/index.json": "3f34df0bf465ac48",
+    "data/features/train_b26986b30912_resnet50_lvl3_af9820c4.npz": "98a38530901cf68f",
+    "data/features/valid_c3e788dd308c_resnet50_lvl3_af9820c4.npz": "7dd19e23ed12c9c5",
+    "data/features/test_c864f17f6f8d_resnet50_lvl3_af9820c4.npz": "423656d8213c6d44",
+    "reports/prospective_v2/concept_quality.csv": "95ba2ff2078b7c1a",
+    "reports/prospective_v2/comparisons.json": "58bbdbb08084032a",
+    "reports/prospective_v2/sensitivity_grouped.json": "206896665a9eedfa",
+    "reports/prospective_v2/interventions/faithfulness_v2.csv": "c7a45ae063d2455c",
+    "reports/adjudication_v2/h2_analysis.json": "ca857d1fb9ebaf10",
+    "reports/session22_issue_register.json": "a10c28378a5237a2",
+    "reports/session22_final_robustness_reproducibility_audit.md": "4db4df1191771276",
+    "reports/session22_hash_ledger.json": "dbc282ba01c0051f",
+    "scripts/session22_audit_verify.py": "f9339e6db680f440",
+    "tests/test_session22_audit.py": "e84fe2830ae9f604",
+    "reports/deviation_and_limitation_register.md": "d54437366fb2a832",
+    "reports/scientific_failure_analysis.md": "4036f825ba1d4c73"
+  },
+  "re_derivation_outputs": {
+    "/tmp/opencode/s23a/status_table.md": "f94442482f218e722103dab4f9dbe1d3c544cc468c85619a69b6e2d7e26554df",
+    "/tmp/opencode/s23a/prospective_experiment_report.md": "835518f17b028a8c7d2a98bf586cff9a1721ce0e6b5aac0f387c2cd9316ac72a",
+    "/tmp/opencode/s23a/run_manifest.md": "a432d29709d887dcf8f9baad296accb74b0f0c7f458c7b74575ff97769856b40",
+    "/tmp/opencode/s23a/s22_verify_out.json": "4bfc4f0fd39a39fd79d20b6206079265a51d6379862add515067db9fd75db956",
+    "/tmp/opencode/s23a/r2_rederive.py": "d3e095b2a92cdb80b590ec54248319fa841706251ddca02e2ea94abb835e02ff",
+    "/tmp/opencode/s23a/r2_rederive2.py": "be0a2183169762e1e2d013996ca66fa091d21ef6e77c2f79beb14ae3aaf4665b"
+  },
+  "verification_runs": {
+    "session23a_verifier": {
+      "command": ".venv/bin/python scripts/session23a_remediation_verify.py",
+      "result": "13/13 checks passed, exit 0"
+    },
+    "session23a_tests": {
+      "command": ".venv/bin/python -m pytest tests/test_session23a_remediation.py -q",
+      "result": "2 passed"
+    },
+    "collect_only": {
+      "command": ".venv/bin/python -m pytest tests/ -q --collect-only",
+      "result": "790 tests collected in 2.91s"
+    },
+    "full_suite": {
+      "command": ".venv/bin/python -m pytest tests/ -q",
+      "result": "788 passed, 2 failed",
+      "failed": [
+        "tests/test_session18_consolidation.py::test_verifier_reproduces_the_consolidated_evidence",
+        "tests/test_session20_gate.py::test_no_run_artifacts_and_additions_only_footprint"
+      ],
+      "attribution": "both pre-existing at entry; caused by the consolidation commit 54f2a25 changing git HEAD and the tracked/untracked split against pins recorded during sessions 18-22; neither test reads any Session 23A file"
+    },
+    "session22_verifier": {
+      "command": ".venv/bin/python scripts/session22_audit_verify.py",
+      "result": "15/15 checks passed, exit 0 (defect-condition pins R1 values :171 and mean_diff == -0.0304 :187 intact)"
+    }
+  },
+  "pre_existing_failures": {
+    "reproduce_at_entry": true,
+    "details": [
+      {
+        "test": "tests/test_session18_consolidation.py::test_verifier_reproduces_the_consolidated_evidence",
+        "cause": "scripts/session18_consolidation_verify.py pins EXPECTED_HEAD = 21d444e53e61efef712be9ecb38cc0cb3335c008; entry HEAD is 54f2a254b2a779192dee8e50b5dc1182698e9f31, so 'git HEAD unchanged' and 'ledger git_head matches HEAD' fail",
+        "session23a_involvement": "none (reads only tracked pins and git HEAD)"
+      },
+      {
+        "test": "tests/test_session20_gate.py::test_no_run_artifacts_and_additions_only_footprint",
+        "cause": "the test requires session-20 additions to appear untracked in git status (DECLARED_UNTRACKED); after commit 54f2a25 they are tracked, so the status filter is empty",
+        "session23a_involvement": "none (filter matches only session20/summary20 paths)"
+      }
+    ],
+    "remedy_deferred": "re-pinning the two sessions' constants must accompany a future commit together with the session-18 ledger re-issue (its verifier hash is pinned); not edited this session, per no-git-mutation and no-weakening mandates"
+  },
+  "notes": [
+    "Sidecar-only corrections per the approved decision: the six entry-pinned living files are byte-identical at exit; the nine documents carrying the R1 clause and the R2/R3/R6/R7a prose remain untouched, with replacement text in reports/session23a_claim_corrections.json",
+    "Accepted re-render differences on reports/experiment_status_table.md are limited to the timestamp (line 3), the +report/+tests stage rows, and the 13/13 -> 15/15 note",
+    "The deviation register is untouched; PD-57 (S-f misalignment) and PD-58 (D1 composition headline) are proposed as sidecar text in the corrections companion",
+    "No git mutations were made (no commit, amend, tag, branch, stage, stash, reset, clean); the working tree diff consists of the four modified scripts and the seven added files",
+    "/tmp/opencode/s22 (session-22 scratch) no longer exists; all Session-23A re-derivations were performed in-session from frozen artifacts",
+    "summary23a.md was added after the session's recorded runs at user request (narrative recap, no verification-bearing claims); the verifier deliverable list was extended to require it, and this ledger and the corrections companion (verifier hash) were updated in the same follow-up, then re-verified (13/13, suite re-run)"
+  ]
+}

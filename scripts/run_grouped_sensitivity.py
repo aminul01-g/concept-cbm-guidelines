@@ -221,7 +221,12 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
 
     comparison: dict[str, Any] = {"available": False}
     if "C3" in arms and "C0" in arms:
-        paired = confmod_paired(oof["C3"], oof["C0"], y_pool,
+        # Both arm arrays are in fold order while y_pool is in pool order; reindex the arms
+        # with the same permutation used for ``pooled`` above. Passing the fold-order arrays
+        # against the pool-order y misaligns the pairs (finding R6,
+        # reports/session22_issue_register.json), which flipped the sign of the contrast.
+        paired = confmod_paired(np.asarray(oof["C3"])[order], np.asarray(oof["C0"])[order],
+                                 y_pool,
                                  int(cfg["endpoints"]["bootstrap_resamples"]),
                                  int(cfg["endpoints"]["bootstrap_seed"]))
         comparison = dict(
