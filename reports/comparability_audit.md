@@ -1,5 +1,16 @@
 # Comparability Audit
 
+> **Status: LIVE, with corrections applied 2026-10-13 (Session 10).** This document is **not**
+> superseded and is not a historical record. Its structural findings — the frozen splits, the
+> shared evaluation order, the budget parity, the R2 threshold objection (§4) and the prefix-group
+> confound (§6) — remain current and are unchanged. Three statements inside it did not survive the
+> independent audit and have been corrected in place with dated notes, original text left visible:
+> the `C1_nn` row (twice — once for the value, once for the assurance that the value was correct)
+> and the `X1` vs `C3` contrast. Section 2's results table draws its numbers from
+> **`reports/prospective_v2/`**, the operative result set. Corrections are itemised in
+> `reports/final_independent_audit.md` D1–D3 and in `reports/deviation_and_limitation_register.md`.
+> Nothing here was rewritten to conceal a result.
+
 **Question.** Can differences between the experimental conditions be attributed to concept-bank
 construction, rather than to unrelated modelling differences?
 
@@ -55,26 +66,38 @@ case indices across arms, which is only valid if the arms are aligned; that is c
 | `C4` edited, unpruned | 7 | 1.000 | 0.7002 | – |
 | `X1` edited, no guideline | 3 | 0.429 | 0.6972 | – |
 | `X2` authored + guideline | 3 | 0.429 | 0.6972 | – |
-| `C1_nn` | 7 | 1.000 | 0.7391 | 0.0136 |
+| `C1_nn` | 7 | 1.000 | 0.7346 | 0.0128 |
 | `C3_nn` | 3 | 0.429 | 0.7231 | 0.0297 |
 | `C4_nn` | 7 | 1.000 | 0.7391 | 0.0123 |
 | `X1_nn` | 3 | 0.429 | 0.7231 | 0.0297 |
 | `X2_nn` | 3 | 0.429 | 0.7292 | 0.0089 |
 
 > **Correction, Session 6.** This table previously gave `C1_nn` as 0.7307 (SD 0.0128), which
-> contradicted the run artifact it was drawn from (`reports/prospective_v1/results_test.csv`:
-> 0.7391, SD 0.0136). The artifact value is correct. Note that `C1_nn` and `C4_nn` are trained on
-> the **same** seven-concept bank and are not expected to differ; the row that reads 0.7307 was a
+> contradicted the run artifact it was drawn from. The row that reads 0.7307 was a
 > transcription error, not a distinct measurement. Because neural training is not
 > thread-deterministic (`experiments/interventions_v2/reproducibility.json`: 91–110 differing
 > fields per run pair, all neural), `_nn` rows are not reproducible to four decimals and should be
 > read as a range for the procedure. Linear rows are bitwise deterministic and reproduce exactly.
+>
+> **Correction, Session 10.** The Session-6 note above asserted *"The artifact value is correct"*,
+> naming `reports/prospective_v1/results_test.csv` (0.7391, SD 0.0136). Against the **operative**
+> bundle `reports/prospective_v2/results_test.csv` that value is **not** correct — it belongs to the
+> superseded `prospective_v1` run. The row now reads 0.7346 / 0.0128 from `prospective_v2`. The
+> Session-6 assertion is left visible above rather than deleted, because the correction history is
+> part of the record.
+>
+> **Correction, Session 10.** The Session-6 note also asserted that `C1_nn` and `C4_nn` *"are not
+> expected to differ"*. That premise is superseded: on `prospective_v2` they **do** differ
+> (0.7346 vs 0.7391), because each is a separately-seeded neural training and
+> `models.train_bottleneck` is not thread-deterministic on CPU. An independent re-run on
+> 2026-10-13 measured a third value-set for `C1_nn` (0.7368, SD 0.0101). They share a concept bank;
+> they do not share a training outcome. See `reports/final_independent_audit.md` D1–D2.
 
 | Contrast | Factors differing | Estimate | Identifiable as |
 |---|---|---|---|
 | **H4** `C3` vs `C4` | `prune` only | **−0.0034** [−0.0489, +0.0377] | the effect of pruning |
 | `C3` vs `C1` | generation mode, guideline, prune | −0.0034 [−0.0489, +0.0377] | *nothing* — three factors |
-| **RQ2′** `X1` vs `C3` | `guideline_supplied` only | **+0.0000** | the effect of the guideline, editing arm |
+| **RQ2′** `X1` vs `C3` | `guideline_supplied` only | **UNAVAILABLE** | *an identity, not a result* — the two banks are the same three concepts |
 | **RQ2′** `X2` vs `C2` | `guideline_supplied` only | **NOT AVAILABLE** | nothing — `C2` has no evaluable bank |
 | `H1` `C3` vs `C0` | bank vs no bottleneck | −0.0477 [−0.1190, +0.0107] | descriptive only (H1 withdrawn) |
 
@@ -85,6 +108,23 @@ case indices across arms, which is only valid if the arms are aligned; that is c
 and unconditioned editors returned the same three concepts. This is reported as *no detectable
 guideline effect*, not as evidence of one, and per §9.2 it **does not lift the `H2 NOT IDENTIFIABLE`
 label**. `X2` vs `C2` is unavailable, not zero: `C2`'s single authored concept is pruned to nothing.
+
+> **Correction, Session 10 — this paragraph was retracted.** It previously concluded that the
+> `X1` vs `C3` contrast is *"no detectable guideline effect"*. **That inference was wrong**, and the
+> conclusion does not survive it. The contrast is not a null — it is an **identity**: both
+> conditions hold the same three concepts, concept heads are fitted per concept, and the label head
+> consumes a fixed concatenation, so the predictions are bitwise identical. Any difference is zero
+> **by construction**. A number that is zero by construction measures nothing, and reporting it as
+> a null credits the design with a measurement it never made.
+>
+> The contrast is therefore reported **`UNAVAILABLE`** — see the table above. The estimable
+> single-factor guideline contrast is `X2` vs `C2`, and it shows a large effect: **+6.0 annotated
+> concepts per draw** (6.30 with guideline vs 0.30 without), **10 of 10** paired draws favouring
+> the guideline, Wilcoxon signed-rank **p = 0.00195**, sign test **p = 0.00195**.
+> See `reports/hypothesis_adjudication.md` §H2, which states of the earlier reading: *"That reading
+> is wrong."* Registered as PD-39 and PD-42 in `reports/deviation_and_limitation_register.md`.
+> Traced by the independent audit in `reports/final_independent_audit.md` D3 — this paragraph was
+> found still carrying the retracted claim after PD-39 had been declared resolved.
 
 ---
 

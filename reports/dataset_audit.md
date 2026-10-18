@@ -159,7 +159,7 @@ reason given in Sec. 3.5 above.
 The three-level encoding is verified against the dataset's own `seven_point_score`
 field by reconstructing that score from the encoded levels alone. Agreement is
 **100% of the 1010 released cases**. This check is run by
-`tests/test_splits_and_encoding.py::test_encoded_levels_reconstruct_the_published_seven_point_score`;
+`tests/test_splits_and_encoding.py::TestEncoding::test_encoded_levels_reconstruct_the_published_seven_point_score`;
 it previously disagreed on 5.2% of cases, all of them `dotted` vascular patterns that
 the encoder under-counted by 2 points.
 

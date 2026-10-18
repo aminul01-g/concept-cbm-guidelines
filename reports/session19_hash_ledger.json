@@ -1,0 +1,84 @@
+{
+  "schema": "session19_hash_ledger/v1",
+  "session": 19,
+  "generated": "2026-10-18T10:40:00+06:00",
+  "git_head": "21d444e53e61efef712be9ecb38cc0cb3335c008",
+  "branch": "main",
+  "policy": "Additions only. No commit, amend, tag, branch, reset, stash, or revert was performed. No pre-existing file was edited, moved, or overwritten. Hashes of pre-existing artifacts were recomputed for verification only. Bookkeeping files (this ledger, the execution report, and the session summary) are not self-hashed.",
+  "artifacts": [
+    {
+      "path": "scripts/session19_audit_verify.py",
+      "kind": "verifier",
+      "sha256": "826842805d02c5d90a9345a1dc86360eb2df031dfc53d9f2c2135181d941888e",
+      "note": "read-only by construction; 86/86 checks passed on the final tree"
+    },
+    {
+      "path": "reports/session19_traceability_matrix.json",
+      "kind": "traceability_matrix",
+      "sha256": "c8d2f0c2a86f17f8e689f77a79e9794ae4bce6c38150e356820d1a4fb682a4c5",
+      "note": "schema session19_traceability_matrix/v1; 28 claim rows (23 proposal_faithful, 5 post_hoc_declared)"
+    },
+    {
+      "path": "reports/session19_methodology_contribution_audit.md",
+      "kind": "audit_report",
+      "sha256": "b113c884eb868dbf86ea7b2678dbd6003c297859404024a61896914f60298092",
+      "note": "sections 1-9; all figures re-derived by the verifier before finalization"
+    },
+    {
+      "path": "tests/test_session19_audit.py",
+      "kind": "test_module",
+      "sha256": "38cf3f72ff2df688daad9605a882a2b50b1d5fc3624a628ed522adb7d84ae5f6",
+      "note": "pins verifier, matrix, ledger, and audit invariants"
+    }
+  ],
+  "bookkeeping_files_not_self_hashed": [
+    {
+      "path": "reports/session19_hash_ledger.json",
+      "kind": "hash_ledger",
+      "note": "this ledger"
+    },
+    {
+      "path": "reports/session19_execution_report.md",
+      "kind": "execution_report",
+      "note": "session execution record"
+    },
+    {
+      "path": "summary19.md",
+      "kind": "session_summary",
+      "note": "root-level session summary"
+    }
+  ],
+  "living_documents_as_found": [
+    {
+      "path": "reports/final_research_verdict.md",
+      "git_status": "A ",
+      "sha256": "35049392653df54dedf1ebcb111f58da8da060d9a14ef2a61a8d94ded3d33c55",
+      "note": "staged under the finalization workstream; not touched by this session"
+    },
+    {
+      "path": "reports/experiment_status_table.md",
+      "git_status": "M ",
+      "sha256": "fcea126f103ccb18e66db02a98a7bb548e123a57261e6cdb83b422978fcc3b78",
+      "note": "staged under the finalization workstream; not touched by this session"
+    }
+  ],
+  "verification": {
+    "verifier_path": "scripts/session19_audit_verify.py",
+    "verifier_checks_passed": "86/86",
+    "key_recomputations": [
+      "adjudication_v2: all 10 verdict strings and the recorded tally match verdicts.csv (H1 not_testable, H2 not_identifiable, H3/RQ3 confirmed +0.2816 n=55, H4/RQ4 confirmed -0.0034 n=80, H5/RQ1 inconclusive, RQ5 not_confirmed)",
+      "prospective_v2: C-Rule 0.9443, oracle 0.9416, C0 0.7452, C1 0.7002, C3 0.6972; concept accuracies C1 0.7464 (7), C3 0.6750 (3); C3-C0 and C3-C4 contrasts recomputed",
+      "banks: ids 82d9f10a/4f53cda1/58581346/747c6fff; X1 bank identical to C3 bank; C2 bank empty after pruning; coverage 1.0/0.4286/0.0",
+      "guideline effect: annotated concepts per draw 0.30 vs 6.30 (+6.0), 10/10 draws, Wilcoxon p = 0.001953125; provenance audit 53 calls / 737 decisions / 6 banks",
+      "E3: 10/10 input digests and 15/15 output hashes recomputed from experiments/session17_e3/hash_ledger.json; per-case accuracies 187/240 vs 162/240; AUROC 0.905416 vs 0.697178; diff +0.104167 CI [+0.054167, +0.162500]; five anchors; futility 0.070833 >= 0.02; test_read_count = 1",
+      "encoder diagnostic: 127 non-empty subsets; ceiling +0.033562 below resolvable margin 0.079845; decomposition shares 0.111121 / 0.888879; incremental predicted +0.000763 vs true-but-unpredicted +0.155988; recoverability 0.746429 vs majority 0.671429",
+      "session16: H1 gap 0.241419 and prediction share 0.888879; 7077 annotation cells, 0 missing; patient-id / repeated-annotation / annotator-id flags all false",
+      "E1: grid best 0.758929 vs shipped 0.746429 (below resolution); E2: all-seven 0.725 and C3 0.659722, no seed CI excludes zero",
+      "dataset and run ledgers: splits 374/80/80 with 23 test positives; 15/15 stages success; session18 ledger artifacts re-hash and living-document as-found hashes unchanged"
+    ],
+    "test_suites": {
+      "session19_module": "tests/test_session19_audit.py: 9 passed",
+      "full_suite": "766 passed in 91.73s (757 before Session 19 additions)"
+    }
+  }
+}

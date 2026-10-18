@@ -254,6 +254,33 @@ class TestStrictWriters:
         )
         assert result.as_dict()["p_value"] > 0.0
 
+    def test_the_floor_also_survives_verdict_serialisation(self):
+        """The same defect reached the published bundle through a second path.
+
+        ``PairedDifference.as_dict`` skipped rounding at the floor but ``Verdict.as_dict`` did
+        not, so ``verdicts.csv`` carried ``1e-12`` while ``hypothesis_verdicts.json`` and
+        ``rq_verdicts.json`` carried ``0.0`` for the same H3/RQ3 p-value. validate_verdicts
+        could not catch it: it checks the in-memory value, and the rounding happened later, in
+        the serialiser.
+        """
+        verdict = adj.Verdict(
+            name="H3", verdict="confirmed", estimand="e",
+            analysis="reports/hypothesis_adjudication.md#h3",
+            effect=0.2816, ci=(0.1622, 0.4042),
+            p_value=metrics.P_VALUE_FLOOR, n=55,
+        )
+        assert verdict.as_dict()["p_value"] == metrics.P_VALUE_FLOOR
+        assert verdict.as_dict()["p_value"] > 0.0
+
+    def test_ordinary_p_values_are_still_rounded(self):
+        """The floor exemption must not make every p-value raw."""
+        verdict = adj.Verdict(
+            name="RQ1", verdict="inconclusive_due_to_insufficient_precision",
+            estimand="e", analysis="reports/rq_adjudication.md#rq1",
+            effect=-0.0477, ci=(-0.119, 0.0107), p_value=0.1261234567, n=80,
+        )
+        assert verdict.as_dict()["p_value"] == 0.126123
+
 
 class TestPublishedArtifacts:
     """Guards on the artifacts themselves, so a defect cannot return unnoticed."""

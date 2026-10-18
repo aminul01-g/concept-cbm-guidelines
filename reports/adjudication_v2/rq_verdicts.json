@@ -78,7 +78,7 @@
         0.1622,
         0.4042
       ],
-      "p_value": 0.0,
+      "p_value": 1e-12,
       "n": 55,
       "detail": {
         "endpoint": "corrective_vs_decoy_symmetry (A15), direction upward, null 0",

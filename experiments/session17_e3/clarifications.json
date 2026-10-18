@@ -1,0 +1,37 @@
+{
+  "schema": "session17_e3_clarifications/v1",
+  "generated": "2026-10-17T20:34:48+06:00",
+  "clarifications": [
+    {
+      "id": "E3-C1",
+      "question": "Fitting grid for both arms",
+      "decision": "the shipped grid [0.01, 0.1, 1.0, 10.0] (S14 'shipped procedure' reading), tuned on validation only, for the concept and label heads."
+    },
+    {
+      "id": "E3-C2",
+      "question": "C1 feature definition",
+      "decision": "the open_clip image embedding produced by ``model.encode_image`` at 512 dimensions with the checkpoint's own preprocessing pipeline; no L2 renormalisation (the card's cosine recipe normalises only for its similarity computation; this is an interpretation recorded before extraction)."
+    },
+    {
+      "id": "E3-C3",
+      "question": "Decision-rule residual cell",
+      "decision": "paired CI lower bound > 0 with point estimate < +0.05 is reported as 'positive, below the minimum meaningful effect' and reported in the inconclusive family."
+    },
+    {
+      "id": "E3-C4",
+      "question": "Harness gate and futility definitions",
+      "decision": "harness gate: C2 refit arrays <= 5e-7 against C3.npz (and the all-seven refit against C1.npz) AND C2 versus shipped-replay validation per-concept quality <= 5e-7, validation-only; futility: mean per-concept accuracy over the three C3 concepts on validation, C1 - C2 < +0.02."
+    },
+    {
+      "id": "E3-C5",
+      "question": "All-seven bank",
+      "decision": "fitted per arm as a secondary (exploratory) analysis under the same procedure."
+    },
+    {
+      "id": "E3-C6",
+      "question": "C2 feature source",
+      "decision": "fresh extraction of all 534 images in the session-17 namespace with an equality check <= 5e-7 against the frozen Session-14 ResNet-50 caches (abort on mismatch), then fit from the fresh cache."
+    }
+  ],
+  "note": "accepted before execution; recorded before any image was read"
+}

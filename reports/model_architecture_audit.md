@@ -37,7 +37,7 @@ image ──► frozen ResNet-50 ──► 2048-d ──► StandardScaler+PCA(1
 per-concept distribution, concatenates them into a `K × 3` vector, and fits the label head on **that
 vector**. The label head's input dimension is `K × LEVELS`, never the feature width.
 
-**Verified.** `tests/test_confirmatory_evaluation.py::test_linear_label_head_input_dimension_is_concepts`
+**Verified.** `tests/test_confirmatory_evaluation.py::TestConceptOnlyPathwayPersists::test_linear_label_head_input_dimension_is_concepts`
 asserts `head.coef_.shape[1] == K*3` and `!= n_pca`.
 
 ### 1.2 Neural bottleneck (`*_nn` conditions)

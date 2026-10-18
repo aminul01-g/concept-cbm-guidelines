@@ -1,7 +1,7 @@
 {
   "method": "exact-identifier resolution only; bibliographic search is not permitted",
   "method_note": "Search was rejected after it returned a 2026 SSRN paper for Koh 2020, a 2022 follow-up for Adebayo 2018, and a laser-physics paper for a guessed Oikarinen arXiv id. Title, first author and year must all agree before VERIFIED.",
-  "verified_at": "2026-10-11",
+  "verified_at": "2026-10-13",
   "sources": [
     "CrossRef REST /works/{doi}",
     "arXiv API",
@@ -30,7 +30,7 @@
           "route": "crossref",
           "identifier": "10.1038/s41551-026-01764-x",
           "retrieved": {
-            "title": "An explainable biomedical foundation model via large-scale concept-enhanced vision\u2013language pretraining",
+            "title": "An explainable biomedical foundation model via large-scale concept-enhanced vision–language pretraining",
             "venue": "Nature Biomedical Engineering",
             "year": 2026,
             "authors": [
@@ -100,7 +100,7 @@
             "venue": "Scientific Reports",
             "year": 2026,
             "authors": [
-              "N\u00e1poles, Gonzalo",
+              "Nápoles, Gonzalo",
               "Grau, Isel",
               "Salgueiro, Yamisleydi"
             ],
@@ -122,7 +122,7 @@
             "title": "Concept Inconsistency in Dermoscopic Concept Bottleneck Models: A Rough-Set Analysis of the Derm7pt Dataset",
             "year": "2026",
             "authors": [
-              "Gonzalo N\u00e1poles",
+              "Gonzalo Nápoles",
               "Isel Grau",
               "Yamisleydi Salgueiro"
             ]
@@ -239,11 +239,11 @@
             "title": "CBVLM: Training-free Explainable Concept-based Large Vision Language Models for Medical Image Classification",
             "year": "2025",
             "authors": [
-              "Cristiano Patr\u00edcio",
+              "Cristiano Patrício",
               "Isabel Rio-Torto",
               "Jaime S. Cardoso",
-              "Lu\u00eds F. Teixeira",
-              "Jo\u00e3o C. Neves"
+              "Luís F. Teixeira",
+              "João C. Neves"
             ]
           },
           "checks": {

@@ -12,8 +12,11 @@ Run from the repository root::
         --out reports/adjudication_v2 --experiment-out experiments/adjudication_v2
 
 Reads only committed artifacts plus the frozen feature cache, recomputes every quantity a
-verdict depends on, and writes into ``reports/adjudication/`` and ``experiments/adjudication/``
-unless redirected. Nothing outside the chosen directories is touched, and the protected
+verdict depends on, and writes into ``reports/adjudication_v2/`` and ``experiments/adjudication_v2/``
+(the operative bundle) unless redirected. Session 10 changed the default from
+``reports/adjudication/``, which is the superseded Session-6 bundle retained as history for PD-31
+and PD-41: the bare invocation above used to regenerate that bundle and leave the operative one
+stale. Nothing outside the chosen directories is touched, and the protected
 ``prospective_v1``, ``experiments/prospective_v1`` and ``concepts/historical`` directories are
 verified byte-identical before and after.
 
@@ -48,8 +51,13 @@ from concept_cbm import metrics as metricsmod           # noqa: E402
 from concept_cbm import provenance as provenancemod       # noqa: E402
 from concept_cbm.schema import concept_ids, load_schema  # noqa: E402
 
-REPORT_DIR = cfgmod.REPORTS / "adjudication"
-EXPERIMENT_DIR = cfgmod.EXPERIMENTS / "adjudication"
+#: Operative bundle. Defaults were ``adjudication`` until Session 10: the bare invocation
+#: documented in this module's docstring regenerated the superseded Session-6 bundle and left this
+#: one stale, so a reviewer re-deriving the verdicts that way concluded the operative bundle was
+#: out of date. ``reports/adjudication/`` is retained unmodified as the evidence for PD-31/PD-41
+#: and is no longer written by default; pass ``--out reports/adjudication`` to reproduce it.
+REPORT_DIR = cfgmod.REPORTS / "adjudication_v2"
+EXPERIMENT_DIR = cfgmod.EXPERIMENTS / "adjudication_v2"
 
 #: Which run's artifacts this adjudication reads. A second prospective run writes its own
 #: namespace, and a verdict must never be computed against a mixture of the two.
@@ -1076,7 +1084,7 @@ def main(argv: list[str] | None = None) -> dict:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default=None, help="override the report directory")
     parser.add_argument("--experiment-out", default=None,
-                        help="override the experiment directory (default experiments/adjudication)")
+                        help="override the experiment directory (default experiments/adjudication_v2)")
     parser.add_argument("--namespace", default=None,
                         help="the prospective run whose artifacts are adjudicated "
                              "(default prospective_v1). A verdict is never computed against a "

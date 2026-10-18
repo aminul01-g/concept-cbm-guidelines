@@ -28,6 +28,11 @@
 #
 # Regenerate with:  uv pip freeze --python .venv/bin/python > environment.lock
 #
+# Updated 2026-10-17 (Session 17, E3): added the open_clip_torch 3.3.0 dependency tree
+# (open-clip-torch, ftfy, regex, safetensors, timm) for the domain-pretrained-encoder
+# experiment; recorded as deviation ENV-OPENCLIP in reports/session17_e3_results.json.
+# No existing pin changed.
+#
 # Python: 3.12.13
 # Platform: linux x86_64, CPython 3.12 (CPU-only wheels)
 
@@ -58,6 +63,7 @@ filelock==4.1.0
 fonttools==4.66.1
 fqdn==1.6.0
 fsspec==2026.9.0
+ftfy==6.3.1
 h11==0.16.0
 hf-xet==1.7.0
 httpcore2==2.13.1
@@ -107,6 +113,7 @@ networkx==3.7
 notebook-shim==0.2.4
 notebook==7.6.3
 numpy==2.5.3
+open-clip-torch==3.3.0
 packaging==26.3
 pandas==3.0.6
 pandocfilters==1.5.1
@@ -127,11 +134,13 @@ python-json-logger==4.2.0
 pyyaml==6.0.3
 pyzmq==27.2.0
 referencing==0.37.0
+regex==2026.9.29
 requests==2.34.2
 rfc3339-validator==0.1.4
 rfc3986-validator==0.1.1
 rfc3987-syntax==1.1.0
 rpds-py==2026.9.1
+safetensors==0.8.0
 scikit-learn==1.9.1
 scipy==1.18.1
 send2trash==2.1.0
@@ -142,6 +151,7 @@ stack-data==0.6.3
 sympy==1.14.0
 terminado==0.18.1
 threadpoolctl==3.7.0
+timm==1.0.30
 tinycss2==1.5.1
 torch==2.14.1+cpu
 torchvision==0.29.1+cpu

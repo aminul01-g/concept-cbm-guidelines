@@ -1,0 +1,208 @@
+{
+  "schema": "session16_concept_sufficiency_ledger/v1",
+  "session": 16,
+  "generated": "2026-10-17T19:09:14+06:00",
+  "git_head": "21d444e53e61efef712be9ecb38cc0cb3335c008",
+  "protocol_sha256": "cf10ad6c82d48fe54c31e4e6fc8b400c3830fb76fa64d3c436d82fb7d1377701",
+  "script_sha256": "989680a6a4f64cc5247e7bfe92dd4390921f1f44a8c6a445ea715cbab49a4b54",
+  "inputs": [
+    {
+      "kind": "feature_cache",
+      "split": "train",
+      "path": "data/features/train_b26986b30912_resnet50_lvl3_af9820c4.npz",
+      "sha256": "98a38530901cf68f3475bcf4ec7f4e30c52b84434d9d057846a58595978ff57e",
+      "expected": "98a38530901cf68f3475bcf4ec7f4e30c52b84434d9d057846a58595978ff57e",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "feature_cache",
+      "split": "valid",
+      "path": "data/features/valid_c3e788dd308c_resnet50_lvl3_af9820c4.npz",
+      "sha256": "7dd19e23ed12c9c5510cf3a9a3cbfc41b871724a748e103673f3315741bd3916",
+      "expected": "7dd19e23ed12c9c5510cf3a9a3cbfc41b871724a748e103673f3315741bd3916",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "feature_cache",
+      "split": "test",
+      "path": "data/features/test_c864f17f6f8d_resnet50_lvl3_af9820c4.npz",
+      "sha256": "423656d8213c6d447bf2c1d8e97021503adbb6c05deb6a929885a3bb8c7b4147",
+      "expected": "423656d8213c6d447bf2c1d8e97021503adbb6c05deb6a929885a3bb8c7b4147",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "split_manifest",
+      "split": "all",
+      "path": "data/manifests/primary_splits.csv",
+      "sha256": "5bfae41ba0e96953ca97c7c7045c46f76349f4b5589c921ab5438a58bbcbad1e",
+      "expected": "5bfae41ba0e96953ca97c7c7045c46f76349f4b5589c921ab5438a58bbcbad1e",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "checkpoint",
+      "split": "C1",
+      "path": "experiments/prospective_v2/checkpoints/C1.npz",
+      "sha256": "bad45aedf5e0e897ed5b2c82521dcaf94c692234b54230640cc78f632370b93c",
+      "expected": "bad45aedf5e0e897ed5b2c82521dcaf94c692234b54230640cc78f632370b93c",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "checkpoint",
+      "split": "C3",
+      "path": "experiments/prospective_v2/checkpoints/C3.npz",
+      "sha256": "a788536d38a3f34582eb5221bc054a2832e881493174733c970a11ba048952bc",
+      "expected": "a788536d38a3f34582eb5221bc054a2832e881493174733c970a11ba048952bc",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "checkpoint",
+      "split": "oracle",
+      "path": "experiments/prospective_v2/checkpoints/oracle.npz",
+      "sha256": "24a9c583bb939ab39f3ede2e4cb61e9472011c04e6d099cc5d7b240b8d8a82ed",
+      "expected": "24a9c583bb939ab39f3ede2e4cb61e9472011c04e6d099cc5d7b240b8d8a82ed",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "checkpoint_index",
+      "split": "checkpoints",
+      "path": "experiments/prospective_v2/checkpoints/index.json",
+      "sha256": "3f34df0bf465ac489e5824fd6ab7fb929943a3986586880ccde55895f9fe9869",
+      "expected": "3f34df0bf465ac489e5824fd6ab7fb929943a3986586880ccde55895f9fe9869",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "checkpoint",
+      "split": "repaired_C3",
+      "path": "experiments/session14_concept_head_regularization/repaired_C3.npz",
+      "sha256": "bcd37d655320cee52b3627eae76e0d09cb6b525931a20fb8ae825b8b24788fd3",
+      "expected": "bcd37d655320cee52b3627eae76e0d09cb6b525931a20fb8ae825b8b24788fd3",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "checkpoint",
+      "split": "repaired_C1",
+      "path": "experiments/session14_concept_head_regularization/repaired_C1.npz",
+      "sha256": "7bac77082002b6ef021b31d80e23beb216f7ff0bb3e219b0fe21f5fc5ca34a75",
+      "expected": "7bac77082002b6ef021b31d80e23beb216f7ff0bb3e219b0fe21f5fc5ca34a75",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "session14_index",
+      "split": "s14",
+      "path": "experiments/session14_concept_head_regularization/index.json",
+      "sha256": "4c9b50f48001e73b99db356a38e4f1f3010a8502252fdb2c5da123335125f3d6",
+      "expected": "4c9b50f48001e73b99db356a38e4f1f3010a8502252fdb2c5da123335125f3d6",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "session14_results",
+      "split": "s14",
+      "path": "reports/session14_concept_head_regularization_results.json",
+      "sha256": "330f3727f4ca8c0cf371a4c1e3aa6993dae261027e8230828d4b773c9cc3978f",
+      "expected": "330f3727f4ca8c0cf371a4c1e3aa6993dae261027e8230828d4b773c9cc3978f",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "session15_results",
+      "split": "s15",
+      "path": "reports/session15_oracle_gap_results.json",
+      "sha256": "8b0633eef022492d18cabc7a2bcf767b366b435030bba03e0bc110c458c754fa",
+      "expected": "8b0633eef022492d18cabc7a2bcf767b366b435030bba03e0bc110c458c754fa",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "session15_ledger",
+      "split": "s15",
+      "path": "experiments/session15_oracle_gap_audit/hash_ledger.json",
+      "sha256": "2d882d06ece282e3a43f8c72425394c62fb262e3679aec13d97e6b602587e430",
+      "expected": "2d882d06ece282e3a43f8c72425394c62fb262e3679aec13d97e6b602587e430",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "session15_per_case",
+      "split": "s15",
+      "path": "experiments/session15_oracle_gap_audit/per_case_predictions.csv",
+      "sha256": "1ad3316b98d1ea035845c73d3d07c43610dced5950b49c979f1a0050af91b6dd",
+      "expected": "1ad3316b98d1ea035845c73d3d07c43610dced5950b49c979f1a0050af91b6dd",
+      "expected_source": "recorded",
+      "match": true
+    },
+    {
+      "kind": "diagnostic_json",
+      "split": "encoder",
+      "path": "reports/encoder_diagnostic.json",
+      "sha256": "1a6189356ca0de6b3ec2d473609ebfd07a38e3db01a38e64286d42d2f32b8860",
+      "expected": null,
+      "expected_source": "session16_first_record",
+      "match": null
+    },
+    {
+      "kind": "method_decision",
+      "split": "evidence",
+      "path": "reports/method_decision.md",
+      "sha256": "d4ffae751763b3607c56821de215fd0d4fb686ea3b4450342db7d75f4183c05e",
+      "expected": null,
+      "expected_source": "session16_first_record",
+      "match": null
+    },
+    {
+      "kind": "coverage_redundancy",
+      "split": "evidence",
+      "path": "reports/guideline_coverage_and_redundancy.json",
+      "sha256": "11b747c925ae71ce26d5b6476f7406956b9f9eab7c6727b2e59b9b95aa53eb8a",
+      "expected": null,
+      "expected_source": "session16_first_record",
+      "match": null
+    },
+    {
+      "kind": "dataset_audit",
+      "split": "evidence",
+      "path": "reports/dataset_audit.md",
+      "sha256": "1f3192e990d9a6c31c4f50db9c9d7fb3cc1fc997204d605ebf88f666af9f2bab",
+      "expected": null,
+      "expected_source": "session16_first_record",
+      "match": null
+    },
+    {
+      "kind": "annotation_eligibility",
+      "split": "evidence",
+      "path": "reports/annotation_eligibility.md",
+      "sha256": "fa6434b8bc4a7cbe82dffee505b9a01df25a43c5ff5aa2f70a6da9e429cef55b",
+      "expected": null,
+      "expected_source": "session16_first_record",
+      "match": null
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "results",
+      "path": "reports/session16_concept_sufficiency_results.json",
+      "sha256": "09a89e982d34c4ab35367e30f3d2a469893ab62c77606e7efee31213c54358da"
+    },
+    {
+      "kind": "per_case_concept_errors",
+      "path": "experiments/session16_concept_sufficiency/per_case_concept_errors.csv",
+      "sha256": "76ef034f4cc4b32d53c118216cd3a01700c871c9dc5f3996bc7bd159dadae72c"
+    },
+    {
+      "kind": "concept_label_association",
+      "path": "experiments/session16_concept_sufficiency/concept_label_association.csv",
+      "sha256": "37f7776f94d084ca7490de18a1ef63b8c88a53f1b52e71e7d3be51658566fb81"
+    }
+  ],
+  "note": "expected_source='recorded' rows are hard gates against digests recorded in the Session 14 index/checkpoint metadata and the Session 15 ledger; 'session16_first_record' rows had no historical digest and are anchored by content (annotation metadata anchors, diagnostic JSON content anchors, seven-point reconstruction). The earlier Session 16 plan's stale note about S15 artifacts is superseded by the Session 15 ledger digests recorded here."
+}

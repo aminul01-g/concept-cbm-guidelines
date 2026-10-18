@@ -575,7 +575,7 @@ def build_status_table(config: dict[str, Any], ledger: dict[str, Any]) -> str:
              f"(the ledger records the rest; the report and test stages run after it by design)"
              if ledger.get("partial") else f"{done} of {observed} stages completed")
     w(f"| clean-environment rerun | see `reports/reproducibility.md` Part B | built from "
-      f"`git archive {ledger.get('git', {}).get('describe', 'the tagged tree')}`, so no "
+      f"`git archive {ledger.get('git', {}).get('describe') or 'the tagged tree'}`, so no "
       f"untracked file can contribute; {scope}, and "
       f"{checkpoints.get('n_matching', 0)}/{checkpoints.get('n_exported', 0)} linear "
       f"checkpoints reproduced byte-identically in a second tree |")
