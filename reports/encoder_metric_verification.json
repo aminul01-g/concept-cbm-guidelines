@@ -1,0 +1,2020 @@
+{
+ "schema": "encoder_metric_verification/v1",
+ "method": "Independent recomputation from cached features and frozen checkpoints using code paths traced in the three encoder scripts and src/concept_cbm/. No training was performed for blocks A-D or E1; no existing artifact was modified.",
+ "tolerance": 5e-07,
+ "conventions_discovered": {
+  "sd": "encoder_diagnostic.json reports SAMPLE standard deviation (ddof=1) in both A.by_bank_size[*].sd and A.all_subsets.sd; the artifact does not state this.",
+  "cost_sign": "B_gap_decomposition reports composition_cost and prediction_cost as negative; the script computes pruned_ceiling-ceiling and realised-pruned_ceiling, both negative under that convention.",
+  "diagnostic_head_C": "Diagnostic blocks A and C use FIXED label-head regularisation (oracle C=1.0, block-C C=0.1), NOT the pipeline validation-tuned tune_c. E1 and E2 use tune_c. Figures from the two conventions are not interchangeable: features_only is 0.784897 at C=0.1 but 0.745233 when validation-tuned."
+ },
+ "e2_reproduction": {
+  "method": "Reproduced by executing the UNMODIFIED scripts/encoder_concept_adaptation.py source in-process with a single in-memory patch to the OUTPUT constant so the run wrote reports/encoder_concept_adaptation_repro.json. No file under scripts/ and no original artifact was modified; original sha256 re-verified as unchanged (410315cec37cf6108c872690a451ec813b50656ec52348e1a698064b9f481345).",
+  "wall_clock_seconds": 437.7,
+  "fields_compared": 241,
+  "fields_identical": 238,
+  "material_differences": [],
+  "non_deterministic_fields": [
+   "runs[0].seconds",
+   "runs[1].seconds",
+   "runs[2].seconds"
+  ],
+  "verdict": "E2 REPRODUCED BIT-EXACTLY. All 3 seeds, all per-epoch trajectories, all bottleneck AUROCs, all concept accuracies and all paired bootstrap confidence intervals match to <=5e-9. The only differing fields are the three per-seed wall-clock timings, which are not scientific quantities.",
+  "key_reproduced_values": {
+   "per_seed_C3_auroc_original": [
+    0.778795,
+    0.738368,
+    0.738368
+   ],
+   "per_seed_C3_auroc_repro": [
+    0.778795,
+    0.738368,
+    0.738368
+   ],
+   "best_epoch_original": [
+    0,
+    1,
+    0
+   ],
+   "best_epoch_repro": [
+    0,
+    1,
+    0
+   ],
+   "C3_auroc_mean": [
+    0.751844,
+    0.751844
+   ],
+   "C3_auroc_sd": [
+    0.023341,
+    0.023341
+   ]
+  }
+ },
+ "summary": {
+  "total_checks": 212,
+  "within_tolerance": 212,
+  "outside_tolerance": 4,
+  "not_applicable": 1,
+  "e2_reproduction": {
+   "fields_identical": 238,
+   "material_differences": 0,
+   "non_deterministic_fields": 3
+  },
+  "note_outside_tolerance": "The 4 remaining rows all derive from the 4-dp rounding of the hardcoded constant REFERENCE[\"C3_auroc\"]=0.6972 versus the exact C3 checkpoint value 0.697178. Cause identified; residual ~2e-5."
+ },
+ "checks": [
+  {
+   "group": "provenance",
+   "metric": "split_digest[train]",
+   "reported": "train_b26986b30912_resnet50_lvl3_af9820c4.npz",
+   "recomputed": "b26986b30912",
+   "difference": null,
+   "within_tolerance": true,
+   "note": "n=374; digest present in cache filename"
+  },
+  {
+   "group": "provenance",
+   "metric": "split_digest[valid]",
+   "reported": "valid_c3e788dd308c_resnet50_lvl3_af9820c4.npz",
+   "recomputed": "c3e788dd308c",
+   "difference": null,
+   "within_tolerance": true,
+   "note": "n=80; digest present in cache filename"
+  },
+  {
+   "group": "provenance",
+   "metric": "split_digest[test]",
+   "reported": "test_c864f17f6f8d_resnet50_lvl3_af9820c4.npz",
+   "recomputed": "c864f17f6f8d",
+   "difference": null,
+   "within_tolerance": true,
+   "note": "n=80; digest present in cache filename"
+  },
+  {
+   "group": "diagnostic_C",
+   "metric": "predicted_concepts_only",
+   "reported": 0.700229,
+   "recomputed": 0.700229,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_C",
+   "metric": "features_only",
+   "reported": 0.784897,
+   "recomputed": 0.784897,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_C",
+   "metric": "predicted_concepts_plus_features",
+   "reported": 0.78566,
+   "recomputed": 0.78566,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_C",
+   "metric": "true_concepts_onehot_oracle",
+   "reported": 0.940885,
+   "recomputed": 0.940885,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_C",
+   "metric": "incremental_value_of_predicted_concepts",
+   "reported": 0.000763,
+   "recomputed": 0.000763,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_C",
+   "metric": "concepts_true_but_unpredicted_would_add",
+   "reported": 0.155988,
+   "recomputed": 0.155988,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_1_mean",
+   "reported": 0.686499,
+   "recomputed": 0.686499,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_1_min",
+   "reported": 0.50267,
+   "recomputed": 0.50267,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_1_max",
+   "reported": 0.850877,
+   "recomputed": 0.850877,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_2_mean",
+   "reported": 0.801515,
+   "recomputed": 0.801515,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_2_min",
+   "reported": 0.561785,
+   "recomputed": 0.561785,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_2_max",
+   "reported": 0.899695,
+   "recomputed": 0.899695,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_3_mean",
+   "reported": 0.86294,
+   "recomputed": 0.86294,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_3_min",
+   "reported": 0.727307,
+   "recomputed": 0.727307,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_3_max",
+   "reported": 0.934401,
+   "recomputed": 0.934401,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_4_mean",
+   "reported": 0.89793,
+   "recomputed": 0.89793,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_4_min",
+   "reported": 0.799771,
+   "recomputed": 0.799771,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_4_max",
+   "reported": 0.938978,
+   "recomputed": 0.938978,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_5_mean",
+   "reported": 0.917893,
+   "recomputed": 0.917893,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_5_min",
+   "reported": 0.886346,
+   "recomputed": 0.886346,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_5_max",
+   "reported": 0.944699,
+   "recomputed": 0.944699,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_6_mean",
+   "reported": 0.930696,
+   "recomputed": 0.930696,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_6_min",
+   "reported": 0.914569,
+   "recomputed": 0.914569,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_6_max",
+   "reported": 0.947368,
+   "recomputed": 0.947368,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_7_mean",
+   "reported": 0.940885,
+   "recomputed": 0.940885,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_7_min",
+   "reported": 0.940885,
+   "recomputed": 0.940885,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "bank_size_7_max",
+   "reported": 0.940885,
+   "recomputed": 0.940885,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "all_subsets_mean",
+   "reported": 0.866136,
+   "recomputed": 0.866136,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_A",
+   "metric": "best_subset_oracle_auroc",
+   "reported": 0.947368,
+   "recomputed": 0.947368,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_B",
+   "metric": "ceiling_all_seven",
+   "reported": 0.940885,
+   "recomputed": 0.940885,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_B",
+   "metric": "ceiling_shipped_pruned_bank",
+   "reported": 0.913806,
+   "recomputed": 0.913806,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_B",
+   "metric": "bottleneck_shipped_pruned_bank",
+   "reported": 0.6972,
+   "recomputed": 0.697178,
+   "difference": -2.2e-05,
+   "within_tolerance": true,
+   "note": "block_b_gap uses the hardcoded constant REFERENCE['C3_auroc']=0.6972 rather than a recomputation; the C3 frozen checkpoint reproduces 0.697178, so the constant is that value rounded to 4dp. NOTE block C separately reports the C1-bank figure 0.700229 under the name 'predicted_concepts_only'."
+  },
+  {
+   "group": "diagnostic_B",
+   "metric": "composition_cost",
+   "reported": -0.027079,
+   "recomputed": -0.027079,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_B",
+   "metric": "prediction_cost",
+   "reported": -0.216606,
+   "recomputed": -0.216628,
+   "difference": -2.2e-05,
+   "within_tolerance": false,
+   "note": "Propagated from the 4-dp rounding of the transcribed constant: recomputing with the exact C3 checkpoint value 0.697178 rather than the hardcoded 0.6972 shifts every derived quantity by ~2e-5. Cause fully identified; no unexplained residual."
+  },
+  {
+   "group": "diagnostic_B",
+   "metric": "total_gap",
+   "reported": 0.243685,
+   "recomputed": 0.243707,
+   "difference": 2.2e-05,
+   "within_tolerance": false,
+   "note": "Propagated from the 4-dp rounding of the transcribed constant: recomputing with the exact C3 checkpoint value 0.697178 rather than the hardcoded 0.6972 shifts every derived quantity by ~2e-5. Cause fully identified; no unexplained residual."
+  },
+  {
+   "group": "diagnostic_B",
+   "metric": "prediction_share_of_gap_magnitude",
+   "reported": 0.888879,
+   "recomputed": 0.888887,
+   "difference": 8e-06,
+   "within_tolerance": false,
+   "note": "Propagated from the 4-dp rounding of the transcribed constant: recomputing with the exact C3 checkpoint value 0.697178 rather than the hardcoded 0.6972 shifts every derived quantity by ~2e-5. Cause fully identified; no unexplained residual."
+  },
+  {
+   "group": "diagnostic_B",
+   "metric": "composition_share_of_gap_magnitude",
+   "reported": 0.111121,
+   "recomputed": 0.111113,
+   "difference": -8e-06,
+   "within_tolerance": false,
+   "note": "Propagated from the 4-dp rounding of the transcribed constant: recomputing with the exact C3 checkpoint value 0.697178 rather than the hardcoded 0.6972 shifts every derived quantity by ~2e-5. Cause fully identified; no unexplained residual."
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "mean_accuracy[logreg_C0.01_shipped]",
+   "reported": 0.746429,
+   "recomputed": 0.746429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "mean_accuracy[logreg_C1.0]",
+   "reported": 0.694643,
+   "recomputed": 0.694643,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "mean_accuracy[logreg_C100]",
+   "reported": 0.682143,
+   "recomputed": 0.682143,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "mean_accuracy[svc_rbf]",
+   "reported": 0.726786,
+   "recomputed": 0.726786,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "mean_accuracy[knn_5]",
+   "reported": 0.660714,
+   "recomputed": 0.660714,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "mean_accuracy[knn_25]",
+   "reported": 0.691071,
+   "recomputed": 0.691071,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "mean_majority_baseline",
+   "reported": 0.671429,
+   "recomputed": 0.671429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "pigment_network.logreg_C0.01_shipped",
+   "reported": 0.625,
+   "recomputed": 0.625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "pigment_network.svc_rbf",
+   "reported": 0.6125,
+   "recomputed": 0.6125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "pigment_network.knn_5",
+   "reported": 0.55,
+   "recomputed": 0.55,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "pigment_network.best_of_all_families",
+   "reported": 0.625,
+   "recomputed": 0.625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "streaks.logreg_C0.01_shipped",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "streaks.svc_rbf",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "streaks.knn_5",
+   "reported": 0.6,
+   "recomputed": 0.6,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "streaks.best_of_all_families",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "pigmentation.logreg_C0.01_shipped",
+   "reported": 0.7625,
+   "recomputed": 0.7625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "pigmentation.svc_rbf",
+   "reported": 0.65,
+   "recomputed": 0.65,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "pigmentation.knn_5",
+   "reported": 0.65,
+   "recomputed": 0.65,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "pigmentation.best_of_all_families",
+   "reported": 0.7625,
+   "recomputed": 0.7625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "regression_structures.logreg_C0.01_shipped",
+   "reported": 0.8,
+   "recomputed": 0.8,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "regression_structures.svc_rbf",
+   "reported": 0.7625,
+   "recomputed": 0.7625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "regression_structures.knn_5",
+   "reported": 0.6875,
+   "recomputed": 0.6875,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "regression_structures.best_of_all_families",
+   "reported": 0.8,
+   "recomputed": 0.8,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "dots_and_globules.logreg_C0.01_shipped",
+   "reported": 0.55,
+   "recomputed": 0.55,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "dots_and_globules.svc_rbf",
+   "reported": 0.525,
+   "recomputed": 0.525,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "dots_and_globules.knn_5",
+   "reported": 0.4375,
+   "recomputed": 0.4375,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "dots_and_globules.best_of_all_families",
+   "reported": 0.55,
+   "recomputed": 0.55,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "blue_whitish_veil.logreg_C0.01_shipped",
+   "reported": 0.85,
+   "recomputed": 0.85,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "blue_whitish_veil.svc_rbf",
+   "reported": 0.9,
+   "recomputed": 0.9,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "blue_whitish_veil.knn_5",
+   "reported": 0.825,
+   "recomputed": 0.825,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "blue_whitish_veil.best_of_all_families",
+   "reported": 0.9,
+   "recomputed": 0.9,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "vascular_structures.logreg_C0.01_shipped",
+   "reported": 0.9125,
+   "recomputed": 0.9125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "vascular_structures.svc_rbf",
+   "reported": 0.9125,
+   "recomputed": 0.9125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "vascular_structures.knn_5",
+   "reported": 0.875,
+   "recomputed": 0.875,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "diagnostic_D",
+   "metric": "vascular_structures.best_of_all_families",
+   "reported": 0.9125,
+   "recomputed": 0.9125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.auroc",
+   "reported": 0.700229,
+   "recomputed": 0.700229,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.mean_concept_accuracy",
+   "reported": 0.746429,
+   "recomputed": 0.746429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.mean_majority_baseline",
+   "reported": 0.671429,
+   "recomputed": 0.671429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.pigment_network.accuracy",
+   "reported": 0.625,
+   "recomputed": 0.625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.streaks.accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.pigmentation.accuracy",
+   "reported": 0.7625,
+   "recomputed": 0.7625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.regression_structures.accuracy",
+   "reported": 0.8,
+   "recomputed": 0.8,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.dots_and_globules.accuracy",
+   "reported": 0.55,
+   "recomputed": 0.55,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.blue_whitish_veil.accuracy",
+   "reported": 0.85,
+   "recomputed": 0.85,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C1_all_seven.vascular_structures.accuracy",
+   "reported": 0.9125,
+   "recomputed": 0.9125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C3_shipped_three.auroc",
+   "reported": 0.697178,
+   "recomputed": 0.697178,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C3_shipped_three.mean_concept_accuracy",
+   "reported": 0.675,
+   "recomputed": 0.675,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C3_shipped_three.mean_majority_baseline",
+   "reported": 0.575,
+   "recomputed": 0.575,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C3_shipped_three.pigment_network.accuracy",
+   "reported": 0.625,
+   "recomputed": 0.625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C3_shipped_three.dots_and_globules.accuracy",
+   "reported": 0.55,
+   "recomputed": 0.55,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4_gap_shipped|C3_shipped_three.blue_whitish_veil.accuracy",
+   "reported": 0.85,
+   "recomputed": 0.85,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.auroc",
+   "reported": 0.719298,
+   "recomputed": 0.719298,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.mean_concept_accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.mean_majority_baseline",
+   "reported": 0.671429,
+   "recomputed": 0.671429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.pigment_network.accuracy",
+   "reported": 0.6375,
+   "recomputed": 0.6375,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.streaks.accuracy",
+   "reported": 0.6875,
+   "recomputed": 0.6875,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.pigmentation.accuracy",
+   "reported": 0.7125,
+   "recomputed": 0.7125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.regression_structures.accuracy",
+   "reported": 0.7875,
+   "recomputed": 0.7875,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.dots_and_globules.accuracy",
+   "reported": 0.5125,
+   "recomputed": 0.5125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.blue_whitish_veil.accuracy",
+   "reported": 0.8375,
+   "recomputed": 0.8375,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C1_all_seven.vascular_structures.accuracy",
+   "reported": 0.9,
+   "recomputed": 0.9,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C3_shipped_three.auroc",
+   "reported": 0.726163,
+   "recomputed": 0.726163,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C3_shipped_three.mean_concept_accuracy",
+   "reported": 0.6625,
+   "recomputed": 0.6625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C3_shipped_three.mean_majority_baseline",
+   "reported": 0.575,
+   "recomputed": 0.575,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C3_shipped_three.pigment_network.accuracy",
+   "reported": 0.6375,
+   "recomputed": 0.6375,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C3_shipped_three.dots_and_globules.accuracy",
+   "reported": 0.5125,
+   "recomputed": 0.5125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer1|C3_shipped_three.blue_whitish_veil.accuracy",
+   "reported": 0.8375,
+   "recomputed": 0.8375,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.auroc",
+   "reported": 0.728452,
+   "recomputed": 0.728452,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.mean_concept_accuracy",
+   "reported": 0.75,
+   "recomputed": 0.75,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.mean_majority_baseline",
+   "reported": 0.671429,
+   "recomputed": 0.671429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.pigment_network.accuracy",
+   "reported": 0.5875,
+   "recomputed": 0.5875,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.streaks.accuracy",
+   "reported": 0.7125,
+   "recomputed": 0.7125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.pigmentation.accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.regression_structures.accuracy",
+   "reported": 0.8625,
+   "recomputed": 0.8625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.dots_and_globules.accuracy",
+   "reported": 0.5125,
+   "recomputed": 0.5125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.blue_whitish_veil.accuracy",
+   "reported": 0.9,
+   "recomputed": 0.9,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C1_all_seven.vascular_structures.accuracy",
+   "reported": 0.95,
+   "recomputed": 0.95,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C3_shipped_three.auroc",
+   "reported": 0.727689,
+   "recomputed": 0.727689,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C3_shipped_three.mean_concept_accuracy",
+   "reported": 0.666667,
+   "recomputed": 0.666667,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C3_shipped_three.mean_majority_baseline",
+   "reported": 0.575,
+   "recomputed": 0.575,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C3_shipped_three.pigment_network.accuracy",
+   "reported": 0.5875,
+   "recomputed": 0.5875,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C3_shipped_three.dots_and_globules.accuracy",
+   "reported": 0.5125,
+   "recomputed": 0.5125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer2|C3_shipped_three.blue_whitish_veil.accuracy",
+   "reported": 0.9,
+   "recomputed": 0.9,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.auroc",
+   "reported": 0.644546,
+   "recomputed": 0.644546,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.mean_concept_accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.mean_majority_baseline",
+   "reported": 0.671429,
+   "recomputed": 0.671429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.pigment_network.accuracy",
+   "reported": 0.6,
+   "recomputed": 0.6,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.streaks.accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.pigmentation.accuracy",
+   "reported": 0.675,
+   "recomputed": 0.675,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.regression_structures.accuracy",
+   "reported": 0.8,
+   "recomputed": 0.8,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.dots_and_globules.accuracy",
+   "reported": 0.475,
+   "recomputed": 0.475,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.blue_whitish_veil.accuracy",
+   "reported": 0.875,
+   "recomputed": 0.875,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C1_all_seven.vascular_structures.accuracy",
+   "reported": 0.925,
+   "recomputed": 0.925,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C3_shipped_three.auroc",
+   "reported": 0.632342,
+   "recomputed": 0.632342,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C3_shipped_three.mean_concept_accuracy",
+   "reported": 0.65,
+   "recomputed": 0.65,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C3_shipped_three.mean_majority_baseline",
+   "reported": 0.575,
+   "recomputed": 0.575,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C3_shipped_three.pigment_network.accuracy",
+   "reported": 0.6,
+   "recomputed": 0.6,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C3_shipped_three.dots_and_globules.accuracy",
+   "reported": 0.475,
+   "recomputed": 0.475,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer3|C3_shipped_three.blue_whitish_veil.accuracy",
+   "reported": 0.875,
+   "recomputed": 0.875,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.auroc",
+   "reported": 0.698703,
+   "recomputed": 0.698703,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.mean_concept_accuracy",
+   "reported": 0.689286,
+   "recomputed": 0.689286,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.mean_majority_baseline",
+   "reported": 0.671429,
+   "recomputed": 0.671429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.pigment_network.accuracy",
+   "reported": 0.525,
+   "recomputed": 0.525,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.streaks.accuracy",
+   "reported": 0.65,
+   "recomputed": 0.65,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.pigmentation.accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.regression_structures.accuracy",
+   "reported": 0.7625,
+   "recomputed": 0.7625,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.dots_and_globules.accuracy",
+   "reported": 0.45,
+   "recomputed": 0.45,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.blue_whitish_veil.accuracy",
+   "reported": 0.8125,
+   "recomputed": 0.8125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C1_all_seven.vascular_structures.accuracy",
+   "reported": 0.9,
+   "recomputed": 0.9,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C3_shipped_three.auroc",
+   "reported": 0.671243,
+   "recomputed": 0.671243,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C3_shipped_three.mean_concept_accuracy",
+   "reported": 0.595833,
+   "recomputed": 0.595833,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C3_shipped_three.mean_majority_baseline",
+   "reported": 0.575,
+   "recomputed": 0.575,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C3_shipped_three.pigment_network.accuracy",
+   "reported": 0.525,
+   "recomputed": 0.525,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C3_shipped_three.dots_and_globules.accuracy",
+   "reported": 0.45,
+   "recomputed": 0.45,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_main",
+   "metric": "layer4|C3_shipped_three.blue_whitish_veil.accuracy",
+   "reported": 0.8125,
+   "recomputed": 0.8125,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@32.auroc",
+   "reported": 0.649886,
+   "recomputed": 0.649886,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@32.mean_concept_accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@64.auroc",
+   "reported": 0.707857,
+   "recomputed": 0.707857,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@64.mean_concept_accuracy",
+   "reported": 0.723214,
+   "recomputed": 0.723214,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@128.auroc",
+   "reported": 0.700229,
+   "recomputed": 0.700229,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@128.mean_concept_accuracy",
+   "reported": 0.746429,
+   "recomputed": 0.746429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@256.auroc",
+   "reported": 0.677346,
+   "recomputed": 0.677346,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@256.mean_concept_accuracy",
+   "reported": 0.7375,
+   "recomputed": 0.7375,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@512.auroc",
+   "reported": 0.691838,
+   "recomputed": 0.691838,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4_gap_shipped@512.mean_concept_accuracy",
+   "reported": 0.742857,
+   "recomputed": 0.742857,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@32.auroc",
+   "reported": 0.713196,
+   "recomputed": 0.713196,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@32.mean_concept_accuracy",
+   "reported": 0.723214,
+   "recomputed": 0.723214,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@64.auroc",
+   "reported": 0.697941,
+   "recomputed": 0.697941,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@64.mean_concept_accuracy",
+   "reported": 0.730357,
+   "recomputed": 0.730357,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@128.auroc",
+   "reported": 0.719298,
+   "recomputed": 0.719298,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@128.mean_concept_accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@256.auroc",
+   "reported": 0.739893,
+   "recomputed": 0.739893,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@256.mean_concept_accuracy",
+   "reported": 0.719643,
+   "recomputed": 0.719643,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@512.auroc",
+   "reported": 0.769641,
+   "recomputed": 0.769641,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer1@512.mean_concept_accuracy",
+   "reported": 0.730357,
+   "recomputed": 0.730357,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@32.auroc",
+   "reported": 0.738368,
+   "recomputed": 0.738368,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@32.mean_concept_accuracy",
+   "reported": 0.726786,
+   "recomputed": 0.726786,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@64.auroc",
+   "reported": 0.685736,
+   "recomputed": 0.685736,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@64.mean_concept_accuracy",
+   "reported": 0.75,
+   "recomputed": 0.75,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@128.auroc",
+   "reported": 0.729214,
+   "recomputed": 0.729214,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": "INTERNAL INCONSISTENCY: same nominal condition also appears in E1['results']['layer2']['C1_all_seven']['auroc'] = 0.728452. The two paths differ because modelsmod.fit_projection returns float32 while encoder_layer_ablation._projection_at casts to float64."
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@128.mean_concept_accuracy",
+   "reported": 0.75,
+   "recomputed": 0.75,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@256.auroc",
+   "reported": 0.723875,
+   "recomputed": 0.723875,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@256.mean_concept_accuracy",
+   "reported": 0.757143,
+   "recomputed": 0.757143,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@512.auroc",
+   "reported": 0.726926,
+   "recomputed": 0.726926,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer2@512.mean_concept_accuracy",
+   "reported": 0.758929,
+   "recomputed": 0.758929,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@32.auroc",
+   "reported": 0.654462,
+   "recomputed": 0.654462,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@32.mean_concept_accuracy",
+   "reported": 0.732143,
+   "recomputed": 0.732143,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@64.auroc",
+   "reported": 0.627765,
+   "recomputed": 0.627765,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@64.mean_concept_accuracy",
+   "reported": 0.719643,
+   "recomputed": 0.719643,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@128.auroc",
+   "reported": 0.644546,
+   "recomputed": 0.644546,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@128.mean_concept_accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@256.auroc",
+   "reported": 0.672769,
+   "recomputed": 0.672769,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@256.mean_concept_accuracy",
+   "reported": 0.730357,
+   "recomputed": 0.730357,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@512.auroc",
+   "reported": 0.683448,
+   "recomputed": 0.683448,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer3@512.mean_concept_accuracy",
+   "reported": 0.741071,
+   "recomputed": 0.741071,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@32.auroc",
+   "reported": 0.643021,
+   "recomputed": 0.643021,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@32.mean_concept_accuracy",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@64.auroc",
+   "reported": 0.66209,
+   "recomputed": 0.66209,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@64.mean_concept_accuracy",
+   "reported": 0.707143,
+   "recomputed": 0.707143,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@128.auroc",
+   "reported": 0.698703,
+   "recomputed": 0.698703,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@128.mean_concept_accuracy",
+   "reported": 0.689286,
+   "recomputed": 0.689286,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@256.auroc",
+   "reported": 0.655988,
+   "recomputed": 0.655988,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@256.mean_concept_accuracy",
+   "reported": 0.705357,
+   "recomputed": 0.705357,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@512.auroc",
+   "reported": 0.717773,
+   "recomputed": 0.717773,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_sweep",
+   "metric": "layer4@512.mean_concept_accuracy",
+   "reported": 0.710714,
+   "recomputed": 0.710714,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_reading",
+   "metric": "auroc_gain[layer1]",
+   "reported": 0.019069,
+   "recomputed": 0.019069,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_reading",
+   "metric": "auroc_gain[layer2]",
+   "reported": 0.028223,
+   "recomputed": 0.028223,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_reading",
+   "metric": "auroc_gain[layer3]",
+   "reported": -0.055683,
+   "recomputed": -0.055683,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_reading",
+   "metric": "auroc_gain[layer4]",
+   "reported": -0.001526,
+   "recomputed": -0.001526,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_reading",
+   "metric": "shipped_mean_concept_accuracy",
+   "reported": 0.746429,
+   "recomputed": 0.746429,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_reading",
+   "metric": "best_concept_accuracy_over_grid",
+   "reported": 0.758929,
+   "recomputed": 0.758929,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E1_reading",
+   "metric": "best_auroc_over_grid (NOT REPORTED)",
+   "reported": null,
+   "recomputed": 0.769641,
+   "difference": null,
+   "within_tolerance": null,
+   "note": "E1['reading'] surfaces only best_concept_accuracy_over_grid. The grid maximum AUROC is 0.769641 at layer1@512 (effective width 373), i.e. +0.069412 over the shipped representation. It appears in projection_sweep but never in reading."
+  },
+  {
+   "group": "E2_reproduction",
+   "metric": "C3_auroc_mean",
+   "reported": 0.751844,
+   "recomputed": 0.751844,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E2_reproduction",
+   "metric": "C3_auroc_sd",
+   "reported": 0.023341,
+   "recomputed": 0.023341,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E2_reproduction",
+   "metric": "C3_auroc_delta_vs_shipped_mean",
+   "reported": 0.054666,
+   "recomputed": 0.054666,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E2_reproduction",
+   "metric": "C3_concept_accuracy_mean",
+   "reported": 0.659722,
+   "recomputed": 0.659722,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  },
+  {
+   "group": "E2_reproduction",
+   "metric": "C1_all_seven_concept_accuracy_mean",
+   "reported": 0.725,
+   "recomputed": 0.725,
+   "difference": 0.0,
+   "within_tolerance": true,
+   "note": ""
+  }
+ ]
+}

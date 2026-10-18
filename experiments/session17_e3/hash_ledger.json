@@ -1,0 +1,226 @@
+{
+  "schema": "session17_e3_ledger/v1",
+  "session": 17,
+  "generated": "2026-10-17T20:45:22+06:00",
+  "git_head": "21d444e53e61efef712be9ecb38cc0cb3335c008",
+  "protocol_sha256": "2ed8c1d53b30fa0ab3678edd870cff812128087a1fffe5e66894fe10e582c636",
+  "script_sha256": "774ed326ad5bb557308bab8c113b506a3f140cbd0d87d438f7871d757588cf29",
+  "inputs": [
+    {
+      "kind": "feature_cache",
+      "split": "train",
+      "path": "data/features/train_b26986b30912_resnet50_lvl3_af9820c4.npz",
+      "expected": "98a38530901cf68f3475bcf4ec7f4e30c52b84434d9d057846a58595978ff57e",
+      "actual": "98a38530901cf68f3475bcf4ec7f4e30c52b84434d9d057846a58595978ff57e",
+      "match": true
+    },
+    {
+      "kind": "feature_cache",
+      "split": "valid",
+      "path": "data/features/valid_c3e788dd308c_resnet50_lvl3_af9820c4.npz",
+      "expected": "7dd19e23ed12c9c5510cf3a9a3cbfc41b871724a748e103673f3315741bd3916",
+      "actual": "7dd19e23ed12c9c5510cf3a9a3cbfc41b871724a748e103673f3315741bd3916",
+      "match": true
+    },
+    {
+      "kind": "feature_cache",
+      "split": "test",
+      "path": "data/features/test_c864f17f6f8d_resnet50_lvl3_af9820c4.npz",
+      "expected": "423656d8213c6d447bf2c1d8e97021503adbb6c05deb6a929885a3bb8c7b4147",
+      "actual": "423656d8213c6d447bf2c1d8e97021503adbb6c05deb6a929885a3bb8c7b4147",
+      "match": true
+    },
+    {
+      "kind": "checkpoint",
+      "split": "C0",
+      "path": "experiments/prospective_v2/checkpoints/C0.npz",
+      "expected": "001e4b48ede6549324eef12f45c87d630f1bb9da88c4dde639b5203c6a4d6f1d",
+      "actual": "001e4b48ede6549324eef12f45c87d630f1bb9da88c4dde639b5203c6a4d6f1d",
+      "match": true
+    },
+    {
+      "kind": "checkpoint",
+      "split": "C1",
+      "path": "experiments/prospective_v2/checkpoints/C1.npz",
+      "expected": "bad45aedf5e0e897ed5b2c82521dcaf94c692234b54230640cc78f632370b93c",
+      "actual": "bad45aedf5e0e897ed5b2c82521dcaf94c692234b54230640cc78f632370b93c",
+      "match": true
+    },
+    {
+      "kind": "checkpoint",
+      "split": "C3",
+      "path": "experiments/prospective_v2/checkpoints/C3.npz",
+      "expected": "a788536d38a3f34582eb5221bc054a2832e881493174733c970a11ba048952bc",
+      "actual": "a788536d38a3f34582eb5221bc054a2832e881493174733c970a11ba048952bc",
+      "match": true
+    },
+    {
+      "kind": "checkpoint",
+      "split": "oracle",
+      "path": "experiments/prospective_v2/checkpoints/oracle.npz",
+      "expected": "24a9c583bb939ab39f3ede2e4cb61e9472011c04e6d099cc5d7b240b8d8a82ed",
+      "actual": "24a9c583bb939ab39f3ede2e4cb61e9472011c04e6d099cc5d7b240b8d8a82ed",
+      "match": true
+    },
+    {
+      "kind": "split_manifest",
+      "split": "all",
+      "path": "data/manifests/primary_splits.csv",
+      "expected": "5bfae41ba0e96953ca97c7c7045c46f76349f4b5589c921ab5438a58bbcbad1e",
+      "actual": "5bfae41ba0e96953ca97c7c7045c46f76349f4b5589c921ab5438a58bbcbad1e",
+      "match": true
+    },
+    {
+      "kind": "protocol",
+      "split": "e3",
+      "path": "reports/session16_next_experiment_protocol.md",
+      "expected": "2ed8c1d53b30fa0ab3678edd870cff812128087a1fffe5e66894fe10e582c636",
+      "actual": "2ed8c1d53b30fa0ab3678edd870cff812128087a1fffe5e66894fe10e582c636",
+      "match": true
+    },
+    {
+      "kind": "session16_results",
+      "split": "anchor_source",
+      "path": "reports/session16_concept_sufficiency_results.json",
+      "expected": "09a89e982d34c4ab35367e30f3d2a469893ab62c77606e7efee31213c54358da",
+      "actual": "09a89e982d34c4ab35367e30f3d2a469893ab62c77606e7efee31213c54358da",
+      "match": true
+    }
+  ],
+  "encoder": {
+    "account": "aminul01-hg",
+    "selection": {
+      "repo": "redlessone/DermLIP_ViT-B-16",
+      "revision": "2509ca14a9971bdee4a1e35d8c107754fd158631",
+      "architecture": "ViT-B-16",
+      "license_card": "cc-by-nc-4.0 (card text states CC BY-NC-ND 4.0; recorded verbatim)"
+    },
+    "files": [
+      {
+        "name": "README.md",
+        "sha256": "ca7a243307b460c33a37ccf70f2f2bc67e53bf9196f91b15e2f0446d68efa447",
+        "bytes": 4468
+      },
+      {
+        "name": "open_clip_config.json",
+        "sha256": "274003b2ce3821652bddd63ad34b01a33f7a249172e2981aa25da4819a005ca5",
+        "bytes": 532
+      },
+      {
+        "name": "merges.txt",
+        "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a",
+        "bytes": 524619
+      },
+      {
+        "name": "special_tokens_map.json",
+        "sha256": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e",
+        "bytes": 588
+      },
+      {
+        "name": "tokenizer.json",
+        "sha256": "43d4281659ce30b6aca2c7485944b3d73925bb7f87c7234daf3b6b094a6d618c",
+        "bytes": 3642035
+      },
+      {
+        "name": "tokenizer_config.json",
+        "sha256": "39bae5313c2da6467866dee758e754d69f0e302a875027b142531cb9c51c7c28",
+        "bytes": 736
+      },
+      {
+        "name": "vocab.json",
+        "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+        "bytes": 862328
+      },
+      {
+        "name": "open_clip_model.safetensors",
+        "sha256": "727b22532b30d027447563d775cbc9b46188ad952c79b0e117eb970efa6bfbfb",
+        "bytes": 598516980
+      }
+    ],
+    "encoder_audit": "experiments/session17_e3/encoder_audit.json"
+  },
+  "outputs": [
+    {
+      "kind": "results",
+      "path": "reports/session17_e3_results.json",
+      "sha256": "d338b1f8b0c359f63c52d37d9ddcef0b838887c859f0f716201c5612ad654bc9"
+    },
+    {
+      "kind": "per_case_predictions",
+      "path": "experiments/session17_e3/per_case_predictions.csv",
+      "sha256": "5b99adaa408d6f5c5e156f821b15775bd7371b346a374451b472f4e25625ee15"
+    },
+    {
+      "kind": "validation_freeze",
+      "path": "experiments/session17_e3/validation_freeze.json",
+      "sha256": "cb15024506e3bd524d406357b7fc2373545a5e2bc4752bc0ef49bdf57630bdca"
+    },
+    {
+      "kind": "encoder_audit",
+      "path": "experiments/session17_e3/encoder_audit.json",
+      "sha256": "0527f15c6d0225df3ebef28ee8719c87fe83c6beb096ad733b6580f572f0b95a"
+    },
+    {
+      "kind": "clarifications",
+      "path": "experiments/session17_e3/clarifications.json",
+      "sha256": "4ca4f9d09c45ade08232a2b72ab88ec38a01903017466ed5fad35a495a0c405a"
+    },
+    {
+      "kind": "feature_cache_c2",
+      "path": "experiments/session17_e3/features/train_b26986b30912_resnet50_lvl3_af9820c4.npz",
+      "sha256": "98a38530901cf68f3475bcf4ec7f4e30c52b84434d9d057846a58595978ff57e"
+    },
+    {
+      "kind": "feature_cache_c1",
+      "path": "experiments/session17_e3/features/train_b26986b30912_dermlip_vitb16_lvl3_af9820c4.npz",
+      "sha256": "65f431797b405bdcc988f2036273146dd369d2bb4bc21f635be44b10b9017afb"
+    },
+    {
+      "kind": "feature_cache_c2",
+      "path": "experiments/session17_e3/features/valid_c3e788dd308c_resnet50_lvl3_af9820c4.npz",
+      "sha256": "7dd19e23ed12c9c5510cf3a9a3cbfc41b871724a748e103673f3315741bd3916"
+    },
+    {
+      "kind": "feature_cache_c1",
+      "path": "experiments/session17_e3/features/valid_c3e788dd308c_dermlip_vitb16_lvl3_af9820c4.npz",
+      "sha256": "d03fa8feda003798298f2ce34232f403f25a8c549b92056abfb1472ba082001d"
+    },
+    {
+      "kind": "feature_cache_c2",
+      "path": "experiments/session17_e3/features/test_c864f17f6f8d_resnet50_lvl3_af9820c4.npz",
+      "sha256": "423656d8213c6d447bf2c1d8e97021503adbb6c05deb6a929885a3bb8c7b4147"
+    },
+    {
+      "kind": "feature_cache_c1",
+      "path": "experiments/session17_e3/features/test_c864f17f6f8d_dermlip_vitb16_lvl3_af9820c4.npz",
+      "sha256": "11e26249a3f1ad337ba9938dc89053aa7ca634d90b588ae5c18892dcad2ccc8b"
+    },
+    {
+      "kind": "checkpoint",
+      "path": "experiments/session17_e3/checkpoints/resnet50_c3.npz",
+      "sha256": "a788536d38a3f34582eb5221bc054a2832e881493174733c970a11ba048952bc"
+    },
+    {
+      "kind": "checkpoint",
+      "path": "experiments/session17_e3/checkpoints/resnet50_all7.npz",
+      "sha256": "bad45aedf5e0e897ed5b2c82521dcaf94c692234b54230640cc78f632370b93c"
+    },
+    {
+      "kind": "checkpoint",
+      "path": "experiments/session17_e3/checkpoints/dermlip_c3.npz",
+      "sha256": "2306d3bff83b1fe1dc50c7ca58184e79b1cc7e274730b42e6a95cc817d827c63"
+    },
+    {
+      "kind": "checkpoint",
+      "path": "experiments/session17_e3/checkpoints/dermlip_all7.npz",
+      "sha256": "449da94c71cc10f5adfe04ca275ec1b582e9b40d6d9847e692eaa52fc940bfb4"
+    }
+  ],
+  "decision_order": {
+    "clarifications_sha256": "4ca4f9d09c45ade08232a2b72ab88ec38a01903017466ed5fad35a495a0c405a",
+    "freeze_sha256": "cb15024506e3bd524d406357b7fc2373545a5e2bc4752bc0ef49bdf57630bdca",
+    "test_read_count": 1,
+    "test_predictions_produced_after_freeze": true
+  },
+  "note": "Eligibility audit and clarifications were written before extraction; the harness gate ran on frozen inputs before any fit; the validation freeze was written and hashed before the single test read; the C0/C1/C2 test predictions were produced after the freeze."
+}

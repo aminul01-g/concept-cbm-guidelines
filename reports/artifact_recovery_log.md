@@ -285,10 +285,20 @@ hash-checkable (`git show e5dc2e1:… | sha256sum` returns `6b9995…`), the app
 distinct section rather than a rewrite, and the change is dated and attributed here. What is
 lost is the *automatic* guard against Part A drifting.
 
-**A weaker guard replaces it.** `tests/test_session8_freeze.py` asserts that the Part A
-SHA-256 range still matches `6b9995…` **as the file's first 12 193 bytes**, so an edit inside
-Part A fails the suite even though the whole-file pin is gone. Part A's boundary is defined by
-the *Part B* heading, not by a line number in the test.
+**A weaker guard replaces it.** `tests/test_doc_references.py`
+(`test_reproducibility_part_a_is_byte_preserved`) asserts that the SHA-256 of Part A still matches
+`6b9995…`, computed over **everything in `reports/reproducibility.md` before the Part B marker,
+with trailing whitespace stripped** — so an edit inside Part A fails the suite even though the
+whole-file pin is gone. Part A's boundary is defined by the *Part B* heading marker in the file
+itself, not by a line number in the test.
+
+> **Corrected — Session 9 (2026-10-13).** The sentence above previously named
+> `tests/test_session8_freeze.py` and described the guard as hashing *"the file's first 12 193
+> bytes."* **Both were wrong.** No such test file exists — the suite contains
+> `tests/test_session8_evidence_package.py` — and the guard lives in `tests/test_doc_references.py`
+> and is keyed to the Part B marker, not to a byte count. The claim it supports (that Part A is
+> byte-pinned) is **true**; only the citation was wrong. See
+> `reports/deviation_and_limitation_register.md` PD-45.
 
 The other two recovered reports are untouched: `proposal_compliance_audit.md`
 (`36e58a71…`) and `remediation_plan.md` (`f0f32eb8…`) remain pinned, and their known staleness

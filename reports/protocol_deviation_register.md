@@ -426,6 +426,29 @@ v1 §12, decisions D5 and the §6.6 deviation. Derm7pt has no lesion masks and n
 region annotations. The trace records localization as explicitly unavailable rather than
 fabricating evidence. **Correctly disclosed.**
 
+> **Corrected — Session 9 (2026-10-13).** The two clauses of this entry have parted company.
+>
+> **Localization: standing, and now graded `INCOMPLETE`.** `reports/localization_evaluation.md`
+> distinguishes lesion localization (`unavailable`) from attribute localization (`incomplete`) —
+> a weaker status, and the exact distinction proposal §6.6 requires. Both are recorded with their
+> own reasons in all 80 traces. The structural reason is that the backbone emits a pooled 2048-d
+> vector with no spatial tensor and no hooks, so there is nothing to attribute to. **No spatial
+> metric — IoU, pointing accuracy, region overlap — is reported, and none can be.**
+>
+> **Narrative rendering: this clause is now FALSE.** Deterministic narrative rendering **was
+> implemented**, in commit `164b10a`. All **80 of 80** traces in
+> `reports/prospective_v2/explanation_traces.jsonl` carry a populated `narrative` block —
+> `renderer: deterministic_template_v1`, 16 sentences, a `provenance` block and a `scope_note`,
+> with **every sentence carrying an explicit `fields` list** naming the structured record entries
+> it draws from. The renderer is a deterministic template over validated records only, so it
+> cannot assert anything the record does not contain.
+>
+> Consequently `reports/rq_adjudication.md`'s reading of RQ5's second clause as *"confirmed
+> vacuously — no narrative is emitted at all"* was **wrong**, and contradicted line 160 of that
+> same file. The clause is testable rather than vacuous, and it passes. **RQ5's verdict does not
+> change** — it remains `not_confirmed` on the third clause. See
+> `reports/deviation_and_limitation_register.md` PD-38.
+
 ### PD-21 — 5 seeds cannot attain α = 0.05 by Wilcoxon signed-rank
 
 Minimum attainable two-sided p with n=5 is 0.0625. `reports/primary_comparisons.json` labels the
@@ -612,6 +635,20 @@ and the guard meant to catch them could not see them: the regex was
 `reports/[A-Za-z0-9_]+\.md`, which cannot match a path containing a subdirectory. Fixed at the
 source (the pointers) and in the guard (the regex), and the Session 6 bundle was regenerated so
 the pointers are valid there too. Recorded as **PD-31** rather than silently patched.
+
+> **Corrected — Session 9 (2026-10-13).** The last clause above is **wrong**: the Session-6
+> bundle's artifacts were **not** regenerated, only the source that generates new ones. Verified:
+> all **ten** `analysis` pointers in `reports/adjudication/verdicts.csv`,
+> `hypothesis_verdicts.json` and `rq_verdicts.json` still resolve under `reports/adjudication/`,
+> where **no markdown document exists** — the documents live one level up, at
+> `reports/hypothesis_adjudication.md` and `reports/rq_adjudication.md`. The fix landed in
+> `scripts/build_adjudication.py` and in the guard; the already-written Session-6 bundle kept the
+> old pointers. The **operative** bundle `reports/adjudication_v2/` is clean — all 10 pointers
+> resolve to `reports/<name>.md#hN`.
+>
+> Aggravating: `README.md` directed readers to `reports/adjudication/`, the broken bundle, and
+> never mentioned `adjudication_v2/`. Repointed in Session 9. See
+> `reports/deviation_and_limitation_register.md` PD-41.
 
 ### PD-32 — `comparability_audit.md` §9 recorded a sensitivity analysis as not yet run. **DEFECT, corrected.**
 

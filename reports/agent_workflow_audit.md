@@ -34,7 +34,7 @@ pass on RQ2 identification, and the report says so rather than declaring victory
 
 Every later constraint follows from this, so it is stated first.
 
-`data/Derm7pt/release_v0/meta.csv` has exactly **seven concept columns**, and they are the
+`data/Derm7pt/release_v0/meta/meta.csv` has exactly **seven concept columns**, and they are the
 **seven-point checklist criteria**: `pigment_network`, `streaks`, `pigmentation`,
 `regression_structures`, `dots_and_globules`, `blue_whitish_veil`, `vascular_structures`.
 Zero empty cells across 7 × 1011.

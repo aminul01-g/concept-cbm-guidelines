@@ -17,6 +17,7 @@ absence would let a wrong claim pass unnoticed.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import subprocess
@@ -403,3 +404,69 @@ class TestDocumentedSupersedence:
                 f"{figure['path']} declares no source artifact; a figure that cannot be "
                 "regenerated from data is not a reproducible figure"
             )
+
+
+class TestGitStateIsRecordedFaithfully:
+    """``_git_state`` describes *a tree*; a mis-sliced path misdescribes it.
+
+    The ledger recorded ``xperiments/adjudication_v2/manifest.json`` -- a dropped leading ``e``.
+    Cause: the porcelain output was ``.strip()``-ed as a whole before being split, which removed
+    the status prefix from the first line only, and the path is sliced at index 3. The truncation
+    was structural, not a typo, and it landed in the field that records what was uncommitted at
+    run time. It also risks corrupting ``source_dirty_paths`` -- the field separating "outputs
+    uncommitted" from "source uncommitted", which is the difference between a normal mid-run tree
+    and one whose source cannot be reproduced from its commit.
+
+    These tests call the production ``git_info`` rather than re-implementing its parse; a copy of
+    the logic here would pass while the real one is broken.
+    """
+
+    @staticmethod
+    def _git_info() -> dict:
+        spec = importlib.util.spec_from_file_location(
+            "_evidence_package", ROOT / "scripts/run_evidence_package.py"
+        )
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module._git_state()
+
+    @staticmethod
+    def _porcelain() -> list[str]:
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "status", "--porcelain"],
+            capture_output=True, text=True, timeout=30,
+        )
+        assert result.returncode == 0, "git status failed"
+        return [line for line in result.stdout.splitlines() if line.strip()]
+
+    def test_recorded_paths_are_exactly_gits_paths(self) -> None:
+        lines = self._porcelain()
+        if not lines:
+            pytest.skip("working tree is clean; nothing to compare against")
+        expected = [line[3:] for line in lines]
+        info = self._git_info()
+        assert info["dirty"], "a dirty tree was reported clean"
+        assert info["dirty_paths"] == expected, (
+            "git_info mis-slices the porcelain output.\n"
+            f"  first recorded: {info['dirty_paths'][0]!r}\n"
+            f"  first actual  : {expected[0]!r}\n"
+            "A blanket .strip() on git's stdout eats the status prefix of the first line; "
+            "only the trailing newline may be removed."
+        )
+
+    def test_source_dirty_is_not_masked_by_a_truncated_first_path(self) -> None:
+        """A corrupted leading entry must not flip the source-dirty verdict."""
+        lines = self._porcelain()
+        if not lines:
+            pytest.skip("working tree is clean")
+        info = self._git_info()
+        expected_source = [p for p in (l[3:] for l in lines)
+                           if p.startswith(("src/", "scripts/", "configs/", "tests/",
+                                            "environment.lock"))]
+        assert info["source_dirty_paths"] == expected_source, (
+            "source_dirty_paths disagrees with git's own output; a truncated first entry can "
+            f"hide that the source was uncommitted\n  recorded: {info['source_dirty_paths']}\n"
+            f"  actual  : {expected_source}"
+        )
+        assert info["source_dirty"] == bool(expected_source)

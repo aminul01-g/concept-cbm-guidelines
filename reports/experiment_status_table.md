@@ -6,15 +6,30 @@ Status is derived, not asserted: an item is `complete` only when its artifact ex
 
 ## 1. Objectives (proposal §2.2)
 
-| objective | artifact | status |
+> **Corrected — Session 9 (2026-10-13).** This table's objective numbering **did not match the
+> proposal's**. It used a seven-item scheme of its own — "bank curated by agent", "bottleneck
+> models trained", "comparison against fixed and unconstrained", "intervention faithfulness",
+> "guideline coverage per bank", "traces", "pipeline" — while citing proposal §2.2 as its source.
+> The proposal's §2.2 objectives are: **O1** schema, **O2** logged agent workflow, **O3** train
+> comparable CBMs, **O4** evaluate using only available annotations, **O5** faithfulness via
+> masking and correction vs matched random controls, **O6** explanation trace, **O7** release
+> artifacts. The numbering below now follows the proposal. See
+> `reports/deviation_and_limitation_register.md` PD-47.
+>
+> The renumbering mattered: under the old table "**O5** — guideline coverage per bank: complete"
+> read as a claim about the proposal's O5, which is the faithfulness objective and carries a very
+> different status. Coverage per bank is not one of the proposal's seven objectives; it is part of
+> RQ2.
+
+| objective (proposal §2.2) | artifact | status |
 |---|---|---|
-| **O1** — guideline-grounded concept bank curated by a logged agent | `concepts/versions/bank_v2.json` | complete |
-| **O2** — bottleneck models trained on that bank | `reports/prospective_v2/results_test.csv` | complete |
-| **O3** — comparison against fixed and unconstrained banks | `reports/prospective_v2/comparisons.json` | complete |
-| **O4** — intervention-based faithfulness with matched controls | `reports/prospective_v2/interventions/faithfulness_v2.json` | complete |
-| **O5** — guideline coverage per bank | `reports/prospective_v2/comparisons.json` | complete |
-| **O6** — per-case explanation traces with consistency checks | `reports/prospective_v2/explanation_trace_audit.json` | complete |
-| **O7** — reproducible pipeline, environment and artifacts | `reports/experiment_run_manifest.json` | complete |
+| **O1** — structured, guideline-referenced concept schema | `src/concept_cbm/schema.py`, `reports/dataset_audit.md` | **partial** — schema built and enforced, but the guideline file carries criterion names only, not definitions (PD-03) |
+| **O2** — logged agent workflow: propose / accept / revise / reject / prune | `concepts/provenance/calls_v2.jsonl`, `concepts/edits_v2.jsonl` | **complete** — 60 of 60 declared draws reconciled; `revise` removed under A5 rather than left as a no-op |
+| **O3** — comparable CBMs under fixed / unconstrained / agent-edited banks | `reports/prospective_v2/results_test.csv`, `comparisons.json` | **complete** — shared evaluation-order gate passed; C2 unevaluable (empty bank), disclosed |
+| **O4** — evaluate using only available labels and annotations | `reports/annotation_eligibility.md` | **complete** — 7/7 criteria, 0 of 7077 cells missing; enforced before encoding |
+| **O5** — faithfulness via masking and correction vs matched random controls | `reports/prospective_v2/interventions/faithfulness_v2.json` | **complete** — both endpoints computed and reported; primary redesigned pre-evaluation under A15 |
+| **O6** — per-case explanation trace with consistency checks | `reports/prospective_v2/explanation_trace_audit.json` | **partial** — 80/80 × 40 checks pass and reproduce bit for bit, but **item 4 (localization) is INCOMPLETE**, as §6 below records. This row and §6 previously disagreed. |
+| **O7** — reproducible pipeline, environment and artifacts | `reports/experiment_run_manifest.json` | **complete** — 15/15 stages; clean-environment byte-identical |
 
 ## 2. Research questions and hypotheses
 
@@ -83,7 +98,7 @@ The full register is `reports/protocol_deviation_register.md` (36 entries). Clas
 |---|---|---|---|
 | O6 item 4 -- lesion and attribute localization | unavailable | Derm7pt ships no lesion mask and no attribute-level region annotation, so there is nothing to localize against and no spatial tensor to attribute to. | `reports/localization_evaluation.md` |
 | Clinical validation of any concept bank | unavailable | no clinician reviewed any bank; a kappa against a domain reviewer is the only route to H5's second clause and it was never performed | `reports/explanation_trace_audit.md Sec. 8 item 6` |
-| Narrative rendering (Sec. 6.6 deviation D5) | unavailable | implementing a narrative partially reverses locked decision D5; the amendment that would authorise it was never written | `reports/explanation_trace_audit.md Sec. 8 item 1` |
+| Narrative rendering (Sec. 6.6 deviation D5) | **available** | **Corrected — Session 9 (2026-10-13).** This row previously read "unavailable", with the reason *"implementing a narrative partially reverses locked decision D5; the amendment that would authorise it was never written."* **That is no longer accurate: the rendering was implemented, in commit `164b10a`.** All **80 of 80** traces in `reports/prospective_v2/explanation_traces.jsonl` carry a populated `narrative` block — `renderer: deterministic_template_v1`, 16 sentences, a `provenance` block and a `scope_note`, with **every sentence carrying an explicit `fields` list** naming the structured record entries it draws from. 6 of the 40 per-trace checks validate narrative properties. The renderer is a deterministic template over validated records only, so it cannot assert anything the record does not contain. | `reports/prospective_v2/explanation_traces.jsonl`; `reports/deviation_and_limitation_register.md` PD-38 |
 | Two-domain contribution (BUSI, CBIS-DDSM, ISIC 2018) | unavailable | retired: the archives carry no usable concept annotations and CBIS-DDSM ships no patient identifiers for the Sec. 5.5 leakage control | `reports/protocol_deviation_register.md PD-10` |
 | Patient-level resampling | unavailable | Derm7pt carries no patient identifier; case_id is populated for 27 of 1011 rows and maps 1:1 to case_num. Absence of an identifier is recorded as unavailable, not as evidence of independence | `configs/preregistration_v2.md Sec. 5.3, PD-07` |
 

@@ -7,6 +7,24 @@ A guideline-grounded concept bank is curated by a logged LLM agent, used to trai
 bottleneck models on dermoscopic lesions, and audited with intervention-based faithfulness
 tests against matched random controls.
 
+> **Start here for the result.**
+> **`reports/final_research_verdict.md`** — the verdict, with implementation and scientific
+> support scored separately.
+> **`reports/final_proposal_compliance_matrix.md`** — all seventeen objectives, research
+> questions and hypotheses, each with a verdict and its evidence.
+> **`reports/final_research_report.md`** — corrected results and discussion, written for
+> submission.
+> **`reports/deviation_and_limitation_register.md`** — every deviation from the proposal, with
+> the ones that were never registered until now.
+>
+> **The short version.** The apparatus was built and it works. The improvement it was proposed to
+> deliver was not found. The agent-edited bank is **inferior** to a fixed, hand-written bank on
+> concept accuracy (0.6750 vs 0.7464) and on guideline coverage (3/7 vs 7/7), indistinguishable
+> from it on classification, and **not comparable at all** to the unconstrained LLM bank, whose
+> bank prunes to zero concepts and cannot be trained. One claim was confirmed: bottleneck heads
+> respond to their concept vector in the direction correctness requires (+0.2816, 95% CI
+> [+0.1622, +0.4042], n = 55). Everything below elaborates; nothing below overrules this.
+
 > **Read `configs/preregistration.md` first.** It records the locked decisions D1–D6 and their
 > amendments (A1–A12), the evidence behind each, and the cost each incurred. The companion
 > document `IMPLEMENTATION_PLAN.md`, which carried the same decisions, was deleted in commit
@@ -29,7 +47,7 @@ exclusion:
 | `C-Rule` — dataset's seven-point score | – | 0.9443 | – | – | – |
 | `oracle` — true ground-truth concepts | 7 | 0.9416 | – | – | 1.000 |
 | `C4_nn` — neural, pruning omitted | 7 | 0.7391 | 0.0123 | 0.6232 | 1.000 |
-| `C1_nn` — neural, fixed bank | 7 | 0.7391 † | 0.0136 | 0.6214 | 1.000 |
+| `C1_nn` — neural, fixed bank | 7 | 0.7346 † | 0.0128 | 0.6089 | 1.000 |
 | `X2_nn` — neural, authored + guideline | 3 | 0.7292 | 0.0089 | 0.6042 | 0.429 |
 | **`C0` — black-box probe** | – | **0.7452** | – | – | – |
 | `C1` — fixed guideline bank | 7 | 0.7002 | – | 0.7464 | 1.000 |
@@ -43,6 +61,17 @@ differing fields across repeated runs, all in neural conditions and none in line
 and `C4_nn` are trained on the *same* seven-concept bank and their values differ between runs.
 Read these rows as a range for the procedure, not as a measurement. Linear conditions — every
 non-`_nn` row — are bitwise deterministic and reproduce exactly.
+
+> **Corrected — Session 10 (2026-10-13).** This row previously read `0.7391 † | 0.0136 | 0.6214`,
+> which are the **`prospective_v1`** values, quoted inside a table this README labels *"the
+> corrected, prospective result"* and states is the one whose v1 numbers are superseded. It was
+> traced by the independent audit in `reports/final_independent_audit.md` D1. The row above now
+> carries the operative `prospective_v2` values from `reports/prospective_v2/results_test.csv`.
+> That audit's independent re-run measured a **third** value-set for this condition —
+> AUROC 0.7368, seed SD 0.0101, concept accuracy 0.6214, representative seed 5 — which is the
+> direct evidence for the non-determinism this footnote asserts. `C1_nn` has now been observed at
+> **0.7391 / 0.7346 / 0.7368** across three runs; quote the range, never a single value. No other
+> row of this table changed, and no linear value changed anywhere in the re-run.
 
 | Contrast | Factors differing | Estimate | Identifiable as |
 |---|---|---|---|
@@ -91,7 +120,14 @@ vocabulary, not of the guideline.
 
 Full adjudication: **`reports/hypothesis_adjudication.md`**, **`reports/rq_adjudication.md`**,
 **`reports/statistical_analysis_report.md`**, machine-readable results in
-`reports/adjudication/`.
+**`reports/adjudication_v2/`**.
+
+> **Corrected — Session 9 (2026-10-13).** This line previously pointed at
+> `reports/adjudication/`, the superseded Session-6 bundle, whose ten `analysis` pointers dangle:
+> each names a file under `reports/adjudication/` — `hypothesis_adjudication.md`, and so on — and
+> no such file exists there. The bundle carries the same numbers as `adjudication_v2/` but its
+> pointers do not resolve. **`reports/adjudication_v2/` is the operative bundle.** See
+> `reports/deviation_and_limitation_register.md` PD-41.
 
 Two findings that qualify the run without blocking it, both stated at full strength in
 `reports/comparability_audit.md`:
@@ -136,9 +172,9 @@ bottleneck model by a wide margin.
 | Question | Answer |
 |---|---|
 | RQ1 — is C3 close to the black box? | −0.032 AUROC, CI [−0.123, +0.061]. Not distinguishable from zero. |
-| RQ2 — does the agent-edited bank improve concept quality or coverage? | **No.** The agent-edited bank covers **2 of 7** guideline criteria and has the *lowest* concept accuracy (0.563 vs C1's 0.676). |
-| RQ3 — does correction beat random controls? | Null. Every condition's CI spans zero. |
-| RQ4 — does pruning cut size without performance loss? | 7 → 2 concepts; AUROC delta within tolerance. |
+| RQ2 — does the agent-edited bank improve concept quality or coverage? | **Not identifiable**, not "no". On this run the contrast could not be estimated: both arms converged on the *same two concepts*. The measured inferiority in concept accuracy (0.563 vs C1's 0.676) and coverage (2/7) is a fact about the banks; it is not the answer to a question the design could ask. |
+| RQ3 — does correction beat random controls? | **Not answerable from this endpoint.** Every condition's CI spans zero — but the endpoint was **invalid, not null** (its control was a no-op 58 % of the time and ≈69 % of its value came from a non-exchangeable component). See the adjudicated RQ3 below. |
+| RQ4 — does pruning cut size without performance loss? | 7 → 2 concepts. No performance cost was detected — which is **not** an equivalence finding: the interval is wider than the smallest difference this split can resolve. |
 | RQ5 — are traces reproducible? | **Not confirmed.** Traces regenerate from the trained head (80/80) and pass 40 recomputation checks, but the *pre-audit* harness detected only 11.5 % of displayed-field mutations, so the earlier "20/20" was not evidence of accuracy. Manual accuracy audit still unperformed. See `reports/explanation_trace_audit.md`. |
 | **H2 — is the agent bank better than the unconstrained bank?** | **Not identifiable in this run.** Both arms converged on the *same two concepts*. See below. |
 
@@ -164,12 +200,28 @@ agent is not guideline-insensitive because of the guideline, it is unstable beca
 > The two tables on this page describe the **v1** run and are labelled as such. The repaired
 > run's banks, its full generation history, and the measured answer to RQ2′ are in
 > `reports/agent_workflow_audit.md`, `reports/concept_bank_comparison.md` and
-> `concepts/versions/bank_v2.json`. Measured answer to RQ2′: **no detectable guideline
-> effect** — the editing arm returns the same bank with and without the guideline.
+> `concepts/versions/bank_v2.json`.
+>
+> > **Superseded — Session 9 (2026-10-13).** The sentence above previously read *"Measured answer
+> > to RQ2′: **no detectable guideline effect** — the editing arm returns the same bank with and
+> > without the guideline."* **That was wrong, and it contradicted §"The guideline effect:
+> > established" 96 lines above on this same page.** It reported `X1` vs `C3`, whose two banks are
+> > **identical**, so the difference is zero by construction — an identity, not a measurement. The
+> > estimable single-factor contrast is `X2` vs `C2`, and it shows a large guideline effect:
+> > **+6.0 annotated concepts per draw, 10/10 draws, Wilcoxon p = 0.00195.**
+> > `reports/hypothesis_adjudication.md` §H2 says of the old reading: *"That reading is wrong."*
+> > `X1` vs `C3` is now reported **`UNAVAILABLE`**, and `X2` vs `C2` **`NOT AVAILABLE`** (C2's bank
+> > is empty). See `reports/deviation_and_limitation_register.md` PD-39.
 
-**Curation made the bank worse, not better.** Shrinking 7 concepts to 2 cost 0.051 AUROC
-and 0.113 concept accuracy, and cut guideline coverage from 7/7 criteria to 2/7. Nothing in
-this run supports the claim that guideline-conditioned agent curation helps.
+**Curation made the bank worse, not better.** *(v1 figures, superseded.)* Shrinking 7 concepts to
+2 cost 0.051 AUROC and 0.113 concept accuracy, and cut guideline coverage from 7/7 criteria to
+2/7. Nothing in this run supports the claim that guideline-conditioned agent curation helps.
+
+> **Corrected — Session 9 (2026-10-13).** The figures above are the **v1** run's, on the
+> mis-derived case set. On the corrected case set the same direction holds with different numbers:
+> 7 → 3 concepts, concept accuracy 0.7464 → 0.6750, coverage 7/7 → 3/7, AUROC −0.0034
+> [−0.0489, +0.0377]. **The conclusion is unchanged and is still a negative one** — the agent bank
+> is worse than the fixed bank on both measurable dimensions. Only the magnitudes were wrong.
 
 ---
 
@@ -181,9 +233,10 @@ this run supports the claim that guideline-conditioned agent curation helps.
 .venv/bin/python scripts/run_evidence_package.py
 ```
 
-Fourteen stages in dependency order — bank re-derivation, the classification endpoint, the
-faithfulness endpoints, traces, the two declared sensitivity analyses, the adjudication, the
-figures, the report and the test suite — each recorded in
+Fifteen stages in dependency order — bank re-derivation, the pruning audit, the post-audit
+re-derivation, the classification endpoint, the faithfulness endpoints, traces, trace coverage, the
+two declared sensitivity analyses, the adjudication, the dataset audit, the figures, the
+result-set comparison, the report and the test suite — each recorded in
 `reports/experiment_run_manifest.json` whether it succeeded, failed or was interrupted. A failing
 stage does not stop the ledger. Measured at **204 s** of stage time on CPU.
 
@@ -210,8 +263,8 @@ mkdir -p data/Derm7pt && unzip -q Derm7pt.zip -d data/Derm7pt/
 # 3. run
 .venv/bin/python scripts/run_evidence_package.py
 
-# 4. tests (also stage 14)
-.venv/bin/python -m pytest tests/ -q     # 565 passed
+# 4. tests (also stage 15)
+.venv/bin/python -m pytest tests/ -q     # 568 passed
 ```
 
 **No model server, no API key and no network at run time.** The prospective protocol makes zero
@@ -230,7 +283,7 @@ Full detail, including what is and is not reproducible, in `reports/reproducibil
 ### Verified in a clean environment
 
 Built from the tag with `git archive`, so no untracked file could contribute, and re-run end to
-end. **All 14 stages succeeded. All eight package versions identical. All 23 frozen protocol
+end. **All 15 stages succeeded. All eight package versions identical. All 23 frozen protocol
 inputs identical. 7 / 7 fitted model checkpoints byte-identical. 8 / 8 linear conditions
 byte-identical. 5 / 5 classification contrasts identical.** Every artifact that differs does so
 either through a wall-clock field or through `models.train_bottleneck`, which is not
@@ -285,7 +338,9 @@ reports/
   model_architecture_audit.md   encoder, features, labels, heads, bypass verification
   comparability_audit.md        splits, budget, pruning justification, leakage, seeds
   pruning_audit.json             R2 noise floor, decision stability, regression_structures
-  prospective_v1/               prospective results (results_test.csv, per-seed, traces)
+  prospective_v1/               Session 4-7 results (HISTORICAL; superseded by prospective_v2/,
+                                which carries identical linear numbers plus two analyses that
+                                had never been run)
   artifact_recovery_log.md      provenance of recovered / deleted documentation
 concepts/
   schema/                  Sec. 6.2 ten-field concept records
@@ -313,10 +368,44 @@ reports/
   agent_workflow_audit.md  the C1-C4 generation trace, the v1 defects, the RQ2 revision
   concept_bank_comparison.md  v1 vs v2 banks, generated from the artifacts
   bank_generation_v2.json  full v2 generation record: draws, matches, contrasts, audit
-  citation_verification.json  10/14 references verified by exact identifier
+  citation_verification.json  11/14 references verified by exact identifier
   novelty_search.md        search record + citation verification status
   proposal_compliance_audit.md    the audit this repository was remediated against
+                                 (FROZEN Session-7 record; verdicts superseded — read the
+                                 matrix below instead)
   remediation_plan.md              the plan that remediation followed
+  --- Session 9: final compliance and claim correction ---
+  final_proposal_compliance_matrix.md  O1-O7, RQ1-RQ5, H1-H5, each with a verdict and evidence
+  final_research_verdict.md            the verdict; implementation vs scientific support
+  final_research_report.md             corrected results + discussion, written for submission
+  deviation_and_limitation_register.md every deviation, incl. PD-37..PD-46 never registered before
+  --- adjudication and evidence bundles ---
+  hypothesis_adjudication.md     H1-H5 verdicts with their reasoning
+  rq_adjudication.md             RQ1-RQ5 verdicts with their reasoning
+  statistical_analysis_plan.md   the binding analysis plan (multiplicity, endpoints)
+  statistical_analysis_report.md its execution
+  adjudication_v2/               OPERATIVE machine-readable verdicts (10 pointers, all resolving)
+  adjudication/                  superseded Session-6 bundle (numbers match; pointers dangle — PD-41)
+    > **Session 10.** "All resolving" in the row above was false until this session: the files
+    > resolved but all ten `#fragment` anchors were dead (D4). Ten explicit anchors were added to
+    > `hypothesis_adjudication.md` and `rq_adjudication.md`; all twenty pointer occurrences now
+    > resolve, enforced by `tests/test_doc_references.py::test_analysis_pointers_resolve`. The
+    > bundle itself was not regenerated, so its digests are unchanged.
+  prospective_v2/                OPERATIVE result set (results_test.csv, per-seed, traces,
+                                 concept_effects.csv, sensitivity_grouped.json, unfiltered.json,
+                                 figures/, interventions/)
+  session8/                      baseline hashes and status captured before the Session-8 freeze
+  faithfulness_design_audit.md   why the v1 control was not a control
+  explanation_trace_audit.md     trace audit incl. mutation coverage (11.5% -> 100%)
+  localization_evaluation.md     O6 item 4: lesion unavailable, attribute incomplete
+  annotation_eligibility.md      annotation availability census and §5.5 independence
+  protocol_deviation_register.md the Session-2/3/8 register, unaltered
+  original_results_reproduction.md  v1 reproduction on the corrected case set
+  result_set_comparison.md       v1 vs prospective_v1 vs prospective_v2, nothing overwritten
+  reproducibility_prospective.md the clean-environment measurement
+  experiment_run_manifest.md     the 15-stage run ledger, rendered
+  experiment_status_table.md     objectives/questions/hypotheses/endpoints by status
+  research_recovery_baseline.md  point-in-time snapshot, incl. figures it later superseded
 scripts/
   make_dataset_audit.py    regenerates reports/dataset_audit.md from the data
   agent_sensitivity.py     agent guideline-sensitivity diagnostic (A11/A12)
@@ -337,7 +426,7 @@ src/concept_cbm/
   explain.py               Sec. 6.7 traces and consistency checks
   report.py                tables, measured gate tolerance, per-bank coverage
   pipeline.py              end-to-end runner
-tests/                     379 tests
+tests/                     568 tests
 environment.lock           pinned dependencies
 ```
 
@@ -353,9 +442,11 @@ derived from, and the proposal's condition set was blind to that comparison.
 because the measured paired-bootstrap SE exceeded it. `H1` is reported descriptively. The
 gate tolerance is measured per run, never configured. See `configs/preregistration.md` §5.
 
-**3. The agent's curation made things worse.** Bank size fell 7 → 2, but concept accuracy
-fell 0.676 → 0.563, guideline coverage fell 7/7 → 2/7, and AUROC fell with it. The agent
-did not usefully curate this concept set. The negative result is reported at full strength.
+**3. The agent's curation made things worse.** *(v1 figures.)* Bank size fell 7 → 2, concept
+accuracy fell 0.676 → 0.563, guideline coverage fell 7/7 → 2/7, and AUROC fell with it. On the
+corrected case set the magnitudes are 7 → 3, 0.7464 → 0.6750 and 7/7 → 3/7 — **the direction is
+unchanged**. The agent did not usefully curate this concept set, and the negative result is
+reported at full strength.
 
 ---
 
@@ -363,17 +454,30 @@ did not usefully curate this concept set. The negative result is reported at ful
 
 Stated here rather than deferred to a limitations section nobody reads:
 
-- **The primary endpoint has a residual confound.** The random control draws concepts at
-  random from the whole bank, so a draw landing on an already-correct concept is a near-no-op.
-  This biases `targeted − random` upward. It cannot be removed: an exchangeable, count-matched
-  control is provably impossible for a treatment that corrects *every* mistake, because the
-  draw then reproduces the treatment exactly. The no-op rate is measured and reported in each
-  condition's `control_design` block. See `faithfulness.py` and §7.4 below.
+- **The primary endpoint had a residual confound, and it was redesigned.** The v1 random control
+  draws concepts at random from the whole bank, so a draw landing on an already-correct concept
+  is a near-no-op. This biases `targeted − random` upward. It cannot be removed within that
+  design: an exchangeable, count-matched control is provably impossible for a treatment that
+  corrects *every* mistake, because the draw then reproduces the treatment exactly. The endpoint
+  was therefore **replaced** (pre-evaluation) by a corrective-vs-decoy symmetry contrast whose
+  null is exact, under amendment A15. **No v1 number was deleted, suppressed or relabelled** — the
+  original endpoint is still computed and still reported as `retained_historical`, and its no-op
+  rate (0.5837) is recorded in each condition's `control_design` block. The v1 result is **invalid,
+  not null**. See `faithfulness.py`, `configs/preregistration_v2.md` §10.2 A15, and
+  `reports/deviation_and_limitation_register.md` §1.3.
 - **`H2` is not identifiable**, and the reason is measured, not incidental. The pinned backend
   is **not deterministic at temperature 0**: 8 identical prompts give 5 distinct outcomes,
   and across 10 draws every guideline variant yields 3–5 different selections with bank sizes
-  from 1 to 7. The variants' distributions overlap (P(real = none) = 1.00), so no guideline
-  effect is detectable. See `reports/agent_sensitivity.md`.
+  from 1 to 7.
+  > **Corrected — Session 9 (2026-10-13).** This bullet previously read *"The variants'
+  > distributions overlap (P(real = none) = 1.00), so no guideline effect is detectable."* **Both
+  > the number and the inference were wrong.** The paired value is **P = 0.00**
+  > (`reports/agent_sensitivity.json` → `p_real_same_as_none: 0.0`;
+  > `reports/original_results_reproduction.md` §on D4), and the clause was rewritten to
+  > **"RESPONDS TO SOME GUIDELINE"**. The adjudication then measured the effect directly on the
+  > estimable contrast: **+6.0 annotated concepts per draw, 10/10 draws, Wilcoxon p = 0.00195**
+  > (§"The guideline effect: established" above). `reports/hypothesis_adjudication.md` §H2 states
+  > of the old reading: *"That reading is wrong."* See PD-40.
 - **`C2`–`C3` cannot isolate the guideline.** They differ on three declared factors — the
   guideline text, the generation mode and the presence of a seed bank — so their contrast
   estimates the joint effect. `conditions.contrast` computes this from the specs before any
@@ -392,14 +496,25 @@ Stated here rather than deferred to a limitations section nobody reads:
 - **Guideline coverage for the proposed method is 3 of 7 criteria** under the corrected case set
   (was 2 of 7 under the superseded v1 run). This is the clearest single statement of what
   curation achieved here.
-- **Ten seeds still do not reach α = 0.05 for the seed-level tests.** The prospective run raised
-  the count from five to ten, which lifts the two-sided Wilcoxon floor from 0.0625 to a value the
-  data can actually take; the observed p for `C1_nn` vs `C3_nn` is 0.0645, so the comparison is
-  still not significant. Seed-level tests remain consistency checks, not significance tests.
+- **Ten seeds attain α = 0.05 for the seed-level tests, but the two tests disagree.** The
+  prospective run raised the count from five to ten, lifting the two-sided Wilcoxon floor from
+  0.0625 to 0.00195. For `C1_nn` vs `C3_nn` the two runs disagree about whether the comparison is
+  significant — the `prospective_v1` run recorded p = 0.0645, the `prospective_v2` rerun records
+  Wilcoxon **p = 0.0371** against a sign test of **p = 0.109**
+  (`reports/prospective_v2/comparisons.json`; `reports/experiment_status_table.md`). Neither is
+  decisive and both are reported. Seed-level tests remain consistency checks rather than
+  significance tests: seeds resample the *training procedure*, not the case set, so they bound
+  reproducibility and not generalisation to new lesions.
+  > **Corrected — Session 10 (2026-10-13).** The specific Wilcoxon value is **run-dependent**
+  > because it is computed on `C1_nn`, whose training is not thread-deterministic. An independent
+  > re-run measured **p = 0.0195** (same comparison, same 10 seeds), while the sign test stayed at
+  > p = 0.109. Quote the finding — the two tests disagree — not either number; both observed
+  > Wilcoxon values are below α = 0.05 and both disagree with the sign test, so nothing turns on
+  > which is cited. See `reports/final_independent_audit.md` D18.
 - **The −0.01 pruning threshold is not statistically justified.** The bootstrap SD of the R2 gain
   statistic is ~0.058 against a threshold of 0.01, and 5 of 7 pruning decisions flip under
   resampling of the validation cases. The rules were predeclared and applied uniformly, and H4
-  measures their consequence as negligible (0.003 AUROC), but a pruned bank's composition is
+  measures their consequence as undetectable (0.003 AUROC), but a pruned bank's composition is
   closer to a coin flip than its size suggests. `reports/comparability_audit.md` §4.
 - **The §5.4 filter introduces a selection effect.** Removing conflicting benign cases makes
   the retained set consistent by construction, raising measured concept quality partly by
@@ -407,15 +522,55 @@ Stated here rather than deferred to a limitations section nobody reads:
 - **The agent run is not bit-reproducible.** With the response cache committed it is; on a
   fresh cache it is not. The prospective bank re-derivation makes zero agent calls, so it is
   deterministic by construction given `bank_v2.json`.
-- **No clinical validation, no localization, no verified citations.** Each is declared as
-  unavailable rather than approximated.
+- **No clinical validation, no localization, and no manual accuracy audit.** Each is declared as
+  unavailable rather than approximated. `human_review.status = not_performed` for every condition.
+  Localization is **incomplete**, not merely absent: lesion-level `unavailable`, attribute-level
+  `incomplete`, because the backbone emits a pooled 2048-d vector with no spatial tensor and no
+  hooks. Lesion and attribute localization are kept **distinguished**, which is the specific
+  distinction proposal §6.6 requires. See `reports/localization_evaluation.md`.
+  > **Corrected — Session 9 (2026-10-13).** This bullet previously read *"No clinical validation,
+  > no localization, **no verified citations.**"* The citation clause was **false and
+  > contradicted this README's own §"Citation status" 35 lines below**: **11 of 14 references are
+  > verified** by exact-identifier resolution. See §"Citation status" for the three that are not,
+  > and note that they are the guideline sources.
 
 ---
 
 ## Deviations from the proposal
 
-Recorded in full in `configs/preregistration.md` §12 and §13, `configs/preregistration_v2.md`
-§10.2, and the run manifest:
+**Complete register: `reports/deviation_and_limitation_register.md`** (PD-01 – PD-56, including
+twenty never previously registered). Session-9 additions, in brief:
+
+| ID | Deviation | Status |
+|---|---|---|
+| PD-37 | The A15 control redesign had **no entry** in the deviation register at all | registered now |
+| PD-38 | "No narrative rendering" is false; RQ5's narrative clause is **not** vacuous | corrected in prose; generators need regeneration |
+| PD-39 | README stated the opposite of its own adjudicated finding, 96 lines apart | resolved |
+| PD-40 | A retracted statistic (`P(real = none) = 1.00`) was still live | resolved |
+| PD-41 | PD-31's fix is incomplete — the Session-6 bundle still has 10 dangling pointers | resolved (README repointed) |
+| PD-42 | Adjudicated H4 makes the equivalence claim its own field name forbids | **open** (in the verdict bundle) |
+| PD-43 | Adjudicated H5 records `checks_per_trace: 12`, the superseded harness | **open** |
+| PD-44 | The retired 0.02 AUROC margin reappears as H4's equivalence margin | disclosed |
+| PD-45 | Four broken file references | resolved |
+| PD-46 | Three inconsistent counters in this README (14 stages, 565 and 379 tests) | resolved |
+| PD-47 | The status table renumbered the proposal's objectives away from the proposal's scheme | resolved (table corrected; generator needs the same fix) |
+| PD-48 | A section reference in the S-g artifact points at the wrong section | **open** (cosmetic) |
+| PD-49 | `README.md:50` and `comparability_audit.md` carried a `prospective_v1` row; `comparability_audit.md` also carried the PD-39-retracted `+0.0000`, unlabelled as superseded | resolved (Session 10) |
+| PD-50 | "10 pointers, all resolving" was false — every anchor fragment was dead | resolved (Session 10, ten anchors added) |
+| PD-51 | The adjudication builder's defaults pointed at the superseded bundle | resolved (Session 10) |
+| PD-52 | The documentation guard had two blind spots, and both were occupied by live defects | resolved (Session 10, guard widened) |
+| PD-53 | `make_dataset_audit.py` emitted a broken pytest node id, reverting a hand-applied correction on every pipeline run | resolved (Session 10, generator fixed) |
+| PD-54 | Five live documents named the superseded bundle as their machine-readable source | resolved (Session 10, all repointed) |
+| PD-55 | Five files that were not checkpoints sat in the checkpoints directory | resolved (Session 10, moved + labelled) |
+| PD-56 | The ledger's `dirty_paths[0]` was truncated by a blanket `.strip()` — structural, not a typo | resolved (Session 10, guarded) |
+
+> **Session 10 (2026-10-13).** PD-49 – PD-56 are the independent audit's findings, registered
+> here so this register stays the single record. Full analysis, including the isolated-tree
+> reproduction that produced them, in `reports/final_independent_audit.md` (D1–D20); remediation
+> sequence in `reports/release_checklist.md`.
+
+Earlier entries, recorded in full in `configs/preregistration.md` §12 and §13,
+`configs/preregistration_v2.md` §10.2, and the run manifest:
 
 - Frozen **ResNet-50**, not a vision-language encoder (§6.3).
 - Official test split **reporting-only**; executed ~5× during debugging, not claimed untouched.
@@ -436,7 +591,21 @@ Recorded in full in `configs/preregistration.md` §12 and §13, `configs/preregi
 - **Empty banks are reported unevaluable, never substituted** (A14). The v1 fallback
   `bank or concept_ids` would have turned the empty `C2` bank into a seven-concept bank.
 - BUSI, CBIS-DDSM and ISIC 2018 **retired**; no two-domain contribution is claimed.
-- No narrative rendering, no localization — both unavailable, both recorded as such.
+- **The faithfulness control was redesigned** (`configs/preregistration_v2.md` §10.2 A15,
+  PRE-EVALUATION). The pre-registered `targeted − matched-random` endpoint was replaced as the
+  primary by a corrective-vs-decoy symmetry contrast whose null is exact. No v1 number was
+  deleted, suppressed or relabelled; the original endpoint is retained and reported. **This
+  amendment had no entry in the deviation register until Session 9** — see
+  `reports/deviation_and_limitation_register.md` PD-37.
+- **No localization**, recorded as unavailable/incomplete rather than fabricated. Proposal §6.6's
+  lesion-vs-attribute distinction is preserved in the record.
+  > **Corrected — Session 9 (2026-10-13).** This line previously read *"No narrative rendering, no
+  > localization — both unavailable, both recorded as such."* **The narrative clause is false.**
+  > A **deterministic narrative is rendered**: all **80 of 80** traces in
+  > `reports/prospective_v2/explanation_traces.jsonl` carry a populated `narrative` block
+  > (`renderer: deterministic_template_v1`, 16 sentences, every sentence carrying an explicit list
+  > of the structured fields it draws from). It was implemented in commit `164b10a`. Only
+  > localization is unavailable. See `reports/deviation_and_limitation_register.md` PD-38.
 
 ---
 
@@ -458,6 +627,26 @@ does not need to be re-run.** Full audit: `reports/guideline_provenance_audit.md
 
 **Three remain unverified** (`Oikarinen` venue/year; `BI-RADS Atlas`, a print atlas; `ISIC`,
 a dataset). The latter two belong to tracks already retired, so no live claim rests on them.
+
+> **Re-audited — Session 9 (2026-10-13).** `scripts/verify_citations.py` was re-run under the same
+> restrictive method. **No status changed: 11 verified, 3 unverified.** The only diff in
+> `citation_verification.json` is the `verified_at` date and JSON unicode escaping; no verdict
+> moved.
+>
+> **The three unverified are the guideline sources, and that pattern matters more than the count.**
+> The weakest link in this study's reference chain is not an unverified paper — it is that **there
+> is no verifiable clinical-guideline document behind the conditioning variable at all.**
+> `configs/guidelines/derm7pt_seven_point.md` is written from a `GUIDELINE_TEXT` literal on every
+> run, carries criterion **names** only, and omits the atypical-vascular rule that determines
+> concept level 2 (PD-03). The seven-point *checklist* is anchored in a resolved citation
+> (Argenziano 1998) and in the dataset's own score field, which agrees with our encoding on
+> 1010/1010 cases — but the file the agent reads cannot be checked against a clinical guideline by
+> anyone.
+>
+> **Consequence for the manuscript.** The guideline-conditioning claim must be scoped to what the
+> conditioning variable actually is: *"a byte-stable criterion-name list authored in this
+> repository, derived from the seven-point checklist."* It is not *"a clinical guideline."*
+> `reports/final_research_report.md` §4.6 and the register §6 apply this scope throughout.
 
 One stale marker survives deliberately. `agent.GUIDELINE_TEXT` still contains a
 `CITATION UNVERIFIED` line, because it is the agent's *conditioning input*: deleting it changes

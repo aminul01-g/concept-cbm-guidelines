@@ -1,0 +1,72 @@
+{
+  "schema": "session18_consolidation_hash_ledger/v1",
+  "session": 18,
+  "generated": "2026-10-18T10:16:51+06:00",
+  "git_head": "21d444e53e61efef712be9ecb38cc0cb3335c008",
+  "branch": "main",
+  "policy": "Sidecar-only. No commit, tag, branch, reset, stash, or revert. No pre-existing artifact overwritten or edited. The living documents reports/final_research_verdict.md and reports/experiment_status_table.md were left byte-for-byte as found (staged under the finalization workstream).",
+  "artifacts": [
+    {
+      "path": "reports/session18_final_research_verdict_consolidation.md",
+      "kind": "consolidated_verdict",
+      "sha256": "f1cb700765e05e78f0d79a057c03e579cc402f65bda1913cd8cf100a2ff49c57",
+      "note": "User-facing consolidation of Sessions 1-17 evidence; E3 primary result and notation resolution; no experiment run."
+    },
+    {
+      "path": "reports/session18_experiment_status_consolidation.md",
+      "kind": "consolidated_status_table",
+      "sha256": "174c69dea2703a6d8fcc4c8c98dd5d550cb5a9a8bf291d079ee3b86a121669d4",
+      "note": "Sidecar replacement for reports/experiment_status_table.md (left untouched); S1-S17 rows with verification levels."
+    },
+    {
+      "path": "scripts/session18_consolidation_verify.py",
+      "kind": "verifier",
+      "sha256": "a28fd7c33d4447317f167d315f99282a43611594329856a85cebffdc4bdb5fa8",
+      "note": "Read-only re-derivation of the E3 evidence chain: ledger hashes, input digests, anchors, per-case recomputations, decision cell, p-floor, environment lock."
+    },
+    {
+      "path": "tests/test_session18_consolidation.py",
+      "kind": "test_module",
+      "sha256": "d4e01d371bb36056496a24068720f35fdeb43e04a63f71801890d813c2a49fa0",
+      "note": "Pins the consolidation documents, runs the verifier as an integration test, and asserts the verifier is read-only by construction."
+    }
+  ],
+  "bookkeeping_files_not_self_hashed": [
+    "reports/session18_consolidation_hash_ledger.json",
+    "reports/session18_execution_report.md"
+  ],
+  "verification": {
+    "verifier_path": "scripts/session18_consolidation_verify.py",
+    "verifier_checks_passed": 47,
+    "key_recomputations": [
+      "C1 C3-bank accuracy 187/240 = 0.779167 (recomputed from experiments/session17_e3/per_case_predictions.csv)",
+      "C2 C3-bank accuracy 162/240 = 0.675000",
+      "observed difference +0.104167, CI [+0.054167, +0.162500], decision 'supported'",
+      "AUROC C1 0.905416, C2 0.697178 (recomputed with sklearn from stored label probabilities)",
+      "observed paired log-loss diff -0.346430; recorded bootstrap mean -0.345104",
+      "all-five E3 anchors recomputed within 5e-7 from reports/session16_concept_sufficiency_results.json",
+      "15/15 ledger output hashes; 10/10 input digests; ResNet-50 C2 caches byte-identical to frozen data/features caches",
+      "environment.lock 134/134 pins resolve against the installed tree"
+    ],
+    "test_suites": {
+      "focus": "tests/test_session17_e3.py -- 63 passed",
+      "guards": "tests/test_doc_references.py + tests/test_adjudication.py -- 52 passed",
+      "full_before_session18_additions": "tests/ -- 751 passed",
+      "full_with_session18_additions": "see reports/session18_execution_report.md"
+    }
+  },
+  "living_documents_as_found": [
+    {
+      "path": "reports/final_research_verdict.md",
+      "git_status": "A (staged new)",
+      "sha256": "35049392653df54dedf1ebcb111f58da8da060d9a14ef2a61a8d94ded3d33c55",
+      "note": "Staged under the finalization workstream before Session 18; unmodified by Session 18."
+    },
+    {
+      "path": "reports/experiment_status_table.md",
+      "git_status": "M (staged modified)",
+      "sha256": "fcea126f103ccb18e66db02a98a7bb548e123a57261e6cdb83b422978fcc3b78",
+      "note": "Same workstream; unmodified by Session 18."
+    }
+  ]
+}

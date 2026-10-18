@@ -359,8 +359,8 @@ def main() -> None:
     add("The three-level encoding is verified against the dataset's own `seven_point_score`")
     add("field by reconstructing that score from the encoded levels alone. Agreement is")
     add("**100% of the 1010 released cases**. This check is run by")
-    add("`tests/test_splits_and_encoding.py::test_encoded_levels_reconstruct_the_published_"
-        "seven_point_score`;")
+    add("`tests/test_splits_and_encoding.py::TestEncoding::test_encoded_levels_reconstruct_"
+        "the_published_seven_point_score`;")
     add("it previously disagreed on 5.2% of cases, all of them `dotted` vascular patterns that")
     add("the encoder under-counted by 2 points.")
     add("")

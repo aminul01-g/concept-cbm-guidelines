@@ -153,7 +153,7 @@ dataset's authoritative scoring tables with an explicit `scores` column per leve
 | `regression_structures` | absent 0 · blue areas 1 · white areas 1 · combinations 1 |
 
 This agrees with `schema.MAJOR_CRITERIA` on all seven criteria and with `data.ENCODING_TABLE`
-on every one of the 26 raw levels. `tests/test_splits_and_encoding.py::test_encoded_levels_reconstruct_the_published_seven_point_score`
+on every one of the 26 raw levels. `tests/test_splits_and_encoding.py::TestEncoding::test_encoded_levels_reconstruct_the_published_seven_point_score`
 independently re-derives this and passes at **1010/1010**.
 
 **The 2-vs-1 weighting that the `CITATION UNVERIFIED` marker guarded is now correct and

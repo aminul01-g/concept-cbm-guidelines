@@ -11,6 +11,18 @@ purpose. This module makes both facts enforceable instead of convention:
 3. the three recovered reports still hash to the values recorded in
    ``reports/artifact_recovery_log.md`` -- a recovered original must never drift from history.
 
+Session 10 added two more, after an independent audit found live defects sitting in this module's
+own blind spots (PD-50, PD-52, PD-54):
+
+4. every reference to a report's **machine-readable** file (``.json``/``.jsonl``/``.csv``)
+   resolves, or is declared in :data:`UNRESOLVED_BY_DESIGN` with a reason -- an absence that is
+   itself a finding, such as the never-produced localization and manual-audit artifacts;
+5. every verdict's ``analysis`` pointer resolves to a real file **and** a real heading, not just
+   a real path.
+
+Both new checks were mutation-tested: reintroducing a dead anchor or a dangling ``.json``
+reference makes them fail.
+
 See ``reports/artifact_recovery_log.md`` for the full provenance.
 """
 
@@ -179,4 +191,123 @@ def test_plan_is_absent(root: Path) -> None:
     assert log.is_file(), "reports/artifact_recovery_log.md is missing"
     assert PLAN_DELETED_IN in log.read_text(encoding="utf-8"), (
         "The recovery log must record the commit that deleted IMPLEMENTATION_PLAN.md."
+    )
+
+
+# --------------------------------------------------------------------------- machine-readable surface
+#
+# Session 10 added the two checks below. Both close blind spots that let live defects through
+# while all 568 tests passed; see ``reports/deviation_and_limitation_register.md`` PD-50, PD-52
+# and PD-54, and ``reports/final_independent_audit.md`` D4 and D14.
+#
+# 1. ``test_report_references_resolve`` matched only ``.md`` targets and tested only the path
+#    portion. It could therefore not see a reference to a ``.json``/``.csv`` bundle, and could
+#    never see a dead ``#fragment``. Five live documents named the superseded, dangling bundle
+#    as their machine-readable source and every one of the ten verdict ``analysis`` anchors was
+#    dead, while this module reported a clean tree.
+# 2. ``.jsonl`` MUST precede ``.json`` in the alternation, or ``explanation_traces.jsonl``
+#    truncates to ``explanation_traces.json`` and every JSONL reference looks broken.
+
+#: Machine-readable report references. Ordered so that the longer extension wins.
+MACHINE_REF = re.compile(r"reports/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:jsonl|json|csv)")
+
+#: A ``reports/<name>.md#fragment`` pointer, as emitted by ``scripts/build_adjudication.py``.
+ANCHOR_REF = re.compile(r"(reports/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.md)#([A-Za-z0-9_-]+)")
+
+#: References that must not resolve, each with the reason it is correct that they do not.
+#: A reference enters this table only when its absence is the intended state; anything else is a
+#: defect and belongs in the register, not here.
+UNRESOLVED_BY_DESIGN: dict[str, str] = {
+    "reports/experiment_run_manifest_clean.json": (
+        "reproducibility.md documents `--out reports/experiment_run_manifest_clean.json` as a "
+        "command example. The file exists only if that flag is used; the committed ledger is "
+        "reports/experiment_run_manifest.json."
+    ),
+    "reports/explanation_traces.json": (
+        "artifact_recovery_log.md quotes an earlier scan's complaint verbatim as the historical "
+        "record of a false positive. The real artifacts are the .jsonl files; this exact string "
+        "must keep appearing as the quoted complaint."
+    ),
+    "reports/localization_results.json": (
+        "render_experiment_report.py lists it in absent_paths: localization is UNINAVAILABLE and "
+        "the renderer asserts the file does not exist. Its absence is the finding."
+    ),
+    "reports/manual_trace_audit.json": (
+        "render_experiment_report.py lists it in absent_paths: human_review.status is "
+        "not_performed for every condition. Its absence is the finding."
+    ),
+}
+
+#: Packages whose declaration files export the pieces this module re-implements.
+_ADJUDICATION_BUNDLE = "reports/adjudication_v2"
+
+
+def _anchors_of(path: Path) -> set[str]:
+    """Every anchor a GitHub-flavoured markdown renderer would accept in ``path``.
+
+    Covers both explicit ``<a id="..."></a>`` targets and the slugs GitHub derives from
+    headings. The explicit form is what the ``analysis=`` pointers in
+    ``scripts/build_adjudication.py`` are written against.
+    """
+    text = path.read_text(encoding="utf-8", errors="replace")
+    found = set(re.findall(r'<a\s+id="([^"]+)"\s*></a>', text))
+    for match in re.finditer(r"^#{1,6}\s+(.*)$", text, re.MULTILINE):
+        slug = re.sub(r"[^\w\s-]", "", match.group(1).strip().lower())
+        found.add(re.sub(r"\s+", "-", slug).strip("-"))
+    return found
+
+
+def test_machine_readable_references_resolve(root: Path) -> None:
+    """Every reference to a report's machine-readable file must exist, or be declared absent."""
+    dangling: list[str] = []
+    for path in _candidate_files(root):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for match in sorted(set(MACHINE_REF.findall(text))):
+            if match in UNRESOLVED_BY_DESIGN or (root / match).exists():
+                continue
+            dangling.append(f"{path.relative_to(root)} -> {match}")
+    assert not dangling, (
+        "References to machine-readable report files that do not exist:\n  "
+        + "\n  ".join(dangling)
+        + "\nEither fix the reference, or — if the absence is the finding — add a justified row "
+        "to UNRESOLVED_BY_DESIGN in tests/test_doc_references.py and record it in "
+        "reports/deviation_and_limitation_register.md."
+    )
+
+
+def test_analysis_pointers_resolve(root: Path) -> None:
+    """Every verdict's ``analysis`` pointer must name a file *and* a heading that exists.
+
+    PD-31 repointed these pointers; PD-41 found the fix incomplete. Both defects survived
+    because no test ever resolved one. A pointer that names a real file and a real heading is
+    the only form in which "every verdict names an identifiable analysis" is checkable.
+    """
+    bundle = root / _ADJUDICATION_BUNDLE
+    assert bundle.is_dir(), f"{_ADJUDICATION_BUNDLE} is missing"
+    pointer_files = sorted(bundle.glob("*.json")) + sorted(bundle.glob("*.csv"))
+    assert pointer_files, f"{_ADJUDICATION_BUNDLE} contains no verdict files to check"
+
+    dangling: list[str] = []
+    checked = 0
+    for source in pointer_files:
+        text = source.read_text(encoding="utf-8", errors="replace")
+        for target, fragment in sorted(set(ANCHOR_REF.findall(text))):
+            checked += 1
+            target_path = root / target
+            if not target_path.is_file():
+                dangling.append(f"{source.relative_to(root)} -> {target} (FILE MISSING)")
+            elif fragment not in _anchors_of(target_path):
+                dangling.append(
+                    f"{source.relative_to(root)} -> {target}#{fragment} (ANCHOR MISSING). "
+                    f"Add an explicit '<a id=\"{fragment}\"></a>' above the heading, or correct "
+                    f"the pointer in scripts/build_adjudication.py."
+                )
+    assert not dangling, (
+        f"Verdict analysis pointers that do not resolve ({checked} checked):\n  "
+        + "\n  ".join(dangling)
+    )
+    assert checked >= 10, (
+        f"only {checked} analysis pointers found in {_ADJUDICATION_BUNDLE}; the bundle is "
+        "supposed to carry ten (H1-H5, RQ1-RQ5). If that changed on purpose, update this "
+        "assertion together with reports/deviation_and_limitation_register.md."
     )

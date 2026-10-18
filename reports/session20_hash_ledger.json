@@ -1,0 +1,182 @@
+{
+ "schema": "session20_hash_ledger/v1",
+ "session": 20,
+ "generated": "2026-10-18",
+ "git_head": "21d444e53e61efef712be9ecb38cc0cb3335c008",
+ "branch": "main",
+ "policy": "Additions only. No commit, amend, tag, branch, reset, stash, or revert was performed. No pre-existing file was edited, moved, or overwritten. No agent call, agent edit, or test-split read was produced. Hashes of pre-existing artifacts were recomputed for verification only. Bookkeeping files (this ledger, the execution report, and the session summary) are not self-hashed.",
+ "artifacts": [
+  {
+   "path": "scripts/session20_gate_verify.py",
+   "kind": "verifier",
+   "sha256": "f18e72445895024ca06cf562b98b7dbf1c5b2b572f6a19be462f0eb892e08153",
+   "note": "read-only by construction; 46/46 checks passed on the final tree; groups A-G"
+  },
+  {
+   "path": "reports/session20_gate_assessment.md",
+   "kind": "blocker_report",
+   "sha256": "9aeb1d8442d3136a48437f17f2d42d7ba97a7d07aebf586bc4cecd8f580cf5f4",
+   "note": "Stage-0 verdict blocked; S0-3 and S0-5 not established; every figure re-derived by the verifier"
+  },
+  {
+   "path": "reports/session20_gate_assessment.json",
+   "kind": "gate_assessment",
+   "sha256": "90c940f02ec167bbe320b267dd6e0c82da07083fc2460d5e1be3093148c4f5a3",
+   "note": "schema session20_gate_assessment/v1; 7 Stage-0 items; tally 4/1/2; zero execution counters"
+  },
+  {
+   "path": "experiments/session20_agent_editing/preregistration.md",
+   "kind": "preregistration_draft",
+   "sha256": "4e02760a851cad4a6a08d7083563c41dd23a5f938c71eeac7227666c252fbad5",
+   "note": "DRAFT NOT EXECUTED; 14 required sections; DS-1/DS-2/DS-3 decision markers; H20-0 NOT TESTABLE"
+  },
+  {
+   "path": "tests/test_session20_gate.py",
+   "kind": "test_module",
+   "sha256": "f8bcc5a562623441b0a4be74d839463039a84c61c0703684b4fcd7b8efc6e22b",
+   "note": "pins verifier, gate json/md, preregistration structure, additions-only footprint, ledger integrity"
+  }
+ ],
+ "evidence_inputs": [
+  {
+   "path": "configs/guidelines/derm7pt_seven_point.md",
+   "expected": "4690ba6564bdc4c7f101d05cb3cf459b1dba7c0dc681152fc47628760e4945d8",
+   "match": true
+  },
+  {
+   "path": "configs/preregistration_v2.md",
+   "expected": "f24b53319fad20d98bf66205768dd36f1e494f9a1ce8773ca1d5acdd8b5be076",
+   "match": true
+  },
+  {
+   "path": "src/concept_cbm/agent.py",
+   "expected": "21486e8ec8257e3efe8847450fbee93f94446dc3b7ecd834deaa7d8c3c9b947f",
+   "match": true
+  },
+  {
+   "path": "src/concept_cbm/conditions.py",
+   "expected": "34152a83ec0b857f2518a0fa0b948fe10dc7e98164b630ffe77df8f4b774b8cf",
+   "match": true
+  },
+  {
+   "path": "src/concept_cbm/pipeline.py",
+   "expected": "a8da0b11b47bf1e4e4359126b2a4558bba11140a0e4b3fea3b0993dd2b247fc9",
+   "match": true
+  },
+  {
+   "path": "concepts/versions/bank_v2.json",
+   "expected": "cc86342b56313ed20e4d3143198183b3f50a60aeadd0fdf743bdc2ed865cb812",
+   "match": true
+  },
+  {
+   "path": "concepts/edits_v2.jsonl",
+   "expected": "99463222b790192d6bfe53993a14db08aaa8ed8949dcfbbf11be321d72eefded",
+   "match": true
+  },
+  {
+   "path": "reports/encoder_diagnostic.json",
+   "expected": "1a6189356ca0de6b3ec2d473609ebfd07a38e3db01a38e64286d42d2f32b8860",
+   "match": true
+  },
+  {
+   "path": "reports/bank_generation_v2.json",
+   "expected": "8aaf4bd7658ddf01fbfa2da02ca6e1cf07aff315ed8f1468a047686c5daacfc3",
+   "match": true
+  },
+  {
+   "path": "reports/agent_sensitivity.json",
+   "expected": "49177d03f36836a51808207f1bb4af0a77af54b3065f22fb6b3438b864397a75",
+   "match": true
+  },
+  {
+   "path": "reports/agent_sensitivity.md",
+   "expected": "0b677c29d3e61463a128e8e9a3965429f3ad2ae7de52176bba4872f76c015b64",
+   "match": true
+  },
+  {
+   "path": "reports/agent_workflow_audit.md",
+   "expected": "e41ec81c16ad9b921d924412459b155ee7d9ffc36e90519face977449d3eabfc",
+   "match": true
+  },
+  {
+   "path": "reports/concept_bank_comparison.md",
+   "expected": "e0b55445685de6dcf81c460e25711788eb551b747d4b8f15f76387c8bde662d0",
+   "match": true
+  },
+  {
+   "path": "reports/guideline_provenance_audit.md",
+   "expected": "d0f7b124274fcecc49a7236329820571ba9913135135bacb00559a16145213d8",
+   "match": true
+  },
+  {
+   "path": "reports/protocol_deviation_register.md",
+   "expected": "f6ed1f00cc360a623d5c150d7e0713b4fd86238687ec707b7ec16ccc3721863e",
+   "match": true
+  },
+  {
+   "path": "reports/reproducibility.md",
+   "expected": "41fe34ba4822a1c8bb1db769ace860153d5504da79df5027c42aee3be4fa8f5e",
+   "match": true
+  },
+  {
+   "path": "reports/research_recovery_baseline.md",
+   "expected": "fe30772f0838ceb0dce0cb2726b7ed0774b3e5273da76dbbf63c46fc8f74be93",
+   "match": true
+  },
+  {
+   "path": "data/manifests/primary_splits.csv",
+   "expected": "5bfae41ba0e96953ca97c7c7045c46f76349f4b5589c921ab5438a58bbcbad1e",
+   "match": true
+  }
+ ],
+ "bookkeeping_files_not_self_hashed": [
+  {
+   "path": "reports/session20_hash_ledger.json",
+   "kind": "hash_ledger",
+   "note": "this ledger"
+  },
+  {
+   "path": "reports/session20_execution_report.md",
+   "kind": "execution_report",
+   "note": "session execution record"
+  },
+  {
+   "path": "summary20.md",
+   "kind": "session_summary",
+   "note": "root-level session summary"
+  }
+ ],
+ "living_documents_as_found": [
+  {
+   "path": "reports/final_research_verdict.md",
+   "git_status": "A ",
+   "sha256": "35049392653df54dedf1ebcb111f58da8da060d9a14ef2a61a8d94ded3d33c55",
+   "note": "staged under the finalization workstream; not touched by this session"
+  },
+  {
+   "path": "reports/experiment_status_table.md",
+   "git_status": "M ",
+   "sha256": "fcea126f103ccb18e66db02a98a7bb548e123a57261e6cdb83b422978fcc3b78",
+   "note": "staged under the finalization workstream; not touched by this session"
+  }
+ ],
+ "verification": {
+  "verifier_path": "scripts/session20_gate_verify.py",
+  "verifier_checks_passed": "46/46",
+  "key_recomputations": [
+   "guideline source: on-disk file byte-identical to agent.GUIDELINE_TEXT.strip() + newline; sha256 4690ba65..., md5 c4a9c272a1506aa5; 16 lines; names only; CITATION UNVERIFIED marker in the conditioning text; load_guideline writes rather than reads",
+   "endpoint: 127 non-empty subsets; best subset gain +0.033562 < resolvable margin 0.079845; ceiling_below_resolution true; pipeline.py consumes no revision/definition text; conditions.py logs before/after revisions; banks are ID-only",
+   "edit log: 737 rows; per-condition action tallies C1 7; C2 3/3/3/66; C3 120/16/39/2; C4 120/16/2; X1 114/20/37/3; X2 63/63/36/4; provenance audit 53 calls / 737 decisions / 6 banks passed",
+   "banks: X1 identical to C3; X2 a reorder; C2 empty; unpruned all-seven for C1/C3/C4/X1/X2; draw means 0.30 vs 6.30 (+6.0, 10/10); exact Wilcoxon floor 0.001953125",
+   "sensitivity: P(real==none)=0.0; P(real==distractor)=0.4; P(real==permuted)=0.1; P(real==criteria_only)=0.3; unstable against themselves; distinct selections 3/5/4/4/4; deterministic false; conclusion RESPONDS TO SOME GUIDELINE, NOT TO ITS CONTENT",
+   "determinism: all six committed conditions determinism_claim_permitted=false; repeats x1/x10 x5 with 3/3/3/2/4 distinct outcomes; threshold text >= 8 independent repeats",
+   "preconditions: qwen2.5:3b schema-valid 3/3 but nondeterministic (8 prompts -> five distinct outcomes); ornith-1.5:9b 0/3 schema-valid and timed out; prereg v2 9.3 four lift conditions present; 9.2 binding label present",
+   "no-execution invariants: session20 experiment directory holds only the preregistration draft; gate json zero counters; report mirrors every status",
+   "ledger: 5 content artifacts and 18 evidence inputs re-hash; living-document as-found hashes unchanged"
+  ],
+  "test_suites": {
+   "session20_module": "tests/test_session20_gate.py: 9 passed",
+   "full_suite": "775 passed in 94.07s (766 before Session 20 additions)"
+  }
+ }
+}

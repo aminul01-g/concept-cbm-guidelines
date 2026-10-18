@@ -263,10 +263,17 @@ def _git_state() -> dict[str, Any]:
         try:
             result = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True,
                                     text=True, timeout=30)
-            return result.stdout.strip() if result.returncode == 0 else None
+            # Only the trailing newline is removed. A blanket strip() would eat the leading
+            # status column of the FIRST `git status --porcelain` line, and the path is sliced
+            # from index 3 below -- so the first dirty path would be truncated. That is how
+            # `xperiments/adjudication_v2/manifest.json` reached an earlier ledger. It is not
+            # cosmetic: a corrupted first entry can also corrupt `source_dirty_paths`, which is
+            # the field that distinguishes "outputs uncommitted" from "source uncommitted".
+            return result.stdout.rstrip("\n") if result.returncode == 0 else None
         except Exception:  # noqa: BLE001 -- recorded, never silently dropped
             return None
-    dirty_paths = [line[3:] for line in (git("status", "--porcelain") or "").splitlines() if line]
+    dirty_paths = [line[3:] for line in (git("status", "--porcelain") or "").splitlines()
+                   if line.strip()]
     # Separate "this run's outputs are not committed yet", which is normal mid-run, from
     # "the source that produced them is uncommitted", which is not.
     source_prefixes = ("src/", "scripts/", "configs/", "tests/", "environment.lock")

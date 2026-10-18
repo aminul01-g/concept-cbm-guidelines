@@ -189,7 +189,7 @@
         0.1622,
         0.4042
       ],
-      "p_value": 0.0,
+      "p_value": 1e-12,
       "n": 55,
       "detail": {
         "excludes_zero_in": "10/10 conditions",

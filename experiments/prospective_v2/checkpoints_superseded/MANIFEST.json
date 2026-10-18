@@ -1,0 +1,19 @@
+{
+  "kind": "superseded_artifacts",
+  "note": "These files are NOT model checkpoints. They were moved out of ../checkpoints/ on 2026-10-13 (Session 10) because they were neither produced by the current code nor recorded in ../checkpoints/index.json, and their names implied a fidelity the index explicitly denies.",
+  "why_not_checkpoints": "../checkpoints/index.json marks every *_nn condition `exported: false` with the reason: 'a neural condition averages ten seeded models, so there is no single parameter set to check.' These files held only `label_c` and `concept_c` (each shape (1,)) -- the tuned regularisation constants, not fitted parameters.",
+  "why_moved_not_deleted": "Same convention as reports/prospective_v2/figures/index.json: a superseded artifact is labelled and retained, not erased. Deleting a historical artifact is not the same as correcting a current one.",
+  "produced_by_current_code": false,
+  "produced_by_evidence": "No script in the tree writes these. `confirmatory.export_checkpoints` returns early for `*_nn` conditions (confirmatory.py:541-549); the only two `np.savez` calls are features.py:145 and confirmatory.py:577. Confirmed empirically: an isolated 15-stage re-run on 2026-10-13 rewrote all seven real checkpoints and left these five untouched.",
+  "reproducibility_warning": "These five are byte-identical across runs ONLY because nothing regenerates them. They carry no reproducibility evidence and must not be read as such.",
+  "added_in_commit": "174e0b0",
+  "audit_reference": "reports/final_independent_audit.md D15",
+  "register_reference": "reports/deviation_and_limitation_register.md PD-55",
+  "files": {
+    "C1_nn.npz": {"arrays": ["label_c", "concept_c"], "condition": "C1_nn"},
+    "C3_nn.npz": {"arrays": ["label_c", "concept_c"], "condition": "C3_nn"},
+    "C4_nn.npz": {"arrays": ["label_c", "concept_c"], "condition": "C4_nn"},
+    "X1_nn.npz": {"arrays": ["label_c", "concept_c"], "condition": "X1_nn"},
+    "X2_nn.npz": {"arrays": ["label_c", "concept_c"], "condition": "X2_nn"}
+  }
+}

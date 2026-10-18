@@ -24,3 +24,16 @@ id_rsa*
 # Scratch produced by ad-hoc analysis, not by the pipeline.
 *.tmp
 scratch/
+
+# --- pretrained weights ------------------------------------------------------
+# Encoder checkpoints are fetched into experiments/<session>/encoder/snapshot/ at
+# run time. They are licence-restricted (DermLIP is CC BY-NC-ND and explicitly
+# non-redistributable) and far above GitHub's 100 MB per-file limit, so they stay
+# out of history entirely rather than in Git LFS. The snapshot's config, tokenizer
+# and README remain tracked; only the weight blobs are excluded.
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx

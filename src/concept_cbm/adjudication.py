@@ -68,6 +68,22 @@ class AdjudicationError(ValueError):
     """Raised when a reported quantity would misstate what was actually measured."""
 
 
+def _round_p_value(value: float | None) -> float | None:
+    """Round a p-value for publication without collapsing the floor to zero.
+
+    ``round(1e-12, 6)`` is ``0.0``. An emitted ``0.0`` is the value that originally made the Holm
+    correction vacuous and that :func:`validate_verdicts` rejects, so a floor value must survive
+    serialisation intact. Mirrors ``metrics.PairedDifference.as_dict``, which skips the rounding
+    for the same reason; before this existed the two disagreed, and the verdict bundle shipped
+    ``p_value: 0.0`` next to ``1e-12`` in the same directory.
+    """
+    if value is None:
+        return None
+    if not np.isfinite(value) or value <= metrics.P_VALUE_FLOOR:
+        return float(value) if np.isfinite(value) else None
+    return round(value, 6)
+
+
 # --------------------------------------------------------------------------- verdict plumbing
 
 
@@ -107,15 +123,19 @@ class Verdict:
             "inconclusive_due_to_insufficient_precision",
         }
 
-    def as_dict(self) -> dict[str, Any]:
-        return {
+    def as_dict(self) -> dict[str, Any]:        return {
             "name": self.name,
             "verdict": self.verdict,
             "estimand": self.estimand,
             "analysis": self.analysis,
             "effect": None if self.effect is None else round(self.effect, 4),
             "ci": None if self.ci is None else [round(v, 4) for v in self.ci],
-            "p_value": None if self.p_value is None else round(self.p_value, 6),
+            # Rounding is skipped at the floor, for the same reason PairedDifference.as_dict
+            # skips it: round(1e-12, 6) is 0.0, and an emitted 0.0 is exactly the value
+            # validate_verdicts rejects and the one that originally broke the Holm family. The
+            # check at line 149 runs on the in-memory value, so without this the validator sees
+            # 1e-12, passes, and the serializer then writes 0.0 into the published bundle.
+            "p_value": _round_p_value(self.p_value),
             "n": self.n,
             "detail": self.detail,
         }
