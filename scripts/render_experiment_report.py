@@ -57,9 +57,21 @@ DECLARED_UNAVAILABLE = (
          source="reports/explanation_trace_audit.md Sec. 8 item 6",
          absent_paths=["reports/manual_trace_audit.json"]),
     dict(item="Narrative rendering (Sec. 6.6 deviation D5)",
-         reason="implementing a narrative partially reverses locked decision D5; the amendment "
-                "that would authorise it was never written",
-         source="reports/explanation_trace_audit.md Sec. 8 item 1",
+         status="**available**",
+         reason="**Corrected — Session 9 (2026-10-13).** This row previously read "
+                "\"unavailable\", with the reason *\"implementing a narrative partially "
+                "reverses locked decision D5; the amendment that would authorise it was "
+                "never written.\"* **That is no longer accurate: the rendering was "
+                "implemented, in commit `164b10a`.** All **80 of 80** traces in "
+                "`reports/prospective_v2/explanation_traces.jsonl` carry a populated "
+                "`narrative` block — `renderer: deterministic_template_v1`, 16 sentences, a "
+                "`provenance` block and a `scope_note`, with **every sentence carrying an "
+                "explicit `fields` list** naming the structured record entries it draws "
+                "from. 6 of the 40 per-trace checks validate narrative properties. The "
+                "renderer is a deterministic template over validated records only, so it "
+                "cannot assert anything the record does not contain.",
+         source_rendered="`reports/prospective_v2/explanation_traces.jsonl`; "
+                         "`reports/deviation_and_limitation_register.md` PD-38",
          absent_paths=[]),
     dict(item="Two-domain contribution (BUSI, CBIS-DDSM, ISIC 2018)",
          reason="retired: the archives carry no usable concept annotations and CBIS-DDSM ships no "
@@ -74,15 +86,79 @@ DECLARED_UNAVAILABLE = (
          absent_paths=[]),
 )
 
-#: Objectives, with the artifact that evidences each. Read, not asserted.
+#: The Session-9 objective-numbering correction, emitted with the table so that a re-render
+#: preserves it instead of reverting it (finding R4, reports/session22_issue_register.json;
+#: PD-47). The generated table previously used a seven-item scheme of its own while citing the
+#: proposal's §2.2 as its source; the numbering below follows the proposal.
+OBJECTIVE_NUMBERING_NOTE = (
+    "> **Corrected — Session 9 (2026-10-13).** This table's objective numbering **did not match the",
+    "> proposal's**. It used a seven-item scheme of its own — \"bank curated by agent\", \"bottleneck",
+    "> models trained\", \"comparison against fixed and unconstrained\", \"intervention faithfulness\",",
+    "> \"guideline coverage per bank\", \"traces\", \"pipeline\" — while citing proposal §2.2 as its source.",
+    "> The proposal's §2.2 objectives are: **O1** schema, **O2** logged agent workflow, **O3** train",
+    "> comparable CBMs, **O4** evaluate using only available annotations, **O5** faithfulness via",
+    "> masking and correction vs matched random controls, **O6** explanation trace, **O7** release",
+    "> artifacts. The numbering below now follows the proposal. See",
+    "> `reports/deviation_and_limitation_register.md` PD-47.",
+    ">",
+    "> The renumbering mattered: under the old table \"**O5** — guideline coverage per bank: complete\"",
+    "> read as a claim about the proposal's O5, which is the faithfulness objective and carries a very",
+    "> different status. Coverage per bank is not one of the proposal's seven objectives; it is part of",
+    "> RQ2.",
+)
+
+#: Objectives (proposal §2.2), with the artifacts that evidence each and the status recorded when
+#: the numbering was corrected in Session 9. Status is part of the correction: it was applied by
+#: hand to the table and a re-render reverted it, so it is carried here (finding R4; PD-47).
 OBJECTIVES = (
-    ("O1", "guideline-grounded concept bank curated by a logged agent", "concepts/versions/bank_v2.json"),
-    ("O2", "bottleneck models trained on that bank", "reports/prospective_v2/results_test.csv"),
-    ("O3", "comparison against fixed and unconstrained banks", "reports/prospective_v2/comparisons.json"),
-    ("O4", "intervention-based faithfulness with matched controls", "reports/prospective_v2/interventions/faithfulness_v2.json"),
-    ("O5", "guideline coverage per bank", "reports/prospective_v2/comparisons.json"),
-    ("O6", "per-case explanation traces with consistency checks", "reports/prospective_v2/explanation_trace_audit.json"),
-    ("O7", "reproducible pipeline, environment and artifacts", "reports/experiment_run_manifest.json"),
+    dict(
+        name="O1",
+        description="structured, guideline-referenced concept schema",
+        artifacts=["src/concept_cbm/schema.py", "reports/dataset_audit.md"],
+        status="**partial** — schema built and enforced, but the guideline file carries "
+               "criterion names only, not definitions (PD-03)",
+    ),
+    dict(
+        name="O2",
+        description="logged agent workflow: propose / accept / revise / reject / prune",
+        artifacts=["concepts/provenance/calls_v2.jsonl", "concepts/edits_v2.jsonl"],
+        status="**complete** — 60 of 60 declared draws reconciled; `revise` removed under A5 "
+               "rather than left as a no-op",
+    ),
+    dict(
+        name="O3",
+        description="comparable CBMs under fixed / unconstrained / agent-edited banks",
+        artifacts=["reports/prospective_v2/results_test.csv", "comparisons.json"],
+        status="**complete** — shared evaluation-order gate passed; C2 unevaluable (empty "
+               "bank), disclosed",
+    ),
+    dict(
+        name="O4",
+        description="evaluate using only available labels and annotations",
+        artifacts=["reports/annotation_eligibility.md"],
+        status="**complete** — 7/7 criteria, 0 of 7077 cells missing; enforced before encoding",
+    ),
+    dict(
+        name="O5",
+        description="faithfulness via masking and correction vs matched random controls",
+        artifacts=["reports/prospective_v2/interventions/faithfulness_v2.json"],
+        status="**complete** — both endpoints computed and reported; primary redesigned "
+               "pre-evaluation under A15",
+    ),
+    dict(
+        name="O6",
+        description="per-case explanation trace with consistency checks",
+        artifacts=["reports/prospective_v2/explanation_trace_audit.json"],
+        status="**partial** — 80/80 × 40 checks pass and reproduce bit for bit, but **item 4 "
+               "(localization) is INCOMPLETE**, as §6 below records. This row and §6 "
+               "previously disagreed.",
+    ),
+    dict(
+        name="O7",
+        description="reproducible pipeline, environment and artifacts",
+        artifacts=["reports/experiment_run_manifest.json"],
+        status="**complete** — 15/15 stages; clean-environment byte-identical",
+    ),
 )
 
 
@@ -456,11 +532,15 @@ def build_status_table(config: dict[str, Any], ledger: dict[str, Any]) -> str:
 
     w("## 1. Objectives (proposal §2.2)")
     w("")
-    w("| objective | artifact | status |")
+    for line in OBJECTIVE_NUMBERING_NOTE:
+        w(line)
+    w("")
+    w("| objective (proposal §2.2) | artifact | status |")
     w("|---|---|---|")
-    for name, description, path in OBJECTIVES:
-        w(f"| **{name}** — {description} | `{path}` | "
-          f"{'complete' if _exists(path) else '**not produced**'} |")
+    for objective in OBJECTIVES:
+        artifacts = ", ".join(f"`{p}`" for p in objective["artifacts"])
+        w(f"| **{objective['name']}** — {objective['description']} | {artifacts} | "
+          f"{objective['status']} |")
     w("")
 
     w("## 2. Research questions and hypotheses")
@@ -531,10 +611,11 @@ def build_status_table(config: dict[str, Any], ledger: dict[str, Any]) -> str:
     w("|---|---|---|---|")
     for item in DECLARED_UNAVAILABLE:
         absent = [p for p in item["absent_paths"] if _exists(p)]
-        status = "unavailable"
+        status = item.get("status") or "unavailable"
         if absent:
             status = f"**inconsistent: {', '.join(absent)} now exists**"
-        w(f"| {item['item']} | {status} | {item['reason']} | `{item['source']}` |")
+        source = item.get("source_rendered") or f"`{item['source']}`"
+        w(f"| {item['item']} | {status} | {item['reason']} | {source} |")
     w("")
 
     w("## 7. Standing structural limits")

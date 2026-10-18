@@ -254,6 +254,38 @@ def c2_union_bank(inputs: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def b3_finding(rows: list[dict[str, Any]]) -> str:
+    """The B3 finding, with the redundancy comparison derived from the computed values.
+
+    An earlier revision hardcoded the clause "Both are below the full seven-concept bank's
+    ...", which assumes the C3 row's mean absolute redundancy sits below C1's. It does not
+    (0.1338 vs 0.1095), so the rendered clause was false -- finding R1 in
+    ``reports/session22_issue_register.json``. The comparison is derived here instead of
+    asserted, so a re-render cannot reintroduce the false clause.
+    """
+    by_bank = {row["bank"]: row for row in rows}
+    c2u, c3, c1 = by_bank["C2_unpruned"], by_bank["C3"], by_bank["C1"]
+    c3_redundancy = c3["mean_abs_redundancy"]
+    c1_redundancy = c1["mean_abs_redundancy"]
+    if c3_redundancy < c1_redundancy:
+        tail = (f"Both are below the full seven-concept bank's {c1_redundancy:.4f}, so the "
+                "guideline bank is more redundant than the unconstrained one but less than "
+                "the complete checklist.")
+    elif c3_redundancy > c1_redundancy:
+        tail = (f"That is above the full seven-concept bank's {c1_redundancy:.4f}, so the "
+                "guideline bank is more redundant than both the unconstrained bank and the "
+                "complete checklist.")
+    else:
+        tail = f"That is on par with the full seven-concept bank's {c1_redundancy:.4f}."
+    return (
+        "Guideline conditioning raises covered criteria from "
+        f"{c2u['criteria_covered']}/7 to {c3['criteria_covered']}/7 "
+        f"({c2u['coverage']:.3f} -> {c3['coverage']:.3f}) while the bank's mean "
+        f"absolute redundancy rises from {c2u['mean_abs_redundancy']:.4f} to "
+        f"{c3_redundancy:.4f}. {tail}"
+    )
+
+
 def coverage_and_redundancy(inputs: dict[str, Any], train_levels: np.ndarray) -> dict[str, Any]:
     """B3 -- H2's second disjunct: coverage gained without materially more redundancy.
 
@@ -303,15 +335,7 @@ def coverage_and_redundancy(inputs: dict[str, Any], train_levels: np.ndarray) ->
         "analysis": "B3 -- coverage and redundancy on genuinely distinct banks",
         "rows": rows,
         "comparison": "C2_unpruned -> C3",
-        "finding": (
-            "Guideline conditioning raises covered criteria from "
-            f"{rows[0]['criteria_covered']}/7 to {rows[1]['criteria_covered']}/7 "
-            f"({rows[0]['coverage']:.3f} -> {rows[1]['coverage']:.3f}) while the bank's mean "
-            f"absolute redundancy rises only from {rows[0]['mean_abs_redundancy']:.4f} to "
-            f"{rows[1]['mean_abs_redundancy']:.4f}. Both are below the full seven-concept "
-            f"bank's {rows[2]['mean_abs_redundancy']:.4f}, so the guideline bank is more "
-            "redundant than the unconstrained one but less than the complete checklist."
-        ),
+        "finding": b3_finding(rows),
         "caveat": (
             "Coverage measures vocabulary coverage, not clinical validity. Redundancy is "
             "statistical similarity and does not establish that two concepts are "

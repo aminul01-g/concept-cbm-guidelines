@@ -42,7 +42,7 @@ from concept_cbm import provenance as provenancemod      # noqa: E402
 from concept_cbm.schema import concept_ids               # noqa: E402
 
 INTERVENTION_CONFIG = "configs/interventions_v2.json"
-PROSPECTIVE_CONFIG = "configs/prospective_v1.json"
+PROSPECTIVE_CONFIG = "configs/prospective_v2.json"
 NAMESPACE = "interventions_v2"
 
 #: Conditions whose interventions are reported, in the order they appear in the table.
