@@ -1,0 +1,1673 @@
+{
+  "schema": "session23h_citation_and_claim_audit/v1",
+  "session": "23H",
+  "title": "Session 23H citation and claim audit: full disposition of the 50 claim IDs and 12 unresolved-item IDs carried by the Session 23G candidate package",
+  "created": "2026-10-19T23:59:00+06:00",
+  "mode": "documentation-only independent audit; no experiment, adjudication, test, training, figure, Git mutation, weight-blob access, or external communication",
+  "entry_git_head": "3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78",
+  "branch": "main",
+  "audited_artifacts": {
+    "candidate_manuscript": {
+      "path": "paper/session23g_candidate_manuscript.md",
+      "sha256": "579d52b5ef7411039fb42b9b4c5b1bcfe4ff1846e215f883e0f8e1b1a8c98bfa",
+      "bytes": 72974
+    },
+    "candidate_claim_matrix": {
+      "path": "paper/session23g_candidate_claim_matrix.json",
+      "sha256": "805cc5a8f273cb886fc9c863682797ef64d8b4e6900c17bf3a48555a6754f9ad",
+      "bytes": 95851
+    },
+    "candidate_figure_table_plan": {
+      "path": "paper/session23g_candidate_figure_table_plan.md",
+      "sha256": "4bebe28c6d2888b9281d947330a03c163235408c258c7672e64c3a21bc426f55",
+      "bytes": 11811
+    },
+    "citation_change_log": {
+      "path": "paper/session23g_citation_change_log.md",
+      "sha256": "b3785728807542033a17a73bfd69ce016070dc68e3f436e1b46d39635115ae17",
+      "bytes": 4541
+    },
+    "c1nn_consistency_audit": {
+      "path": "paper/session23g_c1nn_consistency_audit.md",
+      "sha256": "59ea1f60ec43a36cebbee5a19e2a6ba94598efc60a5cc4a857cb07e10c882a4b",
+      "bytes": 6592
+    },
+    "candidate_release_checklist": {
+      "path": "paper/session23g_candidate_release_checklist.md",
+      "sha256": "8326db80f904408af48d0bd0562726dcab90b88bfa24eecbc5168aa225d226db",
+      "bytes": 6701
+    },
+    "source_claim_matrix": {
+      "path": "paper/session23d_claim_evidence_matrix.json",
+      "sha256": "4e3211352859893966aac9ee894be11290fde7071f87a4cba8652ac6d7240b5b"
+    },
+    "source_manuscript": {
+      "path": "paper/session23d_manuscript_corrected.md",
+      "sha256": "256370377c44377298527af0af317b9ff6291f3eee981a3ad09ba1924c3838ec"
+    },
+    "session23a_corrections": {
+      "path": "reports/session23a_claim_corrections.json"
+    },
+    "frozen_adjudication_bundle": {
+      "path": "reports/adjudication_v2/",
+      "note": "Preserved byte-identically. Defects recorded, never rewritten."
+    }
+  },
+  "conventions": {
+    "audit_disposition_values": {
+      "unchanged": "Carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "corrected_in_candidate": "Session 23G applied a wording, statistic or source-pointer patch. The patch was reviewed against the frozen evidence and is not contradicted.",
+      "corrected_in_candidate_reconfirmed": "A Session 23G correction was independently re-derived from the committed artifacts in Session 23H and confirmed.",
+      "discrepancy_found": "Session 23H found a defect touching this row. The evidence status is recorded and is never upgraded."
+    },
+    "evidence_rule": "Frozen artifacts (reports/adjudication_v2/*, reports/prospective_v2/*, experiments/prospective_v2/*, reports/citation_verification.json) are authoritative for what was executed and are preserved byte-identically; defects inside them are recorded, not rewritten.",
+    "no_status_upgrade_rule": "No claim or unresolved item received a verification-status upgrade in Session 23H. No adjudication, experiment, test, or external verification was performed.",
+    "no_invention_rule": "No evidence was invented, no external literature was consulted, and no reference was added."
+  },
+  "summary": {
+    "claims_total": 50,
+    "claims_by_disposition": {
+      "unchanged": 35,
+      "discrepancy_found": 12,
+      "corrected_in_candidate_reconfirmed": 3
+    },
+    "unresolved_total": 12,
+    "unresolved_by_disposition": {
+      "unchanged": 8,
+      "discrepancy_found": 4
+    },
+    "statuses_upgraded": 0,
+    "claim_ids_preserved": [
+      "C001",
+      "C002",
+      "C003",
+      "C004",
+      "C005",
+      "C006",
+      "C007",
+      "C008",
+      "C009",
+      "C010",
+      "C011",
+      "C012",
+      "C013",
+      "C014",
+      "C015",
+      "C016",
+      "C017",
+      "C018",
+      "C019",
+      "C020",
+      "C021",
+      "C022",
+      "C023",
+      "C024",
+      "C025",
+      "C026",
+      "C027",
+      "C028",
+      "C029",
+      "C030",
+      "C031",
+      "C032",
+      "C033",
+      "C034",
+      "C035",
+      "C036",
+      "C037",
+      "C038",
+      "C039",
+      "C040",
+      "C041",
+      "C042",
+      "C043",
+      "C044",
+      "C045",
+      "C046",
+      "C047",
+      "C048",
+      "C049",
+      "C050"
+    ],
+    "unresolved_ids_preserved": [
+      "U001",
+      "U002",
+      "U003",
+      "U004",
+      "U005",
+      "U006",
+      "U007",
+      "U008",
+      "U009",
+      "U010",
+      "U011",
+      "U012"
+    ],
+    "findings_total": 15,
+    "findings_by_severity": {
+      "high": 2,
+      "medium": 12,
+      "low": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "F-23H-01",
+      "title": "C1_nn estimand conflation in the Session 23G consistency-audit table",
+      "severity": "high",
+      "description": "The Session 23G C1_nn consistency-audit table (paper/session23g_c1nn_consistency_audit.md:31-37) places the primary-symmetry estimate, CI and n in the same columns as the secondary displacement-matched Holm p-values. For the final committed A16 execution 21d444e the table reads: mean 0.0624, 95% CI [0.0270, 0.0992], n eligible 73, p_raw 0.007, p_holm 0.147. In the committed payload those are two different estimands. The primary-symmetry endpoint (primary.C1_nn.v2_primary_symmetry) gives mean_diff 0.0624, CI [0.0270, 0.0992], n_eligible 73, p_value 1e-12, and is not a member of the Holm secondary family. The Holm family member C1_nn:displacement_matched has statistic 0.0494, CI [0.0146, 0.0853], p_raw 0.007, p_holm 0.147. The same conflation is present for every row: run 1 and the seed-5 A16 executions report 0.0867 / [0.0469, 0.1283] / 72 with p_raw 0.001 / p_holm 0.024, where the p-values belong to 0.0744; and 174e0b0 reports 0.0633 / [0.0344, 0.0926] / 74 with p_holm 0.0, where the p-values belong to 0.0695. The sentence at lines 48-50, that the point estimate remains positive and the 95% CI excludes zero while the Holm-adjusted result is not significant, therefore mixes a CI that belongs to one estimand with a p-value that belongs to another. The candidate manuscript does NOT carry this defect: at lines 551-553 it names the run-dependent C1_nn displacement-matched comparison explicitly.",
+      "recommended_action": "Gate A09. Correct the sidecar table so that the primary-symmetry estimate, CI and n and the secondary displacement-matched statistic, CI, p_raw and p_holm are separate columns. Do not change the canonical 9/30 or the historical 10/30 values; they are correct.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-02",
+      "title": "The R2 correction is declared applied in the manuscript ledger but is absent from the body",
+      "severity": "high",
+      "description": "The candidate manuscript Section 9.2 R2 row (paper/session23g_candidate_manuscript.md:693) asserts that Sections 7.3 and 7.5 present the paired shared-concept difference as exactly 0.0 (se 0.0, CI [0,0], p 1.0; bit-identical predictions on all 80 cases) and that 0.0714 is stated only as the composition identity 0.7464 - 0.6750 = (4/7)(0.8000 - 0.6750). Verified: the string 0.0714 occurs in the manuscript only at lines 693, 701 and 721, all of which are inside the Section 9.2 correction ledger, the PD-57/PD-58 note and the Section 9.3 withdrawal list. Sections 7.3 and 7.5 contain no paired 0.0, no se 0.0, no CI [0,0], no p 1.0, no bit-identical-predictions statement and no composition identity. The reader-facing body reports the bare magnitudes 0.746429 (C1) against 0.675000 (C3) at lines 461-462, 595, 615 and 806 with no composition explanation. The authoritative source of the R2 restatement and identity is reports/session23a_claim_corrections.json (R2 correction.restatement and correction.identity), which records that the three shared concept heads are the same fitted objects, that per-case discrete predictions are bit-identical on all 80 test cases, and that metrics.paired_concept_accuracy returns exactly 0.0. The claim matrix itself records the treatment as implicit (C014 manuscript_section: 7.5 (implicit via R2 treatment)), which contradicts the manuscript ledger. This is the correction that exists specifically to stop a reader concluding that the agent's bank is worse on concept accuracy, and it is the one correction the body does not carry.",
+      "recommended_action": "Gate A10. Either insert the Session 23A R2 restatement and identity into Section 7.5 of the candidate manuscript, or correct the Section 9.2 R2 cell to state that the treatment is implicit, as the claim matrix already records it. Do not leave the current wording.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-03",
+      "title": "Broken internal cross-references in the candidate manuscript",
+      "severity": "medium",
+      "description": "Seven internal cross-references in paper/session23g_candidate_manuscript.md do not resolve. Section 4.7 does not exist; the highest Section 4 subsection is 4.6. Section 7.3 is titled RQ3: the intervention endpoint, whereas the H2/RQ1 discussion the references point at is in Section 7.2. Broken: line 141-142 (Section 20 preregistration cross-referenced to Section 4.7), line 828 (Section 20 gate failure cross-referenced to Section 4.7), line 121 (RQ1 inconclusive cross-referenced to Section 7.3), line 173 (C2 empty bank cross-referenced to Section 7.3), line 205 (X1 vs C3 unavailability cross-referenced to Section 7.3), lines 295-296 (agent role in the primary question cross-referenced to Section 7.3), lines 412-413 (the withdrawn 0.02 margin cross-referenced to Section 7.3). The error was introduced in the Session 23D pass at paper/session23d_unresolved_items.md:36 and carried into the Session 23G candidate unchanged.",
+      "recommended_action": "Fix the seven cross-references and add a cross-reference integrity check to the drafting verifier so the error cannot recur.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-04",
+      "title": "Self-contradictory CI half-width in the pruning result",
+      "severity": "medium",
+      "description": "The candidate manuscript states, in one sentence, a 95% CI of [-0.0489, +0.0377] and an interval half-width of 0.0489 (paper/session23h_candidate_manuscript.md:562-563). The half-width of that interval is 0.0433 and its width is 0.0866. reports/statistical_analysis_report.md:149 records the correct width: the interval is 0.0866 wide against a margin of 0.02. The field interval_half_width: 0.0489 in reports/adjudication_v2/hypothesis_verdicts.json (H4.detail.equivalence_check) is the outlier source. The estimate and CI are correct against reports/prospective_v2/comparisons.json:14-23 and the verdict inconclusive_interval_too_wide is unaffected; only the stated half-width is wrong, and it is visibly wrong to any reader who adds the two endpoints.",
+      "recommended_action": "Replace the half-width statement with interval width 0.0866 (half-width 0.0433) against a 0.02 resolution floor, and record the conflict between the two source documents in the discrepancy appendix.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-05",
+      "title": "Selectively reported significance test on the neural seed-level contrast",
+      "severity": "medium",
+      "description": "The candidate manuscript reports the neural-condition seed-level test as a Wilcoxon statistic 7.0 with raw p 0.0371 (paper/session23g_candidate_manuscript.md:520-522). The sign test on the same 10 seeds gives p 0.109375, which is not significant at alpha 0.05, and the artifact records the disagreement explicitly: reports/adjudication_v2/seed_level_tests.json:13-15 and :23 record p_signed_rank 0.037109375, p_sign_test 0.109375, tests_agree_at_alpha_0_05 false, and the interpretation that the signed-rank test and the sign test disagree about the same data. reports/statistical_analysis_report.md:99-110 states that a verdict that depends on which test is chosen is not robust, so both are reported and the disagreement is stated. The candidate manuscript makes exactly that disclosure for the B1 authoring test at lines 301-302 but omits it here.",
+      "recommended_action": "Add the sign test result and the recorded test disagreement to the seed-level paragraph, and report the seed-level contrast as non-robust.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-06",
+      "title": "Citation-count source mis-attribution in the candidate manuscript",
+      "severity": "medium",
+      "description": "The candidate manuscript attributes the 12-of-14-verified / 2-retired / 0-unverified disposition to reports/citation_verification.json (paper/session23g_candidate_manuscript.md:228-229, and again in the Section 14 preamble at lines 885-887, and in the status line at line 921). That file is frozen and unchanged (sha256 10a47c57c8c225bd1fd45df317b44c5e12cc903f84c0b083239649c76f018276, matching paper/session23e_citation_audit.json:9) and records n_total 14, n_verified 11, n_unverified 3 at lines 10-12, and lists the Oikarinen entry with status UNVERIFIED at lines 465-468. The 12/2/0 disposition originates in paper/session23f_citation_remediation.json and paper/session23g_citation_change_log.md. A reader who follows the primary pointer finds a contradiction. The Session 23D manuscript attributed the same sentence correctly (paper/session23d_manuscript_corrected.md:218-219); the Session 23G rewrite changed the number but kept the source pointer. The Section 14 preamble is additionally over-broad, because reference 12 carries no resolution in reports/citation_verification.json at all.",
+      "recommended_action": "Re-attribute the 12/2/0 count to the Session 23F and 23G remediation files, state that reports/citation_verification.json still records the 2026-10-13 state (11 verified, 3 unverified) because it is a frozen artifact, and narrow the Section 14 preamble so it does not claim to cover reference 12.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-07",
+      "title": "Reference characterizations beyond the stated evidentiary boundary",
+      "severity": "medium",
+      "description": "The candidate manuscript characterises references 5 and 9 as using LLM-generated candidate concepts (paper/session23g_candidate_manuscript.md:219-221) and as having begun to automate concept selection and concept naming with vision-language models and LLMs (lines 90-91). Neither clause appears in the verified titles (reports/citation_verification.json:33, :59, :159, :239), nor in the proposal's own framing of these three works (Final_Research_Proposal_Guideline_Conditioned_CBM.md:53-54, :118), nor in the bounded novelty scan (reports/novelty_search.md:111-124, :164, :287-290). The manuscript constrains itself to titles and abstracts at lines 224-227: no claim about these works beyond their existence and stated topic is made. The LLM-generated-candidate-concepts clause is therefore outside the manuscript's own stated evidentiary boundary.",
+      "recommended_action": "Replace the two clauses with characterizations supported by the verified titles, or attribute them to a source that establishes them. Do not add new references and do not perform external verification without separate authorization.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-08",
+      "title": "The dataset's own seven-point baseline is presented without its annotation-field disclosure",
+      "severity": "medium",
+      "description": "The candidate manuscript reports the dataset's own seven-point rule at 0.9443 (paper/session23g_candidate_manuscript.md:519-520 and :589-590) under a heading that labels the oracle quantities as not deployable, but never states that C-Rule is a re-implementation that reads the dataset's seven_point_score field (PD-04) and is therefore not an independent algorithm. reports/reproducibility.md:474-476 records that the field is verified against the published 2/1 weighting on every case and that the baseline itself is not an independent algorithm; reports/prospective_experiment_report.md:151 and reports/prospective_v2/results_test.csv:2 record the same, and the latter gives C-Rule balanced accuracy 0.7719, sensitivity 1.0 and specificity 0.5439. A reader can take 0.9443 as the published checklist's achievable performance, which is a materially stronger operating point than the balanced accuracy shows.",
+      "recommended_action": "In Sections 7.6 and 2.2, state that C-Rule 0.9443 is the dataset's own seven_point_score field, annotation-derived and not a re-implementation of the published rule applied by a human reader, and give its balanced accuracy and specificity alongside the AUROC.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-09",
+      "title": "The frozen adjudication's run-1 count is not disclosed adjacent to the verdict tables",
+      "severity": "medium",
+      "description": "The frozen adjudication records holm_after_correction: 10 for H3 (reports/adjudication_v2/hypothesis_verdicts.json, H3 detail). The candidate manuscript reports 9 comparisons significant in the final committed A16 execution in Sections 6.2 and 7.3 (paper/session23g_candidate_manuscript.md:430-433, :551-553) and attributes the verdict tables to reports/adjudication_v2/hypothesis_verdicts.json at line 150, but discloses that the adjudication encodes run 1 only in the front-matter status block at lines 31-32. A reader who opens the cited JSON finds 10 where the text says 9, with the reconciliation roughly thirty lines above the abstract. The disclosure is required because the manuscript's own cited evidence disagrees with the manuscript's own reported count.",
+      "recommended_action": "Add one sentence to Section 2.1 or Section 6.2 and to Section 11.5 stating that the frozen adjudication encodes the original run-1 A16 execution (10/30), that 9/30 is the canonical committed A16 payload, and that no adjudication was re-run.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-10",
+      "title": "C2's empty committed bank is mis-attributed to the agent",
+      "severity": "medium",
+      "description": "The candidate manuscript explains C2's empty committed bank as the unconstrained agent having authored no concept with an annotated counterpart in enough draws to form an evaluable bank (paper/session23g_candidate_manuscript.md:526-528). The frozen artifact records a different mechanism: reports/adjudication_v2/h2_analysis.json:125 states that the agent stage is not empty and that R2 removed every concept it produced, because both matched concepts have negative validation gain and neither beats the majority baseline; :102 records that 7 of 10 draws produced an empty bank and :126 records that 66 of 69 authored concepts had no annotated counterpart. The manuscript's phrasing transfers the cause from the declared, outcome-independent R2 pruning rule to the agent, in the one place where it explains why the confirmatory contrast is unidentifiable.",
+      "recommended_action": "Restate the mechanism: the agent authored two annotated concepts, both removed by rule R2 on negative validation gain, so the committed bank is empty; separately, 66 of 69 authored concepts had no annotated counterpart (PD-24).",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-11",
+      "title": "The A07 premise is factually false: the environment lock already exists",
+      "severity": "medium",
+      "description": "The A07 action row states that the work is to fix the two failing tests and add an environment lock including open_clip==3.3.0 (paper/session23e_action_register.md:27), and the publication-readiness report states that there is no environment lock (paper/session23e_publication_readiness_report.md:97). Both are false at the current HEAD: environment.lock exists, is tracked, and pins open-clip-torch==3.3.0 at line 116, with the dependency tree added by commit 54f2a25 itself. The residual true gaps are that the lock was never exercised in a clean environment for the open_clip tree, that no dedicated known-nondeterminism section exists anywhere in the repository, and that no PYTHONHASHSEED, thread-count, torch deterministic-algorithm, --runslow or flaky-test handling is present. reports/session22_final_robustness_reproducibility_audit.md:73-75 also records that the committed lock predates the open_clip tree, which is now outdated.",
+      "recommended_action": "Gate A11. Re-scope A07 to the three true residual gaps: fix the two HEAD-pin test failures, exercise the existing lock in a clean environment for the open_clip tree, and add a dedicated known-nondeterminism statement. Remove the false lock-addition wording.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-12",
+      "title": "The 788-passed / 2-failed result is self-reported with no raw log, and the attribution wording mis-states the cause",
+      "severity": "medium",
+      "description": "The 788-passed / 2-failed result is recorded only in prose and JSON sidecars written by the session that ran it: reports/session23a_execution_report.md:30, reports/session23a_hash_ledger.json:106-113 and reports/session23a_claim_corrections.json:153-164. No raw pytest stdout, exit code or per-test failure text for that run exists in the repository. The only raw capture is experiments/prospective_v2/logs/tests.log, which records 568 passed and was last committed in 21d444e, before the consolidation commit. No test run is recorded at commit 54f2a25. The attribution wording is also misleading: in this corpus pre-existing means pre-existing relative to Session 23A's own changes, not pre-existing before 54f2a25; reports/session23a_claim_corrections.json:179 records that the failures were created by the consolidation commit 54f2a25, which changed HEAD and the tracked/untracked split against pins recorded during Sessions 18 to 22. The mechanism is independently verifiable from source and git: scripts/session18_consolidation_verify.py:41 pins EXPECTED_HEAD 21d444e53e61efef712be9ecb38cc0cb3335c008, whose parent commit is 54f2a25, and the ledger check at :140-141 fails by construction; tests/test_session20_gate.py:167 requires the session-20 additions to appear in git status as untracked, and git show --name-status 54f2a25 shows exactly those eight paths added. The counts are not independently confirmable without a test run, which is not authorized in this session.",
+      "recommended_action": "Gate A11. State the current test state as not revalidated in Session 23H, describe the two failures by mechanism rather than by count, and replace the wording pre-existing from commit 54f2a25 with caused by commit 54f2a25, recorded by Session 23A and not re-executed since.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-13",
+      "title": "All Session 23C-23G remediation documents are untracked while stale sign-off rows remain live on origin/main",
+      "severity": "medium",
+      "description": "All 30 Session 23C, 23D, 23E, 23F and 23G documents are untracked working-tree files. Only four files under paper/ are tracked, and all four are the pre-remediation Session 23B generation. The consequences are structural: the corrected 14-file DermLIP inventory, the UNRESOLVED release status, the corrected C033 clause and every A01 to A08 status live only in untracked files and are not on origin/main. Meanwhile the tracked and pushed state still carries the stale sign-off rows at reports/release_checklist.md:406 (568 tests pass | PASS) and :413 (No credentials, restricted data, or model weights | PASS), a stale tracked count at reports/final_independent_audit.md:225 (20 .npz only, against 33 tracked .npz at HEAD), and the pre-remediation C033 wording at paper/session23b_claim_evidence_matrix.json:698. The false redistribution statements are mostly untracked, but the false PASS rows are not.",
+      "recommended_action": "Gate A12. Before any release, commit the Session 23C-23G remediation set, and correct the stale tracked sign-off rows in reports/release_checklist.md:405-414 and the stale tracked count in reports/final_independent_audit.md:225. Until the set is committed, no release claim can rest on it.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-14",
+      "title": "The weight-blob identifier is a git blob object id, not a content SHA-256",
+      "severity": "low",
+      "description": "The prefix 98e374d8... used to identify the 598,516,980-byte DermLIP weight blob is a SHA-1 git blob object id, not a content SHA-256: the repository uses the sha1 object format (git rev-parse --show-object-format returns sha1), and the recorded value is the 40-hex blob OID. A separate content SHA-256, 727b22532b30d027447563d775cbc9b46188ad952c79b0e117eb970efa6bfbfb, is recorded in four tracked files: experiments/session17_e3/encoder_audit.json:52, experiments/session17_e3/hash_ledger.json:136, reports/session17_e3_results.json:184 and reports/session17_e3_execution_report.md:45. The content SHA-256 was not re-verified against the file on disk in this session because that requires hashing the restricted blob. A second methodological note for any future audit: the find idiom -size -600M -size +590M silently misses this file, because GNU find rounds up and its M suffix is MiB, and the blob is 570 MiB; -size -600M -size +500M is required.",
+      "recommended_action": "Label 98e374d8... as a git blob object id wherever it appears and cite 727b2253... as the content SHA-256. Do not re-verify the content hash without explicit authorization to hash the restricted blob.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    },
+    {
+      "id": "F-23H-15",
+      "title": "The A06 second limb contradicts the frozen-artifact provenance rule",
+      "severity": "medium",
+      "description": "The A06 action row instructs the session to apply the Session 23A corrections R1 to R7 in place to the nine living documents and additionally correct the frozen RQ2 coverage_disjunct_on_distinct_banks clause that still reads Both are below the full seven-concept bank's 0.1095 (paper/session23e_action_register.md:26). The second limb conflicts with the governing provenance rule: frozen artifacts are authoritative for what was executed and are preserved byte-identically, and defects inside them are recorded, not rewritten (reports/session23a_claim_corrections.json:8, reinforced by :9 and :29, reports/session23a_issue_remediation.md:108, and paper/session23d_unresolved_items.md:15-17). The frozen clause in question is reports/adjudication_v2/rq_verdicts.json:65, and the same sentence also renders at reports/adjudication_v2/h2_analysis.json:164 and reports/adjudication_v2/hypothesis_verdicts.json:177, and in the superseded reports/adjudication/ mirror. The actionable limb of A06, the nine living documents, is consistent with the rule; the frozen-bundle limb is not.",
+      "recommended_action": "Gate A12 and author decision D2. Reword the second limb to require recording the frozen RQ2 clause as a known defect in a new non-frozen artifact and, if a truthful rendering is needed, re-rendering the corrected clause into a new namespace with the old artifact left intact and cross-labelled as superseded. Do not edit reports/adjudication_v2/* in place.",
+      "affected_claim_ids": [],
+      "affected_unresolved_ids": []
+    }
+  ],
+  "citations": {
+    "reference_count": 14,
+    "verified": 12,
+    "retired": 2,
+    "unverified": 0,
+    "citation_needed_markers_in_candidate_manuscript": 0,
+    "marker_format": "Bracketed handle plus venue plus verification tag. There are no numeric [n] markers in the candidate manuscript.",
+    "in_text_marker_spans": [
+      {
+        "line": 86,
+        "marker": "[Koh et al., ICML 2020; verified citation]",
+        "references": [
+          1
+        ]
+      },
+      {
+        "line": 89,
+        "marker": "[Argenziano et al., Arch Dermatol 1998; verified; Kawahara et al., IEEE JBHI 2019; verified]",
+        "references": [
+          3,
+          4
+        ]
+      },
+      {
+        "line": 91,
+        "marker": "[ConceptCLIP, Nat Biomed Eng 2026; verified; CBVLM, arXiv:2501.12266; verified; MedCBR, arXiv:2603.08921; verified]",
+        "references": [
+          5,
+          7,
+          9
+        ]
+      },
+      {
+        "line": 93,
+        "marker": "[Thapa et al., arXiv:2610.09031; verified]",
+        "references": [
+          8
+        ]
+      },
+      {
+        "line": 95,
+        "marker": "[Nápoles, Grau & Salgueiro, Sci Rep 2026; verified]",
+        "references": [
+          6
+        ]
+      },
+      {
+        "line": 211,
+        "marker": "[ICML 2020; verified citation]",
+        "references": [
+          1
+        ]
+      },
+      {
+        "line": 214,
+        "marker": "[Adebayo et al., NeurIPS 2018; verified citation]",
+        "references": [
+          2
+        ]
+      },
+      {
+        "line": 216,
+        "marker": "[Oikarinen et al., ICLR 2023; arXiv:2304.06129; verified]",
+        "references": [
+          12
+        ]
+      },
+      {
+        "line": 219,
+        "marker": "ConceptCLIP [Nat Biomed Eng 2026; verified]",
+        "references": [
+          5
+        ]
+      },
+      {
+        "line": 220,
+        "marker": "CBVLM [arXiv:2501.12266; verified]",
+        "references": [
+          9
+        ]
+      },
+      {
+        "line": 221,
+        "marker": "MedCBR [arXiv:2603.08921; verified]",
+        "references": [
+          7
+        ]
+      },
+      {
+        "line": 222,
+        "marker": "Thapa et al. [arXiv:2610.09031; verified]",
+        "references": [
+          8
+        ]
+      },
+      {
+        "line": 231,
+        "marker": "Derm7pt [Kawahara et al., IEEE JBHI 2019; verified]",
+        "references": [
+          4
+        ]
+      },
+      {
+        "line": 233,
+        "marker": "[Nápoles et al., Sci Rep 2026; verified]",
+        "references": [
+          6
+        ]
+      },
+      {
+        "line": 235,
+        "marker": "[Arch Dermatol 1998; verified]",
+        "references": [
+          3
+        ]
+      }
+    ],
+    "references": [
+      {
+        "n": 1,
+        "handle": "Koh",
+        "disposition": "verified"
+      },
+      {
+        "n": 2,
+        "handle": "Adebayo",
+        "disposition": "verified"
+      },
+      {
+        "n": 3,
+        "handle": "Argenziano",
+        "disposition": "verified",
+        "note": "The printed title is the CrossRef-truncated form. The 7-Point Checklist subtitle that supports the Section 3 characterization is evidenced at reports/guideline_provenance_audit.md:51-54 but is not in the printed string."
+      },
+      {
+        "n": 4,
+        "handle": "Kawahara",
+        "disposition": "verified",
+        "note": "The F-23C-08 Multimodal title restoration is confirmed applied at candidate manuscript lines 896-898."
+      },
+      {
+        "n": 5,
+        "handle": "Nie; cited in the text as ConceptCLIP with no reference-list anchor",
+        "disposition": "verified"
+      },
+      {
+        "n": 6,
+        "handle": "Nápoles",
+        "disposition": "verified"
+      },
+      {
+        "n": 7,
+        "handle": "MedCBR",
+        "disposition": "verified"
+      },
+      {
+        "n": 8,
+        "handle": "Thapa",
+        "disposition": "verified",
+        "note": "The F-23C-08 characterization correction is confirmed applied at candidate manuscript lines 93 and 222-224."
+      },
+      {
+        "n": 9,
+        "handle": "CBVLM",
+        "disposition": "verified"
+      },
+      {
+        "n": 10,
+        "handle": "BUSI",
+        "disposition": "verified",
+        "note": "Retired dataset arm. Listed but not cited in the body, although lines 910-911 describe it as cited for completeness of the scan only."
+      },
+      {
+        "n": 11,
+        "handle": "CBIS-DDSM",
+        "disposition": "verified",
+        "note": "Retired dataset arm. Listed but not cited in the body, although lines 913-914 describe it as cited for completeness of the scan only."
+      },
+      {
+        "n": 12,
+        "handle": "Oikarinen",
+        "disposition": "verified",
+        "note": "Resolved in Session 23F as arXiv:2304.06129, ICLR 2023. The replacement wording is confirmed applied verbatim at candidate manuscript lines 215-217. Not recorded as verified in the frozen reports/citation_verification.json. See F-23H-06."
+      },
+      {
+        "n": 13,
+        "handle": "BI-RADS atlas",
+        "disposition": "retired",
+        "note": "Not cited in the body. Retirement explicitly disclosed at line 918."
+      },
+      {
+        "n": 14,
+        "handle": "ISIC 2018 dataset release",
+        "disposition": "retired",
+        "note": "Not cited in the body. Retirement explicitly disclosed at line 919."
+      }
+    ],
+    "orphaned_references_not_cited_in_body": [
+      10,
+      11,
+      13,
+      14
+    ],
+    "dangling_markers": [],
+    "source_of_record_for_the_12_2_0_disposition": [
+      "paper/session23f_citation_remediation.json",
+      "paper/session23g_citation_change_log.md"
+    ],
+    "frozen_source_that_still_records_11_3": {
+      "path": "reports/citation_verification.json",
+      "sha256": "10a47c57c8c225bd1fd45df317b44c5e12cc903f84c0b083239649c76f018276",
+      "n_verified": 11,
+      "n_unverified": 3,
+      "note": "Frozen and hash-pinned; not edited. The candidate manuscript must not cite it as the source of the 12/2/0 disposition. See F-23H-06."
+    }
+  },
+  "not_verifiable_in_session_23h": [
+    "No test suite was executed in Session 23H. No test result is claimed and the current suite state is NOT revalidated.",
+    "No experiment, adjudication, training, inference, or benchmark was run. No adjudication was re-run and no verdict was regenerated.",
+    "No model was loaded and no feature, metric, or artifact was recomputed. Every number was read from committed artifacts.",
+    "The restricted DermLIP weight blob was never opened, read, copied, or hashed. Only filesystem and git object metadata were used (ls -la, git cat-file -s, git ls-tree -rl).",
+    "The recorded content SHA-256 of the weight blob (727b2253...) was not re-verified against the file on disk, because that requires hashing the restricted blob.",
+    "No live Hugging Face licence retrieval was performed. The manuscript Section 12 wording was checked against the recorded external-evidence block in reports/session23d_hash_ledger.json.",
+    "No external literature query was performed. Citation dispositions were checked only against reports/citation_verification.json and the Session 23E, 23F and 23G remediation records.",
+    "Repository privacy is owner-asserted (paper/session23f_artifact_quarantine_plan.md:9-11) and was not independently probed. An anonymous 404 is consistent with a private repository but is not conclusive.",
+    "The 790-collected suite count was not re-verified. The tree now contains 26 test modules against 24 at the Session 23A entry state.",
+    "Session 23G's 18 asserted single-occurrence manuscript replacements were not re-verified occurrence by occurrence. The resulting outcomes were confirmed instead.",
+    "The 1,010-released-cases encoding-fidelity figure was not re-verified at the corrected 1,011 row count. The claim is carried at its recorded status.",
+    "The delta-min resolution count of 2/10 recorded for one rerun was not reproducible from the committed artifacts and is reported as unresolved.",
+    "The distinction between the evaluated 127-subset oracle enumeration and the manuscript 127-fit enumeration wording was not decidable from the artifacts and is flagged for the author."
+  ],
+  "claim_dispositions": [
+    {
+      "id": "C001",
+      "manuscript_section": "7.1",
+      "evidence_category": "preregistered_followup",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session17_e3_results.json",
+        "reports/session18_final_research_verdict_consolidation.md",
+        "experiments/session17_e3/validation_freeze.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C002",
+      "manuscript_section": "7.1",
+      "evidence_category": "preregistered_followup",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session17_e3_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C003",
+      "manuscript_section": "7.1",
+      "evidence_category": "exploratory",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session17_e3_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C004",
+      "manuscript_section": "7.1",
+      "evidence_category": "exploratory",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session17_e3_results.json",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C005",
+      "manuscript_section": "2.2, 7.2",
+      "evidence_category": "negative_result",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/adjudication_v2/rq_verdicts.json",
+        "reports/adjudication_v2/hypothesis_verdicts.json",
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "related_findings": [
+        "F-23H-03"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The estimate, the CI and the withdrawn non-inferiority margin are correct. The manuscript cross-reference for this discussion points at Section 7.3 when the discussion is in Section 7.2.",
+      "finding_ids": [
+        "F-23H-03"
+      ],
+      "recommended_action": "Fix the seven cross-references and add a cross-reference integrity check to the drafting verifier so the error cannot recur.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C006",
+      "manuscript_section": "2.1, 7.2",
+      "evidence_category": "not_identifiable",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/adjudication_v2/hypothesis_verdicts.json",
+        "reports/adjudication_v2/h2_analysis.json",
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "related_findings": [
+        "F-23H-10"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The not-identifiable disposition and the three-factor confound are correct and unchanged. The mechanism sentence for the empty C2 committed bank is mis-attributed to the agent rather than to rule R2.",
+      "finding_ids": [
+        "F-23H-10"
+      ],
+      "recommended_action": "Restate the mechanism: the agent authored two annotated concepts, both removed by rule R2 on negative validation gain, so the committed bank is empty; separately, 66 of 69 authored concepts had no annotated counterpart (PD-24).",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C007",
+      "manuscript_section": "4.4, 7.2",
+      "evidence_category": "secondary_preregistered",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/adjudication_v2/h2_analysis.json",
+        "reports/agent_sensitivity.json"
+      ],
+      "related_findings": [
+        "F-23H-05"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The signed-rank p of 0.001953125 and the 10/10 draws are correct against reports/adjudication_v2/h2_analysis.json. The B1 caveat that seeds resample the training procedure rather than the case set is not carried into the candidate manuscript.",
+      "finding_ids": [
+        "F-23H-05"
+      ],
+      "recommended_action": "Add the sign test result and the recorded test disagreement to the seed-level paragraph, and report the seed-level contrast as non-robust.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C008",
+      "manuscript_section": "4.4, 7.2",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/agent_sensitivity.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C009",
+      "manuscript_section": "2.1, 7.3",
+      "evidence_category": "confirmatory_preregistered",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/prospective_v2/interventions/faithfulness_v2.json",
+        "reports/interventions_v2/faithfulness_v2.json",
+        "reports/adjudication_v2/hypothesis_detail.json",
+        "reports/adjudication_v2/hypothesis_verdicts.json",
+        "paper/session23f_c1nn_reconciliation.md",
+        "paper/session23g_c1nn_consistency_audit.md"
+      ],
+      "related_findings": [
+        "F-23H-01",
+        "F-23H-09"
+      ],
+      "audit_disposition": "corrected_in_candidate_reconfirmed",
+      "discrepancy": null,
+      "finding_ids": [
+        "F-23H-01",
+        "F-23H-09"
+      ],
+      "reconfirmation": "The 9/30 canonical and 10/30 historical pairing matches the committed payloads exactly. reports/prospective_v2/interventions/faithfulness_v2.json has 9 significant entries of 30 with C1_nn:displacement_matched p_holm 0.147; reports/interventions_v2/faithfulness_v2.json has 10 of 30 with p_holm 0.024; the earlier A16 executions 174e0b0, 12d68c8 and bca0ca3 each have 10 of 30. The candidate correctly names the displacement-matched comparison. The estimand conflation is confined to the Session 23G sidecar (F-23H-01).",
+      "recommended_action": "No change to the claim row. Apply the related finding to the artifact named in the finding, not to this row.",
+      "finding_severity": null
+    },
+    {
+      "id": "C010",
+      "manuscript_section": "2.1, 7.4",
+      "evidence_category": "confirmatory_preregistered",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/prospective_v2/comparisons.json",
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "related_findings": [
+        "F-23H-04"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The estimate and CI are correct against reports/prospective_v2/comparisons.json:14-23 and the equivalence verdict is correct. Only the stated half-width is wrong.",
+      "finding_ids": [
+        "F-23H-04"
+      ],
+      "recommended_action": "Replace the half-width statement with interval width 0.0866 (half-width 0.0433) against a 0.02 resolution floor, and record the conflict between the two source documents in the discrepancy appendix.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C011",
+      "manuscript_section": "2.1, 2.2, 8",
+      "evidence_category": "negative_result",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/adjudication_v2/hypothesis_verdicts.json",
+        "reports/adjudication_v2/rq_verdicts.json",
+        "reports/prospective_v2/explanation_trace_audit.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C012",
+      "manuscript_section": "7.5",
+      "evidence_category": "audit_correction",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json",
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C013",
+      "manuscript_section": "7.5",
+      "evidence_category": "audit_correction",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/adjudication_v2/h2_analysis.json",
+        "reports/session23a_claim_corrections.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C014",
+      "manuscript_section": "7.5 (implicit via R2 treatment)",
+      "evidence_category": "audit_correction",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json",
+        "reports/scientific_failure_analysis.md"
+      ],
+      "related_findings": [
+        "F-23H-02"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The claim text and the permitted wording are correct and are supported by the Session 23A R2 re-derivation. What is wrong is the manuscript ledger entry that claims the body already carries this treatment, and the body at Sections 7.3 and 7.5 does not. The claim row is sound; its realisation in the manuscript is not.",
+      "finding_ids": [
+        "F-23H-02"
+      ],
+      "recommended_action": "Gate A10. Either insert the Session 23A R2 restatement and identity into Section 7.5 of the candidate manuscript, or correct the Section 9.2 R2 cell to state that the treatment is implicit, as the claim matrix already records it. Do not leave the current wording.",
+      "finding_severity": "high"
+    },
+    {
+      "id": "C015",
+      "manuscript_section": "6.4, 9.3",
+      "evidence_category": "audit_correction",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session23a_sensitivity_grouped_aligned.json",
+        "reports/prospective_v2/sensitivity_grouped.json",
+        "reports/session23a_claim_corrections.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C016",
+      "manuscript_section": "7.8",
+      "evidence_category": "secondary_preregistered",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/prospective_v2/unfiltered.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C017",
+      "manuscript_section": "7.6",
+      "evidence_category": "exploratory",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session16_concept_sufficiency_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C018",
+      "manuscript_section": "7.7",
+      "evidence_category": "negative_result",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session16_concept_sufficiency_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C019",
+      "manuscript_section": "8",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C020",
+      "manuscript_section": "8",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C021",
+      "manuscript_section": "8, 10.3",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C022",
+      "manuscript_section": "8",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C023",
+      "manuscript_section": "8, 9.3",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C024",
+      "manuscript_section": "4.6, 9, 10.1",
+      "evidence_category": "not_executed",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session20_gate_assessment.json",
+        "reports/session20_gate_assessment.md",
+        "experiments/session20_agent_editing/preregistration.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C025",
+      "manuscript_section": "4.3",
+      "evidence_category": "dataset_characterization",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/bank_generation_v2.json",
+        "concepts/provenance/calls_v2.jsonl",
+        "concepts/edits_v2.jsonl"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C026",
+      "manuscript_section": "5",
+      "evidence_category": "dataset_characterization",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "data/manifests/split_summary.json",
+        "data/manifests/excluded_inconsistent_cases.csv",
+        "data/manifests/excluded_non_dermoscopic_cases.csv",
+        "reports/dataset_audit.md",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C027",
+      "manuscript_section": "5",
+      "evidence_category": "dataset_characterization",
+      "verification_status_23g": "reported_not_independently_reverified",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/dataset_audit.md",
+        "tests/test_splits_and_encoding.py"
+      ],
+      "related_findings": [
+        "F-23H-08"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The encoding-fidelity claim is carried at its recorded status reported_not_independently_reverified and was not re-run. The candidate manuscript uses the same seven_point_score field for the C-Rule baseline at 0.9443 without disclosing that the field is the dataset annotation rather than an independent algorithm.",
+      "finding_ids": [
+        "F-23H-08"
+      ],
+      "recommended_action": "In Sections 7.6 and 2.2, state that C-Rule 0.9443 is the dataset's own seven_point_score field, annotation-derived and not a re-implementation of the published rule applied by a human reader, and give its balanced accuracy and specificity alongside the AUROC.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C028",
+      "manuscript_section": "5, 11",
+      "evidence_category": "dataset_characterization",
+      "verification_status_23g": "verified_from_frozen_artifact_and_report",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/dataset_audit.md",
+        "reports/session16_concept_sufficiency_results.json",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C029",
+      "manuscript_section": "9.1",
+      "evidence_category": "robustness_reproduction",
+      "verification_status_23g": "reported_not_independently_reverified",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session22_final_robustness_reproducibility_audit.md",
+        "reports/session22_issue_register.json"
+      ],
+      "related_findings": [
+        "F-23H-01",
+        "F-23H-12"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The Session 22 record is carried at its recorded status and was not re-run. The 788/2 entry it depends on has no raw log, and the attribution wording should be corrected.",
+      "finding_ids": [
+        "F-23H-12"
+      ],
+      "recommended_action": "Gate A11. State the current test state as not revalidated in Session 23H, describe the two failures by mechanism rather than by count, and replace the wording pre-existing from commit 54f2a25 with caused by commit 54f2a25, recorded by Session 23A and not re-executed since.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C030",
+      "manuscript_section": "9.3",
+      "evidence_category": "robustness_reproduction",
+      "verification_status_23g": "reported_not_independently_reverified",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "related_findings": [
+        "F-23H-12"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The robustness classification is inherited from the Session 22 audit and is unaffected. Its test-count evidence inherits the unlogged 788/2 result.",
+      "finding_ids": [
+        "F-23H-12"
+      ],
+      "recommended_action": "Gate A11. State the current test state as not revalidated in Session 23H, describe the two failures by mechanism rather than by count, and replace the wording pre-existing from commit 54f2a25 with caused by commit 54f2a25, recorded by Session 23A and not re-executed since.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C031",
+      "manuscript_section": "9.3, 11",
+      "evidence_category": "robustness_reproduction",
+      "verification_status_23g": "reported_not_independently_reverified",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session22_final_robustness_reproducibility_audit.md",
+        "reports/adjudication_v2/hypothesis_verdicts.json",
+        "reports/prospective_v2/interventions/faithfulness_v2.json",
+        "paper/session23f_c1nn_reconciliation.md",
+        "paper/session23g_c1nn_consistency_audit.md"
+      ],
+      "related_findings": [
+        "F-23H-01",
+        "F-23H-09"
+      ],
+      "audit_disposition": "corrected_in_candidate_reconfirmed",
+      "discrepancy": null,
+      "finding_ids": [
+        "F-23H-01",
+        "F-23H-09"
+      ],
+      "reconfirmation": "The run-dependence disclosure and the unchanged verification status reported_not_independently_reverified match the artifacts. No status upgrade was made by Session 23G and none is made here.",
+      "recommended_action": "No change to the claim row. Apply the related finding to the artifact named in the finding, not to this row.",
+      "finding_severity": null
+    },
+    {
+      "id": "C032",
+      "manuscript_section": "9.4, 11",
+      "evidence_category": "robustness_reproduction",
+      "verification_status_23g": "reported_not_independently_reverified",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json",
+        "reports/session23a_execution_report.md"
+      ],
+      "related_findings": [
+        "F-23H-11",
+        "F-23H-12"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The four observed counts are recorded accurately, and the claim already says both attributed to consolidation commit 54f2a25 effects. The A07 action that proposes adding an environment lock is nonetheless factually wrong, and no raw log supports the 788/2 result.",
+      "finding_ids": [
+        "F-23H-11"
+      ],
+      "recommended_action": "Gate A11. Re-scope A07 to the three true residual gaps: fix the two HEAD-pin test failures, exercise the existing lock in a clean environment for the open_clip tree, and add a dedicated known-nondeterminism statement. Remove the false lock-addition wording.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C033",
+      "manuscript_section": "12",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact_and_live_external_retrieval",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session17_e3_execution_report.md",
+        "reports/session17_e3_results.json",
+        "paper/session23f_license_discrepancy_register.md",
+        "paper/session23g_candidate_release_checklist.md"
+      ],
+      "related_findings": [
+        "F-23H-14"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The inventory, the byte count, the local-only retention and the UNRESOLVED release status are all correct and were independently re-verified. Only the identifier label is imprecise: 98e374d8... is a git blob object id, and a separate content SHA-256 is recorded elsewhere.",
+      "finding_ids": [
+        "F-23H-14"
+      ],
+      "recommended_action": "Label 98e374d8... as a git blob object id wherever it appears and cite 727b2253... as the content SHA-256. Do not re-verify the content hash without explicit authorization to hash the restricted blob.",
+      "finding_severity": "low"
+    },
+    {
+      "id": "C034",
+      "manuscript_section": "3, 14",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/citation_verification.json",
+        "paper/session23f_citation_remediation.json",
+        "paper/session23g_citation_change_log.md"
+      ],
+      "related_findings": [
+        "F-23H-06",
+        "F-23H-07"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The disposition is correct. The source pointer attached to it is wrong: reports/citation_verification.json records 11 verified and 3 unverified, not 12, 2 and 0.",
+      "finding_ids": [
+        "F-23H-06"
+      ],
+      "recommended_action": "Re-attribute the 12/2/0 count to the Session 23F and 23G remediation files, state that reports/citation_verification.json still records the 2026-10-13 state (11 verified, 3 unverified) because it is a frozen artifact, and narrow the Section 14 preamble so it does not claim to cover reference 12.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C035",
+      "manuscript_section": "1, 3",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "reported_not_independently_reverified",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/novelty_search.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C036",
+      "manuscript_section": "4.2",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "concepts/versions/bank_v3_prospective.json",
+        "configs/prospective_v2.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C037",
+      "manuscript_section": "7.4",
+      "evidence_category": "robustness_reproduction",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C038",
+      "manuscript_section": "2.2, 7.2",
+      "evidence_category": "exploratory",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "related_findings": [
+        "F-23H-01",
+        "F-23H-05"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The Wilcoxon statistic 7.0 and raw p 0.0371 match reports/prospective_v2/comparisons.json and reports/adjudication_v2/seed_level_tests.json:13. The disagreeing sign test is omitted.",
+      "finding_ids": [
+        "F-23H-05"
+      ],
+      "recommended_action": "Add the sign test result and the recorded test disagreement to the seed-level paragraph, and report the seed-level contrast as non-robust.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "C039",
+      "manuscript_section": "4.5",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/prospective_v2/explanation_trace_audit.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C040",
+      "manuscript_section": "6.3, 8",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C041",
+      "manuscript_section": "10.4, 11, 12",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact_and_report",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session18_final_research_verdict_consolidation.md",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C042",
+      "manuscript_section": "5",
+      "evidence_category": "dataset_characterization",
+      "verification_status_23g": "verified_from_frozen_artifact_and_report",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/dataset_audit.md",
+        "data/manifests/excluded_inconsistent_cases.csv",
+        "data/manifests/split_summary.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C043",
+      "manuscript_section": "6.2",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact_and_report",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "src/concept_cbm/metrics.py",
+        "reports/session18_final_research_verdict_consolidation.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C044",
+      "manuscript_section": "9.2",
+      "evidence_category": "audit_correction",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json",
+        "reports/session23a_execution_report.md"
+      ],
+      "related_findings": [
+        "F-23H-02",
+        "F-23H-13",
+        "F-23H-15"
+      ],
+      "audit_disposition": "corrected_in_candidate_reconfirmed",
+      "discrepancy": null,
+      "finding_ids": [
+        "F-23H-02",
+        "F-23H-13",
+        "F-23H-15"
+      ],
+      "reconfirmation": "The claim correctly records the sidecar-only decision and does not claim the living documents were edited. The scope of the deferral, and the conflict in the A06 wording, are recorded as F-23H-13 and F-23H-15.",
+      "recommended_action": "No change to the claim row. Apply the related finding to the artifact named in the finding, not to this row.",
+      "finding_severity": null
+    },
+    {
+      "id": "C045",
+      "manuscript_section": "4.7 (implicit), 9",
+      "evidence_category": "methodological_finding",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C046",
+      "manuscript_section": "11",
+      "evidence_category": "not_executed",
+      "verification_status_23g": "verified_from_frozen_artifact_and_report",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "paper/session23b_unresolved_items.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C047",
+      "manuscript_section": "6.4",
+      "evidence_category": "secondary_preregistered",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session23a_sensitivity_grouped_aligned.json",
+        "reports/prospective_v2/sensitivity_grouped.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C048",
+      "manuscript_section": "1, 13",
+      "evidence_category": "negative_result",
+      "verification_status_23g": "verified_from_frozen_artifact_and_report",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/final_research_verdict.md",
+        "reports/session18_final_research_verdict_consolidation.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C049",
+      "manuscript_section": "10.2",
+      "evidence_category": "preregistered_followup",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session17_e3_results.json",
+        "reports/session18_final_research_verdict_consolidation.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    },
+    {
+      "id": "C050",
+      "manuscript_section": "9.2",
+      "evidence_category": "audit_correction",
+      "verification_status_23g": "verified_from_frozen_artifact",
+      "status_upgraded_in_23h": false,
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Row carried forward from Session 23D without a Session 23G modification. Not independently re-verified beyond consistency with the frozen artifacts.",
+      "finding_severity": null
+    }
+  ],
+  "unresolved_item_dispositions": [
+    {
+      "id": "U001",
+      "claim": "Agent model editing improves the CBM (any form of benefit claim).",
+      "status_23g": "not_executed",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "Session 20 blocked before execution; zero agent calls, zero edits, zero test reads.",
+      "governing_sources": [
+        "reports/session20_gate_assessment.json",
+        "experiments/session20_agent_editing/preregistration.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Status and reason are carried forward unchanged. The underlying experiment was not executed and no status upgrade is available.",
+      "finding_severity": null
+    },
+    {
+      "id": "U002",
+      "claim": "Human-plausible explanations; clinician-usable trace.",
+      "status_23g": "not_executed",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "No human study exists anywhere in the record; RQ5's manual clause was never defined.",
+      "governing_sources": [
+        "reports/adjudication_v2/rq_verdicts.json",
+        "reports/session21_faithfulness_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Status and reason are carried forward unchanged. The underlying experiment was not executed and no status upgrade is available.",
+      "finding_severity": null
+    },
+    {
+      "id": "U003",
+      "claim": "Clinical validity, diagnostic accuracy, deployment, patient-level validity.",
+      "status_23g": "out_of_scope",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "Single public dataset, no patient identifiers, research-only design.",
+      "governing_sources": [
+        "reports/session18_final_research_verdict_consolidation.md",
+        "reports/dataset_audit.md"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Status and reason are carried forward unchanged. The underlying experiment was not executed and no status upgrade is available.",
+      "finding_severity": null
+    },
+    {
+      "id": "U004",
+      "claim": "Guideline conditioning improves the concept bottleneck (H2 as written).",
+      "status_23g": "not_identifiable",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "Three-factor confound plus empty comparator bank; no substitute bank used.",
+      "governing_sources": [
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The not_identifiable status is correct and must not change. It rests on the three-factor confound and on the empty C2 committed bank, not on the redundancy clause. The frozen RQ2 coverage disjunct label supported cannot stand once the redundancy half is corrected, and no preregistered threshold for materially increasing redundancy exists anywhere in the record. Applying the split disjunct label plus the R1 corrected clause and the R3 coverage identity to the six living documents does not change the RQ2 disposition. Do NOT edit reports/adjudication_v2/rq_verdicts.json in place: record the defect there and, if a truthful rendering is required, re-render into a new namespace. See paper/session23h_living_document_patch_plan.md.",
+      "finding_ids": [
+        "F-23H-15"
+      ],
+      "recommended_action": "Apply the split disjunct label plus the R1 corrected clause and the R3 coverage identity to the six living documents. Do NOT edit reports/adjudication_v2/rq_verdicts.json in place: record the defect there and, if a truthful rendering is required, re-render into a new namespace. See paper/session23h_living_document_patch_plan.md.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "U005",
+      "claim": "Pruning is equivalent to not pruning.",
+      "status_23g": "inconclusive",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "Equivalence interval 0.0978 wide against a 0.0200 margin; cannot exclude the margin.",
+      "governing_sources": [
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Status and reason are carried forward unchanged. The underlying experiment was not executed and no status upgrade is available.",
+      "finding_severity": null
+    },
+    {
+      "id": "U006",
+      "claim": "The representation limit is explained.",
+      "status_23g": "partially_addressed",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "E3 supports a pretraining-domain component; data scale untested; one encoder arm only.",
+      "governing_sources": [
+        "reports/session17_e3_results.json",
+        "reports/session16_concept_sufficiency_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Status and reason are carried forward unchanged. The underlying experiment was not executed and no status upgrade is available.",
+      "finding_severity": null
+    },
+    {
+      "id": "U007",
+      "claim": "Systematic novelty of the contribution.",
+      "status_23g": "not_executed",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "Bounded scan only; exact-identifier citation verification; no systematic review.",
+      "governing_sources": [
+        "reports/novelty_search.md",
+        "reports/citation_verification.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Status and reason are carried forward unchanged. The underlying experiment was not executed and no status upgrade is available.",
+      "finding_severity": null
+    },
+    {
+      "id": "U008",
+      "claim": "All referenced literature is accurately characterized.",
+      "status_23g": "unresolved",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "No unverified references remain: 12 of 14 are verified by exact identifier and 2 are retired. The entry remains unresolved because full-text verification was never performed; characterizations are limited to titles/abstracts.",
+      "governing_sources": [
+        "reports/citation_verification.json",
+        "paper/session23f_citation_remediation.json",
+        "paper/session23g_citation_change_log.md"
+      ],
+      "related_findings": [
+        "F-23H-06",
+        "F-23H-07"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The unresolved status is correct and unchanged. The residual wording defects (LLM-generated candidate concepts; automate concept selection and concept naming) exceed the manuscript's own stated titles-and-abstracts-only boundary, and the 12/2/0 count is attributed to a file that records 11/3.",
+      "finding_ids": [
+        "F-23H-06",
+        "F-23H-07"
+      ],
+      "recommended_action": "Correct the two unsupported characterisations and the 12/2/0 source attribution in the candidate manuscript. Do not add references and do not perform external verification without separate authorization.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "U009",
+      "claim": "The test suite is fully green.",
+      "status_23g": "reported_false",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "788 passed / 2 failed as reported by Session 23A; both attributed to commit 54f2a25 effects on pinned suites; not re-executed in Session 23B.",
+      "governing_sources": [
+        "reports/session23a_claim_corrections.json",
+        "reports/session23a_execution_report.md"
+      ],
+      "related_findings": [
+        "F-23H-11",
+        "F-23H-12"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The reported_false status is correct and unchanged: the suite is not fully green. The recorded 788/2 result has no raw log, the attribution wording mis-states the cause, and the A07 action proposes adding an environment lock that already exists.",
+      "finding_ids": [
+        "F-23H-11",
+        "F-23H-12"
+      ],
+      "recommended_action": "Gate A11. Re-scope A07 to the two HEAD-pin test failures, a clean-environment exercise of the existing lock, and a dedicated known-nondeterminism statement. The suite was not run in Session 23H and its current state is not revalidated.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "U010",
+      "claim": "The living documents reflect the Session 23A corrections.",
+      "status_23g": "reported_false",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "Sidecar-only decision: in-place edits deferred; nine living documents carry superseded clauses.",
+      "governing_sources": [
+        "reports/session23a_claim_corrections.json"
+      ],
+      "related_findings": [
+        "F-23H-13",
+        "F-23H-15"
+      ],
+      "audit_disposition": "discrepancy_found",
+      "discrepancy": "The reported_false status is correct and unchanged. The scope of the deferral is now larger than the ledger records: the A06 wording asks for an in-place edit to a frozen artifact, and all Session 23C-23G remediation documents are untracked while the stale sign-off rows remain live on origin/main.",
+      "finding_ids": [
+        "F-23H-13",
+        "F-23H-15"
+      ],
+      "recommended_action": "Gate A12. Reword the A06 second limb to forbid in-place edits of reports/adjudication_v2/*, and commit the Session 23C-23G remediation set before release.",
+      "finding_severity": "medium"
+    },
+    {
+      "id": "U011",
+      "claim": "Full bank enumeration confirms bank-composition irrelevance.",
+      "status_23g": "not_executed",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "127 fits excluded by design; only the recorded best-subset bound exists (+0.033562 < 0.079845).",
+      "governing_sources": [
+        "reports/session16_concept_sufficiency_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Status and reason are carried forward unchanged. The underlying experiment was not executed and no status upgrade is available.",
+      "finding_severity": null
+    },
+    {
+      "id": "U012",
+      "claim": "Image-level faithfulness / saliency behavior.",
+      "status_23g": "not_executed",
+      "status_upgraded_in_23h": false,
+      "reason_23g": "Audit performed no image-space interventions; tensor-level only.",
+      "governing_sources": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "related_findings": [],
+      "audit_disposition": "unchanged",
+      "discrepancy": null,
+      "finding_ids": [],
+      "recommended_action": "No change required. Status and reason are carried forward unchanged. The underlying experiment was not executed and no status upgrade is available.",
+      "finding_severity": null
+    }
+  ]
+}

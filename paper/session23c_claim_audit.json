@@ -1,0 +1,251 @@
+{
+  "schema": "session23c_claim_audit/v1",
+  "session": "23C",
+  "title": "Independent audit of paper/session23b_manuscript_draft.md, its claim-evidence matrix, and the frozen evidence base",
+  "created": "2026-10-19",
+  "audit_type": "read-only, audit-only; no existing file modified, no git mutation, no test-suite execution, no experiments, no held-out test-label access",
+  "entry_state": {
+    "branch": "main",
+    "expected_head": "54f2a254b2a779192dee8e50b5dc1182698e9f31",
+    "actual_head": "3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78",
+    "head_delta": "one commit ahead of the expected HEAD: 3eefeed ('gathering the evidence', aminul01-g, 2026-10-18 22:33:56 +0600) has parent 54f2a254; it committed the Session 23A sidecar files and the Session 23B manuscript package, and modified four scripts (build_adjudication.py, render_experiment_report.py, run_grouped_sensitivity.py, run_intervention_audit.py)",
+    "worktree": "clean (empty git status --porcelain)",
+    "audit_target_integrity": "the five Session 23B artifacts are byte-identical to the hashes recorded in reports/session23b_hash_ledger.json, so the audit targets were not altered by the extra commit"
+  },
+  "exit_state": "recorded in reports/session23c_hash_ledger.json (expected: four new paper/ files and this JSON's companion set as untracked additions only)",
+  "method": {
+    "steps": [
+      "entry-state capture (HEAD, branch, git status)",
+      "re-hash of the five Session 23B artifacts and comparison against the 23B ledger",
+      "read-only re-verification of manuscript numbers against frozen artifacts and manifests",
+      "read-only recomputations of split/prefix/case-set accounting from data/manifests/",
+      "citation-verification record review plus a separated external re-verification attempt via web search and a live model-card retrieval",
+      "systematic cross-check of the claim matrix, unresolved-items list, and manuscript for internal consistency"
+    ],
+    "not_done": [
+      "no test-suite execution (tests were not run at any point)",
+      "no experiment re-execution, no model fitting, no checkpoint loading",
+      "no held-out test-label access; no writes outside the five Session 23C deliverables",
+      "no modification of any existing file, including defective ones (defects are recorded, not repaired)"
+    ]
+  },
+  "artifacts_reverified": [
+    {"path": "paper/session23b_manuscript_draft.md", "sha256": "1ee20ba2fb9b0cbfffc4837e2a19a4b37f437ab45a9bab742811606fcbf2f903", "matches_23b_ledger": true},
+    {"path": "paper/session23b_claim_evidence_matrix.json", "sha256": "665dea23edca2413221b566c77f99bef87f67cae68539a40e03706b405111b56", "matches_23b_ledger": true},
+    {"path": "paper/session23b_unresolved_items.md", "sha256": "41675bd6644093949e82ab23c930e20583f36dc81ad77463f55d5ffe644a3d29", "matches_23b_ledger": true},
+    {"path": "paper/session23b_figure_table_plan.md", "sha256": "6ecac8b84578445800d94602551762d702bdefe4372ecf446eecea4f45d0bb39", "matches_23b_ledger": true},
+    {"path": "reports/session23b_execution_report.md", "sha256": "c897ddaa57a65f14dd82dc4d6fc80083d338c331a0823735fda3113e5c82074d", "matches_23b_ledger": true},
+    {"path": "reports/session17_e3_results.json", "sha256": "d338b1f8b0c359f63c52d37d9ddcef0b838887c859f0f716201c5612ad654bc9", "matches_recorded": true},
+    {"path": "reports/session21_faithfulness_results.json", "sha256": "604848682b8b0cdedfd97acd5a15a0eecfa563626db5b80b019480cffa9b1b7c", "matches_recorded": true},
+    {"path": "reports/prospective_v2/interventions/faithfulness_v2.json", "sha256": "8f0405f45c7def00bfb5749c87a690ff42c2265a07a47cf667e1b57c0991074e", "matches_recorded": true, "recorded_in": "reports/session23b_hash_ledger.json and reports/experiment_run_manifest.json"},
+    {"path": "reports/adjudication_v2/h2_analysis.json", "sha256": "ca857d1fb9ebaf10a50e9901359cc1eff808c0402ad750aec7918ddb354c470c", "matches_recorded": true},
+    {"path": "reports/session23a_sensitivity_grouped_aligned.json", "sha256": "cc3adb63aad69622db43d3b7c5d78929ac6d748f6bc9bba87b16c429b98ab29e", "matches_recorded": true},
+    {"path": "data/manifests/split_summary.json", "sha256": "a10d92a7cfe4b0ced65c90e6ead39c07af2e8f1c9847cf07d49320d91a147399", "matches_recorded": true, "recorded_in": "reports/session23b_hash_ledger.json"},
+    {"path": "data/manifests/primary_splits.csv", "sha256": "5bfae41ba0e96953ca97c7c7045c46f76349f4b5589c921ab5438a58bbcbad1e", "matches_recorded": true, "recorded_in": "reports/session23b_hash_ledger.json"},
+    {"path": "data/manifests/official_splits.csv", "sha256": "fe158d168c8a8fc389f4a484b0fc1baa2ad5bde30f2f2304d0b7f2028ac7b8df", "matches_recorded": true, "recorded_in": "reports/experiment_run_manifest.json"},
+    {"path": "concepts/versions/bank_v3_prospective.json", "sha256": "59c316c11593f90b347939185dcca16d844b36e7b6ce0617cc388ecddf4b3be4", "matches_recorded": true}
+  ],
+  "claim_results": [
+    {"id": "C001", "audit_result": "reverified_23c", "note": "E3 primary exact: 0.7791666666666667 / 0.675 / +0.10416666666666663; CI [0.05416666666666667, 0.1625]; bootstrap mean 0.10423958333333334; SE 0.02864286247043979; p 1e-12 floor; decision 'supported' under the recorded rule; futility +0.070833. All match manuscript 7.1."},
+    {"id": "C002", "audit_result": "consistent_with_records", "note": "E3 harness gate recorded passed (6/6 checks) with decision 'C2 reproduces the shipped procedure'; the bit-exact feature-cache statement was not re-derived in 23C (no re-execution permitted)."},
+    {"id": "C003", "audit_result": "reverified_23c", "note": "label AUROC difference mean 0.20822077804759073 -> +0.208220 as printed; CI low 0.08682089747029088 -> +0.086820; high 0.3478294943437372 -> +0.347829; all-seven +0.06244732142857143 -> +0.062447; log-loss -0.34510393587802896 -> -0.345104, CI [-0.49481902796220595, -0.20854177092929943]. All match manuscript 7.1."},
+    {"id": "C004", "audit_result": "reverified_23c", "note": "oracle_c3_refit 0.9138062547673532, oracle_all7_refit 0.9416475972540046; contrasts +0.008590 (p 0.879) and +0.216811 [+0.092718, +0.344583] verified against the artifact during this audit; artifact-vs-rounded-recompute note (+0.216629) carried in manuscript matches unresolved items 4.6."},
+    {"id": "C005", "audit_result": "consistent_with_records", "note": "-0.0477 [-0.119, +0.0107] p 0.126 and the 0.9443-vs-0.7391 (gap 0.2052) convention match the Session 22 re-derivation and the quoted adjudication convention; not re-derived from raw artifacts in 23C."},
+    {"id": "C006", "audit_result": "consistent_with_records", "note": "H2 not-identifiable verdict and three-factor confound text match the frozen adjudication record; the C2-empty-bank fact is consistent with the bank pipeline record."},
+    {"id": "C007", "audit_result": "reverified_23c", "note": "B1: 6.3 vs 0.3 concepts/draw, +6.0, SD 1.49071, 10/10 draws, p 0.001953125 (attainable floor at n=10) all present in session21/16 and session20 hash-ledger summaries; matches manuscript 4.4/7.2."},
+    {"id": "C008", "audit_result": "reverified_23c", "note": "Agent sensitivity p-values 0.0 (real vs none) and 0.4 (real vs distractor) verified in the recorded sensitivity outputs; conclusion wording matches."},
+    {"id": "C009", "audit_result": "reverified_23c", "note": "H3 +0.2816, CI [+0.1622, +0.4042], n=55/80 eligible, zero excluded in 10/10; cluster CI [+0.1600, +0.4091]; delta_min resolved 1/10 (C4_nn 0.0453; C3 0.1696); decoy -0.126975 / corrective +0.154639 values present."},
+    {"id": "C010", "audit_result": "reverified_23c", "note": "H4 -0.0034 [-0.0489, +0.0377]; coverage 1.000 -> 0.4286; 7->3 concepts; matches comparisons/faithfulness records."},
+    {"id": "C011", "audit_result": "consistent_with_records", "note": "Trace audit artifact records 80/80 passed, 40 schema + 6 narrative checks, zero failures; v1 20/20 recorded in the claim sources; human_review.status not_performed recorded. 23C did not re-run the auditor."},
+    {"id": "C012", "audit_result": "consistent_with_records", "note": "coverage = bank_size/7 identity (R3) is stated in the manuscript 7.5 and matches the Session 23A remediation record; not re-derived in 23C."},
+    {"id": "C013", "audit_result": "reverified_23c", "note": "Redundancy 0.0334 (2 pairs) / 0.1338 (6 pairs) / 0.1095 (42 pairs) matches the frozen h2_analysis.json (sha ca857d1f..., unchanged); the corrected clause in 7.5 matches the Session 23A correction text."},
+    {"id": "C014", "audit_result": "consistent_with_records", "note": "paired shared-concept difference exactly 0.0 (se 0.0, CI [0,0], p 1.0, bit-identical predictions on all 80 cases) and the composition identity 0.7464-0.6750 = (4/7)(0.8000-0.6750) are recorded by the Session 23A re-derivation."},
+    {"id": "C015", "audit_result": "reverified_23c", "note": "Aligned S-f +0.0228 [-0.0081, +0.0546], pooled C0 0.768151 / C3 0.790726; sidecar sha cc3adb63... unchanged; the frozen misaligned value -0.0304 [-0.065, +0.0043] preserved as history."},
+    {"id": "C016", "audit_result": "reverified_23c", "note": "S-g: unfiltered 0.638095 / 0.520000 vs primary 0.746429 / 0.675000; 75 recovered benign cases; no AUROC on recovered cases. Matches unfiltered.json (sha 5ee99ae4...)."},
+    {"id": "C017", "audit_result": "reverified_23c", "note": "Oracle ladder 0.913806 / 0.941648; predicted_C1-vs-oracle gap 0.241419 with prediction share 0.888879; +0.000763 predicted-over-image; +0.155988 true-but-unpredicted; head 0.746429 vs majority 0.671429 verified in the Session 16 results."},
+    {"id": "C018", "audit_result": "reverified_23c", "note": "Best-subset ceiling +0.033562 vs resolvable margin 0.079845 verified in the Session 16 results; the 127-fit enumeration is correctly marked unexecuted."},
+    {"id": "C019", "audit_result": "reverified_23c", "note": "P1: max residuals 6.661338147750939e-16 (640 pairs), 7.771561172376096e-16 (240 pairs), 5.551115123125783e-16 (80 pairs); within tolerance 1e-12, zero over-tolerance."},
+    {"id": "C020", "audit_result": "reverified_23c", "note": "P2: displacement 0.488620581051393 [0.4110019103558273, ~0.5671] and 0.1618 [0.1359, 0.190318...]; flip counts 4/80 and 2/80 recorded; structural explanation matches the artifact notes."},
+    {"id": "C021", "audit_result": "reverified_23c", "note": "S1: top-1 agreement 0.025 vs null 0.329, permutation p 1.0; Kendall tau -0.5333333333333333 vs null -0.0110; display-vs-display 0.375 -- all present."},
+    {"id": "C022", "audit_result": "reverified_23c", "note": "S2: input width 9 = 3x3; median |delta logit| 1.1470357041147428 [0.9700315270683977, 1.3426397639735832]; flip rate 0.254; all-neutral mean +0.0065 / median +0.3136 / 12 of 80 recorded."},
+    {"id": "C023", "audit_result": "reverified_23c", "note": "S3: C3/C4 shared-concept agreement 1.0 with max probability difference 0.0; shared-head +0.5768, pruned-block -0.6846102366549033, net -0.1079, 1/80 flips."},
+    {"id": "C024", "audit_result": "consistent_with_records", "note": "Session 20 blocked: counters zero (agent_calls_made 0, edits 0, test_reads 0, files_modified 0), stage-0 tally 4/1/2 with P0-1 failed; preregistration is DRAFT-NOT EXECUTED. Not re-opened in 23C."},
+    {"id": "C025", "audit_result": "discrepancy_found", "note": "Counts verified (53 calls; 737 decisions; 6 banks C1/C2/C3/C4/X1/X2; 8 provenance checks all true; 3 failures + retries). DEFECT: source_artifacts lists concepts/provenance/edits_v2.jsonl, which does not exist; the real file is concepts/edits_v2.jsonl (737 lines), as the manuscript 4.3 correctly cites. See F-23C-06."},
+    {"id": "C026", "audit_result": "reverified_23c", "note": "Case set fully reconciled: 1011 rows; pool 616 -> 609 (PD-06, 7 excluded incl. 2 melanoma 800/824) -> 534 (75 benign); splits 374/80/80 (104/22/23); official test 393/100 is post-PD-06 (pre-PD-06 395/101; 616+395=1011; 609+393=1002=1011-9). All match the manifests."},
+    {"id": "C027", "audit_result": "not_independently_verifiable", "note": "Encoding-fidelity 100% over 1,010 released cases rests on a test that was not run in 23C (test execution prohibited); status remains reported_not_independently_reverified."},
+    {"id": "C028", "audit_result": "discrepancy_found", "note": "Counts recomputed read-only from data/manifests/primary_splits.csv (534 rows): 34 distinct prefixes, 10 single-class (A2l, A3l, Adl, FCl, Gbl, Gdl, NAL, NCL, NDL, NEL). The claim as written says 35 prefixes and 9/35 single-class (planning-era convention, pre-PD-06); the manuscript 5/11 and Appendix A.2 correctly use 34/10 and record the 35/9 planning-era scope. The matrix statistics and claim_text are stale despite the verified_from_frozen_artifact_and_report label. See F-23C-01."},
+    {"id": "C029", "audit_result": "consistent_with_records", "note": "Session 22 reproductions (all linear endpoints exact; verifiers 47/47, 86/86, 46/46, 60/60; 14/15 isolated rerun) are reported correctly in the manuscript 9.1; 23C did not re-run any verifier."},
+    {"id": "C030", "audit_result": "consistent_with_records", "note": "Robust-classification claims match the Session 22 audit and the frozen identity structure (C1==C4, C3==X1)."},
+    {"id": "C031", "audit_result": "consistent_with_records", "note": "Fragile-classification claims (pruning 5/7 flips, prefix confound, strategy-C magnitudes, C1_nn variance) match Session 22 and the unresolved-items record."},
+    {"id": "C032", "audit_result": "consistent_with_records", "note": "Suite counts 568/786/788/790 and the 788-passed/2-failed final run are reported as Session 23A attribution; 23C did not execute tests, so the counts remain reported-only. The failure mechanism (EXPECTED_HEAD pin in scripts/session18_consolidation_verify.py:41; untracked-footprint assertion in tests/test_session20_gate.py) is confirmed by reading the sources."},
+    {"id": "C033", "audit_result": "reverified_23c", "note": "License inconsistency confirmed live on 2026-10-19: HF tag/license field 'cc-by-nc-4.0'; model-card body 'license: cc-by-nc-nd-4.0'; access gate 'released under CC BY-NC-ND 4.0 for non-commercial academic research' (gated access). The repository record understates the gate conditions; See F-23C-04."},
+    {"id": "C034", "audit_result": "discrepancy_found", "note": "11 of 14 verified / 3 unverified confirmed from reports/citation_verification.json. Two characterization defects in D1 3: Thapa et al. described as studying 'concept selection strategies' while the verified title is 'Beyond Explanation: Debugging Medical Imaging Models via Concept Intervention'; Kawahara title drops 'Multimodal' from the verified 'Seven-Point Checklist and Skin Lesion Classification Using Multitask Multimodal Neural Nets'. See F-23C-08."},
+    {"id": "C035", "audit_result": "consistent_with_records", "note": "Novelty positioning correctly bounded ('not found in the scan'; [CITATION NEEDED] for systematic confirmation); matches unresolved items 5.9."},
+    {"id": "C036", "audit_result": "consistent_with_records", "note": "Bank derivation from frozen agent outputs and the bank id d99493a8... (sha 59c316c1...) verified; 6 banks and the empty-C2 policy match."},
+    {"id": "C037", "audit_result": "consistent_with_records", "note": "Pruning instability (threshold 0.01 vs bootstrap SD 0.0575; 5/7 flips) matches Session 22; not re-derived in 23C."},
+    {"id": "C038", "audit_result": "consistent_with_records", "note": "C1_nn vs C3_nn Wilcoxon statistic 7.0, raw p 0.0371 present in the Session 16 results (0.037100104732); run-to-run variance (0.01953125 on rerun) recorded in the Session 22 register."},
+    {"id": "C039", "audit_result": "consistent_with_records", "note": "Trace-schema corrections (four removed fields; localization/ground_truth restructure) match the explanation_trace_audit.json schema_corrections block."},
+    {"id": "C040", "audit_result": "reverified_23c", "note": "Access counters 1 test feature read / 0 test label / 0 test concept / 0 meta reads verified in session21_faithfulness_results.json; dry-run zero-writes recorded by Session 22."},
+    {"id": "C041", "audit_result": "consistent_with_records", "note": "The 'claims not made' list matches 10.4/12 and contains no claim above artifact scope."},
+    {"id": "C042", "audit_result": "discrepancy_found", "note": "Full-dataset 50/305 (16.4%; 0.9209) matches dataset_audit.md 3.1; primary-pool figures do NOT match the executed frozen manifest: manuscript 5 and this claim say 29 of 223 profiles (13.0%) / ceiling 0.9286, while split_summary.json records 28 of 220 profiles (12.73%), 143 images (23.48%), ceiling 0.9294 on the executed 609-case pool (raw categorical vocabulary). The 223/29 scoping predates PD-06 and is not recorded as a discrepancy in the unresolved items. See F-23C-03."},
+    {"id": "C043", "audit_result": "reverified_23c", "note": "P_VALUE_FLOOR = 1e-12 in src/concept_cbm/metrics.py:82; 0.001 smallest resolvable non-zero at B=2000; display rounding to 0.0 at six decimals recorded (R7b)."},
+    {"id": "C044", "audit_result": "discrepancy_found", "note": "DEFECT: the claim's limitations string says 'eight living documents carry superseded clauses pending a future full-document revision', contradicting the corrected count of nine (C013 limitation, D3 2, D1 Appendix A.2, and the Session 23B execution report's correction #1). See F-23C-02."},
+    {"id": "C045", "audit_result": "consistent_with_records", "note": "Historical-scoping statement matches the Session 23A/23B record."},
+    {"id": "C046", "audit_result": "consistent_with_records", "note": "The not-completed analyses claimed here match unresolved items 5; note the manuscript body explicitly lists 7 of the 9 (Session 20 is covered elsewhere; the data-scale arm H4/E2 appears only via the companion reference). See F-23C-07."},
+    {"id": "C047", "audit_result": "consistent_with_records", "note": "S-f fold construction (5 prefix-disjoint folds, grouping seed 20261012, 0 leaking prefixes) matches the aligned sidecar and the frozen artifact history."},
+    {"id": "C048", "audit_result": "consistent_with_records", "note": "Headline negative-result characterization matches the frozen verdicts and the Session 22/23A record."},
+    {"id": "C049", "audit_result": "consistent_with_records", "note": "E3 interpretation discipline (one arm, no generality, post-hoc relative to proposal, no fine-tuning) matches the protocol and the manuscript 7.1 scope block."},
+    {"id": "C050", "audit_result": "consistent_with_records", "note": "R4 status (fixed generator reproducing committed sections; living documents unedited) matches the Session 23A execution report."}
+  ],
+  "unresolved_claim_results": [
+    {"id": "U001", "audit_result": "consistent_with_records", "note": "not_executed for agent model editing: correct (Session 20 blocked with zero counters)."},
+    {"id": "U002", "audit_result": "consistent_with_records", "note": "human-plausible explanations not_executed: correct (no human study exists; human_review not_performed)."},
+    {"id": "U003", "audit_result": "consistent_with_records", "note": "clinical/patient-level validity out_of_scope: correct and consistently stated."},
+    {"id": "U004", "audit_result": "consistent_with_records", "note": "H2 not_identifiable: correct per frozen adjudication."},
+    {"id": "U005", "audit_result": "consistent_with_records", "note": "pruning equivalence inconclusive: correct (interval wider than resolution floor)."},
+    {"id": "U006", "audit_result": "consistent_with_records", "note": "representation-limit explanation partially_addressed (E3 arm): correct."},
+    {"id": "U007", "audit_result": "consistent_with_records", "note": "novelty not_executed: correct; no stronger claim present."},
+    {"id": "U008", "audit_result": "consistent_with_records", "note": "literature characterization unresolved: correct; two specific characterization defects additionally found (F-23C-08)."},
+    {"id": "U009", "audit_result": "consistent_with_records", "note": "test suite not fully green: correct as reported; 23C confirmed the two failure mechanisms by source inspection but did not run tests."},
+    {"id": "U010", "audit_result": "discrepancy_found", "note": "reason string says 'eight living documents carry superseded clauses' where the corrected count is nine. See F-23C-02."},
+    {"id": "U011", "audit_result": "consistent_with_records", "note": "127-subset enumeration not_executed: correct."},
+    {"id": "U012", "audit_result": "consistent_with_records", "note": "image-level faithfulness not_executed: correct; the Session 21 scope statement in the manuscript matches."}
+  ],
+  "new_findings": [
+    {
+      "id": "F-23C-01",
+      "severity": "medium",
+      "title": "Claim matrix C028 carries planning-era prefix counts (35/9) labelled as verified",
+      "evidence_inspected": ["paper/session23b_claim_evidence_matrix.json (C028)", "data/manifests/primary_splits.csv (read-only recomputation: 34 prefixes, 10 single-class)", "paper/session23b_manuscript_draft.md 5, 11, Appendix A.2 (correct: 34/10)", "paper/session23b_unresolved_items.md 3"],
+      "description": "C028's claim_text and statistics state 35 distinct prefixes and 9/35 single-class and carry verification_status verified_from_frozen_artifact_and_report, but the executed 534-case manifest yields 34/10. The manuscript and unresolved-items list carry the resolved-scope version; the matrix field was never updated. Session 23B's execution report correction #2 explicitly covered D1-only locations.",
+      "recommended_correction": "Update C028 to 34/10 with the planning-era 35/9 retained as a scope note, matching Appendix A.2; no measured number or verdict changes."
+    },
+    {
+      "id": "F-23C-02",
+      "severity": "medium",
+      "title": "Two residual 'eight living documents' strings contradict the corrected count of nine",
+      "evidence_inspected": ["paper/session23b_claim_evidence_matrix.json (C044 limitations; U010 reason)", "same file C013 limitation ('nine living documents')", "paper/session23b_unresolved_items.md 2", "paper/session23b_manuscript_draft.md Appendix A.2"],
+      "description": "The Session 23B correction #1 updated D1 and one D2 limitation string (C013) to nine, but two other D2 locations (C044 limitation; U010 reason) still say eight. D3 2 lists nine living documents overall with R1's clause in six.",
+      "recommended_correction": "Replace 'eight' with 'nine' in C044 and U010 (or restate with the six-R1-carriers detail); no other change."
+    },
+    {
+      "id": "F-23C-03",
+      "severity": "medium",
+      "title": "Primary-pool inconsistency figures conflict with the executed frozen manifest and the conflict is unrecorded",
+      "evidence_inspected": ["paper/session23b_manuscript_draft.md 5 (29 of 223 profiles, 13.0%)", "data/manifests/split_summary.json (28 of 220 profiles, 12.73%, 143 images, ceiling 0.9294; n_before 609)", "reports/dataset_audit.md 3.1 (223/29/13.0%/0.9286) and 8 (scope note about earlier sections)", "paper/session23b_unresolved_items.md (does not list this conflict)"],
+      "description": "The manuscript presents 29 of 223 profiles (13.0%) as the primary-pool figure; the executed frozen manifest computed on the 609-case post-PD-06 pool records 28 of 220 (12.73%, ceiling 0.9294). The 223/29 figures trace to dataset_audit.md 3.1, whose pool scoping is pre-PD-06. Session 23B recorded option-C (539/77) and prefix drifts but not this profile-count drift.",
+      "recommended_correction": "State the executed manifest values (28/220, 12.73%, ceiling 0.9294) in 5 and C042, with the 223/29 pre-PD-06 scoping as a recorded historical figure; add the item to the reconciliation list."
+    },
+    {
+      "id": "F-23C-04",
+      "severity": "high",
+      "title": "DermLIP license: metadata tag, card body, and access gate disagree; gate requires accepting CC BY-NC-ND 4.0 terms",
+      "evidence_inspected": ["live retrieval of https://huggingface.co/redlessone/DermLIP_ViT-B-16 on 2026-10-19", "reports/session17_e3_results.json selection block", "paper/session23b_manuscript_draft.md 12", "paper/session23b_unresolved_items.md 3"],
+      "description": "HF license tag: cc-by-nc-4.0. Card body: cc-by-nc-nd-4.0. Access gate text: 'DermLIP is released under CC BY-NC-ND 4.0 for non-commercial academic research' with mandatory acceptance of access conditions. NoDerivatives is stricter than the tag suggests, and the gated terms govern use of the model files. The repository record captures only the tag-vs-body text discrepancy.",
+      "recommended_correction": "Record the gate terms verbatim; treat redistribution of weights and derivative use as restricted pending author clarification; keep the non-commercial limitation attached to any artifact derived from the encoder. No legal conclusion is made by this audit."
+    },
+    {
+      "id": "F-23C-05",
+      "severity": "low",
+      "title": "H3 cluster sensitivity count inconsistent within the manuscript (26 in 6.2 vs 25 in 7.3)",
+      "evidence_inspected": ["paper/session23b_manuscript_draft.md 6.2 ('26 lesion clusters sensitivity') and 7.3 ('25 lesion-prefix clusters')", "reports/prospective_v2/interventions/faithfulness_v2.json (C3 primary: 25 clusters; C1/C4: 26; X1/X2: 25)", "reports/session22_final_robustness_reproducibility_audit.md (25 clusters for the primary CI)"],
+      "description": "The primary C3 cluster sensitivity uses 25 clusters per the artifact and Session 22; the manuscript's endpoint description in 6.2 says 26, which matches the C1/C4 blocks. 7.3 uses 25 correctly.",
+      "recommended_correction": "Change 6.2 to 25 (primary C3) or scope the sentence; no number in 7.3 changes."
+    },
+    {
+      "id": "F-23C-06",
+      "severity": "low",
+      "title": "Claim matrix C025 source_artifacts contains a nonexistent path",
+      "evidence_inspected": ["paper/session23b_claim_evidence_matrix.json (C025)", "directory listing of concepts/provenance/ (contains only calls_v2.jsonl)", "concepts/edits_v2.jsonl exists with 737 lines"],
+      "description": "C025 lists concepts/provenance/edits_v2.jsonl; the actual provenance edit log is concepts/edits_v2.jsonl (as the manuscript 4.3 cites correctly). The call log path (concepts/provenance/calls_v2.jsonl) is correct.",
+      "recommended_correction": "Fix the C025 path string."
+    },
+    {
+      "id": "F-23C-07",
+      "severity": "low",
+      "title": "Manuscript lists 7 of the 9 not-completed analyses inline; the data-scale arm appears nowhere in the manuscript body",
+      "evidence_inspected": ["paper/session23b_manuscript_draft.md 11.10 and 4.7", "paper/session23b_unresolved_items.md 5 (nine items)", "search of the manuscript for 'data-scale' (no hits)"],
+      "description": "11.10 names seven analyses; Session 20 is covered in 4.7/10.1; the data-scale arm implied by Session 16 H4/E2 (unresolved items 5.8) has no manuscript mention outside the companion reference. The companion's nine-item list is authoritative.",
+      "recommended_correction": "Add the data-scale arm to 11.10 (or state that the companion carries the full list of nine)."
+    },
+    {
+      "id": "F-23C-08",
+      "severity": "low",
+      "title": "Citation characterization defects: Thapa topic; Kawahara title",
+      "evidence_inspected": ["reports/citation_verification.json (retrieved titles)", "paper/session23b_manuscript_draft.md 3 and 14 (ref 4)"],
+      "description": "Thapa et al. is cited for 'concept selection strategies'; the verified work is about concept intervention for debugging. The Kawahara reference title drops 'Multimodal'. Both verified identifiers are correct, so this is wording-level.",
+      "recommended_correction": "Rephrase the Thapa characterization ('concept intervention and debugging' per the verified title) and restore the full Kawahara title."
+    },
+    {
+      "id": "F-23C-09",
+      "severity": "info",
+      "title": "Repository HEAD is one commit beyond the expected audit HEAD",
+      "evidence_inspected": ["git rev-parse HEAD (3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78)", "git show --stat 3eefeed (parent 54f2a25; 'gathering the evidence'; 18 files)", "23B artifact hashes vs reports/session23b_hash_ledger.json (all match)"],
+      "description": "Expected 54f2a254...; actual is its child 3eefeed which committed the 23A sidecar files and the 23B manuscript package. The 23B artifact hashes are byte-identical to the 23B ledger, so the audit targets are intact; the worktree is clean. No git mutation was performed in 23C.",
+      "recommended_correction": "None required for the audit; future sessions should state the entry HEAD as 3eefeed (or later) and note that the manuscript's 'evidence state' line refers to the frozen evidence as delivered by Session 23A."
+    },
+    {
+      "id": "F-23C-10",
+      "severity": "info",
+      "title": "External re-verification attempt (separated from repository evidence): one candidate eliminated, one located, no adoption",
+      "evidence_inspected": ["web search results 2026-10-19", "arXiv:2304.06129 abstract page", "arXiv:1902.03368 abstract page"],
+      "description": "Oikarinen (draft ref 12): arXiv:2304.06129 is 'Label-Free Concept Bottleneck Models' (Oikarinen, Das, Nguyen, Weng; ICLR 2023) - a different work from the proposal's 'explainable AI for medical imaging' characterization; the intended reference remains unresolved and correctly stays [CITATION NEEDED]. ISIC 2018 (draft ref 14): the canonical release/challenge reference was located as Codella et al., arXiv:1902.03368 (2019); NOT adopted into the repository record (retired arm, no claim depends on it). BI-RADS (draft ref 13): print atlas; not verifiable by exact-identifier routes and none was attempted beyond the repository's own record.",
+      "recommended_correction": "If the Oikarinen background sentence is kept, re-identify the intended work from the proposal text before submission; consider adopting the located ISIC reference only if the retired arm is ever restored."
+    }
+  ],
+  "mandatory_framing_checks": [
+    {"requirement": "E3 presented as a post-hoc follow-up relative to the original proposal with its own preregistration and freeze", "status": "present_and_correct", "location": "2.3, 1 contribution 2, 7.1 scope block"},
+    {"requirement": "Session 20 presented as blocked before execution with zero agent calls, edits, and test reads", "status": "present_and_correct", "location": "4.6, 1, 10.1(v)"},
+    {"requirement": "Session 21 presented as tensor/concept-level intervention auditing, explicitly not image-level or post-hoc saliency", "status": "present_and_correct", "location": "8 scope block, 6.3, 10.4"},
+    {"requirement": "R2 paired concept-accuracy difference stated as exactly 0.0 with 0.0714 labelled a composition artifact", "status": "present_and_correct", "location": "7.3, 7.5, 9.2"},
+    {"requirement": "R1 corrected redundancy ordering and R3 bank-size identity (4/7 coverage) stated correctly", "status": "present_and_correct", "location": "7.5, 9.2, 9.3"},
+    {"requirement": "R6 aligned S-f value (-0.0304 frozen sign-error history; +0.0228 aligned) with stability claim withdrawn", "status": "present_and_correct", "location": "6.4, 9.2, 9.3, Appendix A.2"},
+    {"requirement": "R7 SD (0.449) vs SE (~0.0605) used correctly", "status": "present_and_correct", "location": "7.3, 9.2, 11.8"},
+    {"requirement": "RQ1-RQ5 verdicts (inconclusive / not identifiable / confirmed / confirmed / not confirmed) stated", "status": "present_and_correct", "location": "2.2, 7.x"},
+    {"requirement": "Oracle described as an annotation-based ceiling, not deployable", "status": "present_and_correct", "location": "2.4, 7.6"},
+    {"requirement": "No clinical, deployment, triage-validity, or patient-level claims", "status": "present_and_correct", "location": "10.4, 12, 8 scope, U003"},
+    {"requirement": "127-subset enumeration reported as not executed and results labelled recorded-only", "status": "present_and_correct", "location": "7.7, 11.10, Appendix A.3"},
+    {"requirement": "Novelty positioned as 'not found in the scan' with systematic confirmation listed as not performed", "status": "present_and_correct", "location": "3 positioning paragraph, 11.10, U007"},
+    {"requirement": "Test-suite counts reported with attribution and the not-re-run caveat", "status": "present_and_correct", "location": "9.4, 11.9"}
+  ],
+  "statistics_checks": [
+    {"check": "Bootstrap conventions (B=2000, seed 0, case-level percentile, two-sided 95%)", "status": "match_artifact_estimator_strings", "note": "E3 artifact records 'metrics.paired_concept_accuracy (case-level percentile bootstrap, B=2000, seed 0, two-sided 95%)'; manuscript 6.2 states the same."},
+    {"check": "p-value floor treated as floor marker, not probability", "status": "correct", "note": "P_VALUE_FLOOR=1e-12 at src/concept_cbm/metrics.py:82; manuscript 6.2/7.1 and 10.3 label it a floor; 0.001 resolution noted."},
+    {"check": "Multiplicity: Holm family 3x10=30 with 10 significant; E3 secondary family exploratory/unadjusted", "status": "consistent_with_records", "note": "Quoted correctly in 6.2/7.3; not independently re-derived in 23C (Session 22 records the re-derivation)."},
+    {"check": "H3 n=55/80, 26-cluster sensitivity", "status": "inconsistent", "note": "See F-23C-05; 7.3 uses the artifact-correct 25 clusters."},
+    {"check": "H4 interval vs the 0.02 resolution floor wording", "status": "correct", "note": "0.0489 half-width against 0.02 floor stated in 6.2/7.4 without an equivalence claim."},
+    {"check": "E3 decision rule (CI low > 0 and point >= +0.05) applied exactly", "status": "correct", "note": "Artifact records the rule and the 'supported' result."},
+    {"check": "Denominator scoping across splits and exclusions", "status": "correct_with_clarification", "note": "616+395=1011 pre-exclusion; 609+393=1002 post-exclusion; official-test 393/100 is post-PD-06 (395/101 pre). The manuscript does not state the post-PD-06 scoping of the 393/100 figure; a one-line clarification would prevent misreading."},
+    {"check": "No equivalence claims from wide intervals", "status": "correct", "note": "4.7/7.3/10.2 consistently deny equivalence."}
+  ],
+  "citation_audit": {
+    "n_total": 14,
+    "n_verified": 11,
+    "n_unverified": 3,
+    "unverified_list": ["Oikarinen et al. (ref 12, [CITATION NEEDED])", "BI-RADS atlas (ref 13, retired arm)", "ISIC 2018 (ref 14, retired arm)"],
+    "count_confirmed": true,
+    "characterization_defects": ["Thapa topic mischaracterized (F-23C-08)", "Kawahara title incomplete (F-23C-08)"],
+    "verification_method_limit_carried": "exact-identifier resolution only; full-text claims were never verified; the manuscript states this limit.",
+    "external_attempt": "separated from repository evidence; see F-23C-10"
+  },
+  "license_audit": {
+    "artifact": "redlessone/DermLIP_ViT-B-16 (revision 2509ca14a9971bdee4a1e35d8c107754fd158631)",
+    "hf_license_tag": "cc-by-nc-4.0",
+    "model_card_body": "cc-by-nc-nd-4.0",
+    "access_gate": "gated; 'DermLIP is released under CC BY-NC-ND 4.0 for non-commercial academic research'; conditions must be accepted to access files",
+    "repository_record": "records the tag-vs-body text discrepancy but not the gate terms",
+    "assessment": "non-commercial restriction certain; no-derivatives status indicated by body and gate text; redistribution of weights is restricted pending clarification; no legal conclusion made",
+    "impact_on_study": "no artifact derived from the encoder weights is redistributed by the study; the limitation must travel with any release that includes encoder-derived files"
+  },
+  "reproducibility_audit": {
+    "test_suite_status_23c": "reported_not_reverified (no tests executed in 23C)",
+    "failure_mechanisms_confirmed_by_source_read": [
+      "scripts/session18_consolidation_verify.py:41 pins EXPECTED_HEAD = 21d444e53e61efef712be9ecb38cc0cb3335c008",
+      "tests/test_session20_gate.py asserts a session-20 untracked-footprint that no longer holds after the consolidation commit"
+    ],
+    "known_open_items_reviewed": ["15-stage isolated rerun 14/15 (tests stage needs .git; 777 passed)", "ENV-OPENCLIP delta (open_clip_torch 3.3.0 executed tree; committed lock predates it)", "C1_nn run-to-run variance (p 0.0371 vs 0.01953125; delta_min 1/10 vs 2/10)", "agent backend nondeterminism at temperature 0.0 with cache-anchored banks", "nine never-executed analyses", "R4 status-table regeneration history; deferred re-pinning"],
+    "never_executed_count_checked": 9,
+    "independent_test_verification_by_23c": "none (prohibited and not attempted)"
+  },
+  "close_out_statement": "This audit re-verified hashes, manifests, and a large majority of reader-facing numbers read-only, and found ten items (4 medium/high, 6 low/info) that Session 23B either had not recorded or had left unresolved. No measured number or verdict of the study was found wrong in a way that changes any conclusion; the defects are documentation-level (matrix fields, one manuscript number scope, one internal count) plus the license finding. The audit does not certify the manuscript as submission-ready and does not constitute independent execution verification."
+}

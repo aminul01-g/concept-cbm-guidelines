@@ -1,0 +1,793 @@
+{
+  "schema": "session23e_citation_audit/1.0",
+  "session": "23E",
+  "title": "Citation audit: frozen record plus live read-only re-verification",
+  "created": "2026-10-19T14:45:00+06:00",
+  "audit_mode": "read-only; exact-identifier resolution only; no bibliographic search",
+  "frozen_record": {
+    "path": "reports/citation_verification.json",
+    "sha256": "10a47c57c8c225bd1fd45df317b44c5e12cc903f84c0b083239649c76f018276",
+    "method": "exact-identifier resolution only; bibliographic search is not permitted",
+    "verified_at": "2026-10-13",
+    "n_total": 14,
+    "n_verified": 11,
+    "n_unverified": 3
+  },
+  "live_recheck": {
+    "performed": true,
+    "date": "2026-10-19",
+    "routes": [
+      "doi.org DOI resolution",
+      "arXiv API",
+      "PMLR proceedings page",
+      "CrossRef reference list (observation only)"
+    ],
+    "summary": "11/11 frozen-verified references re-resolved live with title and first author (and venue/year where claimed) agreement. The same 3 references remain unresolved: Oikarinen (venue/year), BI-RADS (retired print atlas), ISIC 2018 (retired dataset arm)."
+  },
+  "numbering_schemes": {
+    "note": "Two numbering schemes coexist and must not be conflated.",
+    "proposal_numbering": "concept-cbm guideline proposal reference list",
+    "manuscript_numbering": "Session 23D corrected manuscript reference list",
+    "known_mapping": [
+      "proposal_ref 2 (Oikarinen) renders as manuscript reference 12",
+      "manuscript refs 13/14 are BI-RADS and ISIC (retired sources)"
+    ]
+  },
+  "in_text_markers": {
+    "count": 9,
+    "markers": [
+      {
+        "line": 9,
+        "text": "`[CITATION NEEDED]`, several analyses were never executed, and a small number of reproducibility"
+      },
+      {
+        "line": 205,
+        "text": "relevant background [CITATION NEEDED — venue and year unconfirmed; exact-identifier resolution"
+      },
+      {
+        "line": 232,
+        "text": "what was executed. `[CITATION NEEDED — systematic novelty confirmation.]`"
+      },
+      {
+        "line": 857,
+        "text": "It is not submission-ready: unverified references (`[CITATION NEEDED]`), deferred in-place"
+      },
+      {
+        "line": 895,
+        "text": "12. Oikarinen, T., et al. [CITATION NEEDED — venue and year unconfirmed; exact-identifier"
+      },
+      {
+        "line": 897,
+        "text": "13. BI-RADS atlas. [CITATION NEEDED — retired arm; not required for any claim in this"
+      },
+      {
+        "line": 899,
+        "text": "14. ISIC 2018 dataset release. [CITATION NEEDED — retired arm; no citation claim is made.]"
+      },
+      {
+        "line": 906,
+        "text": "adopted; reference 12 remains `[CITATION NEEDED]`."
+      },
+      {
+        "line": 967,
+        "text": "| F-23C-10 | External re-verification attempt recorded in the 23C audit, not adopted; reference 12 remains `[CITATION NEEDED]` |"
+      }
+    ]
+  },
+  "results": [
+    {
+      "key": "ConceptCLIP",
+      "proposal_ref": 4,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": "10.1038/s41551-026-01764-x",
+        "arxiv": "2501.15579",
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "Nature Biomedical Engineering",
+        "year": 2026
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "crossref",
+          "identifier": "10.1038/s41551-026-01764-x",
+          "retrieved": {
+            "title": "An explainable biomedical foundation model via large-scale concept-enhanced vision–language pretraining",
+            "venue": "Nature Biomedical Engineering",
+            "year": 2026,
+            "authors": [
+              "Nie, Yuxiang",
+              "He, Sunan",
+              "Bie, Yequan",
+              "Wang, Yihui",
+              "Chen, Zhixuan",
+              "Yang, Shu"
+            ],
+            "volume": null
+          },
+          "checks": {
+            "title": true,
+            "first_author": true,
+            "year": true
+          },
+          "url": "https://doi.org/10.1038/s41551-026-01764-x",
+          "reason": null
+        },
+        {
+          "status": "VERIFIED",
+          "route": "arxiv",
+          "identifier": "arXiv:2501.15579",
+          "retrieved": {
+            "title": "An Explainable Biomedical Foundation Model via Large-Scale Concept-Enhanced Vision-Language Pre-training",
+            "year": "2025",
+            "authors": [
+              "Yuxiang Nie",
+              "Sunan He",
+              "Yequan Bie",
+              "Yihui Wang",
+              "Zhixuan Chen",
+              "Shu Yang"
+            ]
+          },
+          "checks": {
+            "title": true,
+            "first_author": true
+          },
+          "url": "https://arxiv.org/abs/2501.15579",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "doi.org resolution",
+        "identifier": "10.1038/s41551-026-01764-x",
+        "retrieved": {
+          "title": "An explainable biomedical foundation model via large-scale concept-enhanced vision-language pretraining",
+          "venue": "Nature Biomedical Engineering",
+          "year": 2026,
+          "published": "2026-08-17",
+          "first_author": "Yuxiang Nie"
+        },
+        "checks": {
+          "title": true,
+          "first_author": true,
+          "venue": true,
+          "year": true
+        }
+      }
+    },
+    {
+      "key": "Napoles",
+      "proposal_ref": 7,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": "10.1038/s41598-026-56927-2",
+        "arxiv": "2604.19323",
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "Scientific Reports",
+        "year": 2026
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "crossref",
+          "identifier": "10.1038/s41598-026-56927-2",
+          "retrieved": {
+            "title": "Concept inconsistency in dermoscopic concept bottleneck models: a rough-set analysis of the Derm7pt dataset",
+            "venue": "Scientific Reports",
+            "year": 2026,
+            "authors": [
+              "Nápoles, Gonzalo",
+              "Grau, Isel",
+              "Salgueiro, Yamisleydi"
+            ],
+            "volume": "16"
+          },
+          "checks": {
+            "title": true,
+            "first_author": true,
+            "year": true
+          },
+          "url": "https://doi.org/10.1038/s41598-026-56927-2",
+          "reason": null
+        },
+        {
+          "status": "VERIFIED",
+          "route": "arxiv",
+          "identifier": "arXiv:2604.19323",
+          "retrieved": {
+            "title": "Concept Inconsistency in Dermoscopic Concept Bottleneck Models: A Rough-Set Analysis of the Derm7pt Dataset",
+            "year": "2026",
+            "authors": [
+              "Gonzalo Nápoles",
+              "Isel Grau",
+              "Yamisleydi Salgueiro"
+            ]
+          },
+          "checks": {
+            "title": true,
+            "first_author": true
+          },
+          "url": "https://arxiv.org/abs/2604.19323",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "doi.org resolution",
+        "identifier": "10.1038/s41598-026-56927-2",
+        "retrieved": {
+          "title": "Concept inconsistency in dermoscopic concept bottleneck models: a rough-set analysis of the Derm7pt dataset",
+          "venue": "Scientific Reports",
+          "volume": "16",
+          "year": 2026,
+          "first_author": "Gonzalo Napoles"
+        },
+        "checks": {
+          "title": true,
+          "first_author": true,
+          "venue": true,
+          "year": true
+        },
+        "observation": "The article's reference list independently lists arXiv:2304.06129 (Oikarinen et al., 'Label-free concept bottleneck models', ICLR 2023). Recorded as an observation only; not adopted for reference 12."
+      }
+    },
+    {
+      "key": "MedCBR",
+      "proposal_ref": 5,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": null,
+        "arxiv": "2603.08921",
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "CVPR 2026 Findings",
+        "year": 2026
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "arxiv",
+          "identifier": "arXiv:2603.08921",
+          "retrieved": {
+            "title": "Vision-Language Models Encode Clinical Guidelines for Concept-Based Medical Reasoning",
+            "year": "2026",
+            "authors": [
+              "Mohamed Harmanani",
+              "Bining Long",
+              "Zhuoxin Guo",
+              "Paul F. R. Wilson",
+              "Amirhossein Sabour",
+              "Minh Nguyen Nhat To"
+            ]
+          },
+          "checks": {
+            "title": true,
+            "first_author": true
+          },
+          "url": "https://arxiv.org/abs/2603.08921",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "arXiv API",
+        "identifier": "arXiv:2603.08921",
+        "retrieved": {
+          "title": "Vision-Language Models Encode Clinical Guidelines for Concept-Based Medical Reasoning",
+          "updated": "2026-03-09",
+          "comment": "CVPR 2026 Findings"
+        },
+        "checks": {
+          "title": true,
+          "venue": true
+        },
+        "note": "Claimed venue 'CVPR 2026 Findings' confirmed via the arXiv comment field."
+      }
+    },
+    {
+      "key": "Thapa",
+      "proposal_ref": 6,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": null,
+        "arxiv": "2610.09031",
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "AMAI @ MICCAI 2026",
+        "year": 2026
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "arxiv",
+          "identifier": "arXiv:2610.09031",
+          "retrieved": {
+            "title": "Beyond Explanation: Debugging Medical Imaging Models via Concept Intervention",
+            "year": "2026",
+            "authors": [
+              "Samrajya Thapa",
+              "Daniel J. Quest",
+              "Timothy L. Kline",
+              "Carrie L. Langstraat",
+              "Emanuel C. Trabuco",
+              "Wei Le"
+            ]
+          },
+          "checks": {
+            "title": true,
+            "first_author": true
+          },
+          "url": "https://arxiv.org/abs/2610.09031",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "arXiv API",
+        "identifier": "arXiv:2610.09031",
+        "retrieved": {
+          "title": "Beyond Explanation: Debugging Medical Imaging Models via Concept Intervention",
+          "published": "2026-10-06",
+          "comment": "Accepted at the 5th Workshop on Applications of Medical AI (AMAI), MICCAI 2026",
+          "first_author": "Samrajya Thapa"
+        },
+        "checks": {
+          "title": true,
+          "first_author": true
+        }
+      }
+    },
+    {
+      "key": "CBVLM",
+      "proposal_ref": 8,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": null,
+        "arxiv": "2501.12266",
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "arXiv",
+        "year": null
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "arxiv",
+          "identifier": "arXiv:2501.12266",
+          "retrieved": {
+            "title": "CBVLM: Training-free Explainable Concept-based Large Vision Language Models for Medical Image Classification",
+            "year": "2025",
+            "authors": [
+              "Cristiano Patrício",
+              "Isabel Rio-Torto",
+              "Jaime S. Cardoso",
+              "Luís F. Teixeira",
+              "João C. Neves"
+            ]
+          },
+          "checks": {
+            "title": true,
+            "first_author": true
+          },
+          "url": "https://arxiv.org/abs/2501.12266",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "arXiv API",
+        "identifier": "arXiv:2501.12266",
+        "retrieved": {
+          "title": "CBVLM: Training-free Explainable Concept-based Large Vision Language Models for Medical Image Classification",
+          "updated": "2025-10-06",
+          "comment": "Accepted for publication in Computers in Biology and Medicine"
+        },
+        "checks": {
+          "title": true
+        },
+        "observation": "Journal acceptance noted; manuscript cites the arXiv preprint, which remains accurate."
+      }
+    },
+    {
+      "key": "Kawahara",
+      "proposal_ref": 11,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": "10.1109/jbhi.2018.2824327",
+        "arxiv": null,
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "IEEE JBHI",
+        "year": 2019
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "crossref",
+          "identifier": "10.1109/jbhi.2018.2824327",
+          "retrieved": {
+            "title": "Seven-Point Checklist and Skin Lesion Classification Using Multitask Multimodal Neural Nets",
+            "venue": "IEEE Journal of Biomedical and Health Informatics",
+            "year": 2019,
+            "authors": [
+              "Kawahara, Jeremy",
+              "Daneshvar, Sara",
+              "Argenziano, Giuseppe",
+              "Hamarneh, Ghassan"
+            ],
+            "volume": "23"
+          },
+          "checks": {
+            "title": true,
+            "first_author": true,
+            "year": true
+          },
+          "url": "https://doi.org/10.1109/jbhi.2018.2824327",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "doi.org resolution",
+        "identifier": "10.1109/jbhi.2018.2824327",
+        "retrieved": {
+          "title": "Seven-Point Checklist and Skin Lesion Classification Using Multitask Multimodal Neural Nets",
+          "venue": "IEEE Journal of Biomedical and Health Informatics",
+          "volume_pages": "23(2):538-546",
+          "year": 2019
+        },
+        "checks": {
+          "title": true,
+          "venue": true
+        }
+      }
+    },
+    {
+      "key": "BUSI",
+      "proposal_ref": 9,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": "10.1016/j.dib.2019.104863",
+        "arxiv": null,
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "Data in Brief",
+        "year": 2020
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "crossref",
+          "identifier": "10.1016/j.dib.2019.104863",
+          "retrieved": {
+            "title": "Dataset of breast ultrasound images",
+            "venue": "Data in Brief",
+            "year": 2020,
+            "authors": [
+              "Al-Dhabyani, Walid",
+              "Gomaa, Mohammed",
+              "Khaled, Hussien",
+              "Fahmy, Aly"
+            ],
+            "volume": "28"
+          },
+          "checks": {
+            "title": true,
+            "first_author": true,
+            "year": true
+          },
+          "url": "https://doi.org/10.1016/j.dib.2019.104863",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "doi.org resolution",
+        "identifier": "10.1016/j.dib.2019.104863",
+        "retrieved": {
+          "title": "Dataset of breast ultrasound images",
+          "venue": "Data in Brief",
+          "volume_pages": "28:104863",
+          "year": 2020,
+          "first_author": "Al-Dhabyani"
+        },
+        "checks": {
+          "title": true,
+          "first_author": true
+        }
+      }
+    },
+    {
+      "key": "CBIS-DDSM",
+      "proposal_ref": 10,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": "10.1038/sdata.2017.177",
+        "arxiv": null,
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "Scientific Data",
+        "year": 2017
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "crossref",
+          "identifier": "10.1038/sdata.2017.177",
+          "retrieved": {
+            "title": "A curated mammography data set for use in computer-aided detection and diagnosis research",
+            "venue": "Scientific Data",
+            "year": 2017,
+            "authors": [
+              "Lee, Rebecca Sawyer",
+              "Gimenez, Francisco",
+              "Hoogi, Assaf",
+              "Miyake, Kanae Kawai",
+              "Gorovoy, Mia",
+              "Rubin, Daniel L."
+            ],
+            "volume": "4"
+          },
+          "checks": {
+            "title": true,
+            "first_author": true,
+            "year": true
+          },
+          "url": "https://doi.org/10.1038/sdata.2017.177",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "doi.org resolution",
+        "identifier": "10.1038/sdata.2017.177",
+        "retrieved": {
+          "title": "A curated mammography data set for use in computer-aided detection and diagnosis research",
+          "venue": "Scientific Data",
+          "volume_pages": "4:170177",
+          "year": 2017,
+          "first_author": "Rebecca Sawyer Lee"
+        },
+        "checks": {
+          "title": true,
+          "first_author": true
+        }
+      }
+    },
+    {
+      "key": "Koh",
+      "proposal_ref": 1,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": null,
+        "arxiv": null,
+        "pmlr_volume": "119"
+      },
+      "claimed": {
+        "venue": "ICML",
+        "year": 2020
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "pmlr",
+          "identifier": "PMLR v119:koh20a",
+          "retrieved": {
+            "title": "Concept Bottleneck Models",
+            "authors": [
+              "Pang Wei Koh",
+              "Thao Nguyen",
+              "Yew Siang Tang",
+              "Stephen Mussmann",
+              "Emma Pierson",
+              "Been Kim"
+            ],
+            "volume": "119"
+          },
+          "checks": {
+            "title": true,
+            "first_author": true
+          },
+          "url": "https://proceedings.mlr.press/v119/koh20a.html",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "PMLR proceedings page",
+        "identifier": "PMLR v119 koh20a",
+        "retrieved": {
+          "title": "Concept Bottleneck Models",
+          "venue": "Proceedings of the 37th International Conference on Machine Learning",
+          "volume_pages": "PMLR 119:5338-5348",
+          "year": 2020,
+          "first_author": "Pang Wei Koh"
+        },
+        "checks": {
+          "title": true,
+          "first_author": true,
+          "venue": true,
+          "year": true
+        }
+      }
+    },
+    {
+      "key": "Adebayo",
+      "proposal_ref": 3,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": null,
+        "arxiv": "1810.03292",
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "NeurIPS",
+        "year": 2018
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "arxiv",
+          "identifier": "arXiv:1810.03292",
+          "retrieved": {
+            "title": "Sanity Checks for Saliency Maps",
+            "year": "2018",
+            "authors": [
+              "Julius Adebayo",
+              "Justin Gilmer",
+              "Michael Muelly",
+              "Ian Goodfellow",
+              "Moritz Hardt",
+              "Been Kim"
+            ]
+          },
+          "checks": {
+            "title": true,
+            "first_author": true
+          },
+          "url": "https://arxiv.org/abs/1810.03292",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "arXiv API",
+        "identifier": "arXiv:1810.03292",
+        "retrieved": {
+          "title": "Sanity Checks for Saliency Maps",
+          "updated": "2020-11-06",
+          "first_author": "Julius Adebayo"
+        },
+        "checks": {
+          "title": true,
+          "first_author": true
+        }
+      }
+    },
+    {
+      "key": "Oikarinen",
+      "proposal_ref": 2,
+      "status": "UNVERIFIED",
+      "reason": "venue and year unconfirmed; a search for this title returns arXiv:2304.06129 (2023) but the proposal implies an earlier venue. Do not guess.",
+      "attempted": null,
+      "live_recheck_2026_10_19": {
+        "status": "NOT_VERIFIED",
+        "route": "arXiv API bounded query (all:'Oikarinen' AND all:'medical imaging')",
+        "result": "0 results returned 2026-10-19",
+        "note": "No source located for a 'medical imaging' characterization. Candidate arXiv:2304.06129 (Oikarinen et al., ICLR 2023) surfaced via the Napoles CrossRef reference list; recorded as an observation, not adopted. Status unchanged.",
+        "observation_only": true
+      }
+    },
+    {
+      "key": "Argenziano",
+      "proposal_ref": 12,
+      "status": "VERIFIED",
+      "identifiers": {
+        "doi": "10.1001/archderm.134.12.1563",
+        "arxiv": null,
+        "pmlr_volume": null
+      },
+      "claimed": {
+        "venue": "Archives of Dermatology",
+        "year": 1998
+      },
+      "attempts": [
+        {
+          "status": "VERIFIED",
+          "route": "crossref",
+          "identifier": "10.1001/archderm.134.12.1563",
+          "retrieved": {
+            "title": "Epiluminescence Microscopy for the Diagnosis of Doubtful Melanocytic Skin Lesions",
+            "venue": "Archives of Dermatology",
+            "year": 1998,
+            "authors": [
+              "Argenziano, Giuseppe",
+              "Fabbrocini, Gabriella",
+              "Carli, Paolo",
+              "De Giorgi, Vincenzo",
+              "Sammarco, Elena",
+              "Delfino, Mario"
+            ],
+            "volume": "134"
+          },
+          "checks": {
+            "title": true,
+            "first_author": true,
+            "year": true
+          },
+          "url": "https://doi.org/10.1001/archderm.134.12.1563",
+          "reason": null
+        }
+      ],
+      "reason": null,
+      "live_recheck_2026_10_19": {
+        "status": "VERIFIED",
+        "route": "doi.org resolution",
+        "identifier": "10.1001/archderm.134.12.1563",
+        "retrieved": {
+          "title": "Epiluminescence Microscopy for the Diagnosis of Doubtful Melanocytic Skin Lesions",
+          "venue": "Archives of Dermatology",
+          "volume_pages": "134(12)",
+          "year": 1998,
+          "first_author": "Argenziano"
+        },
+        "checks": {
+          "title": true,
+          "first_author": true
+        }
+      }
+    },
+    {
+      "key": "BI-RADS",
+      "proposal_ref": 13,
+      "status": "UNVERIFIED",
+      "reason": "print atlas; not a journal article. Only needed if the breast track runs; it was retired (preregistration Sec. 12).",
+      "attempted": null,
+      "live_recheck_2026_10_19": {
+        "status": "NOT_VERIFIED",
+        "route": "not attempted",
+        "note": "Retired print atlas; no exact identifier exists to resolve. Status unchanged from 2026-10-13."
+      }
+    },
+    {
+      "key": "ISIC",
+      "proposal_ref": 14,
+      "status": "UNVERIFIED",
+      "reason": "dataset, retired (preregistration Sec. 12); no citation claim is made.",
+      "attempted": null,
+      "live_recheck_2026_10_19": {
+        "status": "NOT_VERIFIED",
+        "route": "not attempted",
+        "note": "Retired dataset arm (2018); no exact identifier exists to resolve. Status unchanged from 2026-10-13."
+      }
+    }
+  ],
+  "external_observations": [
+    "MedCBR venue 'CVPR 2026 Findings' confirmed by the arXiv comment field (2026-03-09 version).",
+    "CBVLM is accepted for publication in Computers in Biology and Medicine; manuscript cites the arXiv preprint, which remains accurate.",
+    "Napoles' CrossRef reference list lists arXiv:2304.06129 'Label-free concept bottleneck models' (ICLR 2023) - observation only, not adopted.",
+    "bounded arXiv probe for 'Oikarinen' AND 'medical imaging' returned 0 results (2026-10-19)."
+  ],
+  "conclusion": "Citation status unchanged in substance from the frozen record: 11 VERIFIED (now also live-verified), 3 NOT VERIFIED. Reference 12's 'medical imaging' characterization still has no located source; the in-text citation-needed markers remain open. Resolution requires an author decision (replace, retire, or drop the characterization) - see action register A01."
+}

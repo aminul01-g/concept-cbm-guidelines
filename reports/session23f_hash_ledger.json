@@ -1,0 +1,252 @@
+{
+  "schema": "session23f_hash_ledger/1.0",
+  "session": "23F",
+  "title": "Session 23F hash ledger: deliverables, preserved artifacts, inventory, and external evidence",
+  "created": "2026-10-19T18:13:04+06:00",
+  "mode": "patch-only remediation sidecars",
+  "entry": {
+    "git_head": "3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78",
+    "branch": "main",
+    "origin_main": "3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78",
+    "git_ls_remote_origin": [
+      "3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78\tHEAD",
+      "3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78\trefs/heads/main"
+    ],
+    "status_porcelain_untracked_only": true,
+    "untracked_count": 18,
+    "untracked": [
+      "paper/session23c_claim_audit.json",
+      "paper/session23c_independent_audit.md",
+      "paper/session23c_publication_blockers.md",
+      "paper/session23d_claim_evidence_matrix.json",
+      "paper/session23d_figure_table_plan.md",
+      "paper/session23d_manuscript_corrected.md",
+      "paper/session23d_unresolved_items.md",
+      "paper/session23e_action_register.md",
+      "paper/session23e_citation_audit.json",
+      "paper/session23e_claim_audit.json",
+      "paper/session23e_license_release_gate.md",
+      "paper/session23e_publication_readiness_report.md",
+      "reports/session23c_execution_report.md",
+      "reports/session23c_hash_ledger.json",
+      "reports/session23d_execution_report.md",
+      "reports/session23d_hash_ledger.json",
+      "reports/session23e_execution_report.md",
+      "reports/session23e_hash_ledger.json"
+    ],
+    "target_paths_at_entry": "all free"
+  },
+  "exit": {
+    "git_head": "3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78",
+    "branch": "main",
+    "tracked_files_modified": 0,
+    "git_mutations": 0,
+    "new_untracked_files": [
+      "paper/session23f_p0_remediation_report.md",
+      "paper/session23f_citation_remediation.json",
+      "paper/session23f_license_discrepancy_register.md",
+      "paper/session23f_author_permission_request.md",
+      "paper/session23f_artifact_quarantine_plan.md",
+      "paper/session23f_c1nn_reconciliation.md",
+      "reports/session23f_execution_report.md",
+      "reports/session23f_hash_ledger.json"
+    ]
+  },
+  "deliverables": [
+    {
+      "path": "paper/session23f_p0_remediation_report.md",
+      "bytes": 8107,
+      "sha256": "f4602caa074bbf0829e7bb542c0d3a8b10e367cb1a3de35cd1c0b79b3662277e"
+    },
+    {
+      "path": "paper/session23f_citation_remediation.json",
+      "bytes": 8537,
+      "sha256": "2138ad5ca78f154681f1ab65c5066b564d253be14dae4197bdaea4626929ee36",
+      "json_validated": true
+    },
+    {
+      "path": "paper/session23f_license_discrepancy_register.md",
+      "bytes": 14551,
+      "sha256": "091c8b9ed0ef77449a17484dce059e8e0a9081513a8d6d77a10c1518c3333e4a"
+    },
+    {
+      "path": "paper/session23f_author_permission_request.md",
+      "bytes": 4252,
+      "sha256": "12fdcc6d70d45ad93c157b5211822d337e1037c6b0883dab894cd0fec7818ffb"
+    },
+    {
+      "path": "paper/session23f_artifact_quarantine_plan.md",
+      "bytes": 5926,
+      "sha256": "930859f4ff541936ec5fcd80665331c14a0531fcbeffb8b529db622a335b1cd1"
+    },
+    {
+      "path": "paper/session23f_c1nn_reconciliation.md",
+      "bytes": 9480,
+      "sha256": "892de268e1b72f91b3d7e299ba8d18684b4b2d6b0f21435fe6ff2908ac671bff"
+    },
+    {
+      "path": "reports/session23f_execution_report.md",
+      "bytes": 5734,
+      "sha256": "5d4aa0915ae2d3c4391013dba8f291e1f60f694c89beebc9a24d732895617555"
+    },
+    {
+      "path": "reports/session23f_hash_ledger.json",
+      "sha256": "self_hash_omitted",
+      "note": "This ledger records the seven non-ledger deliverables. Its own hash is reported at session close-out after writing."
+    }
+  ],
+  "preserved_artifacts": [
+    {"path": "paper/session23b_manuscript_draft.md", "sha256": "1ee20ba2fb9b0cbfffc4837e2a19a4b37f437ab45a9bab742811606fcbf2f903", "status": "unchanged"},
+    {"path": "paper/session23b_claim_evidence_matrix.json", "sha256": "665dea23edca2413221b566c77f99bef87f67cae68539a40e03706b405111b56", "status": "unchanged"},
+    {"path": "paper/session23b_unresolved_items.md", "sha256": "41675bd6644093949e82ab23c930e20583f36dc81ad77463f55d5ffe644a3d29", "status": "unchanged"},
+    {"path": "paper/session23b_figure_table_plan.md", "sha256": "6ecac8b84578445800d94602551762d702bdefe4372ecf446eecea4f45d0bb39", "status": "unchanged"},
+    {"path": "reports/session23b_execution_report.md", "sha256": "c897ddaa57a65f14dd82dc4d6fc80083d338c331a0823735fda3113e5c82074d", "status": "unchanged"},
+    {"path": "reports/session23b_hash_ledger.json", "sha256": "cc08d040cce68c3e71eb5d24c9df1475bd9364853d7b24d985f78f595eddc5a0", "status": "unchanged"},
+    {"path": "paper/session23c_claim_audit.json", "sha256": "c1f8cee2cb18be533363532aa12b1b53c1287318669dd4815d554fc96cd5cb3f", "status": "unchanged"},
+    {"path": "paper/session23c_independent_audit.md", "sha256": "67223f7c5c61e860833b09808d5cbbcff3a92fd0b27ad748ec7b54330f88bc40", "status": "unchanged"},
+    {"path": "paper/session23c_publication_blockers.md", "sha256": "cb40944259b8c5c13b0e0782cace8672f6c77a2e82c3bf84307c4d10cb0928cf", "status": "unchanged"},
+    {"path": "reports/session23c_execution_report.md", "sha256": "bb5b88fd0b923a6cd4e53439180bd62992d2f6db6c853f368c47c5b5d186e127", "status": "unchanged"},
+    {"path": "reports/session23c_hash_ledger.json", "sha256": "b4889f6c28d7e01ae6bd1848c0fbd6f566c4e8038a3104db88b522bb66e30e63", "status": "unchanged"},
+    {"path": "paper/session23d_claim_evidence_matrix.json", "sha256": "4e3211352859893966aac9ee894be11290fde7071f87a4cba8652ac6d7240b5b", "status": "unchanged"},
+    {"path": "paper/session23d_figure_table_plan.md", "sha256": "a685fd07d7703c61e84d82364cc61d456f79ab7e1856914c384b1445b3e203f2", "status": "unchanged"},
+    {"path": "paper/session23d_manuscript_corrected.md", "sha256": "256370377c44377298527af0af317b9ff6291f3eee981a3ad09ba1924c3838ec", "status": "unchanged"},
+    {"path": "paper/session23d_unresolved_items.md", "sha256": "f8952d2bf63b5823a9afb7e0a4d1bbe8e1f70b053df07b9967b9e62382c283b8", "status": "unchanged"},
+    {"path": "reports/session23d_execution_report.md", "sha256": "0fb3ef319463d25121e06c14cd25196c3503e05505189bb10e3d1cf209eeeb1d", "status": "unchanged"},
+    {"path": "reports/session23d_hash_ledger.json", "sha256": "13f5670273f3c3aeec83b67d978c81aef45e18db84f9f5dfa58f7a733e1481c8", "status": "unchanged"},
+    {"path": "paper/session23e_action_register.md", "sha256": "435ef0cf244bfdfbe4300af3f95a8ba2fd07b3a285a59e81d50bd0c743d6ef11", "status": "unchanged"},
+    {"path": "paper/session23e_citation_audit.json", "sha256": "1fa69d9831da8d5314d30687b3dfb826c81a4daed561a58a5a02c00cb0a6559a", "status": "unchanged"},
+    {"path": "paper/session23e_claim_audit.json", "sha256": "fe4a2a295a6e3a2d5d955cdacf913dc4b6c2d6ed678f2edfd616d94fa3276f6a", "status": "unchanged"},
+    {"path": "paper/session23e_license_release_gate.md", "sha256": "78f0f8ca900aff6d406b24254f040fe57f1b13fb4601150b9b81d92b916002ee", "status": "unchanged"},
+    {"path": "paper/session23e_publication_readiness_report.md", "sha256": "51f65c05e2654b35c7e85521c8075303139d212da0228e553fa2a201bcfa9354", "status": "unchanged"},
+    {"path": "reports/session23e_execution_report.md", "sha256": "a765e5dfc65a140c4c233b29d2a86f6393eb78f2948ed1bb1da2d6abedd55a45", "status": "unchanged"},
+    {"path": "reports/session23e_hash_ledger.json", "sha256": "235aacf62e40fb222a8a48df9f9e32b055ee2919e9d9df43ff1a19c0afe0a853", "status": "unchanged"}
+  ],
+  "dermlip_inventory": {
+    "count": 14,
+    "tracked_at_head_and_origin_main": true,
+    "files": [
+      {"path": "experiments/session17_e3/features/test_c864f17f6f8d_dermlip_vitb16_lvl3_af9820c4.npz", "bytes": 169684, "sha256": "11e26249a3f1ad337ba9938dc89053aa7ca634d90b588ae5c18892dcad2ccc8b", "category": "dermlip_derived_feature"},
+      {"path": "experiments/session17_e3/features/train_b26986b30912_dermlip_vitb16_lvl3_af9820c4.npz", "bytes": 790612, "sha256": "65f431797b405bdcc988f2036273146dd369d2bb4bc21f635be44b10b9017afb", "category": "dermlip_derived_feature"},
+      {"path": "experiments/session17_e3/features/valid_c3e788dd308c_dermlip_vitb16_lvl3_af9820c4.npz", "bytes": 169684, "sha256": "d03fa8feda003798298f2ce34232f403f25a8c549b92056abfb1472ba082001d", "category": "dermlip_derived_feature"},
+      {"path": "experiments/session17_e3/checkpoints/dermlip_all7.npz", "bytes": 23980, "sha256": "449da94c71cc10f5adfe04ca275ec1b582e9b40d6d9847e692eaa52fc940bfb4", "category": "dermlip_linear_probe_checkpoint"},
+      {"path": "experiments/session17_e3/checkpoints/dermlip_c3.npz", "bytes": 10292, "sha256": "2306d3bff83b1fe1dc50c7ca58184e79b1cc7e274730b42e6a95cc817d827c63", "category": "dermlip_linear_probe_checkpoint"},
+      {"path": "experiments/session17_e3/encoder/model_card_DermLIP_ViT-B-16.md", "bytes": 4468, "sha256": "ca7a243307b460c33a37ccf70f2f2bc67e53bf9196f91b15e2f0446d68efa447", "category": "dermlip_model_card"},
+      {"path": "experiments/session17_e3/encoder/derm1m_dataset_card.md", "bytes": 5444, "sha256": "cc564b07f3e3bb2a43588ec347259c687b04c02710e1ff9dee932a9aa9afee5d", "category": "derm1m_dataset_card"},
+      {"path": "experiments/session17_e3/encoder/snapshot/README.md", "bytes": 4468, "sha256": "ca7a243307b460c33a37ccf70f2f2bc67e53bf9196f91b15e2f0446d68efa447", "category": "dermlip_model_card_duplicate"},
+      {"path": "experiments/session17_e3/encoder/snapshot/merges.txt", "bytes": 524619, "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a", "category": "dermlip_snapshot"},
+      {"path": "experiments/session17_e3/encoder/snapshot/open_clip_config.json", "bytes": 532, "sha256": "274003b2ce3821652bddd63ad34b01a33f7a249172e2981aa25da4819a005ca5", "category": "dermlip_snapshot"},
+      {"path": "experiments/session17_e3/encoder/snapshot/special_tokens_map.json", "bytes": 588, "sha256": "2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e", "category": "dermlip_snapshot"},
+      {"path": "experiments/session17_e3/encoder/snapshot/tokenizer.json", "bytes": 3642035, "sha256": "43d4281659ce30b6aca2c7485944b3d73925bb7f87c7234daf3b6b094a6d618c", "category": "dermlip_snapshot"},
+      {"path": "experiments/session17_e3/encoder/snapshot/tokenizer_config.json", "bytes": 736, "sha256": "39bae5313c2da6467866dee758e754d69f0e302a875027b142531cb9c51c7c28", "category": "dermlip_snapshot"},
+      {"path": "experiments/session17_e3/encoder/snapshot/vocab.json", "bytes": 862328, "sha256": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363", "category": "dermlip_snapshot"}
+    ],
+    "adjacent_tracked_not_counted": [
+      "experiments/session17_e3/checkpoints/resnet50_all7.npz",
+      "experiments/session17_e3/checkpoints/resnet50_c3.npz",
+      "experiments/session17_e3/encoder_audit.json"
+    ]
+  },
+  "local_only": {
+    "weight_blob": {
+      "object": "98e374d8fa39b40d0c6477f29f304584695fb747",
+      "bytes": 598516980,
+      "working_tree_present": true,
+      "working_tree_path": "experiments/session17_e3/encoder/snapshot/open_clip_model.safetensors",
+      "ignored_by": ".gitignore:34",
+      "tracked_at_head": false,
+      "on_origin": false,
+      "reachable_from": [
+        "refs/heads/backup/pre-weight-purge at 18b6fc1f242af642bc4b635720b2840d0b2730c2",
+        "local reflog main@{2026-10-18 13:45:18 +0600}"
+      ]
+    },
+    "dataset_archive": {
+      "path": "Derm7pt.zip",
+      "bytes": 159112080,
+      "tracked": false,
+      "ignore_rule": ".gitignore:20:/Derm7pt.zip"
+    }
+  },
+  "external_evidence": {
+    "arxiv_reference_12": {
+      "query": "https://export.arxiv.org/api/query?id_list=2304.06129",
+      "retrieved": "2026-10-19T11:44:49Z",
+      "id": "http://arxiv.org/abs/2304.06129v2",
+      "title": "Label-Free Concept Bottleneck Models",
+      "authors": ["Tuomas Oikarinen", "Subhro Das", "Lam M. Nguyen", "Tsui-Wei Weng"],
+      "updated": "2023-06-05T17:33:43Z",
+      "comment": "Published at ICLR 2023. New v2(5 June 2023): added crowdsourced human study in Appendix B"
+    },
+    "hf_model_metadata": {
+      "url": "https://huggingface.co/api/models/redlessone/DermLIP_ViT-B-16",
+      "retrieved": "2026-10-19",
+      "id": "redlessone/DermLIP_ViT-B-16",
+      "private": false,
+      "gated": "auto",
+      "sha": "2509ca14a9971bdee4a1e35d8c107754fd158631",
+      "lastModified": "2026-09-21T01:04:40.000Z",
+      "license_tag": "cc-by-nc-4.0",
+      "card_body_license": "cc-by-nc-nd-4.0",
+      "gate_text": "DermLIP is released under CC BY-NC-ND 4.0 for non-commercial academic research.",
+      "gate_checkbox": "I will use the model for non-commercial research only and will not redistribute the weights"
+    },
+    "visibility_owner_confirmation": "Repository owner confirmed the GitHub repository is private on 2026-10-19; independent probe unavailable."
+  },
+  "unavailable_evidence": [
+    "Independent GitHub visibility check: gh unavailable; anonymous probes returned 404 while authenticated ls-remote resolved.",
+    "Written DermLIP author clarification: not obtained.",
+    "Re-pointed run-2 adjudication artifact: not produced in this session.",
+    "Legal interpretation of the license terms: not performed."
+  ],
+  "run_state": {
+    "run_1": {
+      "manifest": "experiments/interventions_v2/manifest.json",
+      "faithfulness_json": "reports/interventions_v2/faithfulness_v2.json",
+      "faithfulness_csv": "reports/interventions_v2/faithfulness_v2.csv",
+      "prospective_config_sha256": "8d9531bb63bc66c5b39744d719916f1cb26b99b1b618fc4b32c6a181b5249246",
+      "c1_nn_representative_seed": 5,
+      "c1_nn_primary_symmetry": {"mean_diff": 0.0867, "ci_low": 0.0469, "ci_high": 0.1283, "n_eligible": 72},
+      "c1_nn_displacement_matched": {"statistic": 0.0744, "p_raw": 0.001, "p_holm": 0.024, "significant": true},
+      "holm_significant": 10,
+      "role": "historical sensitivity payload"
+    },
+    "run_2": {
+      "manifest": "experiments/prospective_v2/interventions/manifest.json",
+      "faithfulness_json": "reports/prospective_v2/interventions/faithfulness_v2.json",
+      "faithfulness_csv": "reports/prospective_v2/interventions/faithfulness_v2.csv",
+      "prospective_config_sha256": "df83379bd5af70476aa5229c7327375ccb576edc12710813ab1fb2426226004b",
+      "c1_nn_representative_seed": 8,
+      "c1_nn_primary_symmetry": {"mean_diff": 0.0624, "ci_low": 0.027, "ci_high": 0.0992, "n_eligible": 73},
+      "c1_nn_displacement_matched": {"statistic": 0.0494, "p_raw": 0.007, "p_holm": 0.147, "significant": false},
+      "holm_significant": 9,
+      "role": "canonical A16-consistent run"
+    },
+    "h3_core_unchanged": {
+      "c3_estimate": 0.2816,
+      "c3_ci": [0.1622, 0.4042],
+      "n_eligible": 55,
+      "n_cases": 80,
+      "excludes_zero_in": "10/10 conditions",
+      "resolves_delta_min_in": "1/10 conditions",
+      "frozen_adjudication_artifact": "reports/adjudication_v2/hypothesis_detail.json still embeds run 1 and must be re-pointed before submission."
+    }
+  },
+  "validation": {
+    "json_files_validated": [
+      "paper/session23f_citation_remediation.json",
+      "reports/session23f_hash_ledger.json"
+    ],
+    "non_ledger_deliverables_verified": 7,
+    "preserved_artifacts_verified": 24,
+    "inventory_files_verified": 14,
+    "tracked_files_modified": 0,
+    "predecessor_files_modified": 0,
+    "git_head_unchanged": true,
+    "experiments_executed": 0,
+    "tests_executed": 0,
+    "agent_calls": 0,
+    "held_out_label_reads": 0,
+    "figures_generated": 0,
+    "git_mutations": 0
+  }
+}
