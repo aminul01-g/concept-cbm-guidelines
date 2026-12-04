@@ -191,7 +191,7 @@ usefulness are different. I do not claim human plausibility."
 |---|---|---|
 | `C1_nn` run-to-run variance | Disclosed; observed 0.7391 / 0.7346 / 0.7368 | "The neural condition is not thread-deterministic; I quote the range, and the linear conditions are bitwise deterministic." |
 | `ENV-OPENCLIP` lock delta | Disclosed | "The lock predates the open_clip tree; the delta is recorded, and the environment matches on 134 pins." |
-| 9 git-dependent tests in a tree without `.git` | Disclosed | "The tests stage needs a git repository; 777 tests pass without it, 790 with it." |
+| 9 git-dependent tests in a tree without `.git` | Disclosed | "The tests stage needs a git repository; 777 tests pass without it, and 788 pass + 2 skip with it." |
 | DermLIP licence | Unresolved | "The weights are not tracked; the derived files are tracked and the licence question is disclosed. It is a release question, not a science question." |
 | Nine analyses not executed | Listed in §11.10 | "I list them rather than substituting stand-in results." |
 

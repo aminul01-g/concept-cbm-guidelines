@@ -23,7 +23,7 @@ concept-cbm-guidelines/
 ├── data/                     # manifests (raw data git-ignored)
 ├── experiments/              # checkpoints and per-run outputs
 ├── reports/                  # frozen evidence base and audits
-└── tests/                    # 790 tests, including read-only verifiers
+└── tests/                    # 790 tests (788 pass, 2 skip on a clean tree)
 ```
 
 ---
@@ -227,7 +227,7 @@ correction register.
 
 ## `tests/` — verification
 
-The suite contains 790 tests. The most relevant to the defence:
+The suite contains 790 tests: 788 pass and 2 skip by design on a clean tree. The most relevant to the defence:
 
 | Test | What it protects |
 |---|---|

@@ -50,7 +50,7 @@ ENTRY_HASHES = {
     "environment.lock":
         "1017473f771127cd99624a0a5a8283a69beb1634f0efce98ede17595aa315f21",
     "README.md":
-        "a09f5473b8d7e9e780f16e9ed67f75f01170e2a68de48ffceef0c200eff69409",
+        "a97a2dcf66ecf606d72bea3eb585b9dcab22ee189da41864fccb30c1dd97d05a",
     "reports/session20_gate_assessment.json":
         "90c940f02ec167bbe320b267dd6e0c82da07083fc2460d5e1be3093148c4f5a3",
     "reports/session21_faithfulness_results.json":

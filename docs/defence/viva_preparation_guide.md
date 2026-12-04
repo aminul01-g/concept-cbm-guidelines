@@ -719,7 +719,7 @@ the evidence is reproducible, and the corrections are recorded.
 ## 7.17 "Why should we trust the code?"
 
 Because the evidence chain is independently re-derived, the verifiers are read-only, the full test
-suite passes 790 tests, and the frozen artifacts are byte-identical. The audit records what could
+suite reports 788 passed and 2 skipped by design, with zero failures, and the frozen artifacts are byte-identical. The audit records what could
 go wrong: `C1_nn` run variance, the `ENV-OPENCLIP` lock delta, and nine analyses that were never
 executed. Trust is not requested; it is demonstrated by reproducibility.
 
@@ -774,7 +774,7 @@ artifact. The project's credibility rests on that discipline.
 | Displayed-vs-mask top-1 | 0.025 (null 0.329) | same |
 | Displayed-vs-mask Kendall τ | −0.533 (null −0.011) | same |
 | P2 mean |Δlogit| R1 / R2 | 0.4886 / 0.1618 | same |
-| Tests | 790 passed | `pytest` |
+| Tests | 788 passed, 2 skipped, 0 failed | `pytest` |
 
 ---
 

@@ -186,7 +186,8 @@ def main() -> None:
    (R4); deferred living-document corrections (R1/R2/R3/R6/R7a and PD-57/PD-58 registration)."""
     new = """9. **Known-open reproducibility items.** The two maintenance-pin failures reported by the
    Session 23A audit (a pinned Session-18 HEAD constant and a Session-20 untracked-footprint
-   assertion) were **repaired in the finalization pass**: the suite now passes 790/790. The
+   assertion) were **repaired in the finalization pass**: the suite now reports 788 passed, 2
+   skipped, 0 failed (790 collected; the 2 skips are clean-tree comparisons). The
    historically reported failures were maintenance pins, never evidence-integrity failures.
    Remaining open items: isolated-recipe `.git` dependency (9 tests); `ENV-OPENCLIP` lock delta;
    status-table regeneration history (R4); deferred living-document corrections (R1/R2/R3/R6/R7a
@@ -218,7 +219,7 @@ decision that also requires the DermLIP release clarification in §12."""
     replacements = [
         (
             "| R5 | Release-checklist test counts stale | recorded drift | §9.4 reports all observed counts and the two pre-existing failures with attribution |",
-            "| R5 | Release-checklist test counts stale | recorded drift; two maintenance-pin failures repaired in the finalization pass | §9.4 reports all observed counts and the final 790/0 result |",
+            "| R5 | Release-checklist test counts stale | recorded drift; two maintenance-pin failures repaired in the finalization pass | §9.4 reports all observed counts and the final 788/2/0 result |",
         ),
         (
             """### 9.4 Test-suite context (reported attribution, not re-run here)
@@ -237,7 +238,8 @@ Observed suite counts across the record: 568 (stale recipe), 786 (Session 22 wor
 (Session 23A entry tree), 790 (Session 23A final, including its own verifier tests). Session 23A's
 run reported **788 passed / 2 failed**; both failures were maintenance pins (a pinned Session-18
 HEAD constant and a Session-20 untracked-footprint assertion), not evidence-integrity failures.
-The finalization pass repaired both pins, and the full suite now passes **790/790**. The
+The finalization pass repaired both pins, and the full suite now reports **788 passed, 2 skipped,
+0 failed** (790 collected; the 2 skips are clean-tree comparisons). The
 isolated-recipe caveat stands: nine git-dependent tests need a `.git` directory.""",
         ),
         (
@@ -245,7 +247,8 @@ isolated-recipe caveat stands: nine git-dependent tests need a `.git` directory.
   attributed to commit `54f2a25` effects on pinned session suites; reported attribution, not
   re-executed in Session 23B).""",
             """- Suite counts: 568 (stale recipe) / 786 / 788 / 790; the two maintenance-pin failures reported
-  by Session 23A were repaired in the finalization pass, and the final suite passes 790/790.""",
+  by Session 23A were repaired in the finalization pass, and the final suite reports 788 passed,
+  2 skipped, 0 failed.""",
         ),
     ]
     for old_text, new_text in replacements:
@@ -257,7 +260,7 @@ isolated-recipe caveat stands: nine git-dependent tests need a `.git` directory.
     if marker not in text:
         raise SystemExit("appendix A.4 tail marker not found")
     addition = marker + """
-| Finalization | D7/C014 correction applied in the final claim matrix: `paper/claim_evidence_matrix.json` C014 `permitted_wording` uses the evidence-supported set-mean formulation. The historical `reports/session23a_claim_corrections.json` is preserved byte-identically; the unsupported clause is recorded as superseded in `docs/FINAL_CORRECTION_REGISTER.md`. RQ2's coverage disjunct is stated with the split label (coverage gain supported; redundancy materiality not established). Ten final figures added; the two maintenance-pin test failures repaired (suite 790/790). No number, interval, p-value, sample size, or verdict changed. |"""
+| Finalization | D7/C014 correction applied in the final claim matrix: `paper/claim_evidence_matrix.json` C014 `permitted_wording` uses the evidence-supported set-mean formulation. The historical `reports/session23a_claim_corrections.json` is preserved byte-identically; the unsupported clause is recorded as superseded in `docs/FINAL_CORRECTION_REGISTER.md`. RQ2's coverage disjunct is stated with the split label (coverage gain supported; redundancy materiality not established). Ten final figures added; the two maintenance-pin test failures repaired (suite: 788 passed, 2 skipped, 0 failed). No number, interval, p-value, sample size, or verdict changed. |"""
     text = text.replace(marker, addition)
 
     DST.write_text(text, encoding="utf-8")

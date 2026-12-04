@@ -49,7 +49,7 @@ refit a model, re-run the adjudication, or read held-out labels. It completed th
   R7a) in the manuscript and the final claim matrix;
 - generating ten final figures from committed artifacts, with a source map;
 - producing the defence, viva, explanation, and demonstration materials;
-- repairing two maintenance-pin test failures so the suite passes 790/790;
+- repairing two maintenance-pin test failures so the suite reports 788 passed, 2 skipped, 0 failed;
 - organising the repository, README, licensing, and notices;
 - committing and pushing the final state.
 
@@ -65,7 +65,7 @@ refit a model, re-run the adjudication, or read held-out labels. It completed th
 | H4/RQ4 pruning | −0.0034 [−0.0489, +0.0377] |
 | Trace arithmetic closure | max residual 7.77×10⁻¹⁶ |
 | Displayed-vs-mechanical rank | top-1 0.025, τ −0.533 |
-| Tests | 790 passed |
+| Tests | 788 passed, 2 skipped, 0 failed (790 collected) |
 
 No scientific number, interval, p-value, sample size, verdict, or citation was changed by the
 finalisation. The corrections are wording and composition interpretations that were already
@@ -99,7 +99,7 @@ established by the Session 22/23A audits.
 
 | Check | Result |
 |---|---|
-| Full test suite | **790 passed**, 0 failed |
+| Full test suite | **788 passed, 2 skipped, 0 failed** (790 collected; the 2 skips are clean-tree comparisons) |
 | Manuscript PDF | 30 A4 pages, 10 embedded figures |
 | Defence deck | 27 slides, speaker notes on every slide |
 | Figure sources | 10/10 mapped in `paper/figures/SOURCES.md` |
@@ -124,7 +124,7 @@ concepts/                  banks and agent provenance
 data/                      manifests (raw data ignored)
 experiments/               checkpoints and per-run outputs
 reports/                   frozen evidence and audits
-tests/                     790 tests
+tests/                     790 tests (788 pass, 2 skip on a clean tree)
 ```
 
 Historical artifacts are preserved. The previous long-form engineering log is at
@@ -173,7 +173,7 @@ and they are disclosed in the manuscript and the defence materials.
 |---|---|---|
 | `C1_nn` run-to-run variance | Disclosed | Quote the range (0.7391 / 0.7346 / 0.7368), not a single value |
 | `ENV-OPENCLIP` lock delta | Disclosed | The lock predates the open_clip tree; 134 pins match |
-| 9 git-dependent tests | Disclosed | 777 pass in a tree without `.git`; 790 with it |
+| 9 git-dependent tests | Disclosed | 777 pass in a tree without `.git`; 788 pass + 2 skip with it |
 | DermLIP licence | Unresolved | Weights not tracked; derived files tracked; release decision separate from the science |
 | Session 20 model-editing experiment | Not executed | Gate failed before execution; zero calls, zero edits, zero test reads |
 
@@ -234,5 +234,5 @@ performed.
 - [x] Demonstration and troubleshooting guide
 - [x] Repository map and README
 - [x] Licence, notice, citation metadata
-- [x] Full test suite passes (790/790)
+- [x] Full test suite passes (788 passed, 2 skipped, 0 failed)
 - [x] Commit and push

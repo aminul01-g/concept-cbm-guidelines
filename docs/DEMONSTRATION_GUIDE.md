@@ -10,7 +10,7 @@ result.
 
 | Route | Time | What it proves | Needs |
 |---|---|---|---|
-| **A. Verify the evidence** | 2–3 min | Every reader-facing number is re-derived from frozen artifacts; 790 tests pass | Python environment |
+| **A. Verify the evidence** | 2–3 min | Every reader-facing number is re-derived from frozen artifacts; 788 tests pass, 2 skip by design | Python environment |
 | **B. Rebuild the outputs** | 1–2 min | Figures, manuscript PDF, and defence deck are generated from committed artifacts | Python environment + Chromium |
 | **C. Re-run the study** | Hours | The pipeline reproduces the prospective run from raw data | Derm7pt data, CPU/GPU, optionally Ollama |
 
@@ -70,8 +70,12 @@ Expected: Python 3.12, `torch 2.14.1+cpu`, `sklearn 1.9.1`, `numpy 2.5.3`,
 Expected tail:
 
 ```
-790 passed in ~110s
+788 passed, 2 skipped in ~110s
 ```
+
+The two skips are the Session-8 dirty-tree comparison tests (`test_session8_evidence_package.py`):
+on a clean checkout there is nothing to compare against. On a dirty tree the same suite reports
+790 passed, 0 skipped.
 
 The suite includes read-only verifiers that recompute the evidence from frozen artifacts. They
 write nothing and read no held-out labels. The important ones:
@@ -223,7 +227,7 @@ anchors the reported run to one execution history.
 | 0:00 | Open `paper/manuscript.pdf` at the title page | "This is the final manuscript; the evidence base is frozen." |
 | 0:30 | Open `reports/prospective_v2/results_test.csv` | "C3 is 0.6972, C0 is 0.7452, and C2 is unevaluable because its bank is empty." |
 | 1:30 | Run the Route A2 snippet | "These are the numbers the manuscript reports; here they are re-derived." |
-| 2:30 | Run `pytest tests/ -q` (or show a saved run) | "790 tests pass; the verifiers are read-only." |
+| 2:30 | Run `pytest tests/ -q` (or show a saved run) | "788 tests pass and 2 skip by design; the verifiers are read-only." |
 | 4:00 | Show `paper/figures/fig04_verdict_matrix.png` | "Every hypothesis has a verdict; none was tested and rejected." |
 | 5:00 | Show `docs/defence/...pptx` slide 19 | "The trace is arithmetically exact but rank-inconsistent — the key caution." |
 | 6:00 | Stop | "The contribution is the negative result and the audit method." |
