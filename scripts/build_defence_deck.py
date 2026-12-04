@@ -657,7 +657,7 @@ def slide_qa(prs):
         ["Why is H2 not identifiable?", "Three factors confounded; C2's bank is empty.", "§7.2, slide 15"],
         ["Is the +0.2816 practical?", "Mechanism confirmed; only 1/10 conditions resolve δmin.", "§7.3, §11"],
         ["Is the explanation faithful?", "Mechanically consistent; displayed rank is not faithful to masked effects.", "§8, slide 19"],
-        ["Can I reproduce it?", "Yes: frozen artifacts, verifiers, clean-environment reproduction, 790 tests.", "docs/DEMONSTRATION_GUIDE.md"],
+        ["Can I reproduce it?", "Yes: frozen artifacts, verifiers, clean-environment reproduction, 788 pass + 2 skip (0 fail).", "docs/DEMONSTRATION_GUIDE.md"],
     ]
     _table(s, 0.62, 2.95, 12.1, rows, [3.0, 6.4, 2.7], header_size=9.6, body_size=9.6, row_h=0.48)
     _notes(s, "This is the bridge to the question period. The viva guide has the full answers, including beginner-friendly explanations and the difficult questions about validity. The backup slides give the key numbers and the reproduction evidence.")
@@ -690,7 +690,7 @@ def slide_backup_repro(prs):
         ("Every reader-facing linear endpoint was independently re-derived from frozen artifacts.", False, INK),
         ("Session verifiers: 47/47, 86/86, 46/46, 60/60, 15/15, 13/13 — all read-only.", False, INK),
         ("Isolated 15-stage rerun: every non-neural artifact reproduced byte-for-byte modulo clocks and paths.", False, INK),
-        ("Full test suite: 790 passed, 0 failed after the finalization repairs.", True, GREEN),
+        ("Full test suite: 788 passed, 2 skipped, 0 failed after the finalization repairs.", True, GREEN),
         ("Access counters on the faithfulness audit: 1 test feature read, 0 test label reads, 0 test concept reads.", True, GREEN),
         ("Agent calls during the evidence package: 0. The frozen bank is re-derived, not regenerated.", False, INK),
     ], size=13.4, gap=8)

@@ -88,7 +88,7 @@ prediction and representation, not in bank composition.
 | [`reports/`](reports/) | Frozen evidence base, adjudication, audits, deviation register |
 | [`experiments/`](experiments/) | Fitted checkpoints and per-run outputs (large artifacts are selectively tracked) |
 | [`concepts/`](concepts/) | Concept banks, versioned agent logs, provenance |
-| [`tests/`](tests/) | 790 tests, including read-only evidence verifiers |
+| [`tests/`](tests/) | 790 tests (788 passed, 2 skipped on a clean tree), including read-only evidence verifiers |
 
 The repository preserves the **audit trail** rather than flattening it. Historical artifacts are
 byte-identical; corrections are recorded in the manuscript, in the correction register, and in
@@ -115,8 +115,10 @@ PyTorch extra index; see the header of `environment.lock` for the exact command.
 .venv/bin/python -m pytest tests/ -q
 ```
 
-Expected: **790 passed**. The suite includes read-only verifiers that re-derive the
-reader-facing endpoints from frozen artifacts (`scripts/session18_consolidation_verify.py`,
+Expected: **788 passed, 2 skipped, 0 failed**. The two skips are Session-8 dirty-tree
+comparison tests that skip by design on a clean checkout; on a dirty tree the same suite reports
+790 passed. The suite includes read-only verifiers that re-derive the reader-facing endpoints from
+frozen artifacts (`scripts/session18_consolidation_verify.py`,
 `scripts/session21_faithfulness_verify.py`, `scripts/session22_audit_verify.py`,
 `scripts/session23a_remediation_verify.py`).
 

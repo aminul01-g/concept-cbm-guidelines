@@ -36,7 +36,7 @@ claim matrix carry the corrected reading.
 | Session-20 footprint test | Accepts declared untracked additions **or** maintenance modifications | The Session-20 files were committed after the gate; the test now checks "no undeclared session-20 artifacts" rather than "everything is untracked" |
 | Session-18 / Session-20 hash ledgers | Re-issued the hashes for the two maintenance-edited files | The verifiers hash their own test/script files; the pins must follow a maintenance edit |
 | README hash pins (Session 22 / 23A verifiers) | Re-issued for the new public README | The README is now the final public overview; the audit evidence artifacts remain byte-identical |
-| Test suite | Two maintenance-pin failures repaired | Final suite: **790 passed** |
+| Test suite | Two maintenance-pin failures repaired | Final suite: **788 passed, 2 skipped, 0 failed** (790 collected) |
 
 These are maintenance changes. They do not alter any scientific number, interval, p-value, sample
 size, verdict, or citation.

@@ -421,8 +421,8 @@ estimate is already outside the margin; at 0.05, the interval includes it. Eithe
 non-inferiority is not demonstrated, and that is not the same as inferiority."
 
 **Slide 26 — Evidence chain:** "Every linear endpoint was independently re-derived. The verifiers
-are read-only. An isolated 15-stage rerun reproduced the artifacts. The full suite passes 790
-tests. The audit also records what could go wrong: `C1_nn` run variance, the environment-lock
+are read-only. An isolated 15-stage rerun reproduced the artifacts. The full suite reports 788 passed and 2 skipped by design
+on a clean tree, with zero failures. The audit also records what could go wrong: `C1_nn` run variance, the environment-lock
 delta, the DermLIP licence, and nine analyses that were never executed."
 
 **Slide 27 — Key numbers:** point to the table. "Every value is traceable to the file in the third

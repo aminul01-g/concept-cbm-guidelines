@@ -754,7 +754,7 @@ seven register items R1–R7.
 | R2 | "Agent worse by 0.0714" on concept accuracy was a composition artifact | reproduced from frozen artifacts; living-doc restatement deferred | §7.5 presents the paired shared-concept difference as exactly 0.0 (se 0.0, CI [0,0], p 1.0; bit-identical predictions on all 80 cases) and states 0.0714 only as the composition identity 0.7464 − 0.6750 = (4/7)(0.8000 − 0.6750); the body carries this correction as of the Session 23I candidate |
 | R3 | Coverage deficit "worse by 0.571" stated without the bank-size identity | verified; disclosure deferred | §7.5 states the identity coverage = bank_size/7 explicitly |
 | R4 | Status-table regeneration previously reverted a correction | generator fixed; a fresh render reproduces the committed sections byte-for-byte | No living document was edited; the status table remains hash-pinned and unchanged |
-| R5 | Release-checklist test counts stale | recorded drift; two maintenance-pin failures repaired in the finalization pass | §9.4 reports all observed counts and the final 790/0 result |
+| R5 | Release-checklist test counts stale | recorded drift; two maintenance-pin failures repaired in the finalization pass | §9.4 reports all observed counts and the final 788/2/0 result |
 | R6 | S-f paired contrast misaligned (sign wrong; stability prose propagates it) | call site fixed; aligned sidecar produced | §6.4 and §9.3 present the aligned value and withdraw the stability claim; the frozen artifact and the sidecar are both on record |
 | R7 | Display nits (SE/SD label; p-floor display rounding; latent v1 config default; seed-noise disclosures) | recorded; SE/SD fixed in this draft (R7a), config default fixed (R7c) | §7.3 uses per-case SD 0.449 / SE ≈ 0.0605 correctly; 1e-12 is labelled a floor; C1_nn run-dependence disclosed |
 
@@ -788,7 +788,8 @@ Observed suite counts across the record: 568 (stale recipe), 786 (Session 22 wor
 (Session 23A entry tree), 790 (Session 23A final, including its own verifier tests). Session 23A's
 run reported **788 passed / 2 failed**; both failures were maintenance pins (a pinned Session-18
 HEAD constant and a Session-20 untracked-footprint assertion), not evidence-integrity failures.
-The finalization pass repaired both pins, and the full suite now passes **790/790**. The
+The finalization pass repaired both pins, and the full suite now reports **788 passed, 2 skipped,
+0 failed** (790 collected; the 2 skips are clean-tree comparisons). The
 isolated-recipe caveat stands: nine git-dependent tests need a `.git` directory.
 
 ---
@@ -878,7 +879,8 @@ endpoints. The word "triage" describes the research question, not a validated us
    effects; H3's +0.2816 uses the per-case SD 0.449 (SE ≈ 0.0605).
 9. **Known-open reproducibility items.** The two maintenance-pin failures reported by the
    Session 23A audit (a pinned Session-18 HEAD constant and a Session-20 untracked-footprint
-   assertion) were **repaired in the finalization pass**: the suite now passes 790/790. The
+   assertion) were **repaired in the finalization pass**: the suite now reports 788 passed, 2
+   skipped, 0 failed (790 collected; the 2 skips are clean-tree comparisons). The
    historically reported failures were maintenance pins, never evidence-integrity failures.
    Remaining open items: isolated-recipe `.git` dependency (9 tests); `ENV-OPENCLIP` lock delta;
    status-table regeneration history (R4); deferred living-document corrections (R1/R2/R3/R6/R7a
@@ -1005,7 +1007,8 @@ report prose, the claim matrix marks it "reported".
 - E3 oracle contrast: artifact +0.216811 [+0.092718, +0.344583]; Session 22 rounded-anchor
   recompute +0.216629 [+0.0927, +0.3446]; artifact governs.
 - Suite counts: 568 (stale recipe) / 786 / 788 / 790; the two maintenance-pin failures reported
-  by Session 23A were repaired in the finalization pass, and the final suite passes 790/790.
+  by Session 23A were repaired in the finalization pass, and the final suite reports 788 passed,
+  2 skipped, 0 failed.
 - Prefix-majority figures: 0.821 (full-dataset in-sample, Session 16 H5), 0.8625 (in-sample, per
   the Session 22 audit; source computation not identified), 0.7625 (train-derived out-of-sample,
   Session 16); scopes differ; all recorded in §5 and §11.
@@ -1048,4 +1051,4 @@ verification statuses live in `paper/session23g_candidate_claim_matrix.json`; op
 | F-23C-10 | External re-verification attempt recorded in the 23C audit; superseded by Session 23F, which verified Oikarinen et al., ICLR 2023, arXiv:2304.06129. |
 | 23G | Citation markers closed; license wording corrected with release status kept `UNRESOLVED`; C1_nn count reconciled to the final committed A16 execution (9/30) with original/earlier A16 10/30 disclosed; no adjudication re-run. |
 | 23I | A09: the C1_nn sidecar's two estimands separated into distinct tables (`paper/session23i_c1nn_consistency_audit.md`); no count, interval, or evidence status changed. A10: the R2 paired shared-concept difference (exactly 0.0, se 0.0, CI [0,0], p 1.0) and its composition identity 0.7464 − 0.6750 = (4/7)(0.8000 − 0.6750) = 0.0714 are now stated in §7.5, and the §9.2 R2 cell points there; the Session 23G manuscript is preserved byte-identically; no adjudication re-run, no test run, no result or status changed. |
-| Finalization | D7/C014 correction applied in the final claim matrix: `paper/claim_evidence_matrix.json` C014 `permitted_wording` uses the evidence-supported set-mean formulation. The historical `reports/session23a_claim_corrections.json` is preserved byte-identically; the unsupported clause is recorded as superseded in `docs/FINAL_CORRECTION_REGISTER.md`. RQ2's coverage disjunct is stated with the split label (coverage gain supported; redundancy materiality not established). Ten final figures added; the two maintenance-pin test failures repaired (suite 790/790). No number, interval, p-value, sample size, or verdict changed. |
+| Finalization | D7/C014 correction applied in the final claim matrix: `paper/claim_evidence_matrix.json` C014 `permitted_wording` uses the evidence-supported set-mean formulation. The historical `reports/session23a_claim_corrections.json` is preserved byte-identically; the unsupported clause is recorded as superseded in `docs/FINAL_CORRECTION_REGISTER.md`. RQ2's coverage disjunct is stated with the split label (coverage gain supported; redundancy materiality not established). Ten final figures added; the two maintenance-pin test failures repaired (suite: 788 passed, 2 skipped, 0 failed). No number, interval, p-value, sample size, or verdict changed. |
