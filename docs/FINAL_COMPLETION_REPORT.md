@@ -209,7 +209,7 @@ conclusion, but not the classification result.
 |---|---|
 | Branch | `main` |
 | Remote | `https://github.com/aminul01-g/concept-cbm-guidelines.git` |
-| Commit | `d16908c` — feat(defence): finalise manuscript, defence package, and reproducible evidence state |
+| Commit | `fbd2267` — final content commit (the report update follows as a bookkeeping commit) |
 | Push | `origin/main` (see the repository URL above) |
 
 The commit is a normal forward commit; no history rewrite, force-push, or remote overwrite is
