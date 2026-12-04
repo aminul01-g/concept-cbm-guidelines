@@ -1,0 +1,2147 @@
+{
+  "schema": "session23e_claim_audit/1.0",
+  "session": "23E",
+  "title": "Publication readiness claim audit of the Session 23D corrected artifacts",
+  "created": "2026-10-19T14:40:00+06:00",
+  "audit_mode": "read-only; no experiments, no test-suite runs, no held-out label access, no git mutations",
+  "targets": {
+    "manuscript": {
+      "path": "paper/session23d_manuscript_corrected.md",
+      "sha256": "256370377c44377298527af0af317b9ff6291f3eee981a3ad09ba1924c3838ec"
+    },
+    "claim_evidence_matrix": {
+      "path": "paper/session23d_claim_evidence_matrix.json",
+      "sha256": "4e3211352859893966aac9ee894be11290fde7071f87a4cba8652ac6d7240b5b"
+    },
+    "verdict_vocabulary": [
+      "SUPPORTED",
+      "SUPPORTED_WITH_QUALIFICATION",
+      "NOT_INDEPENDENTLY_VERIFIED",
+      "BLOCKED_PENDING_EVIDENCE",
+      "NOT_APPLICABLE",
+      "UNSUPPORTED",
+      "CONTRADICTED"
+    ]
+  },
+  "supersedes": "paper/session23b_claim_evidence_matrix.json (preserved byte-identically)",
+  "method": "Each entry's claim_text/statistics/status fields are copied verbatim from the Session 23D matrix; verdict_23e fields are added by this audit together with session23e_checks (numeric reconciliations and consistency checks performed against frozen artifacts) and new_findings F-23E-01..05.",
+  "claims": [
+    {
+      "id": "C001",
+      "manuscript_section": "7.1",
+      "claim_text": "E3 primary endpoint: a frozen domain-pretrained DermLIP ViT-B/16 encoder improved mean per-concept level accuracy across the three-concept bank relative to a bit-exact fresh ResNet-50 control: +0.104167, 95% CI [+0.054167, +0.162500]; the preregistered decision rule (CI low > 0 and point >= +0.05) passed.",
+      "evidence_category": "preregistered_followup",
+      "statistics": {
+        "c1_accuracy": 0.7791666666666667,
+        "c1_successes": "187/240",
+        "c2_accuracy": 0.675,
+        "c2_successes": "162/240",
+        "observed_diff": 0.10416666666666663,
+        "ci_95": [
+          0.05416666666666667,
+          0.1625
+        ],
+        "bootstrap_mean": 0.10423958333333334,
+        "bootstrap_se": 0.02864286247043979,
+        "n_resamples": 2000,
+        "seed": 0,
+        "p_value_recorded": "1e-12 (floor marker)",
+        "n_test": 80
+      },
+      "permitted_wording": "supported under the preregistered E3 rule; effect measured on one encoder arm versus one control on one dataset; post-hoc relative to the original proposal",
+      "prohibited_wording": "proves domain-pretrained encoders generally improve CBM accuracy; generalizes to other encoders; supports the original study aims; clinical improvement",
+      "source_artifacts": [
+        "reports/session17_e3_results.json",
+        "reports/session18_final_research_verdict_consolidation.md",
+        "experiments/session17_e3/validation_freeze.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "one eligible candidate by design; frozen encoder, no fine-tuning; Derm7pt-only; ~79% web-sourced corpus caveat; n=80 (23 positives)",
+      "scope_notes": "E3 has its own frozen protocol (reports/session16_next_experiment_protocol.md, sha256 2ed8c1d5...c636); single test read after freeze",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C002",
+      "manuscript_section": "7.1",
+      "claim_text": "E3 harness control: the fresh ResNet-50 control arm reproduces the shipped representation bit-exactly (feature caches byte-identical; max absolute feature difference 0.0), so the comparison isolates the encoder.",
+      "evidence_category": "preregistered_followup",
+      "statistics": {
+        "max_abs_feature_diff": 0.0,
+        "y_equal": true,
+        "c_equal": true,
+        "cache_shas": [
+          "98a38530901cf68f3475bcf4ec7f4e30c52b84434d9d057846a58595978ff57e",
+          "7dd19e23ed12c9c5510cf3a9a3cbfc41b871724a748e103673f3315741bd3916",
+          "423656d8213c6d447bf2c1d8e97021503adbb6c05deb6a929885a3bb8c7b4147"
+        ]
+      },
+      "permitted_wording": "harness gate passed; control reproduces the shipped procedure",
+      "prohibited_wording": "control is a new baseline model; comparison includes pipeline changes",
+      "source_artifacts": [
+        "reports/session17_e3_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "tolerance 5e-7 on feature arrays; byte-identity established in Session 18 re-verification",
+      "scope_notes": "harness gate checks listed in reports/session17_e3_results.json .checks",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C003",
+      "manuscript_section": "7.1",
+      "claim_text": "E3 secondary (exploratory): downstream label AUROC under the recorded refit convention is 0.905416 (DermLIP) vs 0.697178 (control); paired per-concept log-loss difference -0.345104 [-0.494819, -0.208542]; all-seven concept accuracy +0.062447 [+0.026741, +0.098214].",
+      "evidence_category": "exploratory",
+      "statistics": {
+        "label_auroc_c1": 0.9054157131960336,
+        "label_auroc_c2": 0.6971777269260107,
+        "label_auroc_diff": {
+          "mean": 0.20822077804759073,
+          "ci": [
+            0.08682089747029088,
+            0.3478294943437372
+          ]
+        },
+        "paired_log_loss_c3": {
+          "mean": -0.34510393587802896,
+          "ci": [
+            -0.49481902796220595,
+            -0.20854177092929943
+          ],
+          "se": 0.07296959303154125
+        },
+        "all_seven_accuracy": {
+          "mean": 0.06244732142857143,
+          "ci": [
+            0.02674107142857143,
+            0.09821428571428571
+          ],
+          "p": 0.001
+        }
+      },
+      "permitted_wording": "recorded secondary/exploratory results; cannot overturn or supplement the primary confirmatory claim",
+      "prohibited_wording": "confirmatory; clinically meaningful; multiplicity-adjusted",
+      "source_artifacts": [
+        "reports/session17_e3_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "protocol labels the secondary family exploratory and multiplicity-unadjusted",
+      "scope_notes": "label head refit; C0 anchor 0.745233 is the reference",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C004",
+      "manuscript_section": "7.1",
+      "claim_text": "E3 oracle contrasts: oracle C3 refit minus DermLIP arm = +0.008590 [-0.071653, +0.097664] p 0.879 (statistically indistinguishable); oracle C3 refit minus control = +0.216811 [+0.092718, +0.344583].",
+      "evidence_category": "exploratory",
+      "statistics": {
+        "oracle_c3_refit_auroc": 0.9138062547673532,
+        "oracle_c3_refit_minus_c1": {
+          "mean": 0.008589999091079846,
+          "ci": [
+            -0.07165314685314683,
+            0.09766375974402826
+          ],
+          "p": 0.879
+        },
+        "oracle_c3_refit_minus_c2": {
+          "mean": 0.2168107771386706,
+          "ci": [
+            0.09271763392857144,
+            0.34458333333333335
+          ],
+          "p": "1e-12 floor"
+        }
+      },
+      "permitted_wording": "the oracle consumes annotations and is not a deployable model; for this bank the DermLIP arm's concepts carry most of the annotation-based signal",
+      "prohibited_wording": "the oracle is deployable; the DermLIP arm matches a realistic ceiling; the gap is closed",
+      "source_artifacts": [
+        "reports/session17_e3_results.json",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "Session 22's independent recomputation from rounded anchors records +0.216629 [+0.0927, +0.3446]; the artifact value governs; the +0.008590 non-distinction is on 80 cases and not evidence of equality",
+      "scope_notes": "oracle refit convention: label head refit on ground-truth concept vectors",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C005",
+      "manuscript_section": "2.2, 7.2",
+      "claim_text": "RQ1/H1: the guideline-conditioned bottleneck is not distinguished from the black-box probe on 80 test cases; C3 - C0 = -0.0477 (95% CI [-0.119, +0.0107], recorded p 0.126); the interval is too wide to support 'close to', and H1's non-inferiority margin was withdrawn before testing.",
+      "evidence_category": "negative_result",
+      "statistics": {
+        "mean_diff": -0.0477,
+        "se": 0.0325,
+        "ci_95": [
+          -0.119,
+          0.0107
+        ],
+        "p_recorded": 0.126,
+        "p_independent_recompute": 0.129,
+        "c0_auroc": 0.745233,
+        "c3_auroc": 0.697178,
+        "per_case_sd_of_difference": 0.2959,
+        "n_required_80pct_power_margin_0.02": 1354,
+        "n_required_80pct_power_margin_0.05": 217,
+        "smallest_attainable_margin_at_n80": 0.1
+      },
+      "permitted_wording": "not distinguished at n=80; inconclusive due to insufficient precision; margin withdrawn before testing; never tested, never met, never failed",
+      "prohibited_wording": "non-inferior; equivalent; the CBM matches the black box; the CBM underperforms the black box (the interval includes zero)",
+      "source_artifacts": [
+        "reports/adjudication_v2/rq_verdicts.json",
+        "reports/adjudication_v2/hypothesis_verdicts.json",
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "n=80 (23 positives); one-ulp recomputation differences (p 0.126 vs 0.129) are arithmetic-order effects with identical CIs",
+      "scope_notes": "the adjudication separately records every bottleneck trailing the dataset's own rule by 0.2052 AUROC under the representative-seed convention (rule 0.9443 vs bottleneck 0.7391)",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C006",
+      "manuscript_section": "2.1, 7.2",
+      "claim_text": "H2/RQ2: the preregistered guideline-conditioned agent-edited bank comparison is not identifiable: C3 vs C2 varies three declared factors jointly (guideline supplied, generation mode, seed bank), and C2's committed bank is empty (unevaluable; no substitute bank used).",
+      "evidence_category": "not_identifiable",
+      "statistics": {
+        "factors_differing": [
+          "guideline_supplied",
+          "generation_mode",
+          "seed_bank"
+        ],
+        "c2_committed_bank_size": 0,
+        "c2_unpruned_union_bank": [
+          "pigmentation",
+          "vascular_structures"
+        ],
+        "empty_bank_policy": "unevaluable"
+      },
+      "permitted_wording": "not identifiable; not evaluable; the empty comparator is a recorded outcome",
+      "prohibited_wording": "no guideline effect exists; the guideline bank is equivalent to the unconstrained bank; the comparison failed (it was never computable)",
+      "source_artifacts": [
+        "reports/adjudication_v2/hypothesis_verdicts.json",
+        "reports/adjudication_v2/h2_analysis.json",
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "the contrasting C3-vs-X1 edit-arm guideline contrast is also unavailable (identical banks, same model)",
+      "scope_notes": "what is established instead: B1 guideline effect on authoring and the distinct-bank coverage disjunct (see C007, C008)",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C007",
+      "manuscript_section": "4.4, 7.2",
+      "claim_text": "Guideline effect on authoring (B1): the guideline arm retained a mean 6.3 annotated concepts per draw versus 0.3 without the guideline - paired difference +6.0 concepts per draw (SD 1.49071, 10/10 draws positive, two-sided signed-rank p = 0.001953125, the attainable floor at n=10).",
+      "evidence_category": "secondary_preregistered",
+      "statistics": {
+        "guideline_arm_counts": [
+          7,
+          7,
+          7,
+          5,
+          3,
+          7,
+          6,
+          7,
+          7,
+          7
+        ],
+        "no_guideline_arm_counts": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "mean_difference": 6.0,
+        "sd_of_differences": 1.49071,
+        "n_positive": 10,
+        "p_signed_rank": 0.001953125,
+        "p_sign_test": 0.001953
+      },
+      "permitted_wording": "guideline conditioning moves what the agent writes (+6.0 annotated concepts per draw); blocked-design draw-level evidence",
+      "prohibited_wording": "guideline conditioning improves the model; the effect is clinically meaningful; seeds sample cases (they sample the training procedure, not generalization)",
+      "source_artifacts": [
+        "reports/adjudication_v2/h2_analysis.json",
+        "reports/agent_sensitivity.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "n=10 draws; seed-level test bounds procedure reproducibility, not generalization; the guideline text is a machine-written summary without criterion definitions",
+      "scope_notes": "single-factor paired design; backend/model/temperature/pruning inputs held constant",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C008",
+      "manuscript_section": "4.4, 7.2",
+      "claim_text": "Agent sensitivity diagnostic: the agent responds to some guideline but not to its content - the real guideline separates from its absence (paired per-draw agreement p = 0.0) but not from an unrelated distractor guideline of identical shape (p = 0.4); variants are unstable against themselves.",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "p_real_same_as_none": 0.0,
+        "p_real_same_as_distractor": 0.4,
+        "p_real_same_as_permuted": 0.1,
+        "p_real_same_as_criteria_only": 0.3,
+        "distinct_selections_by_variant": {
+          "real": 3,
+          "none": 5,
+          "permuted": 4,
+          "distractor": 4,
+          "criteria_only": 4
+        },
+        "repeats_per_variant": 10
+      },
+      "permitted_wording": "responds to some guideline, not to its content; bounds what can be claimed from this pipeline at this model scale",
+      "prohibited_wording": "clinical guidelines do not help concept curation (explicitly out of scope); the agent follows the guideline",
+      "source_artifacts": [
+        "reports/agent_sensitivity.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "local qwen2.5:3b at temperature 0.0, declared non-deterministic; asymmetric-containment comparator of the earlier reading replaced by paired draw-index agreement (defect D4)",
+      "scope_notes": "conclusion recorded verbatim in the artifact: 'RESPONDS TO SOME GUIDELINE, NOT TO ITS CONTENT'",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C009",
+      "manuscript_section": "2.1, 7.3",
+      "claim_text": "H3/RQ3 confirmed: corrective ground-truth concept interventions beat count-matched decoys by +0.2816 log-loss improvement (95% CI [+0.1622, +0.4042], n=55/80 eligible, exact null, zero excluded in 10/10 conditions); the preregistered minimum important effect (delta_min = 0.05) is resolved in only 1/10 conditions.",
+      "evidence_category": "confirmatory_preregistered",
+      "statistics": {
+        "mean_diff": 0.2816,
+        "ci_95": [
+          0.1622,
+          0.4042
+        ],
+        "p_recorded": "1e-12 floor",
+        "n_eligible": 55,
+        "n_cases": 80,
+        "eligibility_fraction": 0.6875,
+        "excludes_zero_in": "10/10 conditions",
+        "resolves_delta_min_in": "1/10 conditions (C4_nn, MDE 0.045306 <= 0.05)",
+        "c3_mde": 0.169626,
+        "per_case_sd": 0.449,
+        "se_of_mean": 0.0605,
+        "cluster_ci": [
+          0.16,
+          0.4091
+        ],
+        "n_clusters": 25,
+        "corrective_mean_improvement": 0.154639,
+        "decoy_mean_improvement": -0.126975,
+        "holm_family_size": 30,
+        "holm_significant": 10
+      },
+      "permitted_wording": "confirmed under the A15 endpoint with an exact null; the concepts carry label-relevant signal; magnitude below the preregistered practical threshold in the primary condition",
+      "prohibited_wording": "clinically large effect; resolves the minimum important effect; generalizes beyond the tested pipeline",
+      "source_artifacts": [
+        "reports/prospective_v2/interventions/faithfulness_v2.json",
+        "reports/adjudication_v2/hypothesis_detail.json",
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "the JSON field named 'se' holds the per-case SD 0.449 (R7a); SE of the mean = 0.449/sqrt(55) ~= 0.0605; the v1 null is an invalid control (retained, labelled); semantics-free sharpen-argmax control bounds mechanism contribution at ~14% of the contrast (recorded in Session 22)",
+      "scope_notes": "A15: mean over draws and eligible cases of [(loss_before - loss_after_corrective) - (loss_before - loss_after_decoy)], upward, null 0",
+      "verdict_23e": "SUPPORTED_WITH_QUALIFICATION",
+      "verdict_23e_basis": "session23e_override",
+      "verdict_23e_notes": "F-23E-05: the stated Holm count (10/30) follows the canonical adjudication source (experiments/interventions_v2/manifest.json, consumed by reports/adjudication_v2 via src/concept_cbm/adjudication.py:551), but one cited source (reports/prospective_v2/interventions/faithfulness_v2.json) records a second run yielding 9/30 (C1_nn:displacement_matched significant in run 1, not in run 2). The core H3 result is unaffected."
+    },
+    {
+      "id": "C010",
+      "manuscript_section": "2.1, 7.4",
+      "claim_text": "H4/RQ4 confirmed as a reduction but not as equivalence: pruning from seven to three concepts changed classification by -0.0034 (95% CI [-0.0489, +0.0377]), while guideline coverage fell 1.000 -> 0.429.",
+      "evidence_category": "confirmatory_preregistered",
+      "statistics": {
+        "mean_diff": -0.0034,
+        "ci_95": [
+          -0.0489,
+          0.0377
+        ],
+        "p_recorded": 0.895,
+        "compactness": "7 -> 3 concepts",
+        "coverage_cost": "1.000 -> 0.429",
+        "equivalence_margin": 0.02,
+        "interval_half_width": 0.0489,
+        "equivalence_outcome": "inconclusive_interval_too_wide",
+        "r2_threshold": 0.01,
+        "r2_bootstrap_sd_of_gain": 0.0575,
+        "r2_flips": "5/7 pruning decisions flip under resampling"
+      },
+      "permitted_wording": "pruning is nearly free in detected classification terms; compactness confirmed; equivalence not established; pruning composition is fragile",
+      "prohibited_wording": "pruning is free; equivalent to not pruning; accuracy preserved",
+      "source_artifacts": [
+        "reports/prospective_v2/comparisons.json",
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "C3 vs C4 is the same contrast as C3 vs C1 (C1===C4 byte-identical); the 0.02 margin is a resolution floor, not a clinical margin",
+      "scope_notes": "RQ4 coverage is identically bank_size/7 (R3)",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C011",
+      "manuscript_section": "2.1, 2.2, 8",
+      "claim_text": "RQ5 not confirmed / H5 inconclusive: the computational half of the trace claim is confirmed (80/80 prospective traces pass automated consistency checks; 20/20 in v1), but the clause 'accurately reflects the model's concepts' requires a manual/expert provenance audit that was never defined or executed.",
+      "evidence_category": "negative_result",
+      "statistics": {
+        "v1_traces": "20/20 passed",
+        "prospective_traces": "80/80 passed",
+        "checks_per_trace": 40,
+        "narrative_checks_per_trace": 6,
+        "manual_audit_exists": false,
+        "human_review_status": "not_performed for every condition (bank_generation_v2.json)"
+      },
+      "permitted_wording": "not confirmed; one conjunction clause established, one unexamined; a trace that faithfully records a wrong model passes every automated check",
+      "prohibited_wording": "faithful explanations; the trace proves the concepts are correct; clinically validated",
+      "source_artifacts": [
+        "reports/adjudication_v2/hypothesis_verdicts.json",
+        "reports/adjudication_v2/rq_verdicts.json",
+        "reports/prospective_v2/explanation_trace_audit.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "H5 adjudication text cites 12 checks/trace as a counting convention; the trace auditor records 40 schema checks + 6 narrative checks per trace; both on record",
+      "scope_notes": "no human study exists anywhere in this line of work",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C012",
+      "manuscript_section": "7.5",
+      "claim_text": "Coverage is identically bank_size/7 for all six banks (verified); the recorded 'coverage worse by 0.571' is arithmetically the four-concept bank-size deficit (0.571 = 4/7), not a curation-quality measure.",
+      "evidence_category": "audit_correction",
+      "statistics": {
+        "coverage_identity": "coverage == bank_size/7; criteria_covered == bank_size for all six banks",
+        "c1": {
+          "bank_size": 7,
+          "coverage": 1.0
+        },
+        "c3": {
+          "bank_size": 3,
+          "coverage": 0.4286
+        },
+        "c2_unpruned": {
+          "bank_size": 2,
+          "coverage": 0.2857
+        },
+        "deficit": 0.571
+      },
+      "permitted_wording": "bank-size identity stated beside any coverage claim; only the distinct-bank comparison (2/7 -> 3/7) holds size apart",
+      "prohibited_wording": "the agent is a worse curator (as implied by unadorned deficit); coverage quality dropped by 0.571",
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json",
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "R3: in-place disclosure in two living documents deferred",
+      "scope_notes": "R3 status verified_documented in Session 23A",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C013",
+      "manuscript_section": "7.5",
+      "claim_text": "Corrected redundancy comparison (R1): C2_unpruned 0.0334 (2 pairs), C3 0.1338 (6 pairs), C1 0.1095 (42 pairs); the guideline bank is MORE redundant than both the unconstrained bank and the full seven-concept checklist (0.1338 > 0.1095).",
+      "evidence_category": "audit_correction",
+      "statistics": {
+        "c2_unpruned_mean_abs_redundancy": 0.0334,
+        "c3_mean_abs_redundancy": 0.1338,
+        "c3_max_abs_redundancy": 0.1961,
+        "c1_mean_abs_redundancy": 0.1095,
+        "c1_max_abs_redundancy": 0.2777
+      },
+      "permitted_wording": "corrected clause derives from computed rows; above the full bank's 0.1095",
+      "prohibited_wording": "both are below the full seven-concept bank's 0.1095 (false as written); 'only' from 0.0334 to 0.1338",
+      "source_artifacts": [
+        "reports/adjudication_v2/h2_analysis.json",
+        "reports/session23a_claim_corrections.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "frozen artifact preserves the false clause verbatim (sha ca857d1fb9ebaf10a50e9901359cc1eff808c0402ad750aec7918ddb354c470c); generator fixed; the frozen bundle and six living documents render the superseded clause pending deferred in-place edits (nine living documents carry deferred R1-R7 prose overall)",
+      "scope_notes": "R1 resolved_generator_fix_applied, checks r1_finding_derived and r1_frozen_defect_recorded passed in Session 23A",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C014",
+      "manuscript_section": "7.5 (implicit via R2 treatment)",
+      "claim_text": "Composition artifact (R2): the 0.0714 concept-accuracy gap between C1's seven-concept macro (0.7464) and C3's three-concept macro (0.6750) is a composition fact; on the shared concepts the fitted heads are identical and the paired concept-accuracy difference is exactly 0.0 (se 0.0, CI [0.0, 0.0], p 1.0; per-case predictions bit-identical on all 80 cases). Identity: 0.0714 = (4/7) x (0.8000 - 0.6750).",
+      "evidence_category": "audit_correction",
+      "statistics": {
+        "paired_shared_concept_diff": 0.0,
+        "paired_se": 0.0,
+        "paired_ci": [
+          0.0,
+          0.0
+        ],
+        "paired_p": 1.0,
+        "composition_identity": "0.7464 - 0.6750 = (4/7) x (0.8000 - 0.6750) = 0.0714",
+        "removed_concepts_mean_accuracy": 0.8,
+        "retained_concepts_mean_accuracy": 0.675
+      },
+      "permitted_wording": "composition fact; paired value exactly zero; the macro drop is mechanically guaranteed because pruning removed the four highest-accuracy concepts",
+      "prohibited_wording": "the agent is worse by 0.0714 on concept accuracy (paired); pruning degraded concept quality",
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json",
+        "reports/scientific_failure_analysis.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "living-document restatement deferred; PD-58 registration pending; the C-1 withdrawal in scientific_failure_analysis.md stands",
+      "scope_notes": "R2 reproduced from frozen checkpoints and feature caches by the Session 23A heavy verifier",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C015",
+      "manuscript_section": "6.4, 9.3",
+      "claim_text": "S-f (prefix-grouped sensitivity): the aligned recompute is +0.0228 [-0.0081, +0.0546] on the same five folds (0 leaking prefixes per fold); the shipped frozen artifact's -0.0304 [-0.0650, +0.0043] carries a misaligned-pairing sign error; both alignments span zero, so S-f does not resolve C3 vs C0, and the previously propagated stability claim is withdrawn.",
+      "evidence_category": "audit_correction",
+      "statistics": {
+        "aligned_mean_diff": 0.0228,
+        "aligned_ci": [
+          -0.0081,
+          0.0546
+        ],
+        "frozen_mean_diff": -0.0304,
+        "frozen_ci": [
+          -0.065,
+          0.0043
+        ],
+        "n": 534,
+        "per_fold_diffs": [
+          0.01875,
+          0.068384,
+          0.072941,
+          0.007745,
+          -0.003578
+        ],
+        "pooled_c0": 0.768151,
+        "pooled_c3": 0.790726,
+        "n_prefixes": 34
+      },
+      "permitted_wording": "S-f does not resolve the contrast under either alignment; the aligned sidecar governs the sign; stability withdrawn",
+      "prohibited_wording": "the contrast is stable under re-partitioning (withdrawn); C3 is worse out-of-fold (frozen sign is the defect)",
+      "source_artifacts": [
+        "reports/session23a_sensitivity_grouped_aligned.json",
+        "reports/prospective_v2/sensitivity_grouped.json",
+        "reports/session23a_claim_corrections.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "frozen artifact sha 206896665a9eedfa537d06199f0323cdc64c696b15e1826298e57fc495bb1cd4 unchanged by design; PD-57 registration pending; three living documents carry the withdrawn prose pending deferred edits",
+      "scope_notes": "R6 resolved_generator_fix_applied; call site fixed at scripts/run_grouped_sensitivity.py",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C016",
+      "manuscript_section": "7.8",
+      "claim_text": "S-g (unfiltered re-report): on the unfiltered 609-case pool (75 recovered cases, all benign), concept accuracies are 0.638095 (C1) and 0.520000 (C3) vs 0.746429 / 0.675000 on the primary test; strategy-C magnitudes are filter-specific.",
+      "evidence_category": "secondary_preregistered",
+      "statistics": {
+        "pool_n": 609,
+        "n_filtered": 534,
+        "n_recovered": 75,
+        "recovered_melanoma": 0,
+        "c1_recovered": 0.638095,
+        "c3_recovered": 0.52,
+        "c1_primary": 0.746429,
+        "c3_primary": 0.675,
+        "auroc_on_recovered": "undefined (no positive class)"
+      },
+      "permitted_wording": "magnitudes are strategy-C-specific; never pooled with primary numbers",
+      "prohibited_wording": "unfiltered accuracy is the real accuracy (both are reported, neither is 'the real one'); the filter inflated results (declared design choice)",
+      "source_artifacts": [
+        "reports/prospective_v2/unfiltered.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "no AUROC computable on recovered cases; unfiltered pool in-sample inflation rejected by design",
+      "scope_notes": "registered as S-g under A16, pre-evaluation",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C017",
+      "manuscript_section": "7.6",
+      "claim_text": "Oracle ceiling and prediction gap (Session 16 H1, supported): predicted concepts trail the annotation ceiling (predicted_C1 0.700229 vs oracle all-seven 0.941648; gap 0.241419; prediction share 0.888879); predicted concepts add only +0.000763 over features alone (0.785660 vs 0.784897) while true-but-unpredicted concepts would add +0.155988.",
+      "evidence_category": "exploratory",
+      "statistics": {
+        "predicted_c1_auroc": 0.700229,
+        "oracle_all7_auroc": 0.941648,
+        "gap": 0.241419,
+        "prediction_share": 0.888879,
+        "incremental_value_of_predicted_concepts": 0.000763,
+        "predicted_plus_features": 0.78566,
+        "features_only": 0.784897,
+        "true_but_unpredicted_would_add": 0.155988
+      },
+      "permitted_wording": "the shortfall is upstream (image-to-concept prediction), not in the label head; oracle values are annotation-consuming ceilings, not deployable",
+      "prohibited_wording": "the label head is the bottleneck; perfect concepts are achievable; deployable oracle",
+      "source_artifacts": [
+        "reports/session16_concept_sufficiency_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "post-hoc relative to the original proposal; single dataset",
+      "scope_notes": "Session 16 H1 rule: gap >= 0.15 and prediction share >= 0.5, both preregistered in the S16 protocol",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C018",
+      "manuscript_section": "7.7",
+      "claim_text": "Structural non-identifiability of bank choice: the best-subset ceiling exceeds the shipped bank by +0.033562, below the recorded resolvable margin of 0.079845 at n=80; bank composition is ruled out at this test size as the shortfall explanation (Session 16 H3, unsupported); the full 127-subset enumeration was excluded by design and remains unexecuted.",
+      "evidence_category": "negative_result",
+      "statistics": {
+        "best_subset_ceiling_advantage": 0.033562,
+        "resolvable_margin": 0.079845,
+        "enumeration_fits": 127,
+        "enumeration_status": "not re-executed (requires 127 fits; excluded by design)"
+      },
+      "permitted_wording": "unsupported/rule-out at this test size; the enumeration is a not-completed analysis",
+      "prohibited_wording": "bank composition cannot possibly matter; the ceiling analysis replaces the enumeration",
+      "source_artifacts": [
+        "reports/session16_concept_sufficiency_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "confusion risk: 'H3' in the Session 16 family (bank composition) differs from proposal H3 (intervention endpoint); both labels are used in their own sections only",
+      "scope_notes": "Session 16 H3 rule: unsupported iff best-subset-minus-shipped ceiling below resolvable margin",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C019",
+      "manuscript_section": "8",
+      "claim_text": "Mechanistic audit P1 (arithmetic closure, exact): stored label-logit decompositions close under intervention - 640 pairs max residual 6.66e-16; 240 mask-to-neutral pairs max 7.77e-16; 80 correction-counterfactual pairs max 5.55e-16; tolerance 1e-12.",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "closure_n_pairs": 640,
+        "closure_max_residual": 6.661338147750939e-16,
+        "mask_n_pairs": 240,
+        "mask_max_residual": 7.771561172376096e-16,
+        "correction_n_pairs": 80,
+        "correction_max_residual": 5.551115123125783e-16,
+        "tolerance": 1e-12,
+        "n_over_tolerance": 0
+      },
+      "permitted_wording": "exact internal closure under the tested tensor interventions; the stored trace recomputes from the head that produced it",
+      "prohibited_wording": "the explanation is faithful to the image; human-plausible; clinically valid",
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "tensor-level interventions only; neural conditions excluded; no human study",
+      "scope_notes": "access counters: 1 test feature read, 0 test label reads, 0 test concept reads",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C020",
+      "manuscript_section": "8",
+      "claim_text": "Mechanistic audit P2 (display sufficiency, measurement): reconstructing displayed risk from displayed concept blocks leaves mean absolute logit displacement 0.4886 [0.4110, 0.5671] under rule R1 (4/80 class flips) and 0.1618 [0.1359, 0.1903] under R2 (2/80 flips); the displacement is structural (soft distribution vs hard one-hot interventions; off-manifold).",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "r1_mean_abs_delta_logit": 0.488620581051393,
+        "r1_ci": [
+          0.4110019103558273,
+          0.5670915830087153
+        ],
+        "r1_flips": 4,
+        "r1_l1": 1.3187682921841344,
+        "r2_mean_abs_delta_logit": 0.16179985426124605,
+        "r2_ci": [
+          0.13589324578098166,
+          0.19031837814626565
+        ],
+        "r2_flips": 2,
+        "r2_l1": 0.40637390219019826,
+        "mean_max_concept_probability": 0.7802,
+        "fraction_blocks_above_0_99": 0.0875
+      },
+      "permitted_wording": "measurement; no threshold exists; display reconstruction is approximate under both rules",
+      "prohibited_wording": "display is faithful; display is broken (no threshold); the flips are errors",
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "off-manifold by construction; arms not displacement-balanced (recorded)",
+      "scope_notes": "P2 field 'no_threshold': 'P2 is a measurement; no pass/fail threshold exists'",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C021",
+      "manuscript_section": "8, 10.3",
+      "claim_text": "Mechanistic audit S1 (rank agreement, presentational): displayed concept orderings do not track masked-concept model effects - top-1 agreement 0.025 vs null mean 0.329 (permutation p = 1.0); mean Kendall tau -0.5333 vs null -0.0110 (p = 1.0); agreement of displayed ordering with the display-effect ordering is 0.375 top-1.",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "top1_displayed_vs_mask": 0.025,
+        "tau_displayed_vs_mask": -0.5333333333333333,
+        "top1_displayed_vs_display_effect": 0.375,
+        "tau_displayed_vs_display_effect": -0.033333333333333326,
+        "null_top1_mean": 0.3288500000000001,
+        "null_tau_mean": -0.011033333333333336,
+        "p_top1_permutation": 1.0,
+        "p_tau_permutation": 1.0
+      },
+      "permitted_wording": "presentational property, not a mechanism violation; bounds the trace's use for 'which concept mattered most' statements",
+      "prohibited_wording": "the explanation misleads about causality (stronger than measured); the trace is rank-faithful",
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "intercept convention b/K and the neutral reference both move ranks (recorded interpretation)",
+      "scope_notes": "labelled_presentational: true in artifact",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C022",
+      "manuscript_section": "8",
+      "claim_text": "Mechanistic audit S2 (necessity): the label head consumes the concept tensor only (input width 9 = 3 concepts x 3 levels); permutation median |delta logit| 1.1470 [0.9700, 1.3426]; per-case flip rate 0.254 [0.2010, 0.3145]; all-neutral probe mean +0.0065, median +0.3136, 12/80 flips.",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "label_head_input_width": 9,
+        "expected_width": 9,
+        "permutation_median_abs_delta_logit": 1.1470357041147428,
+        "permutation_range": [
+          0.9700315270683977,
+          1.3426397639735832
+        ],
+        "per_case_flip_rate_mean": 0.254,
+        "flip_rate_ci": [
+          0.200996875,
+          0.31450625
+        ],
+        "all_neutral_mean_delta_logit": 0.00650752837710897,
+        "all_neutral_median_delta_logit": 0.3136053942892042,
+        "all_neutral_flips": 12
+      },
+      "permitted_wording": "the model depends on concept values; structural no-leakage check passed",
+      "prohibited_wording": "concepts fully determine the model (all-neutral sets flipped 12/80); necessity is complete",
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "the mean/median asymmetry of the all-neutral probe is recorded, not resolved",
+      "scope_notes": "n_draws 100; null draws 1000",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C023",
+      "manuscript_section": "8, 9.3",
+      "claim_text": "Mechanistic audit S3 (C4 twin): shared-concept blocks are bit-identical between C3 and C4 (max probability difference 0.0); shared head divergence +0.5768 mean logit, pruned-block contribution -0.6846, net -0.1079 (1/80 flips).",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "shared_concept_agreement": {
+          "pigment_network": 1.0,
+          "dots_and_globules": 1.0,
+          "blue_whitish_veil": 1.0
+        },
+        "shared_max_prob_diff": 0.0,
+        "shared_head_divergence_mean": 0.5767541023190691,
+        "pruned_block_contribution_mean": -0.6846102366549033,
+        "logit_divergence_mean": -0.10785613433583416,
+        "class_flips": 1,
+        "max_identity_residual": 8.881784197001252e-16
+      },
+      "permitted_wording": "bit-level confirmation of the C1===C4 / C3===X1 identity structure; the net twin effect is small",
+      "prohibited_wording": "the pruned concepts are unimportant (block contribution is large negative; net small)",
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "model-output fields only; the C4 correction counterfactual is out of scope (would require files carrying test labels)",
+      "scope_notes": "shared-head divergence is between C3 and C4 heads on shared blocks",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C024",
+      "manuscript_section": "4.6, 9, 10.1",
+      "claim_text": "Session 20 model-editing experiment: blocked before execution by its own gate (stage-0 tally 4 established / 1 with limit / 2 not established; precondition P0-1 failed); execution counters all zero (0 agent calls, 0 edits generated, 0 test reads, 0 files modified).",
+      "evidence_category": "not_executed",
+      "statistics": {
+        "stage0_established": 4,
+        "stage0_with_limit": 1,
+        "stage0_not_established": 2,
+        "agent_calls_made": 0,
+        "agent_edits_generated": 0,
+        "test_reads": 0,
+        "files_modified": 0
+      },
+      "permitted_wording": "blocked; preregistration is DRAFT - NOT EXECUTED; no benefit claim about agent model editing is made",
+      "prohibited_wording": "the agent editing experiment failed to show benefit (it was never run); the gate was bypassed; partial execution",
+      "source_artifacts": [
+        "reports/session20_gate_assessment.json",
+        "reports/session20_gate_assessment.md",
+        "experiments/session20_agent_editing/preregistration.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "the gate documents two not-established preconditions; the preregistration was never executed and cannot be reported as a result",
+      "scope_notes": "Session 22 independently confirmed zero counters",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C025",
+      "manuscript_section": "4.3",
+      "claim_text": "Agent record: 53 calls; 737 decisions across 6 banks; provenance audit passed all eight structural checks; 3 recorded validation failures with retries; v1 prompt-template leak fixed before v2 (M2); backend local qwen2.5:3b, temperature 0.0, declared non-deterministic.",
+      "evidence_category": "dataset_characterization",
+      "statistics": {
+        "n_calls": 53,
+        "n_decisions": 737,
+        "n_banks": 6,
+        "validation_failures": 3,
+        "retries": 3
+      },
+      "permitted_wording": "auditable agent record; frozen in provenance logs",
+      "prohibited_wording": "deterministic agent; the agent's outputs are reproducible (cache-anchored, backend non-deterministic)",
+      "source_artifacts": [
+        "reports/bank_generation_v2.json",
+        "concepts/provenance/calls_v2.jsonl",
+        "concepts/edits_v2.jsonl"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "backend non-determinism; caching anchors banks to one execution history",
+      "scope_notes": "eight provenance checks enumerated in bank_generation_v2.json .provenance_audit.checks",
+      "corrections_23d": {
+        "finding": "F-23C-06",
+        "defect": "source_artifacts listed a path that does not exist in the repository: concepts/provenance/edits_v2.jsonl",
+        "original_wording": "source_artifacts: [..., \"concepts/provenance/edits_v2.jsonl\"]",
+        "corrected_wording": "source_artifacts: [..., \"concepts/edits_v2.jsonl\"]",
+        "source_artifact": "concepts/edits_v2.jsonl",
+        "exact_evidence": "file exists (737 lines); concepts/provenance/ contains only calls_v2.jsonl (53 lines); all other referenced paths in this claim resolve",
+        "checked_in_23d": "re-verified read-only in Session 23D: a sweep of all 40 matrix-referenced paths found this as the single missing path; line counts re-read",
+        "remaining_limitations": "none introduced; the edit-log content was not re-audited in Session 23D",
+        "permitted_interpretations": "the frozen agent edit log is concepts/edits_v2.jsonl",
+        "prohibited_interpretations": "citing concepts/provenance/edits_v2.jsonl as an existing artifact"
+      },
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact",
+      "verdict_23e_notes": "Session 23D correction applied (F-23C discrepancy fixed in the matrix; corrections_23d block present); current wording is the audited text."
+    },
+    {
+      "id": "C026",
+      "manuscript_section": "5",
+      "claim_text": "Dataset and case set (Derm7pt): 1,011 rows, 1,010 released dermoscopic cases; primary pool 616 -> 609 (PD-06: 7 non-dermoscopic excluded from pool; 9 flagged dataset-wide, 2 in official test) -> 534 after strategy-C (75 excluded, all benign); splits 374/80/80 (melanoma 104/22/23); official test reporting-only (393, 100 melanoma).",
+      "evidence_category": "dataset_characterization",
+      "statistics": {
+        "n_rows": 1011,
+        "n_released_dermoscopic": 1010,
+        "pool_before": 616,
+        "pool_after_pd06": 609,
+        "pool_after_strategy_c": 534,
+        "excluded_inconsistent": 75,
+        "excluded_non_dermoscopic_pool": 7,
+        "excluded_non_dermoscopic_total": 9,
+        "official_test_reporting": {
+          "n": 393,
+          "melanoma": 100
+        },
+        "splits": {
+          "train": {
+            "n": 374,
+            "melanoma": 104
+          },
+          "valid": {
+            "n": 80,
+            "melanoma": 22
+          },
+          "test": {
+            "n": 80,
+            "melanoma": 23
+          }
+        }
+      },
+      "permitted_wording": "public de-identified dataset; corrected case set per PD-02; declared exclusions",
+      "prohibited_wording": "patient-level splits; representative population; cloned identity claims",
+      "source_artifacts": [
+        "data/manifests/split_summary.json",
+        "data/manifests/excluded_inconsistent_cases.csv",
+        "data/manifests/excluded_non_dermoscopic_cases.csv",
+        "reports/dataset_audit.md",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "no patient identifier exists; prefix grouping unaddressed by any split; single institution/device family",
+      "scope_notes": "the dataset-audit document's option-C table carries an earlier 77/539 computation; the frozen manifests (75 removed, 534 pool, melanoma 149) govern (recorded in unresolved items)",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C027",
+      "manuscript_section": "5",
+      "claim_text": "Encoding fidelity: the three-level concept encoding reconstructs the dataset's own seven_point_score with 100% agreement on the 1,010 released cases.",
+      "evidence_category": "dataset_characterization",
+      "statistics": {
+        "agreement": 1.0,
+        "n": 1010,
+        "prior_disagreement": "5.2%, all dotted vascular patterns, fixed"
+      },
+      "permitted_wording": "encoding verified against the dataset's own field",
+      "prohibited_wording": "concept labels are clinically correct (consistency with the published score only)",
+      "source_artifacts": [
+        "reports/dataset_audit.md",
+        "tests/test_splits_and_encoding.py"
+      ],
+      "verification_status": "reported_not_independently_reverified",
+      "limitations": "the test was not re-executed in Session 23B; reported by the dataset audit",
+      "scope_notes": "fidelity check on the encoder, not a way of constructing labels",
+      "verdict_23e": "NOT_INDEPENDENTLY_VERIFIED",
+      "verdict_23e_basis": [
+        "reported_not_independently_reverified; no independent recomputation performed in 23E (read-only)"
+      ]
+    },
+    {
+      "id": "C028",
+      "manuscript_section": "5, 11",
+      "claim_text": "Prefix confound: 34 distinct directory prefixes in the executed 534-case set; 80/80 primary test cases share a prefix with train; prefix-only majority-vote accuracy 0.8210 (docs' full-dataset in-sample convention), 0.7625 train-derived out-of-sample over 28 prefixes (Session 16 H5), 0.8625 test-split in-sample (Session 22); 10/34 prefixes are single-class.",
+      "evidence_category": "dataset_characterization",
+      "statistics": {
+        "distinct_prefixes": 34,
+        "test_with_train_prefix": "80/80",
+        "majority_in_sample_full_dataset": 0.821,
+        "majority_out_of_sample_train_derived": 0.7625,
+        "n_train_derived_prefixes": 28,
+        "majority_in_sample_test": 0.8625,
+        "single_class_prefixes": "10 of 34"
+      },
+      "permitted_wording": "the prefix is a real grouping variable no split respects; effective n smaller than case count; AUROCs pushed together; ordering conclusions less affected than magnitudes",
+      "prohibited_wording": "the model reads the prefix (model receives pixels only); a corrected accuracy exists (clustering is a caveat, not a correction)",
+      "source_artifacts": [
+        "reports/dataset_audit.md",
+        "reports/session16_concept_sufficiency_results.json",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact_and_report",
+      "limitations": "three scope-distinct majority figures are on record; the 0.8625 vs 0.8210 scope difference is recorded in unresolved items",
+      "scope_notes": "registered as PD-08/M11; executed prefix counts 34/10 per Session 23D correction (F-23C-01); planning-era 35/9 retained as documented discrepancy",
+      "corrections_23d": {
+        "finding": "F-23C-01",
+        "defect": "executed prefix counts were recorded as the planning-era 35 prefixes / 9 single-class; the executed 534-case manifest yields 34 / 10",
+        "original_wording": "35 distinct directory prefixes; ... 9/35 prefixes are single-class",
+        "corrected_wording": "34 distinct directory prefixes; ... 10/34 prefixes are single-class",
+        "source_artifact": "data/manifests/primary_splits.csv",
+        "exact_evidence": "534 rows; distinct derm-path directory prefixes = 34; single-class prefixes = 10 (A2l, A3l, Adl, FCl, Gbl, Gdl, NAL, NCL, NDL, NEL); 80/80 test cases share a prefix with train",
+        "checked_in_23d": "recomputed independently in Session 23D (read-only) from the frozen CSV; matches the Session 23C audit recomputation; not an execution verification",
+        "remaining_limitations": "planning-era documents state 35/9 under a pre-PD-06 convention, retained as a documented discrepancy (Appendix A.2 of the corrected manuscript); the three majority-accuracy figures are unchanged and remain scope-distinct",
+        "permitted_interpretations": "the executed manifest value 34/10 governs; planning-era 35/9 is a recorded discrepancy",
+        "prohibited_interpretations": "quoting 35/9 as the executed value; treating the two scopes as interchangeable"
+      },
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact_and_report",
+      "verdict_23e_notes": "Session 23D correction applied (F-23C discrepancy fixed in the matrix; corrections_23d block present); current wording is the audited text."
+    },
+    {
+      "id": "C029",
+      "manuscript_section": "9.1",
+      "claim_text": "Session 22 independent audit: all reader-facing linear endpoints reproduced exactly; all four session verifiers passed unmodified (47/47, 86/86, 46/46, 60/60); isolated 15-stage rerun 14/15 stages succeeded (tests stage fails only without .git; 9 git-dependent tests, 777 passed); environment.lock matched on all 134 pins; ENV-OPENCLIP delta recorded.",
+      "evidence_category": "robustness_reproduction",
+      "statistics": {
+        "verifiers": {
+          "s18": "47/47",
+          "s19": "86/86",
+          "s20": "46/46",
+          "s21": "60/60"
+        },
+        "isolated_stages": "14/15",
+        "isolated_passed_tests_without_git": 777,
+        "git_dependent_tests": 9,
+        "environment_pins": "134/134",
+        "s21_dry_run_max_abs_logit": 8.882e-16,
+        "s21_dry_run_writes": 0
+      },
+      "permitted_wording": "reproduced; the measurement machinery is reproducible and honest",
+      "prohibited_wording": "everything reproduced (the tests stage fails without .git; two pre-existing in-tree failures persist)",
+      "source_artifacts": [
+        "reports/session22_final_robustness_reproducibility_audit.md",
+        "reports/session22_issue_register.json"
+      ],
+      "verification_status": "reported_not_independently_reverified",
+      "limitations": "Session 23B did not re-run these verifiers or the isolated rerun; reported from the frozen Session 22 record (which Session 23A later spot-re-confirmed for its own checks)",
+      "scope_notes": "artifact diff: 31 files classified; every remaining difference explained (C1_nn variance, wall-clock, PD-47 regression)",
+      "verdict_23e": "NOT_INDEPENDENTLY_VERIFIED",
+      "verdict_23e_basis": [
+        "reported_not_independently_reverified; no independent recomputation performed in 23E (read-only)"
+      ]
+    },
+    {
+      "id": "C030",
+      "manuscript_section": "9.3",
+      "claim_text": "Robust classification: the oracle gap and information-loss conclusion; the identity structure C1===C4 and C3===X1 (byte-identical checkpoints); E3 and H3 positives; selection boundaries and freeze ordering; the corrected redundancy ordering; the coverage identity.",
+      "evidence_category": "robustness_reproduction",
+      "statistics": {
+        "identity_structure": "C1===C4, C3===X1 byte-identical checkpoints (re-hashed in Session 22)"
+      },
+      "permitted_wording": "robust within this study",
+      "prohibited_wording": "robust across datasets (single dataset)",
+      "source_artifacts": [
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "verification_status": "reported_not_independently_reverified",
+      "limitations": "robustness findings reported by Session 22; spot-checked endpoints only in Session 23B",
+      "scope_notes": "C3-vs-X1 identity makes the x1 guideline contrast unavailable, recorded under C006",
+      "verdict_23e": "NOT_INDEPENDENTLY_VERIFIED",
+      "verdict_23e_basis": [
+        "reported_not_independently_reverified; no independent recomputation performed in 23E (read-only)"
+      ]
+    },
+    {
+      "id": "C031",
+      "manuscript_section": "9.3, 11",
+      "claim_text": "Fragile/exploratory classification: R2 pruning decisions (threshold 0.01 vs bootstrap SD 0.0575; 5/7 flip); agent contrasts are pruning contrasts; S-g magnitudes are strategy-C-specific; the prefix confound; C1_nn run-dependence.",
+      "evidence_category": "robustness_reproduction",
+      "statistics": {
+        "r2_threshold": 0.01,
+        "r2_sd_over_threshold": 5.75,
+        "r2_flips": "5/7",
+        "c1_nn": "only condition whose repo-level artifacts vary run-to-run"
+      },
+      "permitted_wording": "fragile; exploratory; correctly labelled in the bundle",
+      "prohibited_wording": "stable; replicated",
+      "source_artifacts": [
+        "reports/session22_final_robustness_reproducibility_audit.md",
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "verification_status": "reported_not_independently_reverified",
+      "limitations": "C1_nn variance reproduces as recorded in the Session 22 isolated rerun",
+      "scope_notes": "these disclosures must remain attached to the claims they qualify",
+      "verdict_23e": "NOT_INDEPENDENTLY_VERIFIED",
+      "verdict_23e_basis": [
+        "reported_not_independently_reverified; no independent recomputation performed in 23E (read-only)"
+      ]
+    },
+    {
+      "id": "C032",
+      "manuscript_section": "9.4, 11",
+      "claim_text": "Test-suite context: observed counts 568 (stale recipe) / 786 (Session 22) / 788 (Session 23A entry) / 790 (Session 23A final); Session 23A's final full run reports 788 passed / 2 failed, both attributed to consolidation commit 54f2a25 effects on pinned Session-18/20 suites; the isolated-recipe caveat (9 git-dependent tests) stands.",
+      "evidence_category": "robustness_reproduction",
+      "statistics": {
+        "counts_observed": [
+          568,
+          786,
+          788,
+          790
+        ],
+        "final_run": {
+          "passed": 788,
+          "failed": 2
+        },
+        "failures": [
+          "tests/test_session18_consolidation.py::test_verifier_reproduces_the_consolidated_evidence",
+          "tests/test_session20_gate.py::test_no_run_artifacts_and_additions_only_footprint"
+        ],
+        "session23a_caused_failures": 0
+      },
+      "permitted_wording": "reported attribution from Session 23A; not independently re-executed in Session 23B",
+      "prohibited_wording": "all tests pass; the suite is green; Session 23B ran the suite",
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json",
+        "reports/session23a_execution_report.md"
+      ],
+      "verification_status": "reported_not_independently_reverified",
+      "limitations": "attribution (pre-existing, commit-induced) is reported, not independently verified; the re-pinning deferral is open",
+      "scope_notes": "R5 status recorded_documentation_drift",
+      "verdict_23e": "NOT_INDEPENDENTLY_VERIFIED",
+      "verdict_23e_basis": [
+        "reported_not_independently_reverified; no independent recomputation performed in 23E (read-only)"
+      ]
+    },
+    {
+      "id": "C033",
+      "manuscript_section": "12",
+      "claim_text": "DermLIP license and access terms: the model card's YAML declares cc-by-nc-4.0 while the card body states cc-by-nc-nd-4.0 and the (gated) access terms state the model is released under CC BY-NC-ND 4.0 for non-commercial academic research, with conditions that must be accepted to access files. The artifact's release/redistribution status is UNRESOLVED pending clarification; the study's use is non-commercial research on the frozen encoder, redistributes neither weights nor derivatives, and proposes no commercial or clinical deployment.",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "yaml": "cc-by-nc-4.0",
+        "card_text": "cc-by-nc-nd-4.0",
+        "access_gate": "gated; 'released under CC BY-NC-ND 4.0 for non-commercial academic research'",
+        "release_status": "unresolved",
+        "original_recorded": {
+          "yaml": "cc-by-nc-4.0",
+          "card_text": "CC BY-NC-ND 4.0"
+        }
+      },
+      "permitted_wording": "recorded verbatim; non-commercial constraints acknowledged",
+      "prohibited_wording": "permissively licensed; deployment-ready",
+      "source_artifacts": [
+        "reports/session17_e3_execution_report.md",
+        "reports/session17_e3_results.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact_and_live_external_retrieval",
+      "limitations": "license text was not legally interpreted; gate terms are stricter than the YAML tag; the repository record previously captured only the tag-versus-body discrepancy",
+      "scope_notes": "external evidence kept separate from experimental evidence; research use only",
+      "corrections_23d": {
+        "finding": "F-23C-04",
+        "defect": "the license claim captured only the tag-versus-body discrepancy and omitted that the repository is gated under CC BY-NC-ND 4.0 terms; release status was not flagged",
+        "original_wording": "DermLIP license inconsistency: the model card's YAML declares cc-by-nc-4.0 while card text states CC BY-NC-ND 4.0; recorded verbatim; the study proposes no commercial or clinical deployment of the artifact.",
+        "corrected_wording": "tag cc-by-nc-4.0 versus body cc-by-nc-nd-4.0 versus gated CC BY-NC-ND 4.0 non-commercial academic research terms, all recorded verbatim; release/redistribution status UNRESOLVED; study use is non-commercial research with no redistribution",
+        "source_artifact": "live retrieval of https://huggingface.co/redlessone/DermLIP_ViT-B-16 on 2026-10-19 (external evidence; reports/session23d_hash_ledger.json external_evidence); reports/session17_e3_execution_report.md (prior record)",
+        "exact_evidence": "observed verbatim: YAML 'License: cc-by-nc-4.0'; model-details body 'license: cc-by-nc-nd-4.0'; gate text 'DermLIP is released under CC BY-NC-ND 4.0 for non-commercial academic research... Access is granted automatically'; gated repository requiring acceptance of conditions",
+        "checked_in_23d": "live retrieval performed in Session 23D (2026-10-19); observation recorded in the 23D ledger; kept separate from experimental evidence; Session 23C recorded an equivalent retrieval on the same date",
+        "remaining_limitations": "license text not legally interpreted; resolution requires author/legal clarification; NoDerivatives terms are stricter than the YAML tag",
+        "permitted_interpretations": "recorded verbatim (tag, body, gate); non-commercial research use; release status unresolved",
+        "prohibited_interpretations": "permissively licensed; deployment-ready; redistribution permitted; the inconsistency is resolved"
+      },
+      "verdict_23e": "SUPPORTED_WITH_QUALIFICATION",
+      "verdict_23e_basis": "session23e_override",
+      "verdict_23e_notes": "F-23E-01: the clause 'redistributes neither weights nor derivatives' is contradicted by tracked DermLIP-derived artifacts (3 feature .npz files) and DermLIP model-repository content (7-file encoder snapshot incl. the model card copy) at HEAD; the license/release status remains UNRESOLVED as the entry itself states."
+    },
+    {
+      "id": "C034",
+      "manuscript_section": "3, 14",
+      "claim_text": "Citation verification: 11 of 14 references verified by exact-identifier resolution (title + first author + year must agree); 3 unverified (Oikarinen venue/year; BI-RADS retired print atlas; ISIC 2018 retired dataset arm). Two section-3 characterization defects (Thapa topic; reference-4 title) were corrected in Session 23D per the Session 23C audit; an external re-identification attempt for reference 12 was recorded but not adopted.",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "n_total": 14,
+        "n_verified": 11,
+        "n_unverified": 3,
+        "verified_keys": [
+          "ConceptCLIP",
+          "Napoles",
+          "MedCBR",
+          "Thapa",
+          "CBVLM",
+          "Kawahara",
+          "BUSI",
+          "CBIS-DDSM",
+          "Koh",
+          "Adebayo",
+          "Argenziano"
+        ]
+      },
+      "permitted_wording": "exact-identifier verification only; characterizations limited to titles/abstracts; unverified entries marked [CITATION NEEDED]",
+      "prohibited_wording": "all references verified; full-text reviewed",
+      "source_artifacts": [
+        "reports/citation_verification.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "exact-identifier resolution only; bibliographic search rejected as unreliable during the verification session; full-text claims never verified; two characterization wording defects corrected in 23D from verified titles",
+      "scope_notes": "verification date 2026-10-13",
+      "corrections_23d": {
+        "finding": "F-23C-08",
+        "defect": "two characterization defects: Thapa et al. described as studying 'concept selection strategies' (verified title: concept intervention for debugging); reference-4 Kawahara title dropped 'Multimodal'",
+        "original_wording": "section 3: 'study concept selection strategies'; reference 4: 'Multitask Deep Neural Nets'",
+        "corrected_wording": "section 3: 'study concept intervention for debugging medical imaging models'; reference 4: 'Multitask Multimodal Neural Nets'; the section-1 grouping sentence separates the intervention work from concept-selection work",
+        "source_artifact": "reports/citation_verification.json",
+        "exact_evidence": "verified titles: Thapa et al., 'Beyond Explanation: Debugging Medical Imaging Models via Concept Intervention' (arXiv:2610.09031); Kawahara et al., 'Seven-Point Checklist and Skin Lesion Classification Using Multitask Multimodal Neural Nets' (IEEE JBHI 2019)",
+        "checked_in_23d": "titles re-read from the repository citation-verification record (exact-identifier resolution, 2026-10-13); no new external citation verification performed in 23D",
+        "remaining_limitations": "full-text claims remain out of scope; 3 of 14 references remain unverified ([CITATION NEEDED]); the external re-identification attempt for reference 12 (Session 23C) was not adopted",
+        "permitted_interpretations": "characterizations limited to verified titles; corrections as applied",
+        "prohibited_interpretations": "all references verified; full-text reviewed; the concept-selection attribution for Thapa"
+      },
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact",
+      "verdict_23e_notes": "Session 23D correction applied (F-23C discrepancy fixed in the matrix; corrections_23d block present); current wording is the audited text."
+    },
+    {
+      "id": "C035",
+      "manuscript_section": "1, 3",
+      "claim_text": "Novelty positioning: no prior work was found (within this study's bounded scan) that conditions an LLM agent's concept-bank editing on an explicit guideline text while auditing the resulting CBM's decision trace under preregistration.",
+      "evidence_category": "methodological_finding",
+      "statistics": {},
+      "permitted_wording": "not found in this study's scan; novelty search is bounded and its characterization claims are unverified beyond identifiers",
+      "prohibited_wording": "first ever; no existing work; state-of-the-art",
+      "source_artifacts": [
+        "reports/novelty_search.md"
+      ],
+      "verification_status": "reported_not_independently_reverified",
+      "limitations": "systematic review not executed; characterizations of cited works not verified from full texts",
+      "scope_notes": "[CITATION NEEDED] marker required for systematic novelty confirmation",
+      "verdict_23e": "NOT_INDEPENDENTLY_VERIFIED",
+      "verdict_23e_basis": [
+        "reported_not_independently_reverified; no independent recomputation performed in 23E (read-only)"
+      ]
+    },
+    {
+      "id": "C036",
+      "manuscript_section": "4.2",
+      "claim_text": "Bank pipeline: banks derive from frozen agent outputs via pre-declared R1/R2/R3 pruning rules reapplied to bank_v2 by a verification re-derivation that asserts the expected bank id d99493a887b8f189a8aca7239659fd491d90005c2499b71a4ff4bbea232b6576 (mismatch voids the run); no model is called during re-derivation (agent_calls_made = 0).",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "expected_bank_id": "d99493a887b8f189a8aca7239659fd491d90005c2499b71a4ff4bbea232b6576",
+        "agent_calls_made": 0
+      },
+      "permitted_wording": "verification, not a new bank; empty banks unevaluable",
+      "prohibited_wording": "new agent run; regenerated banks",
+      "source_artifacts": [
+        "concepts/versions/bank_v3_prospective.json",
+        "configs/prospective_v2.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "pruning-rule input statistics measured on the corrected case set",
+      "scope_notes": "R1/R2/R3 here are bank-derivation rules, not the Session 23A finding IDs",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C037",
+      "manuscript_section": "7.4",
+      "claim_text": "Pruning-rule instability: the R2 validation-gain threshold (0.01) is about one-sixth of the bootstrap SD of the gain statistic (0.0575), and five of seven pruning decisions flip under resampling of validation cases.",
+      "evidence_category": "robustness_reproduction",
+      "statistics": {
+        "threshold": 0.01,
+        "bootstrap_sd_of_gain": 0.0575,
+        "sd_over_threshold": 5.75,
+        "flips": "5/7",
+        "n_decisions": 7
+      },
+      "permitted_wording": "any particular pruned bank's composition is closer to a coin flip than its size suggests; the measured consequence (RQ4) stands",
+      "prohibited_wording": "the pruned bank is not reproducible (decisions are predeclared and uniformly applied; composition is fragile)",
+      "source_artifacts": [
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "recorded as M4/M5",
+      "scope_notes": "disclosed in the compliance matrix where the bank is described",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C038",
+      "manuscript_section": "2.2, 7.2",
+      "claim_text": "Neural-condition seed-level comparison C1_nn vs C3_nn (10 seeds, Wilcoxon statistic 7.0, raw p 0.0371) is low-powered training-variance evidence, not generalization evidence.",
+      "evidence_category": "exploratory",
+      "statistics": {
+        "n_seeds": 10,
+        "statistic": 7.0,
+        "p_raw": 0.037109375,
+        "min_attainable_p": 0.00195312
+      },
+      "permitted_wording": "bounds reproducibility of the training procedure",
+      "prohibited_wording": "generalization claim; significance at the confirmatory level (reported raw; secondary family Holm-corrected elsewhere)",
+      "source_artifacts": [
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "seeds are a training-variance sample, not an independent-sample one",
+      "scope_notes": "X1_nn vs C3_nn unavailable (identical across seeds)",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C039",
+      "manuscript_section": "4.5",
+      "claim_text": "Trace schema corrections removed four displayed fields that were tautological or dataset-derived (tautological correctness flag; by-construction residual; dataset label and diagnosis text moved to ground_truth).",
+      "evidence_category": "methodological_finding",
+      "statistics": {},
+      "permitted_wording": "schema hardening; corrected traces describe the same model",
+      "prohibited_wording": "the old traces were dishonest (they were schema defects, corrected)",
+      "source_artifacts": [
+        "reports/prospective_v2/explanation_trace_audit.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "diagnosis text matched meta.csv for 80/80 and was displayed as model output before correction",
+      "scope_notes": "model reproduction: 80/80 exact after correction",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C040",
+      "manuscript_section": "6.3, 8",
+      "claim_text": "Audit access counters: 1 test feature read, 0 test label reads, 0 test concept reads, 0 meta/split-manifest reads; gates passed; dry-run wrote zero files.",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "test_feature_reads": 1,
+        "test_label_reads": 0,
+        "test_concept_reads": 0,
+        "meta_or_split_manifest_reads": 0
+      },
+      "permitted_wording": "access-controlled audit",
+      "prohibited_wording": "no test data touched (one feature read is recorded)",
+      "source_artifacts": [
+        "reports/session21_faithfulness_results.json",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "n/a",
+      "scope_notes": "dry-run zero-writes re-verified in Session 22 (13 files hashed before/after identical)",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C041",
+      "manuscript_section": "10.4, 11, 12",
+      "claim_text": "Claims explicitly NOT made: clinical validity/diagnostic accuracy/deployment/triage/patient-level generalization; human plausibility; agent-benefit; encoder generalization beyond the tested arm; equivalence from wide intervals; causal claims beyond tested interventions; systematic novelty.",
+      "evidence_category": "methodological_finding",
+      "statistics": {},
+      "permitted_wording": "none of these are claimed anywhere in the draft",
+      "prohibited_wording": "any of the above, at any scope",
+      "source_artifacts": [
+        "reports/session18_final_research_verdict_consolidation.md",
+        "reports/session22_final_robustness_reproducibility_audit.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact_and_report",
+      "limitations": "n/a",
+      "scope_notes": "guarded by the prohibited-phrase sweep recorded in reports/session23b_execution_report.md",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact_and_report"
+    },
+    {
+      "id": "C042",
+      "manuscript_section": "5",
+      "claim_text": "Strategy C selection effect: 50/305 profiles (16.4%/30.3% of images) inconsistent on the full dataset (hard-bottleneck ceiling 0.9209); 28/220 profiles (12.73%; 143 images, 23.48%) on the executed 609-case post-PD-06 primary pool (ceiling 0.9294; data/manifests/split_summary.json); strategy C keeps 100% of melanoma and removes 75 cases (all benign). The pre-execution audit's primary-pool figures (29/223, 13.0%, ceiling 0.9286) use pre-PD-06 scoping and are retained as a recorded historical value.",
+      "evidence_category": "dataset_characterization",
+      "statistics": {
+        "full_dataset_profiles": 305,
+        "full_dataset_inconsistent": 50,
+        "full_dataset_image_rate": 0.303,
+        "full_ceiling": 0.9209,
+        "pool_profiles": 220,
+        "pool_inconsistent": 28,
+        "pool_rate": 0.1273,
+        "pool_images": 143,
+        "pool_image_rate": 0.2348,
+        "pool_ceiling": 0.9294,
+        "pool_n_before": 609,
+        "historical_pre_pd06": "29/223, 13.0%, ceiling 0.9286 (reports/dataset_audit.md 3.1)",
+        "removed_cases": 75,
+        "melanoma_retained": "151 -> 149 after PD-06; 149 through the filter"
+      },
+      "permitted_wording": "declared asymmetric design choice with selection consequence; every concept metric describes the filtered case set",
+      "prohibited_wording": "the filter is bias-free; patient-level consequences",
+      "source_artifacts": [
+        "reports/dataset_audit.md",
+        "data/manifests/excluded_inconsistent_cases.csv",
+        "data/manifests/split_summary.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact_and_report",
+      "limitations": "the audit document's primary-pool figures predate PD-06 and are not edited in place (recorded drift); its option-C table entry (539) reflects an earlier reconstruction stage; frozen manifests govern (534)",
+      "scope_notes": "the ~92% ceiling reproduces the cited literature figure",
+      "corrections_23d": {
+        "finding": "F-23C-03",
+        "defect": "primary-pool figures were the pre-PD-06 audit figures (29/223, 13.0%, ceiling 0.9286) rather than the executed manifest values",
+        "original_wording": "29 of 223 profiles (13.0%) in the primary pool; pool_ceiling 0.9286",
+        "corrected_wording": "28 of 220 profiles (12.73%; 143 images, 23.48%) on the executed 609-case pool; ceiling 0.9294; the 223/29/13.0%/0.9286 figures retained as pre-PD-06 historical (Appendix A.2)",
+        "source_artifact": "data/manifests/split_summary.json",
+        "exact_evidence": "inconsistency block: n_before 609, profiles_total 220, profiles_inconsistent 28, profile_rate 0.1273, images 143, image_rate 0.2348, ceiling 0.9294; full-dataset figures (50/305, 0.303, 0.9209) unchanged",
+        "checked_in_23d": "values re-read from the frozen manifest in Session 23D; match the Session 23C audit extraction; not re-executed",
+        "remaining_limitations": "reports/dataset_audit.md section 3.1 retains the pre-PD-06 figures (in-place edit deferred; recorded drift)",
+        "permitted_interpretations": "executed manifest values govern; historical figures recorded with their scope",
+        "prohibited_interpretations": "presenting 29/223 or 0.9286 as the executed primary-pool figures"
+      },
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact_and_report",
+      "verdict_23e_notes": "Session 23D correction applied (F-23C discrepancy fixed in the matrix; corrections_23d block present); current wording is the audited text."
+    },
+    {
+      "id": "C043",
+      "manuscript_section": "6.2",
+      "claim_text": "p-value floor: recorded 1e-12 values are the P_VALUE_FLOOR marker, not measured probabilities; the smallest non-zero value the B=2000 bootstrap could resolve is 0.001.",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "floor": "1e-12",
+        "smallest_resolvable_nonzero": 0.001,
+        "n_resamples": 2000
+      },
+      "permitted_wording": "floor marker; recorded as such",
+      "prohibited_wording": "p = 1e-12 exactly; the probability is 1e-12",
+      "source_artifacts": [
+        "src/concept_cbm/metrics.py",
+        "reports/session18_final_research_verdict_consolidation.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact_and_report",
+      "limitations": "the same floor convention applies to every recorded 1e-12 in this study",
+      "scope_notes": "display rounds the floor to 0.0 at six decimals in one artifact (R7b; display convention only)",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact_and_report"
+    },
+    {
+      "id": "C044",
+      "manuscript_section": "9.2",
+      "claim_text": "Session 23A corrections R1-R7 were applied as the current interpretation in this draft; the affected frozen artifacts and living documents remain unedited (sidecar-only decision); deferred in-place edits are listed in the unresolved-items companion.",
+      "evidence_category": "audit_correction",
+      "statistics": {
+        "verifier_checks_passed": "13/13",
+        "session23a_caused_test_failures": 0
+      },
+      "permitted_wording": "corrections carried in sidecar records and generator fixes; living documents unchanged",
+      "prohibited_wording": "the living documents were updated; the record was rewritten",
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json",
+        "reports/session23a_execution_report.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "nine living documents carry superseded clauses pending a future full-document revision",
+      "scope_notes": "R1-R7 outcomes: R1 resolved generator fix; R2 reproduced; R3 verified; R4 resolved generator fix; R5 recorded drift; R6 resolved generator fix; R7 info recorded",
+      "corrections_23d": {
+        "finding": "F-23C-02",
+        "defect": "limitations string said 'eight living documents', contradicting the corrected count of nine",
+        "original_wording": "eight living documents carry superseded clauses pending a future full-document revision",
+        "corrected_wording": "nine living documents carry superseded clauses pending a future full-document revision",
+        "source_artifact": "paper/session23d_unresolved_items.md (section 2; nine documents enumerated; R1's clause renders in six)",
+        "exact_evidence": "C013 limitation, session23b_unresolved_items.md section 2, and the manuscript's Appendix A.2 already stated nine; the Session 23B execution report correction #1 records the same count",
+        "checked_in_23d": "count re-read in Session 23D; string scan of the corrected manuscript and this matrix finds no residual 'eight' count",
+        "remaining_limitations": "the underlying deferred in-place document edits remain deferred (sidecar-only decision)",
+        "permitted_interpretations": "nine living documents carry deferred superseded prose",
+        "prohibited_interpretations": "eight living documents"
+      },
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact",
+      "verdict_23e_notes": "Session 23D correction applied (F-23C discrepancy fixed in the matrix; corrections_23d block present); current wording is the audited text."
+    },
+    {
+      "id": "C045",
+      "manuscript_section": "4.7 (implicit), 9",
+      "claim_text": "Historical agent-bank comparisons are scoped to the evaluated variants and are pruning contrasts where noted (X1/X2 arms); X1 and C3 produced identical banks in all draws (same model), so the edit-arm guideline contrast is unmeasured by construction.",
+      "evidence_category": "methodological_finding",
+      "statistics": {
+        "identical_banks": true,
+        "bank": [
+          "blue_whitish_veil",
+          "dots_and_globules",
+          "pigment_network"
+        ]
+      },
+      "permitted_wording": "unavailable by construction; not a measured zero",
+      "prohibited_wording": "guideline had zero effect in the edit arm (the contrast was never computable)",
+      "source_artifacts": [
+        "reports/prospective_v2/comparisons.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "X1_nn vs C3_nn identical across all 10 seeds as well",
+      "scope_notes": "recorded under H2/RQ2 entry C006",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C046",
+      "manuscript_section": "11",
+      "claim_text": "Not-completed analyses (declared, not hidden): 127-subset enumeration; second encoder; image-level interventions; patient-level analyses (no identifier exists); manual trace-provenance audit; human plausibility study; the data-scale arm (H4/E2 counterpart, unresolved item 5.8); systematic novelty confirmation; the S20 model-editing experiment.",
+      "evidence_category": "not_executed",
+      "statistics": {},
+      "permitted_wording": "listed as not completed; no gap-filling estimates",
+      "prohibited_wording": "completed; approximated; inferred",
+      "source_artifacts": [
+        "paper/session23b_unresolved_items.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact_and_report",
+      "limitations": "n/a",
+      "scope_notes": "each item's exact state is recorded in the unresolved-items companion",
+      "corrections_23d": {
+        "finding": "F-23C-07",
+        "defect": "the not-completed list omitted the data-scale arm (H4/E2 counterpart, unresolved item 5.8)",
+        "original_wording": "eight items: 127-subset enumeration; second encoder; image-level interventions; patient-level analyses; manual trace-provenance audit; human plausibility study; systematic novelty confirmation; the S20 model-editing experiment",
+        "corrected_wording": "nine items: the same list plus the data-scale arm (H4/E2 counterpart, unresolved item 5.8)",
+        "source_artifact": "paper/session23d_unresolved_items.md (section 5, canonical nine-item enumeration)",
+        "exact_evidence": "section 5 items 1-9; item 8 is the data-scale arm; the corrected manuscript section 11.10 now lists all nine across sections 11.10 and 4.7/10.1",
+        "checked_in_23d": "enumeration re-read and cross-checked against the corrected manuscript in Session 23D",
+        "remaining_limitations": "each item's exact state remains recorded in the companion",
+        "permitted_interpretations": "listed as not completed; no gap-filling estimates",
+        "prohibited_interpretations": "completed; approximated; inferred"
+      },
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact_and_report"
+    },
+    {
+      "id": "C047",
+      "manuscript_section": "6.4",
+      "claim_text": "S-f folds: 5 prefix-disjoint folds over the 534-case pool with 0 leaking prefixes per fold (grouping seed 20261012, fixed before evaluation); pooled out-of-fold AUROCs C0 0.768151, C3 0.790726, identical across frozen and aligned artifacts.",
+      "evidence_category": "secondary_preregistered",
+      "statistics": {
+        "n": 534,
+        "n_prefixes": 34,
+        "grouping_seed": 20261012,
+        "pooled_c0": 0.768151,
+        "pooled_c3": 0.790726,
+        "prefixes_leaking": "0 per fold"
+      },
+      "permitted_wording": "prefix-disjoint sensitivity analysis; never pooled with primary results",
+      "prohibited_wording": "removes the prefix confound (it re-partitions); primary evidence",
+      "source_artifacts": [
+        "reports/session23a_sensitivity_grouped_aligned.json",
+        "reports/prospective_v2/sensitivity_grouped.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "the pooled/out-of-fold quantities are identical across alignments; only the paired contrast differed (R6)",
+      "scope_notes": "declared in preregistration v2 Sec. 5.3 and 6.3 item S-f",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C048",
+      "manuscript_section": "1, 13",
+      "claim_text": "Headline characterization: the study is a preregistered negative result with scoped positive findings; the guideline-conditioned agent-editing premise is not supported at this scale, demonstrated by the study's own pre-declared machinery.",
+      "evidence_category": "negative_result",
+      "statistics": {},
+      "permitted_wording": "negative result; premise not supported; scoped positives survive",
+      "prohibited_wording": "the CBM approach is disproven; guidelines do not help (both explicitly out of scope); the pipeline is worthless (the machinery is the deliverable)",
+      "source_artifacts": [
+        "reports/final_research_verdict.md",
+        "reports/session18_final_research_verdict_consolidation.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact_and_report",
+      "limitations": "single dataset; one agent model scale; one encoder arm",
+      "scope_notes": "final_research_verdict.md is a hash-pinned living document carrying both corrected and superseded clauses; this draft follows the Session 23A corrected readings",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact_and_report"
+    },
+    {
+      "id": "C049",
+      "manuscript_section": "10.2",
+      "claim_text": "Interpretation discipline on the E3 positive: the representation limit is 'at least partly a pretraining-domain limit' - the E3 protocol's prescribed interpretation - and the +0.008590 oracle non-distinction is not an equality claim.",
+      "evidence_category": "preregistered_followup",
+      "statistics": {
+        "oracle_minus_c1": {
+          "mean": 0.00859,
+          "ci": [
+            -0.071653,
+            0.097664
+          ],
+          "p": 0.879
+        }
+      },
+      "permitted_wording": "at least partly; re-scope the narrative around representation choice",
+      "prohibited_wording": "the representation limit is solved; DermLIP matches the oracle; the binding limit is identified",
+      "source_artifacts": [
+        "reports/session17_e3_results.json",
+        "reports/session18_final_research_verdict_consolidation.md"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "n=80; equivalence not testable at this size",
+      "scope_notes": "protocol sec. 7 prescribed interpretation recorded in Session 18 consolidation",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    },
+    {
+      "id": "C050",
+      "manuscript_section": "9.2",
+      "claim_text": "R4 status: a corrected generator reproduces the relevant status-table sections byte-for-byte on fresh render; the living status table and final verdict were NOT updated (in-place edits deferred).",
+      "evidence_category": "audit_correction",
+      "statistics": {
+        "regeneration": "Sec. 1 objectives block and Sec. 6 narrative row reproduce byte-for-byte"
+      },
+      "permitted_wording": "reproducible by the patched generator; deferral recorded",
+      "prohibited_wording": "the status table was updated; the living docs now reflect the correction",
+      "source_artifacts": [
+        "reports/session23a_claim_corrections.json"
+      ],
+      "verification_status": "verified_from_frozen_artifact",
+      "limitations": "accepted re-render differences limited to timestamp, +report/+tests stage rows, and the 13/13 -> 15/15 note",
+      "scope_notes": "PD-47 root cause fixed in generator; register text untouched",
+      "verdict_23e": "SUPPORTED",
+      "verdict_23e_basis": "verified_from_frozen_artifact"
+    }
+  ],
+  "unsupported_or_unresolved_claims": [
+    {
+      "id": "U001",
+      "claim": "Agent model editing improves the CBM (any form of benefit claim).",
+      "status": "not_executed",
+      "reason": "Session 20 blocked before execution; zero agent calls, zero edits, zero test reads.",
+      "governing_sources": [
+        "reports/session20_gate_assessment.json",
+        "experiments/session20_agent_editing/preregistration.md"
+      ],
+      "verdict_23e": "BLOCKED_PENDING_EVIDENCE",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "experiment not executed (Session 20 gate)"
+    },
+    {
+      "id": "U002",
+      "claim": "Human-plausible explanations; clinician-usable trace.",
+      "status": "not_executed",
+      "reason": "No human study exists anywhere in the record; RQ5's manual clause was never defined.",
+      "governing_sources": [
+        "reports/adjudication_v2/rq_verdicts.json",
+        "reports/session21_faithfulness_results.json"
+      ],
+      "verdict_23e": "BLOCKED_PENDING_EVIDENCE",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "no human study exists; manual clause never defined"
+    },
+    {
+      "id": "U003",
+      "claim": "Clinical validity, diagnostic accuracy, deployment, patient-level validity.",
+      "status": "out_of_scope",
+      "reason": "Single public dataset, no patient identifiers, research-only design.",
+      "governing_sources": [
+        "reports/session18_final_research_verdict_consolidation.md",
+        "reports/dataset_audit.md"
+      ],
+      "verdict_23e": "NOT_APPLICABLE",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "out of scope by design"
+    },
+    {
+      "id": "U004",
+      "claim": "Guideline conditioning improves the concept bottleneck (H2 as written).",
+      "status": "not_identifiable",
+      "reason": "Three-factor confound plus empty comparator bank; no substitute bank used.",
+      "governing_sources": [
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "verdict_23e": "BLOCKED_PENDING_EVIDENCE",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "structurally non-identifiable (three-factor confound; empty comparator bank)"
+    },
+    {
+      "id": "U005",
+      "claim": "Pruning is equivalent to not pruning.",
+      "status": "inconclusive",
+      "reason": "Equivalence interval 0.0978 wide against a 0.0200 margin; cannot exclude the margin.",
+      "governing_sources": [
+        "reports/adjudication_v2/hypothesis_verdicts.json"
+      ],
+      "verdict_23e": "UNSUPPORTED",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "equivalence not established: interval 0.0978 wide against 0.0200 margin (H4 detail, 'no_equivalence_claim')"
+    },
+    {
+      "id": "U006",
+      "claim": "The representation limit is explained.",
+      "status": "partially_addressed",
+      "reason": "E3 supports a pretraining-domain component; data scale untested; one encoder arm only.",
+      "governing_sources": [
+        "reports/session17_e3_results.json",
+        "reports/session16_concept_sufficiency_results.json"
+      ],
+      "verdict_23e": "SUPPORTED_WITH_QUALIFICATION",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "E3 supports a pretraining-domain component only; data scale untested; one encoder arm"
+    },
+    {
+      "id": "U007",
+      "claim": "Systematic novelty of the contribution.",
+      "status": "not_executed",
+      "reason": "Bounded scan only; exact-identifier citation verification; no systematic review.",
+      "governing_sources": [
+        "reports/novelty_search.md",
+        "reports/citation_verification.json"
+      ],
+      "verdict_23e": "BLOCKED_PENDING_EVIDENCE",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "bounded scan only; no systematic review executed"
+    },
+    {
+      "id": "U008",
+      "claim": "All referenced literature is accurately characterized.",
+      "status": "unresolved",
+      "reason": "Three references unverified (Oikarinen, BI-RADS [retired], ISIC [retired]); characterizations from titles/abstracts only. Two characterization defects flagged by Session 23C (Thapa topic; reference-4 title) were corrected in Session 23D, but the three unverified references keep this entry open.",
+      "governing_sources": [
+        "reports/citation_verification.json"
+      ],
+      "corrections_23d": {
+        "finding": "F-23C-08 (partial)",
+        "defect": "two citation characterizations were inaccurate in sections 3/14 (Thapa topic; reference-4 title)",
+        "original_wording": "study concept selection strategies; 'Multitask Deep Neural Nets'",
+        "corrected_wording": "concept intervention for debugging; 'Multitask Multimodal Neural Nets'",
+        "source_artifact": "reports/citation_verification.json",
+        "exact_evidence": "verified titles as recorded in the citation-verification record",
+        "checked_in_23d": "titles re-read from the repository record; no new external verification",
+        "remaining_limitations": "three references remain unverified; full-text verification never performed",
+        "permitted_interpretations": "characterizations limited to verified titles",
+        "prohibited_interpretations": "the entry is resolved"
+      },
+      "verdict_23e": "NOT_INDEPENDENTLY_VERIFIED",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "three references unverified; characterizations from titles/abstracts; two Section 23D corrections applied"
+    },
+    {
+      "id": "U009",
+      "claim": "The test suite is fully green.",
+      "status": "reported_false",
+      "reason": "788 passed / 2 failed as reported by Session 23A; both attributed to commit 54f2a25 effects on pinned suites; not re-executed in Session 23B.",
+      "governing_sources": [
+        "reports/session23a_claim_corrections.json",
+        "reports/session23a_execution_report.md"
+      ],
+      "verdict_23e": "CONTRADICTED",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "test suite not green: 788/2 as reported by Session 23A; status reported_false"
+    },
+    {
+      "id": "U010",
+      "claim": "The living documents reflect the Session 23A corrections.",
+      "status": "reported_false",
+      "reason": "Sidecar-only decision: in-place edits deferred; nine living documents carry superseded clauses.",
+      "governing_sources": [
+        "reports/session23a_claim_corrections.json"
+      ],
+      "corrections_23d": {
+        "finding": "F-23C-02",
+        "defect": "reason string said 'eight living documents' where the corrected count is nine",
+        "original_wording": "eight living documents carry superseded clauses",
+        "corrected_wording": "nine living documents carry superseded clauses",
+        "source_artifact": "paper/session23d_unresolved_items.md (section 2)",
+        "exact_evidence": "nine documents enumerated in the companion; consistent with C013/D1/D3",
+        "checked_in_23d": "count re-read in Session 23D",
+        "remaining_limitations": "the living documents themselves remain unedited (sidecar-only decision)",
+        "permitted_interpretations": "nine living documents carry deferred superseded prose",
+        "prohibited_interpretations": "eight living documents"
+      },
+      "verdict_23e": "CONTRADICTED",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "living documents do not reflect the corrections (sidecar-only; nine documents carry superseded clauses)"
+    },
+    {
+      "id": "U011",
+      "claim": "Full bank enumeration confirms bank-composition irrelevance.",
+      "status": "not_executed",
+      "reason": "127 fits excluded by design; only the recorded best-subset bound exists (+0.033562 < 0.079845).",
+      "governing_sources": [
+        "reports/session16_concept_sufficiency_results.json"
+      ],
+      "verdict_23e": "BLOCKED_PENDING_EVIDENCE",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "127-subset enumeration not executed; recorded best-subset bound only"
+    },
+    {
+      "id": "U012",
+      "claim": "Image-level faithfulness / saliency behavior.",
+      "status": "not_executed",
+      "reason": "Audit performed no image-space interventions; tensor-level only.",
+      "governing_sources": [
+        "reports/session21_faithfulness_results.json"
+      ],
+      "verdict_23e": "BLOCKED_PENDING_EVIDENCE",
+      "verdict_23e_basis": "session23e_mapping",
+      "verdict_23e_notes": "no image-space interventions executed"
+    }
+  ],
+  "gate_summary": {
+    "claims_total": 50,
+    "claims_verdict_counts": {
+      "SUPPORTED": 42,
+      "SUPPORTED_WITH_QUALIFICATION": 2,
+      "NOT_INDEPENDENTLY_VERIFIED": 6
+    },
+    "unresolved_total": 12,
+    "unresolved_verdict_counts": {
+      "BLOCKED_PENDING_EVIDENCE": 6,
+      "NOT_APPLICABLE": 1,
+      "UNSUPPORTED": 1,
+      "SUPPORTED_WITH_QUALIFICATION": 1,
+      "NOT_INDEPENDENTLY_VERIFIED": 1,
+      "CONTRADICTED": 2
+    }
+  },
+  "session23e_checks": [
+    {
+      "id": "E-01",
+      "check": "H1/RQ1 comparison C3-C0 = -0.0477 [-0.119, +0.0107], p 0.126, n 80",
+      "source": "reports/prospective_v2/comparisons.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-02",
+      "check": "H2 not identifiable; guideline effect on authoring B1 = 6.0 concepts/draw, sd 1.49071, p 0.001953125, n 10",
+      "source": "reports/adjudication_v2/{hypothesis_verdicts,rq_verdicts}.json; reports/prospective_v2/h2_analysis.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-03",
+      "check": "H3 = +0.2816 [0.1622, 0.4042], p at 1e-12 floor, n 55; excludes zero 10/10 conditions; resolves delta_min 1/10; 25 clusters",
+      "source": "reports/prospective_v2/interventions/faithfulness_v2.json; reports/adjudication_v2/hypothesis_verdicts.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-04",
+      "check": "H4 = -0.0034 [-0.0489, +0.0377], p 0.895, n 80; equivalence interval 0.0978 vs margin 0.0200; R2 bootstrap SD 0.0575 vs threshold 0.01",
+      "source": "reports/prospective_v2/interventions/faithfulness_v2.json; reports/adjudication_v2/hypothesis_verdicts.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-05",
+      "check": "H5 automated 12 checks/trace: v1 20/20, prospective 80/80; manual not_testable (no procedure)",
+      "source": "reports/adjudication_v2/hypothesis_verdicts.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-06",
+      "check": "Primary symmetry C1 0.1223 [0.0728,0.172] n_eligible 67, 26 clusters; C3 0.2816 n 55, 25 clusters; secondary family n=30",
+      "source": "reports/prospective_v2/interventions/faithfulness_v2.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-07",
+      "check": "Holm significance count: experiments/interventions_v2/manifest.json = 10/30 (C1_nn significant) vs reports/prospective_v2/interventions/faithfulness_v2.json = 9/30 (C1_nn not significant); C1_nn:displacement_matched stat 0.0744/p_holm 0.024 vs 0.0494/0.147",
+      "source": "both artifacts; git log 164b10a (19:24) and 21d444e (23:45) 2026-10-12",
+      "result": "new_finding",
+      "finding": "F-23E-05"
+    },
+    {
+      "id": "E-08",
+      "check": "Adjudication consumed experiments/interventions_v2/manifest.json (verdict holm_after_correction 10 matches; reproduction.csv expects 10)",
+      "source": "src/concept_cbm/adjudication.py:551; reports/adjudication_v2/reproduction.csv:23",
+      "result": "pass"
+    },
+    {
+      "id": "E-09",
+      "check": "Unfiltered pool 609; C1 0.746429; C1_nn 0.608929; C3 0.675; C3_nn 0.579167",
+      "source": "reports/prospective_v2/unfiltered.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-10",
+      "check": "S-f: aligned +0.0228 [-0.0081, +0.0546]; misaligned -0.0304 [-0.065, +0.0043]; 5 folds; fold0 n_holdout 106",
+      "source": "reports/prospective_v2/sensitivity_grouped.json; reports/session23a_sensitivity_grouped_aligned.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-11",
+      "check": "Seed-level Wilcoxon C1_nn vs C3_nn: statistic 7.0, p_raw 0.037109375",
+      "source": "reports/adjudication_v2/seed_level_tests.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-12",
+      "check": "Session 16: predicted_C1 0.700229 vs oracle_all7 0.941648; gap 0.241419; share 0.888879; heads +0.000763; oracle_all7_minus_C3_refit +0.0283 [-0.0059, +0.0633] p 0.099",
+      "source": "reports/session16_concept_sufficiency_results.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-13",
+      "check": "Best-subset bound 0.033562 vs margin 0.079845; 127 non-empty subsets enumerated",
+      "source": "reports/encoder_diagnostic.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-14",
+      "check": "Agent sensitivity: p_real_same_as_none 0.0; distractor 0.4; permuted 0.1; criteria_only 0.3; distinct selections 3-5",
+      "source": "reports/agent_sensitivity.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-15",
+      "check": "Validation freeze: min meaningful effect 0.05; test_read false",
+      "source": "experiments/session17_e3/validation_freeze.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-16",
+      "check": "Mechanistic P2 display sufficiency: delta_logit_mean_abs 0.4886 [0.411, 0.567]; median -0.2467",
+      "source": "reports/session21_faithfulness_results.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-17",
+      "check": "Session 20 gate: stage-0 4/1/2; zero counters",
+      "source": "reports/session20_gate_assessment.json",
+      "result": "pass"
+    },
+    {
+      "id": "E-18",
+      "check": "Session 23D corrections present in manuscript: R1 corrected redundancy reading (0.1338 above 0.1095) at lines 562-563; nine living documents; 29/223 retained only as pre-PD-06 historical; prefix counts 34/10 with 35/9 as planning-era",
+      "source": "paper/session23d_manuscript_corrected.md",
+      "result": "pass"
+    },
+    {
+      "id": "E-19",
+      "check": "C033 clause 'redistributes neither weights nor derivatives' contradicted by tracked DermLIP-derived feature files (3 npz) and DermLIP model-repository snapshot files (7) at HEAD; weights themselves untracked/ignored",
+      "source": "git ls-files; .gitignore",
+      "result": "new_finding",
+      "finding": "F-23E-01"
+    },
+    {
+      "id": "E-20",
+      "check": "571MB weights blob reachable only from local-only branch backup/pre-weight-purge (commit 18b6fc1); not on origin",
+      "source": "git fsck; git ls-remote origin",
+      "result": "new_finding",
+      "finding": "F-23E-02"
+    },
+    {
+      "id": "E-21",
+      "check": "No root LICENSE; release checklist carries no license handling (and stale counts, R5)",
+      "source": "repository root listing; Session 23B release checklist",
+      "result": "new_finding",
+      "finding": "F-23E-03"
+    },
+    {
+      "id": "E-22",
+      "check": "GitHub anonymous visibility: api.github.com 404, github.com 404, raw README 404; unauthenticated-name ls-remote succeeds; visibility unconfirmed",
+      "source": "curl probes 2026-10-19; git ls-remote origin",
+      "result": "new_finding",
+      "finding": "F-23E-04"
+    },
+    {
+      "id": "E-23",
+      "check": "Live citation re-verification: 11/11 frozen-verified references re-resolved live on 2026-10-19 (ConceptCLIP; Napoles; Kawahara; BUSI; CBIS-DDSM; Argenziano; MedCBR; Thapa; CBVLM; Adebayo; Koh)",
+      "source": "DOI resolvers, arXiv API, PMLR",
+      "result": "pass",
+      "detail": "paper/session23e_citation_audit.json"
+    },
+    {
+      "id": "E-24",
+      "check": "DermLIP model card live re-fetch 2026-10-19 matches frozen record (three-record license discrepancy; gated; non-commercial academic research; no-redistribution checkbox)",
+      "source": "hf://models/redlessone/DermLIP_ViT-B-16/README.md",
+      "result": "pass"
+    },
+    {
+      "id": "E-25",
+      "check": "Oikarinen bounded re-identification: arXiv 'Oikarinen AND medical imaging' = 0 results; CrossRef record for Napoles independently lists arXiv:2304.06129 'Label-free concept bottleneck models' (ICLR 2023) - recorded as observation, not adopted",
+      "source": "arXiv API; CrossRef; reports/citation_verification.json",
+      "result": "note"
+    }
+  ],
+  "new_findings": [
+    {
+      "id": "F-23E-01",
+      "severity": "high",
+      "title": "Tracked DermLIP-derived artifacts contradict the C033 redistribution clause",
+      "detail": "At HEAD (and origin/main), the repository tracks DermLIP-derived feature files (experiments/session17_e3/features/{train,valid,test}_*_dermlip_vitb16_lvl3_af9820c4.npz, 3 files; each has a resnet50 counterpart) and DermLIP model-repository content under experiments/session17_e3/encoder/snapshot/ (7 files: a copy of the gated model card README.md whose YAML states license: cc-by-nc-4.0, plus merges.txt, open_clip_config.json, special_tokens_map.json, tokenizer.json, tokenizer_config.json, vocab.json). The model weights file (open_clip_model.safetensors, 598,516,980 bytes) is not tracked (ignored via .gitignore:34 '*.safetensors') but exists as a blob in local-only history (F-23E-02). No checkpoints directory exists in the repository. The Session 23C license_audit impact statement 'no artifact derived from the encoder weights is redistributed by the study' and the C033 clause 'redistributes neither weights nor derivatives' are therefore contradicted by the repository contents; release status of these files is UNRESOLVED pending author clarification.",
+      "evidence": [
+        "git ls-files experiments/session17_e3/features/ (6 files, 3 dermlip + 3 resnet50)",
+        "git ls-files experiments/session17_e3/encoder/snapshot/ (7 files incl. model card copy)",
+        "head experiments/session17_e3/encoder/snapshot/README.md (license: cc-by-nc-4.0)",
+        "ls checkpoints/ -> does not exist",
+        "paper/session23d_claim_evidence_matrix.json C033",
+        "paper/session23c_claim_audit.json license_audit"
+      ],
+      "affected": [
+        "C033",
+        "manuscript Section 12",
+        "Session 23C license_audit impact statement"
+      ],
+      "recommended_action": "A02/A03"
+    },
+    {
+      "id": "F-23E-02",
+      "severity": "high",
+      "title": "DermLIP weights blob exists in local-only history",
+      "detail": "open_clip_model.safetensors (598,516,980 bytes; git blob 98e374d8...) is ignored at .gitignore:34 but remains reachable from commit 18b6fc1 on the local branch backup/pre-weight-purge. The branch is not on origin (git ls-remote origin lists only HEAD and refs/heads/main at 3eefeed). Risk only if the branch or a full-history clone is ever pushed.",
+      "evidence": [
+        "git branch --all",
+        "git log --oneline backup/pre-weight-purge",
+        "git ls-remote origin",
+        "git cat-file -s 98e374d8"
+      ],
+      "affected": [
+        "release hygiene"
+      ],
+      "recommended_action": "A04"
+    },
+    {
+      "id": "F-23E-03",
+      "severity": "medium",
+      "title": "No license handling in the repository or release checklist",
+      "detail": "No LICENSE file at the repository root; the Session 23B release checklist contains no license-handling step; the release notes define no policy for model-derived files. A public code release without a license grants no rights and conflicts with 'no license granted' ambiguity; the checklist also carries stale counts (R5).",
+      "evidence": [
+        "repository root listing",
+        "Session 23B release checklist"
+      ],
+      "affected": [
+        "artifact release"
+      ],
+      "recommended_action": "A08"
+    },
+    {
+      "id": "F-23E-04",
+      "severity": "medium",
+      "title": "Remote repository visibility unconfirmed",
+      "detail": "Anonymous probes on 2026-10-19: api.github.com/repos/aminul01-g/concept-cbm-guidelines = 404; github.com page = 404; raw README = 404. Yet an authenticated ls-remote resolves successfully to 3eefeed. The repository is either private or not publicly indexed; visibility should be confirmed and recorded before any release step.",
+      "evidence": [
+        "curl status codes 2026-10-19",
+        "git ls-remote origin"
+      ],
+      "affected": [
+        "release gate"
+      ],
+      "recommended_action": "A04"
+    },
+    {
+      "id": "F-23E-05",
+      "severity": "high",
+      "title": "Cross-copy inconsistency in the prospective-v2 intervention payload: Holm count 10/30 vs 9/30",
+      "detail": "Two committed copies of the same prospective-v2 intervention payload diverge on exactly the C1_nn condition (three entries). experiments/interventions_v2/manifest.json (2026-10-12 19:24, commit 164b10a) and reports/interventions_v2/faithfulness_v2.json carry run-1 values (C1_nn:displacement_matched statistic 0.0744, p_raw 0.001, p_holm 0.024, significant=true) giving 10/30 significant. reports/prospective_v2/interventions/faithfulness_v2.json (2026-10-12 23:45, commit 21d444e) and its CSV carry run-2 values (statistic 0.0494, p_raw 0.007, p_holm 0.147, significant=false) giving 9/30 significant. The H3 adjudication consumed the manifest (src/concept_cbm/adjudication.py:551) and reports holm_after_correction=10; the manuscript states 10 in two places (Section 5 and Section 7.3); C009 statistics state 10. However C009 source_artifacts and the figure/table plan T7 cite the run-2 copy, which yields 9. The manuscript already discloses C1_nn run-to-run variation (R7; limitations), but the numerical headline (10 vs 9) and the source attribution remain inconsistent.",
+      "evidence": [
+        "experiments/interventions_v2/manifest.json secondary_family_holm",
+        "reports/prospective_v2/interventions/faithfulness_v2.json secondary_family_holm",
+        "reports/interventions_v2/faithfulness_v2.json secondary_family_holm",
+        "reports/prospective_v2/interventions/faithfulness_v2.csv C1_nn row",
+        "reports/adjudication_v2/hypothesis_verdicts.json H3 detail",
+        "paper/session23d_manuscript_corrected.md lines 419, 538",
+        "paper/session23d_claim_evidence_matrix.json C009",
+        "paper/session23d_figure_table_plan.md:85",
+        "src/concept_cbm/adjudication.py:551"
+      ],
+      "affected": [
+        "C009",
+        "T7",
+        "manuscript Sections 5 and 7.3"
+      ],
+      "recommended_action": "A05"
+    }
+  ],
+  "prior_audit_23c": {
+    "statistics_checks": [
+      {
+        "check": "Bootstrap conventions (B=2000, seed 0, case-level percentile, two-sided 95%)",
+        "status": "match_artifact_estimator_strings",
+        "note": "E3 artifact records 'metrics.paired_concept_accuracy (case-level percentile bootstrap, B=2000, seed 0, two-sided 95%)'; manuscript 6.2 states the same."
+      },
+      {
+        "check": "p-value floor treated as floor marker, not probability",
+        "status": "correct",
+        "note": "P_VALUE_FLOOR=1e-12 at src/concept_cbm/metrics.py:82; manuscript 6.2/7.1 and 10.3 label it a floor; 0.001 resolution noted."
+      },
+      {
+        "check": "Multiplicity: Holm family 3x10=30 with 10 significant; E3 secondary family exploratory/unadjusted",
+        "status": "consistent_with_records",
+        "note": "Quoted correctly in 6.2/7.3; not independently re-derived in 23C (Session 22 records the re-derivation)."
+      },
+      {
+        "check": "H3 n=55/80, 26-cluster sensitivity",
+        "status": "inconsistent",
+        "note": "See F-23C-05; 7.3 uses the artifact-correct 25 clusters."
+      },
+      {
+        "check": "H4 interval vs the 0.02 resolution floor wording",
+        "status": "correct",
+        "note": "0.0489 half-width against 0.02 floor stated in 6.2/7.4 without an equivalence claim."
+      },
+      {
+        "check": "E3 decision rule (CI low > 0 and point >= +0.05) applied exactly",
+        "status": "correct",
+        "note": "Artifact records the rule and the 'supported' result."
+      },
+      {
+        "check": "Denominator scoping across splits and exclusions",
+        "status": "correct_with_clarification",
+        "note": "616+395=1011 pre-exclusion; 609+393=1002 post-exclusion; official-test 393/100 is post-PD-06 (395/101 pre). The manuscript does not state the post-PD-06 scoping of the 393/100 figure; a one-line clarification would prevent misreading."
+      },
+      {
+        "check": "No equivalence claims from wide intervals",
+        "status": "correct",
+        "note": "4.7/7.3/10.2 consistently deny equivalence."
+      }
+    ],
+    "new_findings": [
+      {
+        "id": "F-23C-01",
+        "severity": "medium",
+        "title": "Claim matrix C028 carries planning-era prefix counts (35/9) labelled as verified",
+        "evidence_inspected": [
+          "paper/session23b_claim_evidence_matrix.json (C028)",
+          "data/manifests/primary_splits.csv (read-only recomputation: 34 prefixes, 10 single-class)",
+          "paper/session23b_manuscript_draft.md 5, 11, Appendix A.2 (correct: 34/10)",
+          "paper/session23b_unresolved_items.md 3"
+        ],
+        "description": "C028's claim_text and statistics state 35 distinct prefixes and 9/35 single-class and carry verification_status verified_from_frozen_artifact_and_report, but the executed 534-case manifest yields 34/10. The manuscript and unresolved-items list carry the resolved-scope version; the matrix field was never updated. Session 23B's execution report correction #2 explicitly covered D1-only locations.",
+        "recommended_correction": "Update C028 to 34/10 with the planning-era 35/9 retained as a scope note, matching Appendix A.2; no measured number or verdict changes."
+      },
+      {
+        "id": "F-23C-02",
+        "severity": "medium",
+        "title": "Two residual 'eight living documents' strings contradict the corrected count of nine",
+        "evidence_inspected": [
+          "paper/session23b_claim_evidence_matrix.json (C044 limitations; U010 reason)",
+          "same file C013 limitation ('nine living documents')",
+          "paper/session23b_unresolved_items.md 2",
+          "paper/session23b_manuscript_draft.md Appendix A.2"
+        ],
+        "description": "The Session 23B correction #1 updated D1 and one D2 limitation string (C013) to nine, but two other D2 locations (C044 limitation; U010 reason) still say eight. D3 2 lists nine living documents overall with R1's clause in six.",
+        "recommended_correction": "Replace 'eight' with 'nine' in C044 and U010 (or restate with the six-R1-carriers detail); no other change."
+      },
+      {
+        "id": "F-23C-03",
+        "severity": "medium",
+        "title": "Primary-pool inconsistency figures conflict with the executed frozen manifest and the conflict is unrecorded",
+        "evidence_inspected": [
+          "paper/session23b_manuscript_draft.md 5 (29 of 223 profiles, 13.0%)",
+          "data/manifests/split_summary.json (28 of 220 profiles, 12.73%, 143 images, ceiling 0.9294; n_before 609)",
+          "reports/dataset_audit.md 3.1 (223/29/13.0%/0.9286) and 8 (scope note about earlier sections)",
+          "paper/session23b_unresolved_items.md (does not list this conflict)"
+        ],
+        "description": "The manuscript presents 29 of 223 profiles (13.0%) as the primary-pool figure; the executed frozen manifest computed on the 609-case post-PD-06 pool records 28 of 220 (12.73%, ceiling 0.9294). The 223/29 figures trace to dataset_audit.md 3.1, whose pool scoping is pre-PD-06. Session 23B recorded option-C (539/77) and prefix drifts but not this profile-count drift.",
+        "recommended_correction": "State the executed manifest values (28/220, 12.73%, ceiling 0.9294) in 5 and C042, with the 223/29 pre-PD-06 scoping as a recorded historical figure; add the item to the reconciliation list."
+      },
+      {
+        "id": "F-23C-04",
+        "severity": "high",
+        "title": "DermLIP license: metadata tag, card body, and access gate disagree; gate requires accepting CC BY-NC-ND 4.0 terms",
+        "evidence_inspected": [
+          "live retrieval of https://huggingface.co/redlessone/DermLIP_ViT-B-16 on 2026-10-19",
+          "reports/session17_e3_results.json selection block",
+          "paper/session23b_manuscript_draft.md 12",
+          "paper/session23b_unresolved_items.md 3"
+        ],
+        "description": "HF license tag: cc-by-nc-4.0. Card body: cc-by-nc-nd-4.0. Access gate text: 'DermLIP is released under CC BY-NC-ND 4.0 for non-commercial academic research' with mandatory acceptance of access conditions. NoDerivatives is stricter than the tag suggests, and the gated terms govern use of the model files. The repository record captures only the tag-vs-body text discrepancy.",
+        "recommended_correction": "Record the gate terms verbatim; treat redistribution of weights and derivative use as restricted pending author clarification; keep the non-commercial limitation attached to any artifact derived from the encoder. No legal conclusion is made by this audit."
+      },
+      {
+        "id": "F-23C-05",
+        "severity": "low",
+        "title": "H3 cluster sensitivity count inconsistent within the manuscript (26 in 6.2 vs 25 in 7.3)",
+        "evidence_inspected": [
+          "paper/session23b_manuscript_draft.md 6.2 ('26 lesion clusters sensitivity') and 7.3 ('25 lesion-prefix clusters')",
+          "reports/prospective_v2/interventions/faithfulness_v2.json (C3 primary: 25 clusters; C1/C4: 26; X1/X2: 25)",
+          "reports/session22_final_robustness_reproducibility_audit.md (25 clusters for the primary CI)"
+        ],
+        "description": "The primary C3 cluster sensitivity uses 25 clusters per the artifact and Session 22; the manuscript's endpoint description in 6.2 says 26, which matches the C1/C4 blocks. 7.3 uses 25 correctly.",
+        "recommended_correction": "Change 6.2 to 25 (primary C3) or scope the sentence; no number in 7.3 changes."
+      },
+      {
+        "id": "F-23C-06",
+        "severity": "low",
+        "title": "Claim matrix C025 source_artifacts contains a nonexistent path",
+        "evidence_inspected": [
+          "paper/session23b_claim_evidence_matrix.json (C025)",
+          "directory listing of concepts/provenance/ (contains only calls_v2.jsonl)",
+          "concepts/edits_v2.jsonl exists with 737 lines"
+        ],
+        "description": "C025 lists concepts/provenance/edits_v2.jsonl; the actual provenance edit log is concepts/edits_v2.jsonl (as the manuscript 4.3 cites correctly). The call log path (concepts/provenance/calls_v2.jsonl) is correct.",
+        "recommended_correction": "Fix the C025 path string."
+      },
+      {
+        "id": "F-23C-07",
+        "severity": "low",
+        "title": "Manuscript lists 7 of the 9 not-completed analyses inline; the data-scale arm appears nowhere in the manuscript body",
+        "evidence_inspected": [
+          "paper/session23b_manuscript_draft.md 11.10 and 4.7",
+          "paper/session23b_unresolved_items.md 5 (nine items)",
+          "search of the manuscript for 'data-scale' (no hits)"
+        ],
+        "description": "11.10 names seven analyses; Session 20 is covered in 4.7/10.1; the data-scale arm implied by Session 16 H4/E2 (unresolved items 5.8) has no manuscript mention outside the companion reference. The companion's nine-item list is authoritative.",
+        "recommended_correction": "Add the data-scale arm to 11.10 (or state that the companion carries the full list of nine)."
+      },
+      {
+        "id": "F-23C-08",
+        "severity": "low",
+        "title": "Citation characterization defects: Thapa topic; Kawahara title",
+        "evidence_inspected": [
+          "reports/citation_verification.json (retrieved titles)",
+          "paper/session23b_manuscript_draft.md 3 and 14 (ref 4)"
+        ],
+        "description": "Thapa et al. is cited for 'concept selection strategies'; the verified work is about concept intervention for debugging. The Kawahara reference title drops 'Multimodal'. Both verified identifiers are correct, so this is wording-level.",
+        "recommended_correction": "Rephrase the Thapa characterization ('concept intervention and debugging' per the verified title) and restore the full Kawahara title."
+      },
+      {
+        "id": "F-23C-09",
+        "severity": "info",
+        "title": "Repository HEAD is one commit beyond the expected audit HEAD",
+        "evidence_inspected": [
+          "git rev-parse HEAD (3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78)",
+          "git show --stat 3eefeed (parent 54f2a25; 'gathering the evidence'; 18 files)",
+          "23B artifact hashes vs reports/session23b_hash_ledger.json (all match)"
+        ],
+        "description": "Expected 54f2a254...; actual is its child 3eefeed which committed the 23A sidecar files and the 23B manuscript package. The 23B artifact hashes are byte-identical to the 23B ledger, so the audit targets are intact; the worktree is clean. No git mutation was performed in 23C.",
+        "recommended_correction": "None required for the audit; future sessions should state the entry HEAD as 3eefeed (or later) and note that the manuscript's 'evidence state' line refers to the frozen evidence as delivered by Session 23A."
+      },
+      {
+        "id": "F-23C-10",
+        "severity": "info",
+        "title": "External re-verification attempt (separated from repository evidence): one candidate eliminated, one located, no adoption",
+        "evidence_inspected": [
+          "web search results 2026-10-19",
+          "arXiv:2304.06129 abstract page",
+          "arXiv:1902.03368 abstract page"
+        ],
+        "description": "Oikarinen (draft ref 12): arXiv:2304.06129 is 'Label-Free Concept Bottleneck Models' (Oikarinen, Das, Nguyen, Weng; ICLR 2023) - a different work from the proposal's 'explainable AI for medical imaging' characterization; the intended reference remains unresolved and correctly stays [CITATION NEEDED]. ISIC 2018 (draft ref 14): the canonical release/challenge reference was located as Codella et al., arXiv:1902.03368 (2019); NOT adopted into the repository record (retired arm, no claim depends on it). BI-RADS (draft ref 13): print atlas; not verifiable by exact-identifier routes and none was attempted beyond the repository's own record.",
+        "recommended_correction": "If the Oikarinen background sentence is kept, re-identify the intended work from the proposal text before submission; consider adopting the located ISIC reference only if the retired arm is ever restored."
+      }
+    ]
+  },
+  "noted_paths": {
+    "release_checklist_candidates": [
+      "reports/release_checklist.md"
+    ]
+  }
+}

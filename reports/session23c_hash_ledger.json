@@ -1,0 +1,104 @@
+{
+  "schema": "session23c_hash_ledger/v1",
+  "session": "23C",
+  "title": "Independent audit of the Session 23B manuscript package - hashes, git states, and external-evidence record",
+  "created": "2026-10-19",
+  "convention_note": "This ledger does not hash itself (matching the session23b ledger convention). All repository files listed in 'artifact_snapshot' were read-only accessed; their hashes were recorded for audit reproducibility and were not modified by this session.",
+  "entry_state": {
+    "branch": "main",
+    "expected_head": "54f2a254b2a779192dee8e50b5dc1182698e9f31",
+    "actual_head": "3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78",
+    "delta": "one commit ahead: 3eefeed ('gathering the evidence', 2026-10-18 22:33:56 +0600) is the child of 54f2a254; it committed the Session 23A sidecar files and the Session 23B manuscript package (18 files, 4115 insertions) and modified four scripts",
+    "worktree": "clean (git status --porcelain empty)",
+    "audit_target_integrity": "the five Session 23B artifacts re-hashed byte-identical to reports/session23b_hash_ledger.json"
+  },
+  "exit_state": {
+    "head": "3eefeed248b700f39ae9f3cbaa99cf3ad9bddf78",
+    "branch": "main",
+    "tracked_changes": "none (no staged, unstaged, or deleted tracked files)",
+    "new_untracked_files": [
+      "paper/session23c_claim_audit.json",
+      "paper/session23c_independent_audit.md",
+      "paper/session23c_publication_blockers.md",
+      "reports/session23c_execution_report.md",
+      "reports/session23c_hash_ledger.json"
+    ],
+    "note": "git status --porcelain was captured directly before this ledger was written and showed the first four files as the only entries; writing this ledger adds the fifth. No other repository change occurred during the session."
+  },
+  "deliverables": [
+    {"path": "paper/session23c_claim_audit.json", "sha256": "c1f8cee2cb18be533363532aa12b1b53c1287318669dd4815d554fc96cd5cb3f", "validated": "python3 -m json.tool (valid)"},
+    {"path": "paper/session23c_independent_audit.md", "sha256": "67223f7c5c61e860833b09808d5cbbcff3a92fd0b27ad748ec7b54330f88bc40"},
+    {"path": "paper/session23c_publication_blockers.md", "sha256": "cb40944259b8c5c13b0e0782cace8672f6c77a2e82c3bf84307c4d10cb0928cf"},
+    {"path": "reports/session23c_execution_report.md", "sha256": "bb5b88fd0b923a6cd4e53439180bd62992d2f6db6c853f368c47c5b5d186e127"}
+  ],
+  "artifact_snapshot": {
+    "note": "Audit-time SHA-256 snapshot of every file used as evidence or cross-checked during Session 23C.",
+    "files": [
+      {"path": "paper/session23b_manuscript_draft.md", "sha256": "1ee20ba2fb9b0cbfffc4837e2a19a4b37f437ab45a9bab742811606fcbf2f903", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "paper/session23b_claim_evidence_matrix.json", "sha256": "665dea23edca2413221b566c77f99bef87f67cae68539a40e03706b405111b56", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "paper/session23b_unresolved_items.md", "sha256": "41675bd6644093949e82ab23c930e20583f36dc81ad77463f55d5ffe644a3d29", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "paper/session23b_figure_table_plan.md", "sha256": "6ecac8b84578445800d94602551762d702bdefe4372ecf446eecea4f45d0bb39", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "reports/session23b_execution_report.md", "sha256": "c897ddaa57a65f14dd82dc4d6fc80083d338c331a0823735fda3113e5c82074d", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "reports/session23b_hash_ledger.json", "sha256": "cc08d040cce68c3e71eb5d24c9df1475bd9364853d7b24d985f78f595eddc5a0", "recorded_in": "audit_time_snapshot_only"},
+      {"path": "data/manifests/split_summary.json", "sha256": "a10d92a7cfe4b0ced65c90e6ead39c07af2e8f1c9847cf07d49320d91a147399", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "data/manifests/primary_splits.csv", "sha256": "5bfae41ba0e96953ca97c7c7045c46f76349f4b5589c921ab5438a58bbcbad1e", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "data/manifests/official_splits.csv", "sha256": "fe158d168c8a8fc389f4a484b0fc1baa2ad5bde30f2f2304d0b7f2028ac7b8df", "recorded_in": "reports/experiment_run_manifest.json"},
+      {"path": "data/manifests/excluded_inconsistent_cases.csv", "sha256": "98075d67975b4947d89fa0dc87e51b7762a0206f26f947c3609af6b483af8172", "recorded_in": "reports/experiment_run_manifest.json"},
+      {"path": "data/manifests/excluded_non_dermoscopic_cases.csv", "sha256": "08900e8b0768750a84f65d8fbd19318bb61ae8ec7a025fa63d3389727a76cba2", "recorded_in": "reports/experiment_run_manifest.json"},
+      {"path": "reports/citation_verification.json", "sha256": "10a47c57c8c225bd1fd45df317b44c5e12cc903f84c0b083239649c76f018276", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "reports/session22_issue_register.json", "sha256": "a10c28378a5237a25f5b5a9ba7dec4d846f030ce8e2df5d10a525b1e493a9350", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "reports/prospective_v2/unfiltered.json", "sha256": "5ee99ae47a35da292815d4994752cfbdbd83460ccbb19eec56ea64afe24f85bf", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "reports/prospective_v2/figures/index.json", "sha256": "2ec159b8bc964719f142ac9c258d8787dbe7924584edee57e102e501d07c3aa8", "recorded_in": "audit_time_snapshot_only"},
+      {"path": "concepts/edits_v2.jsonl", "sha256": "99463222b790192d6bfe53993a14db08aaa8ed8949dcfbbf11be321d72eefded", "recorded_in": "audit_time_snapshot_only"},
+      {"path": "concepts/provenance/calls_v2.jsonl", "sha256": "0f2cc535e4711db53c2d2f6646cc6ddab8161a0f49103fbb12a9d916bc0b4509", "recorded_in": "audit_time_snapshot_only"},
+      {"path": "concepts/versions/bank_v3_prospective.json", "sha256": "59c316c11593f90b347939185dcca16d844b36e7b6ce0617cc388ecddf4b3be4", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "reports/bank_generation_v2.json", "sha256": "8aaf4bd7658ddf01fbfa2da02ca6e1cf07aff315ed8f1468a047686c5daacfc3", "recorded_in": "audit_time_snapshot_only"},
+      {"path": "reports/prospective_v2/interventions/faithfulness_v2.json", "sha256": "8f0405f45c7def00bfb5749c87a690ff42c2265a07a47cf667e1b57c0991074e", "recorded_in": "reports/session23b_hash_ledger.json; reports/experiment_run_manifest.json"},
+      {"path": "reports/prospective_v2/explanation_trace_audit.json", "sha256": "e5e913e391ffec872338a3e3e2b776f0cf8786e9c98a6c246cfbeb3b67a914d3", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "reports/session17_e3_results.json", "sha256": "d338b1f8b0c359f63c52d37d9ddcef0b838887c859f0f716201c5612ad654bc9", "recorded_in": "audit_time_snapshot_only"},
+      {"path": "reports/session21_faithfulness_results.json", "sha256": "604848682b8b0cdedfd97acd5a15a0eecfa563626db5b80b019480cffa9b1b7c", "recorded_in": "audit_time_snapshot_only"},
+      {"path": "reports/adjudication_v2/h2_analysis.json", "sha256": "ca857d1fb9ebaf10a50e9901359cc1eff808c0402ad750aec7918ddb354c470c", "recorded_in": "reports/session23b_hash_ledger.json"},
+      {"path": "reports/adjudication_v2/hypothesis_verdicts.json", "sha256": "ca11da815a0b598ae1b4b1c90f3046948c2a7dd0b52164af3a97371d4f50055e", "recorded_in": "audit_time_snapshot_only"},
+      {"path": "reports/adjudication_v2/rq_verdicts.json", "sha256": "469e0f34631043dd102e23f4babcfb034695848c7c4b0f7a6fbd14c85896dd0a", "recorded_in": "audit_time_snapshot_only"},
+      {"path": "reports/session23a_sensitivity_grouped_aligned.json", "sha256": "cc3adb63aad69622db43d3b7c5d78929ac6d748f6bc9bba87b16c429b98ab29e", "recorded_in": "reports/session23b_hash_ledger.json"}
+    ]
+  },
+  "external_evidence": {
+    "note": "Kept strictly separate from repository evidence; no external value was adopted into any repository record or claim.",
+    "fetches": [
+      {
+        "date": "2026-10-19",
+        "url": "https://huggingface.co/redlessone/DermLIP_ViT-B-16",
+        "observed": [
+          "license tag/field: cc-by-nc-4.0",
+          "model-card body: license cc-by-nc-nd-4.0",
+          "access gate text: DermLIP is released under CC BY-NC-ND 4.0 for non-commercial academic research; access conditions must be accepted to retrieve files"
+        ],
+        "purpose": "Session 23C license audit (F-23C-04)"
+      },
+      {
+        "date": "2026-10-19",
+        "source": "web search (Oikarinen reference attempt)",
+        "observed": "arXiv:2304.06129 resolves to 'Label-Free Concept Bottleneck Models' (Oikarinen, Das, Nguyen, Weng; ICLR 2023) - a different work from the proposal's characterization; ref 12 remains unresolved",
+        "purpose": "external re-verification attempt (F-23C-10); no adoption"
+      },
+      {
+        "date": "2026-10-19",
+        "source": "web search (ISIC 2018 attempt)",
+        "observed": "canonical release/challenge reference located as Codella et al., arXiv:1902.03368 (2019); not adopted (retired arm; no claim depends on it)",
+        "purpose": "external re-verification attempt (F-23C-10); no adoption"
+      }
+    ]
+  },
+  "session_summary": {
+    "findings": ["F-23C-01", "F-23C-02", "F-23C-03", "F-23C-04", "F-23C-05", "F-23C-06", "F-23C-07", "F-23C-08", "F-23C-09", "F-23C-10"],
+    "severity_counts": {"high": 1, "medium": 3, "low": 4, "info": 2},
+    "claim_audit_counts": {"reverified_23c": 18, "consistent_with_records": 26, "discrepancy_found": 5, "not_independently_verifiable": 1, "total": 50},
+    "tests_executed": 0,
+    "experiments_executed": 0,
+    "existing_files_modified": 0,
+    "git_mutations": 0,
+    "new_files": 5
+  },
+  "close_out": "Four deliverable hashes above; this ledger is excluded from self-hashing by convention. Session 23C did not certify the manuscript as submission-ready; see paper/session23c_publication_blockers.md for the ranked action list."
+}

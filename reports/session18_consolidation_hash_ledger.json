@@ -21,7 +21,7 @@
     {
       "path": "scripts/session18_consolidation_verify.py",
       "kind": "verifier",
-      "sha256": "a28fd7c33d4447317f167d315f99282a43611594329856a85cebffdc4bdb5fa8",
+      "sha256": "89267846b3df64b20697dcf19b1e8bb66e1700a8b67d4f09a60a1d8282ae4701",
       "note": "Read-only re-derivation of the E3 evidence chain: ledger hashes, input digests, anchors, per-case recomputations, decision cell, p-floor, environment lock."
     },
     {
