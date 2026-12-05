@@ -1,0 +1,36 @@
+{
+ "session": 34,
+ "title": "PD-CBM prefix-debiased soft CBM + lesion grouping + official-test eval",
+ "lesion_groups": {
+  "n_groups": 534,
+  "n_multi_case_groups": 0,
+  "n_cases_in_multi_groups": 0,
+  "note": "filename-stem proxy (bis-stripped); NOT patient IDs (none exist in Derm7pt meta)"
+ },
+ "evalA_prefix_grouped": {
+  "auroc_mean": {
+   "BB": 0.7673197942996601,
+   "STD-S": 0.763000087161161,
+   "PD-S": 0.755026584154101
+  },
+  "PD_minus_STD": {
+   "mean_diff": -0.007973503007060035,
+   "ci95_low": -0.010760416109793574,
+   "ci95_high": -0.005186589904326496,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  }
+ },
+ "evalB_lesion_grouped": {
+  "auroc_mean": {
+   "BB": 0.7961335308986316,
+   "STD-S": 0.7936755861588076
+  },
+  "n_repeats": 5
+ },
+ "evalC_official_test": {
+  "alignment_y_match": false,
+  "alignment_concepts_match": false
+ },
+ "runtime_seconds": 70.0
+}

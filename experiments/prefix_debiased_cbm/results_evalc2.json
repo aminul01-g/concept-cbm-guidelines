@@ -1,0 +1,48 @@
+{
+ "session": 34,
+ "eval": "C2_official_test_amended",
+ "deviation": "PD-06-filtered manifest rows (case_num 827/834 excluded) to match feature extraction; post-filter y/c alignment exact",
+ "alignment": {
+  "y_match": true,
+  "concepts_match": true,
+  "n_test": 393,
+  "n_pool_official_lesion_stem_overlap": 2,
+  "overlap_stems_sample": [
+   "AAL002",
+   "ADL387"
+  ]
+ },
+ "metrics": {
+  "BB": {
+   "auroc": 0.7880546075085324,
+   "accuracy": 0.7709923664122137,
+   "logloss": 0.48734408278892755
+  },
+  "STD-S": {
+   "auroc": 0.7866211604095563,
+   "accuracy": 0.7888040712468194,
+   "logloss": 0.4796063355600715
+  },
+  "PD-S": {
+   "auroc": 0.7791126279863482,
+   "accuracy": 0.7786259541984732,
+   "logloss": 0.4877057011539584
+  },
+  "OR7": {
+   "auroc": 0.9180034129692832,
+   "accuracy": 0.8625954198473282,
+   "logloss": 0.3438599275670139
+  }
+ },
+ "PD_minus_STD_bootstrap": {
+  "point": -0.0074085262512672626,
+  "ci95_low": -0.018393163654792703,
+  "ci95_high": 0.0027500120267898182
+ },
+ "STD_minus_BB_bootstrap": {
+  "point": -0.0019255865180838878,
+  "ci95_low": -0.033441788316454724,
+  "ci95_high": 0.031041876495861258
+ },
+ "runtime_seconds": 9.6
+}

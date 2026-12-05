@@ -1,0 +1,297 @@
+{
+ "session": 33,
+ "title": "Agent identifiability: guideline (G) vs unconstrained (U) bank authoring",
+ "model": "qwen2.5:3b",
+ "temperature": 0.7,
+ "n_draws_per_arm": 10,
+ "n_errors": 1,
+ "aborted_per_prereg_rule": false,
+ "n_diverged_pairs": 9,
+ "identifiability_decision_rule": "H2 testable only if >=7/10 pairs diverge (Jaccard>0)",
+ "H2_testable": true,
+ "downstream_G_minus_U": {
+  "mean_diff_G_minus_U": -0.01585364672612995,
+  "n_pairs": 9,
+  "ci95": [
+   -0.06634882539657794,
+   0.03464153194431803
+  ]
+ },
+ "pairs": [
+  {
+   "draw": 0,
+   "valid_pair": true,
+   "jaccard_distance": 0.8,
+   "G_bank": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "U_bank": [
+    "pigment_network",
+    "dots_and_globules",
+    "diameter"
+   ],
+   "G_annotated_cov": 0.42857142857142855,
+   "U_annotated_cov": 0.2857142857142857,
+   "G_criteria_cov": 0.42857142857142855,
+   "U_criteria_cov": 0.2857142857142857,
+   "G_matched": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "G_downstream_auroc": 0.6174496644295302,
+   "U_matched": [
+    "pigment_network",
+    "dots_and_globules"
+   ],
+   "U_downstream_auroc": 0.7104854876666957
+  },
+  {
+   "draw": 1,
+   "valid_pair": true,
+   "jaccard_distance": 0.8888888888888888,
+   "G_bank": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "U_bank": [
+    "pigment_network",
+    "pigmentation",
+    "diameter",
+    "elevation",
+    "border_irregularity",
+    "colour_variegation",
+    "ulceration"
+   ],
+   "G_annotated_cov": 0.42857142857142855,
+   "U_annotated_cov": 0.2857142857142857,
+   "G_criteria_cov": 0.42857142857142855,
+   "U_criteria_cov": 0.2857142857142857,
+   "G_matched": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "G_downstream_auroc": 0.6174496644295302,
+   "U_matched": [
+    "pigment_network",
+    "pigmentation"
+   ],
+   "U_downstream_auroc": 0.6454283971062494
+  },
+  {
+   "draw": 2,
+   "valid_pair": true,
+   "jaccard_distance": 0.8,
+   "G_bank": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "U_bank": [
+    "pigment_network",
+    "pigmentation",
+    "diameter"
+   ],
+   "G_annotated_cov": 0.42857142857142855,
+   "U_annotated_cov": 0.2857142857142857,
+   "G_criteria_cov": 0.42857142857142855,
+   "U_criteria_cov": 0.2857142857142857,
+   "G_matched": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "G_downstream_auroc": 0.6174496644295302,
+   "U_matched": [
+    "pigment_network",
+    "pigmentation"
+   ],
+   "U_downstream_auroc": 0.6454283971062494
+  },
+  {
+   "draw": 3,
+   "valid_pair": true,
+   "jaccard_distance": 0.8,
+   "G_bank": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "U_bank": [
+    "pigment_network",
+    "diameter",
+    "border_irregularity"
+   ],
+   "G_annotated_cov": 0.42857142857142855,
+   "U_annotated_cov": 0.14285714285714285,
+   "G_criteria_cov": 0.42857142857142855,
+   "U_criteria_cov": 0.14285714285714285,
+   "G_matched": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "G_downstream_auroc": 0.6174496644295302,
+   "U_matched": [
+    "pigment_network"
+   ],
+   "U_downstream_auroc": 0.5693541357970888
+  },
+  {
+   "draw": 4,
+   "valid_pair": true,
+   "jaccard_distance": 0.8,
+   "G_bank": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "U_bank": [
+    "pigment_network",
+    "dots_and_globules",
+    "diameter"
+   ],
+   "G_annotated_cov": 0.42857142857142855,
+   "U_annotated_cov": 0.2857142857142857,
+   "G_criteria_cov": 0.42857142857142855,
+   "U_criteria_cov": 0.2857142857142857,
+   "G_matched": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "G_downstream_auroc": 0.6174496644295302,
+   "U_matched": [
+    "pigment_network",
+    "dots_and_globules"
+   ],
+   "U_downstream_auroc": 0.7104854876666957
+  },
+  {
+   "draw": 5,
+   "valid_pair": false
+  },
+  {
+   "draw": 6,
+   "valid_pair": true,
+   "jaccard_distance": 0.8,
+   "G_bank": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "U_bank": [
+    "pigment_network",
+    "dots_and_globules",
+    "diameter"
+   ],
+   "G_annotated_cov": 0.42857142857142855,
+   "U_annotated_cov": 0.2857142857142857,
+   "G_criteria_cov": 0.42857142857142855,
+   "U_criteria_cov": 0.2857142857142857,
+   "G_matched": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "G_downstream_auroc": 0.6174496644295302,
+   "U_matched": [
+    "pigment_network",
+    "dots_and_globules"
+   ],
+   "U_downstream_auroc": 0.7104854876666957
+  },
+  {
+   "draw": 7,
+   "valid_pair": true,
+   "jaccard_distance": 0.8,
+   "G_bank": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "U_bank": [
+    "pigment_network",
+    "diameter",
+    "border_irregularity"
+   ],
+   "G_annotated_cov": 0.42857142857142855,
+   "U_annotated_cov": 0.14285714285714285,
+   "G_criteria_cov": 0.42857142857142855,
+   "U_criteria_cov": 0.14285714285714285,
+   "G_matched": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "G_downstream_auroc": 0.6174496644295302,
+   "U_matched": [
+    "pigment_network"
+   ],
+   "U_downstream_auroc": 0.5693541357970888
+  },
+  {
+   "draw": 8,
+   "valid_pair": true,
+   "jaccard_distance": 0.8,
+   "G_bank": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "U_bank": [
+    "pigment_network",
+    "diameter",
+    "border_irregularity"
+   ],
+   "G_annotated_cov": 0.42857142857142855,
+   "U_annotated_cov": 0.14285714285714285,
+   "G_criteria_cov": 0.42857142857142855,
+   "U_criteria_cov": 0.14285714285714285,
+   "G_matched": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "G_downstream_auroc": 0.6174496644295302,
+   "U_matched": [
+    "pigment_network"
+   ],
+   "U_downstream_auroc": 0.5693541357970888
+  },
+  {
+   "draw": 9,
+   "valid_pair": true,
+   "jaccard_distance": 0.8,
+   "G_bank": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "U_bank": [
+    "pigment_network",
+    "diameter",
+    "border_irregularity"
+   ],
+   "G_annotated_cov": 0.42857142857142855,
+   "U_annotated_cov": 0.14285714285714285,
+   "G_criteria_cov": 0.42857142857142855,
+   "U_criteria_cov": 0.14285714285714285,
+   "G_matched": [
+    "pigment_network",
+    "blue_whitish_veil",
+    "vascular_structures"
+   ],
+   "G_downstream_auroc": 0.6174496644295302,
+   "U_matched": [
+    "pigment_network"
+   ],
+   "U_downstream_auroc": 0.5693541357970888
+  }
+ ],
+ "runtime_seconds": 240.2
+}

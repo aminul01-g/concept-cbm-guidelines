@@ -1,0 +1,121 @@
+{
+ "session": 31,
+ "title": "Cross-dataset transfer Derm7pt <-> PH2 (binary encoding, ResNet-50)",
+ "gate": {
+  "within_PH2_BB_auroc": 0.95421875,
+  "within_PH2_OR5_auroc": 0.93953125,
+  "thresholds": {
+   "BB": 0.9,
+   "OR5": 0.88
+  }
+ },
+ "gate_passed": true,
+ "n_derm_pool": 534,
+ "n_ph2": 200,
+ "n_ph2_melanoma": 40,
+ "metrics": [
+  {
+   "direction": "Derm7pt->PH2",
+   "condition": "BB",
+   "auroc": 0.8081,
+   "accuracy_at_half_of_score": 0.825,
+   "logloss": 0.4523,
+   "calib_slope": 0.4997
+  },
+  {
+   "direction": "Derm7pt->PH2",
+   "condition": "CBM5-S",
+   "auroc": 0.81,
+   "accuracy_at_half_of_score": 0.855,
+   "logloss": 0.3858,
+   "calib_slope": 0.8393
+  },
+  {
+   "direction": "Derm7pt->PH2",
+   "condition": "CBM5-L",
+   "auroc": 0.7389,
+   "accuracy_at_half_of_score": 0.825,
+   "logloss": 0.4314,
+   "calib_slope": 0.7117
+  },
+  {
+   "direction": "Derm7pt->PH2",
+   "condition": "OR5",
+   "auroc": 0.8939,
+   "accuracy_at_half_of_score": 0.785,
+   "logloss": 0.3852,
+   "calib_slope": 0.762
+  },
+  {
+   "direction": "Derm7pt->PH2",
+   "condition": "RULE5",
+   "auroc": 0.9358,
+   "accuracy_at_half_of_score": 0.615,
+   "logloss": NaN,
+   "calib_slope": NaN
+  },
+  {
+   "direction": "PH2->Derm7pt",
+   "condition": "BB",
+   "auroc": 0.6655,
+   "accuracy_at_half_of_score": 0.7004,
+   "logloss": 0.7832,
+   "calib_slope": 0.2523
+  },
+  {
+   "direction": "PH2->Derm7pt",
+   "condition": "CBM5-S",
+   "auroc": 0.7297,
+   "accuracy_at_half_of_score": 0.7453,
+   "logloss": 0.551,
+   "calib_slope": 0.5884
+  },
+  {
+   "direction": "PH2->Derm7pt",
+   "condition": "CBM5-L",
+   "auroc": 0.6738,
+   "accuracy_at_half_of_score": 0.721,
+   "logloss": 0.6561,
+   "calib_slope": 0.3669
+  },
+  {
+   "direction": "PH2->Derm7pt",
+   "condition": "OR5",
+   "auroc": 0.9039,
+   "accuracy_at_half_of_score": 0.8015,
+   "logloss": 0.4243,
+   "calib_slope": 1.223
+  },
+  {
+   "direction": "PH2->Derm7pt",
+   "condition": "RULE5",
+   "auroc": 0.9445,
+   "accuracy_at_half_of_score": 0.8202,
+   "logloss": NaN,
+   "calib_slope": NaN
+  }
+ ],
+ "contrasts_case_bootstrap": {
+  "Derm7pt->PH2 CBM5-L minus BB": {
+   "point": -0.06931583827616353,
+   "ci95_low": -0.14037277122447867,
+   "ci95_high": -0.004139969928745249
+  },
+  "Derm7pt->PH2 CBM5-S minus BB": {
+   "point": 0.0007781929383206081,
+   "ci95_low": -0.0463809668973079,
+   "ci95_high": 0.04128994341713821
+  },
+  "PH2->Derm7pt CBM5-L minus BB": {
+   "point": 0.008870308997490585,
+   "ci95_low": -0.03429306571396677,
+   "ci95_high": 0.05366161222775025
+  },
+  "PH2->Derm7pt CBM5-S minus BB": {
+   "point": 0.06426430147992862,
+   "ci95_low": 0.02915033757541208,
+   "ci95_high": 0.10140305595308437
+  }
+ },
+ "runtime_seconds": 23.0
+}

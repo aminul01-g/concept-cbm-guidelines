@@ -1,0 +1,244 @@
+{
+ "session": 30,
+ "title": "Prefix-grouped vs random CV x 3-level vs binary concept encoding",
+ "preregistration": "research_audit/EXPERIMENTAL_IMPROVEMENT_PLAN.md (Session 30, filed before execution)",
+ "config": {
+  "protocol_version": "v2_primary_S24matched_regularization",
+  "C_BB": 0.01,
+  "C_concept": 0.01,
+  "C_label_cbm": 1.0,
+  "C_oracle": 1.0,
+  "n_repeats": 10,
+  "n_splits": 5,
+  "n_pca": 128,
+  "random_seed_base": 20261205,
+  "group_seed_base": 777000,
+  "n_cases": 534,
+  "n_melanoma": 149,
+  "n_prefix_groups": 33,
+  "label_head_training": "sequential: label head fitted on train-fold concept-head predictions (Koh et al. convention, matching S24); in-sample concept probabilities for train cases (declared limitation)"
+ },
+ "versions": {
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+ },
+ "level_mapping_raw_to_int": {
+  "pigment_network": {
+   "absent": 0,
+   "typical": 1,
+   "atypical": 2
+  },
+  "streaks": {
+   "absent": 0,
+   "irregular": 2,
+   "regular": 1
+  },
+  "pigmentation": {
+   "absent": 0,
+   "diffuse irregular": 2,
+   "localized irregular": 2,
+   "diffuse regular": 1
+  },
+  "regression_structures": {
+   "absent": 0,
+   "combinations": 1,
+   "white areas": 1,
+   "blue areas": 1
+  },
+  "dots_and_globules": {
+   "absent": 0,
+   "irregular": 2,
+   "regular": 1
+  },
+  "blue_whitish_veil": {
+   "absent": 0,
+   "present": 1
+  },
+  "vascular_structures": {
+   "arborizing": 1,
+   "absent": 0,
+   "hairpin": 1,
+   "dotted": 2,
+   "within regression": 1,
+   "comma": 1,
+   "linear irregular": 2,
+   "wreath": 1
+  }
+ },
+ "binary_mapping_raw_to_int": {
+  "pigment_network": {
+   "absent": 0,
+   "typical": 0,
+   "atypical": 1
+  },
+  "streaks": {
+   "absent": 0,
+   "irregular": 1,
+   "regular": 0
+  },
+  "pigmentation": {
+   "absent": 0,
+   "diffuse irregular": 1,
+   "localized irregular": 1,
+   "diffuse regular": 0
+  },
+  "regression_structures": {
+   "absent": 0,
+   "combinations": 1,
+   "white areas": 1,
+   "blue areas": 1
+  },
+  "dots_and_globules": {
+   "absent": 0,
+   "irregular": 1,
+   "regular": 0
+  },
+  "blue_whitish_veil": {
+   "absent": 0,
+   "present": 1
+  },
+  "vascular_structures": {
+   "arborizing": 0,
+   "absent": 0,
+   "hairpin": 0,
+   "dotted": 1,
+   "within regression": 0,
+   "comma": 0,
+   "linear irregular": 1,
+   "wreath": 0
+  }
+ },
+ "sanity_vs_session24_random_arm": {
+  "r50": {
+   "BB_random_ours": 0.7936616403730498,
+   "BB_S24": 0.8044,
+   "OR7_random_ours": 0.9571280397454893,
+   "OR7_S24": 0.9578
+  },
+  "dermlip": {
+   "BB_random_ours": 0.8881181905342979,
+   "BB_S24": 0.8918,
+   "OR7_random_ours": 0.9571280397454893,
+   "OR7_S24": 0.9578
+  }
+ },
+ "contrasts_repeat_level": {
+  "H-A r50 BB random-grouped": {
+   "mean_diff": 0.02634184607338975,
+   "sd": 0.01832674861862015,
+   "ci95_low": 0.01323167988507149,
+   "ci95_high": 0.03945201226170801,
+   "wilcoxon_p": 0.009765625,
+   "n_repeats": 10,
+   "wilcoxon_p_holm6": 0.029296875
+  },
+  "H-A r50 CBM3-L-3lvl random-grouped": {
+   "mean_diff": 0.015968796304366796,
+   "sd": 0.024215876057955096,
+   "ci95_low": -0.001354197867821056,
+   "ci95_high": 0.033291790476554645,
+   "wilcoxon_p": 0.10546875,
+   "n_repeats": 10,
+   "wilcoxon_p_holm6": 0.2109375
+  },
+  "H-B r50 OR7 3lvl-bin grouped": {
+   "mean_diff": -0.002233068944478378,
+   "sd": 0.0013738865073086991,
+   "ci95_low": -0.003215888145501572,
+   "ci95_high": -0.0012502497434551839,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10,
+   "wilcoxon_p_holm6": 0.01171875
+  },
+  "H-A dermlip BB random-grouped": {
+   "mean_diff": 0.012885906040268503,
+   "sd": 0.009756562177119694,
+   "ci95_low": 0.005906481908333747,
+   "ci95_high": 0.01986533017220326,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10,
+   "wilcoxon_p_holm6": 0.01171875
+  },
+  "H-A dermlip CBM3-L-3lvl random-grouped": {
+   "mean_diff": 0.0034341497428745926,
+   "sd": 0.01537016497457807,
+   "ci95_low": -0.0075610039175982545,
+   "ci95_high": 0.01442930340334744,
+   "wilcoxon_p": 0.322265625,
+   "n_repeats": 10,
+   "wilcoxon_p_holm6": 0.322265625
+  },
+  "H-B dermlip OR7 3lvl-bin grouped": {
+   "mean_diff": -0.002233068944478378,
+   "sd": 0.0013738865073086991,
+   "ci95_low": -0.003215888145501572,
+   "ci95_high": -0.0012502497434551839,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10,
+   "wilcoxon_p_holm6": 0.01171875
+  },
+  "H-C r50 CBM3-L-3lvl minus BB grouped": {
+   "mean_diff": -0.044432145036171856,
+   "sd": 0.014945509953949596,
+   "ci95_low": -0.055123518794983006,
+   "ci95_high": -0.03374077127736071,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  },
+  "H-C dermlip CBM3-L-3lvl minus BB grouped": {
+   "mean_diff": -0.03912664516691362,
+   "sd": 0.010426720040498856,
+   "ci95_low": -0.04658547135450721,
+   "ci95_high": -0.031667818979320035,
+   "wilcoxon_p": 0.001953125,
+   "n_repeats": 10
+  }
+ },
+ "contrasts_case_bootstrap_oof": {
+  "H-A r50 BB random-grouped": {
+   "point": 0.026034465579834597,
+   "ci95_low": 0.013959958071278852,
+   "ci95_high": 0.03917238713339072
+  },
+  "H-A r50 CBM3-L-3lvl random-grouped": {
+   "point": 0.022612970797527825,
+   "ci95_low": 0.0012501533881010024,
+   "ci95_high": 0.04572495900722079
+  },
+  "H-B r50 OR7 3lvl-bin grouped": {
+   "point": -0.0016369633225328387,
+   "ci95_low": -0.007564337394589232,
+   "ci95_high": 0.0036405133019668102
+  },
+  "H-A dermlip BB random-grouped": {
+   "point": 0.012719640094354855,
+   "ci95_low": 0.006550977090847412,
+   "ci95_high": 0.01919327578478936
+  },
+  "H-A dermlip CBM3-L-3lvl random-grouped": {
+   "point": 0.002109449984342276,
+   "ci95_low": -0.01688666704093631,
+   "ci95_high": 0.02179989202235757
+  },
+  "H-B dermlip OR7 3lvl-bin grouped": {
+   "point": -0.001627630538318946,
+   "ci95_low": -0.0073034459357808335,
+   "ci95_high": 0.0037061287433772395
+  },
+  "H-C r50 CBM3-L-3lvl minus BB grouped": {
+   "point": -0.010841141407016225,
+   "ci95_low": -0.04131726552121574,
+   "ci95_high": 0.02170676290173973
+  },
+  "H-C dermlip CBM3-L-3lvl minus BB grouped": {
+   "point": -0.014819610587908965,
+   "ci95_low": -0.04081619432927908,
+   "ci95_high": 0.008558794581008325
+  }
+ },
+ "runtime_seconds_total": 179.6
+}
