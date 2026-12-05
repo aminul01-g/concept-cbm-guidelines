@@ -315,3 +315,78 @@ overlap and legibility after two rendering defects were found and fixed.
 narrowing the claim; one (R2-3) is answered only by disclosure; one (R2-6) remains unresolved. The
 paper's central claim is unchanged and its evidence base is larger. The reviewer would still not call
 this a method contribution.
+
+---
+
+## Round 3 — adversarial review of revision 2.2 (Sessions 28–29 material)
+
+Round 2 left **R2-6** open: "no comparison against the CBM architectures the field uses". That was the
+one objection that could change a verdict. Sessions 28–29 close it and raise six new objections, three
+of which are only partially answered.
+
+**R3-1 (Validity) — "Your CEM is not the CEM paper's CEM."**
+*Concern:* the baseline runs on frozen features with 3-level concepts and no training-time
+interventions, and the nonlinear/distilled heads are re-implemented from a description.
+*Evidence:* `PROTOCOL_ADDENDUM_S28.md` (condition specification), manuscript §11.11.
+*Severity:* medium.
+*Resolution:* **disclosed, not resolved.** The paper describes it as an adaptation and makes no claim
+of reproducing the authors' reported numbers. The claim it supports is narrow and appropriate:
+*on this frozen feature space, replacing the label head family does not change the mediation verdict.*
+
+**R3-2 (Design) — "The architecture null is an artefact of the feature space."**
+*Concern:* every condition consumes 128 PCA components of a frozen encoder, where the black box itself
+reaches only 0.804 AUROC (ResNet-50). If the features cap representable performance, all heads may
+cluster for reasons that have nothing to do with concept mediation.
+*Evidence:* §6.9 (all conditions share the projection), `C1HYB7 − BB = +0.0007` (the bypass adds
+nothing, so the concept pathway is not the bottleneck), and the fact that the same harness *does*
+separate conditions elsewhere (`OR7 − C1L = +0.150`).
+*Severity:* **high**.
+*Resolution:* **partially resolved.** The hybrid anchor and the large `OR7` separation argue against a
+saturated feature space, but a claim about architecture-in-general would require end-to-end training,
+which is outside this revision. The paper's sentence is scoped to "on identical frozen features",
+which is exactly the comparison the cost claim is about.
+
+**R3-3 (Interpretation) — "Two cohorts, two answers; which one is the result?"**
+*Concern:* §6.2 says equivalent at 0.05; §6.10 reports −0.0264 with an interval excluding zero. A
+reader will read one of them as the refutation of the other.
+*Evidence:* `ph2_replication.json`, `analysis_r50.json`.
+*Severity:* medium.
+*Resolution:* **resolved by scoping, not by choosing.** Both are cohort-specific measurements of the
+same contrast; the PH² interval lies inside the declared 0.05 margin, so it does not contradict the
+equivalence verdict, and it does show that on that cohort the cost is not zero. The abstract states
+both, in that order, and says the equivalence verdict is a statement about Derm7pt.
+
+**R3-4 (Statistics) — "40 positives is not a replication."**
+*Concern:* PH² cannot test equivalence at any margin used here; calling it external evidence is
+overreach.
+*Evidence:* `contrasts.C1L5_minus_BB.power` (detection floor 0.034); protocol S29-H3.
+*Severity:* medium.
+*Resolution:* **resolved.** The protocol forbade an equivalence claim before execution, the paper
+labels it a consistency check, and the only claims it carries are directional. The audit (§14.3)
+states the same.
+
+**R3-5 (Attribution) — "Your concept-prediction conclusion now rests on an encoding argument."**
+*Concern:* the Derm7pt gap is attributed to concept prediction; on PH² there is no gap and the
+explanation offered is encoding granularity (21 profiles, 93.50% ceiling). Cohort, bank size and
+granularity differ simultaneously.
+*Evidence:* S27 census, §6.8, §6.10, `S29-C2`.
+*Severity:* medium.
+*Resolution:* **partially resolved.** The encoding explanation is coherent with the S27 theorem and
+predicts the direction of the difference, but the cohort cannot separate the three confounded factors.
+The paper says "most parsimonious reading, not an identified effect" and the audit repeats it.
+
+**R3-6 (Reproducibility) — "Revision 2.1 claimed bit-exact reproduction; now you say 3e-4."**
+*Concern:* if a claimed exactness was wrong, what else in the reproduction story is overstated?
+*Evidence:* `PROTOCOL_DEVIATIONS_S28.md` §S28-D1; the failure was diagnosed before any result was
+inspected; all 50 folds match the ledger's selected hyper-parameters; materiality is 5e-5 AUROC.
+*Severity:* medium.
+*Resolution:* **resolved as a correction, unresolved as a precedent.** The register now distinguishes
+"bit-exact" (DermLIP, 2.3e-13) from "reproducible to optimiser tolerance" (ResNet-50, 3e-4), and no
+verdict depends on the difference.
+
+**Net effect of round 3.** The high-severity objection that motivated this revision (R2-6) is closed
+with a powered null. Three new objections are answered, two are partially answered with the residual
+stated in the paper (R3-2 feature space, R3-5 confounded cohort), and one is a correction. The paper
+is now harder to reject on "you did not test the architectures" and easier to reject on "your
+external cohort is too small to carry the second claim" — which the manuscript concedes in advance.
+A method contribution is still absent, so the venue assessment does not change.

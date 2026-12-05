@@ -219,3 +219,58 @@ the third self-correction in this project, and the pattern is consistent: the er
 Because the same script reproduces the published census on 1,011 cases exactly, and then applies the
 identical estimator to 534 cases. The estimator is validated on someone else's published result before
 it is used on ours. That is the strongest form of methodological transfer available without new data.
+
+---
+
+## 11. Revision 2.2 — the architecture control and the external cohort
+
+Two questions are now answerable that were not before, and one claim had to be narrowed. In defence
+terms that is the best shape a revision can have, because it means the examiner's two strongest
+objections have been met *and* the answers have changed what we are entitled to say.
+
+**Question: "You never compared against the architectures the field actually uses (CEM, hybrid,
+nonlinear or distilled heads). Doesn't that invalidate the cost claim?"**
+No, and the test now exists rather than being conceded. All four were fitted on the same 534 cases,
+the same frozen features and the same 50 folds, with the Session-24 training loop imported so that
+only the architecture varies. Every contrast is equivalent at a 0.02–0.05 AUROC margin, the smallest
+Holm-adjusted p is 0.13, and the design could have detected 0.018–0.025 — this is a powered null, not
+an absence of evidence. Stronger still, the embedding architecture closes **3.2%** (ResNet-50) and
+**10.3%** (DermLIP) of the true-concept gap, so the claim that the shortfall is upstream of the label
+head survives the architecture designed to fix it.
+
+**Question: "Is 'no cost' a property of the task or of your cohort?"**
+Of the cohort — and that is a correction we made, not one that was forced on us. On PH², a different
+hospital, device and annotation vocabulary, the same pipeline gives a hard-bottleneck deficit of
+**−0.0264 [−0.0524, −0.0052]**. Inside the 0.05 margin, so the equivalence verdict is not refuted, but
+an interval excluding zero, so "no cost" is wrong out of cohort. The defensible sentence is: *no
+material cost on Derm7pt, a small detectable cost on PH², and the soft bottleneck halves it.* That is
+registered as `S29-C1`.
+
+**Question: "Then what does travel?"**
+Two things, and one thing that does not. The **rule-form result travels**: a 2-parameter head encoding
+the published seven-point rule matches a 22-parameter free head (−0.0025 [−0.0119, +0.0065]) on PH²,
+which is the first out-of-cohort support for it. The **concept-prediction attribution does not travel**:
+on PH² the true-concept reference buys **+0.0005** where it buys +0.062 to +0.150 on Derm7pt. The
+explanation is in our own Session-27 result: PH²'s five-concept encoding collapses 200 cases into 21
+profiles and caps accuracy at 93.50%, so there is nothing left for better concept prediction to
+recover. Concept prediction binds only while the encoding retains label information. That narrows
+§6.3, and it is registered as `S29-C2`.
+
+**Question: "Isn't a 200-case cohort too small to conclude anything?"**
+It is too small to conclude *equivalence*, which is why the protocol forbade that claim before the
+run and why the paper calls it a consistency check with a 0.034 detection floor. It is not too small
+to detect a −0.026 deficit, to show a rule-head equivalence of −0.003, or to measure an encoding
+ceiling — and it is the only public dermoscopic cohort with clinician-annotated criteria other than
+Derm7pt, obtained from a mirror because the official distribution point now returns 404 (`S29-D1`).
+
+**Question: "You claimed bit-exact reproduction in revision 2.1. Now you say 3e-4."**
+Correct, and we corrected it ourselves before looking at any architecture result. The ResNet-50
+out-of-fold artifact is reproducible to 3e-4 in probability and 5e-5 in AUROC, not exactly; the cause
+is L-BFGS's stopping tolerance on an ill-conditioned projection (three thread counts give three
+different answers, none matching the file); the DermLIP artifact is bit-exact at 2.3e-13. No verdict
+moves — every interval is two orders of magnitude wider — but the word "bit-exact" is retracted for
+that arm and registered as `S28-C1`.
+
+**One-sentence defence of the revision.** The strongest architecture test the literature offers
+leaves the decomposition intact, and the first external cohort shows exactly which parts of it are
+properties of the world and which are properties of the encoding.

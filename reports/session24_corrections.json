@@ -1,6 +1,6 @@
 {
   "schema": "claim_corrections/v1",
-  "session": "24-27",
+  "session": "24-29",
   "created": "2026-12-05",
   "scope": "corrections produced by the independent scientific audit and the powered re-evaluation. The frozen v2 evidence base and the v1.0 manuscript are preserved byte-identically; each entry states the frozen record, the correction, and the artifact that carries it.",
   "entries": [
@@ -225,6 +225,85 @@
       "frozen_record": "reports/session22_audit.json and reports/session23a_remediation.json pin the sha256 of README.md as a living-document entry state (a97a2dcf... then 81241f38... after revision 2.0).",
       "defect": "the digest guard is intentional (it detects silent drift), so editing README for revision 2.1 fails two verifiers until the revision is registered.",
       "correction": "README.md updated for revision 2.1 (3.1 headline, encoding bound, findings table, correction count, figure range, session27 report) and the successor digest eb532486... registered in both verifier AUTHORISED_REVISIONS tables with this entry as the authorising record.",
+      "residual": "the guard still detects any unregistered change; only this one successor is authorised.",
+      "artifacts": [
+        "scripts/session22_audit_verify.py",
+        "scripts/session23a_remediation_verify.py",
+        "README.md"
+      ],
+      "affects": [
+        "tests/test_session22_audit.py::test_verifier_passes",
+        "tests/test_session23a_remediation.py::test_verifier_passes"
+      ]
+    },
+    {
+      "id": "S28-C1",
+      "severity": "medium",
+      "frozen_record": "Revision 2.1 and the Session-24 reproducibility notes describe the out-of-fold artifacts as reproducible/bit-exact, and the Session-28 protocol's integrity gate required max |delta| = 0.0.",
+      "defect": "Bit-exactness is unattainable for the ResNet-50 arm: LogisticRegression's L-BFGS stops on a gradient tolerance, so its solution depends on BLAS reduction order. Re-running session24's own run_cv reproduces its stored BB__r0 only to 3.26e-4, and three thread counts give 3.19e-4 / 4.26e-4 / 3.20e-4, none matching the file. The DermLIP arm reproduces to 2.3e-13, so the defect is the R50 artifact's conditioning, not the pipeline.",
+      "correction": "The S28 gate was replaced (before any architecture contrast was inspected) by exact structural identity of all 50 folds' selected hyper-parameters (0 mismatches) plus a 1e-3 magnitude bound; measured materiality is 5.2e-5 AUROC and 7e-5 on the C1L-BB contrast. Manuscript 9.4 and the audit now state 'reproducible to optimiser tolerance' for R50 and 'bit-exact' for DermLIP.",
+      "residual": "No verdict changes: the perturbation is two orders of magnitude below every interval used. The phrase 'bit-exact' must not be attached to the R50 arm anywhere in the project.",
+      "artifacts": [
+        "research_audit/PROTOCOL_DEVIATIONS_S28.md",
+        "reports/session28_architectural_baselines/results_r50.json"
+      ],
+      "affects": [
+        "paper/manuscript_v2.md 9.4",
+        "reports/session28_architectural_baselines/FINDINGS.md"
+      ]
+    },
+    {
+      "id": "S29-C1",
+      "severity": "high",
+      "frozen_record": "Revision 2.1 contribution B1 and 6.2: 'concept mediation is equivalent to the black box at a 0.05 AUROC margin (delta = +0.004)'; 6.3: 'no detected cost'.",
+      "defect": "The equivalence verdict was stated without cohort scope. On PH2 the identical pipeline gives C1L5 - BB = -0.0264 [-0.0524, -0.0052]: inside the 0.05 margin, but an interval excluding zero, i.e. a small and detectable cost of a hard bottleneck.",
+      "correction": "The claim is scoped: no material cost on Derm7pt (equivalence at 0.05, two encoders, four head families); a small detectable cost on PH2 that the smaller cohort could not have resolved. The soft bottleneck halves it (-0.0127, interval spanning zero), so the cost is head-dependent, as 6.4 already says.",
+      "residual": "PH2 has 40 positives and a 0.034 detection floor, so it can neither confirm nor refute equivalence; both cohorts are reported with their intervals and neither is described as replication of the other.",
+      "artifacts": [
+        "reports/session29_external_replication/ph2_replication.json",
+        "research_audit/PROTOCOL_ADDENDUM_S29.md"
+      ],
+      "affects": [
+        "paper/manuscript_v2.md Abstract, 6.2, 6.3, 6.10, 11.1",
+        "research_audit/FINAL_RESEARCH_ASSESSMENT.md B1"
+      ]
+    },
+    {
+      "id": "S29-C2",
+      "severity": "high",
+      "frozen_record": "Revision 2.1 6.3 and the abstract: the shortfall to the true-concept reference ('OR7 - C1L = +0.150') locates 'the remaining constraint in concept prediction'.",
+      "defect": "Stated as a property of the task rather than of the encoding. On PH2, OR5 - C1L5 = +0.0005 [-0.0478, +0.0522] against +0.062 (DermLIP) and +0.150 (R50) on Derm7pt, while the five-concept three-level encoding collapses 200 cases into 21 profiles and caps accuracy at 93.50%.",
+      "correction": "The attribution is scoped: concept prediction binds only while the encoding retains label information; when the encoding is coarse, the concept pathway saturates and a true-concept reference buys nothing. This is an out-of-cohort instance of the Session-27 encoding thesis.",
+      "residual": "PH2 differs from Derm7pt in cohort, concept-set size and encoding granularity simultaneously, so the comparison cannot identify which of the three produces the difference; the manuscript says so and reports PH2 as a consistency check.",
+      "artifacts": [
+        "reports/session29_external_replication/ph2_replication.json"
+      ],
+      "affects": [
+        "paper/manuscript_v2.md Abstract, 6.3, 6.9, 6.10, 13",
+        "research_audit/FINAL_RESEARCH_ASSESSMENT.md B3"
+      ]
+    },
+    {
+      "id": "S29-C3",
+      "severity": "low",
+      "frozen_record": "PROTOCOL_ADDENDUM_S29 S29-H3's decision rule, applied mechanically to all five declared contrasts.",
+      "defect": "The rule was written for equivalence-type claims ('contradiction iff the interval excludes +/-0.10 with the opposite sign; consistent iff |point| <= 0.05'). Applied to OR5 - C1L5, whose Derm7pt reference is a positive finding of +0.150, it returns 'consistent' for +0.0005 -- a label that is not evidence of replication.",
+      "correction": "The mechanical label is retained in the artifact and is not overwritten; PROTOCOL_DEVIATIONS_S29 S29-D2 states why it is uninterpretable for that contrast and gives the interpretable statement (the measured contrast and its interval).",
+      "residual": "A reader who filters the artifact by the verdict field will misread that one row; the deviations file is the reading instruction.",
+      "artifacts": [
+        "research_audit/PROTOCOL_DEVIATIONS_S29.md",
+        "reports/session29_external_replication/ph2_replication.json"
+      ],
+      "affects": [
+        "reports/session29_external_replication/FINDINGS.md"
+      ]
+    },
+    {
+      "id": "S29-C4",
+      "severity": "low",
+      "frozen_record": "reports/session22_audit.json and reports/session23a_remediation.json pin the sha256 of README.md as a living-document entry state (a97a2dcf... then 81241f38..., then eb532486... after revision 2.1).",
+      "defect": "the digest guard is intentional (it detects silent drift), so editing README for revision 2.2 fails both verifiers until the revision is registered.",
+      "correction": "README.md updated for revision 2.2 (architecture and external-cohort headline rows, correction count, session-28/29 report directories) and the successor digest c7f36360... registered in both verifier AUTHORISED_REVISIONS tables with this entry as the authorising record.",
       "residual": "the guard still detects any unregistered change; only this one successor is authorised.",
       "artifacts": [
         "scripts/session22_audit_verify.py",

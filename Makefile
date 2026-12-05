@@ -3,7 +3,7 @@
 
 PY := .venv/bin/python
 
-.PHONY: help verify figures figures-v2 manuscript pdf deck all session24 session25 session26 session27 pdf-v2
+.PHONY: help verify figures figures-v2 manuscript pdf deck all session24 session25 session26 session27 session28 session29 pdf-v2
 
 help:
 	@echo "make verify      # run the full 790-test evidence suite"
@@ -15,6 +15,9 @@ help:
 	@echo "make session24   # powered re-evaluation (both encoders) + analysis + controls"
 	@echo "make session25   # attribution-convention analysis on the frozen C3 checkpoint"
 	@echo "make session26   # metadata audit of the Derm7pt directory prefix"
+	@echo "make session27   # rough-set encoding ceiling"
+	@echo "make session28   # architectural baselines (CEM, nonlinear, distilled, hybrid) + analysis"
+	@echo "make session29   # PH2 external consistency check"
 	@echo "make pdf-v2      # rebuild paper/manuscript_v2.pdf from paper/manuscript_v2.md"
 
 verify:
@@ -57,6 +60,13 @@ pdf-v2:
 
 session27:
 	$(PY) scripts/session27_consistency_bound.py
+
+session28:
+	$(PY) scripts/session28_architectural_baselines.py --encoder r50 --encoder dermlip
+	$(PY) scripts/session28_architectural_analysis.py
+
+session29:
+	$(PY) scripts/session29_external_replication.py
 
 all: figures manuscript pdf deck
 	@echo "Final outputs: paper/manuscript.pdf, docs/defence/Concept_CBM_Defence_Presentation.pptx"

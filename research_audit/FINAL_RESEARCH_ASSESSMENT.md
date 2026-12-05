@@ -55,9 +55,9 @@ correction*.
 
 | # | Contribution | Evidence | Strength |
 |---|---|---|---|
-| B1 | On Derm7pt, a hard or soft concept bottleneck is **equivalent to a black-box probe on identical frozen features at a 0.05 AUROC margin** (Δ = +0.004), for two independent encoders | `reports/session24_powered/analysis_r50.json`, `analysis_dermlip.json` | strong: paired, nested, 534 cases, declared margins, two variance models, permutation control |
+| B1 | On Derm7pt, a hard or soft concept bottleneck is **equivalent to a black-box probe on identical frozen features at a 0.05 AUROC margin** (Δ = +0.004), for two independent encoders **and four head architectures**; **out of cohort (PH²) the same contrast is −0.026 [−0.052, −0.005]** — inside the margin but not zero, so the verdict is cohort-scoped | `reports/session24_powered/analysis_r50.json`, `analysis_dermlip.json`, `reports/session28_architectural_baselines/analysis_*.json`, `reports/session29_external_replication/ph2_replication.json` | strong on Derm7pt (paired, nested, 534 cases, declared margins, two variance models, permutation control, powered architecture null); medium out of cohort (n = 200, 40 positives) |
 | B2 | The **encoder dominates** every concept-layer choice by an order of magnitude: +0.087 to +0.109 AUROC on all conditions, with the mediation-cost DiD ≈ 0 | `cross_encoder.json` | strong |
-| B3 | **Three ceilings are distinct**: annotation (0 on the analysed pool), encoding (**97.38%** accuracy, a theorem), estimation (`OR7` reaches 90.88%, i.e. 6.5 points below the bound) — and the encoder sets how far a learned model gets | `condition_metrics_*.csv`, `reports/session27_consistency_bound/`, §6.3, §6.8 | strong as measurement; supersedes the v2.0 claim that annotation noise binds the oracle gap |
+| B3 | **Three ceilings are distinct**: annotation (0 on the analysed pool), encoding (**97.38%** accuracy, a theorem), estimation (`OR7` reaches 90.88%, i.e. 6.5 points below the bound) — and the encoder sets how far a learned model gets. The encoding ceiling replicates out of cohort (PH²: 21 profiles, **93.50%**), where the true-concept gap disappears entirely | `condition_metrics_*.csv`, `reports/session27_consistency_bound/`, `reports/session29_external_replication/ph2_replication.json`, §6.3, §6.8, §6.10 | strong as measurement; supersedes the v2.0 claim that annotation noise binds the oracle gap |
 | B4 | A **2-parameter monotone head encoding the published clinical rule** matches a 28–52-parameter free head within a 0.02 margin, and improves log-loss by 0.081–0.097 on a soft bottleneck | `analysis_*.json` H-C1, S-3 | strong for the equivalence; the calibration gain is a real trade with ≤0.018 AUROC |
 | B5 | The **clinical weights carry no detectable signal**: a weight-permuted control is equivalent in AUROC | `analysis_*.json` H-C3, S-7 | strong as a null; it caps the "guideline knowledge" claim |
 | B6 | A previously reported **"unfaithful explanation" result was a sign convention**; corrected, agreement is 0.7375/τ +0.533, and the residual is the per-concept reference constant | `attribution_results.json` | strong: both orientations reproduced from one checkpoint |
@@ -337,3 +337,85 @@ on this machine); no external cohort; no larger agent model.
 
 **Final commit:** the commit that carries this section. Its hash is in `git log -1` at the remote HEAD;
 recording it inside itself would be circular, so the two content commits above are named explicitly.
+
+---
+
+## A″. Did Session 28–29 change a verdict? (revision 2.2)
+
+**Asked for:** run the architectural baselines — "the only item that could change a verdict" — and then
+do external replication. **Delivered:** both, under frozen protocols, plus one reproducibility
+correction found on the way.
+
+The honest answer has two halves.
+
+**The architecture test did not change the verdict, and that is the result.** A Concept Embedding
+Model, a nonlinear concept-to-label head, a distilled head and a hybrid side channel were fitted on
+the identical 534 cases, features and 50 folds. Every declared contrast is equivalent at 0.02–0.05
+(largest +0.010, smallest Holm p = 0.13) and the design resolves 0.018–0.025, so this is a *powered*
+null. The best concept-only architecture closes **3.2%** (ResNet-50) and **10.3%** (DermLIP) of the
+`OR7 − C1L` gap, against a pre-registered 25% threshold, so §6.3's attribution to concept prediction
+survives the architecture that was designed to overturn it. Had it gone the other way, the abstract's
+equivalence claim would have been rewritten; that decision rule was fixed before execution.
+
+**The external cohort did change it — in scope, not in direction.** On PH²:
+
+- the **rule-head equivalence replicates** (−0.0025 [−0.0119, +0.0065]) — first out-of-cohort support
+  for B4;
+- the **mediation cost is small but non-zero** (−0.0264 [−0.0524, −0.0052]), so "no cost" is now a
+  statement about Derm7pt, not about concept mediation (`S29-C1`);
+- the **true-concept gap vanishes** (+0.0005 against +0.062/+0.150), because PH²'s five-concept
+  encoding collapses 200 cases into 21 profiles with a 93.50% ceiling — concept prediction binds only
+  while the encoding retains label information (`S29-C2`).
+
+**And one claim was wrong.** Revision 2.1 called the Session-24 ResNet-50 artifacts bit-reproducible.
+They are not (3e-4 in probability, 5e-5 in AUROC; DermLIP is bit-exact at 2e-13). Found by the
+Session-28 integrity gate before any architecture number was inspected, diagnosed as L-BFGS's
+stopping tolerance, registered as `S28-C1`. No verdict moves.
+
+**So: one verdict narrowed (B1's scope), one attribution narrowed (B3/§6.3), one measurement added
+(powered architecture null), one reproducibility claim retracted.** That is what the remaining work
+was worth.
+
+## B″. Contribution after 2.2
+
+| # | Contribution | Strength |
+|---|---|---|
+| B1 (scoped) | Concept mediation is equivalent to a black box on Derm7pt at 0.05, under logistic, softmax, embedding, nonlinear and distilled heads; on PH² the hard bottleneck costs 0.026 | strong on Derm7pt; medium out of cohort |
+| B10 (new) | **No CBM architecture closes the true-concept gap**: the published CEM, a nonlinear head and a distilled head close ≤10% of it, with a design that resolves 0.018–0.025 | strong (powered null on identical folds) |
+| B4 (extended) | The 2-parameter published-rule head matches a free head, now on a second cohort and annotation vocabulary | strong within Derm7pt; medium-high out of cohort |
+| B11 (new) | **The encoding decides where the constraint lives**: between 97.38% (179 profiles) and 93.50% (21 profiles) ceilings, the true-concept gap goes from +0.150 to +0.0005 | medium (cohort/encoding/size confounded) |
+
+## C″. Publishability after 2.2
+
+Unchanged in target and slightly stronger in defence. A reviewer can no longer object that the
+architectures were not tested, and the paper now pre-empts "your external cohort is too small" by
+conceding it. What remains missing for a flagship venue is a positive method contribution, and no
+amount of additional control fixes that. **Specialist venue (MICCAI iMIMIC / MIDL short) or a journal
+with major revision; not a flagship paper.**
+
+## D″. Competitiveness after 2.2
+
+The rigour position improves: powered nulls with pre-registered decision rules, an out-of-cohort
+consistency check, recorded deviations including one self-correction and one retracted exactness
+claim. The novelty position does not: the architecture result is a null, and the encoding-granularity
+thesis is adjacent to CBM-Suite (2026). The defensible summary is unchanged — a rigorous small-scale
+measurement study, competitive at specialist venues, not at flagship ones.
+
+## E″. What still prevents stronger publication potential
+
+1. **No second fully-annotated cohort exists publicly.** PH² has five of seven concepts and 40
+   positives; it can scope claims, not carry them. *Blocker: data.*
+2. **No positive method contribution.** Architecture is now excluded as the explanation for the
+   oracle gap; optimisation/regularisation/head-capacity are not separated.
+3. **0.02 margin unresolved** (1,774/688 cases). *Blocker: data size.*
+4. **Licence** for DermLIP unresolved; PH² not redistributable.
+5. **PH² confounds cohort, encoding granularity and bank size**; separating them needs a third cohort.
+
+## H″. What should happen next, by scientific value
+
+1. **Decompose the 6.5-point `OR7` shortfall** into optimisation, regularisation and head capacity —
+   the one remaining explanation the architecture test did not touch.
+2. **A 7-point-annotated second cohort.** Nobody has one; creating one (even 150 cases with two
+   annotators and an IRR estimate) would do more for this paper than any further analysis of Derm7pt.
+3. **Cut to a 9-page specialist submission** using §6.2–6.3, §6.8–6.10 and §8, with the register as an
+   appendix.

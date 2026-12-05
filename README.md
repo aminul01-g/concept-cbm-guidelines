@@ -1,15 +1,19 @@
 # What Does a Concept Bottleneck Cost?
 
-**Guideline-conditioned concept bottlenecks — research repository, revision 2.1**
+**Guideline-conditioned concept bottlenecks — research repository, revision 2.2**
 **Candidate:** Aminul · **Date:** 5 December 2026
 
 A preregistered study of whether clinical-guideline conditioning plus LLM-agent editing
 improves a concept bottleneck model (CBM) for dermoscopic melanoma triage, and whether the
 resulting explanation traces are mechanistically faithful.
 
-> **The short answer (revision 2.1).** Measured properly, a concept bottleneck is **not** materially
+> **The short answer (revision 2.2).** Measured properly, a concept bottleneck is **not** materially
 > worse than a black box on this dataset: every bottleneck is *equivalent* to a black-box probe at a
-> 0.05 AUROC margin on 534 cases with repeated nested cross-validation. The factor that dominates is
+> 0.05 AUROC margin on 534 cases with repeated nested cross-validation — including under a Concept
+> Embedding Model, a nonlinear concept-to-label head and a distilled head, which all close ≤10% of
+> the true-concept gap. Out of cohort (PH², 200 cases) the same contrast is **−0.026 [−0.052, −0.005]**
+> and the true-concept gap disappears, so the equivalence verdict is cohort-scoped and concept
+> prediction binds only while the encoding retains label information. The factor that dominates is
 > the **encoder** (+0.087 to +0.109 AUROC, on every condition including the black box). A two-parameter
 > monotone head that encodes the published seven-point rule matches a 52-parameter learned head with no
 > AUROC loss and better calibration on a soft bottleneck. And the project's own "unfaithful
@@ -74,6 +78,12 @@ The study separates three questions that are often conflated:
 | Rule head (2 params) vs free head (28–52) | −0.0046 / −0.0015; equivalent at 0.02; log-loss −0.081 to −0.097 on a soft bottleneck | H-C1, S-3 |
 | Weight-permuted rule head | equivalent to the real rule — the weights, not the form, are undetectable | H-C3 |
 | True-concept reference vs learned model | 0.9578 AUROC vs 0.8081 (R50) / 0.8958 (DermLIP) | `condition_metrics_*.csv` |
+| Architecture (CEM / nonlinear / distilled vs linear), identical folds | −0.004 to +0.010 AUROC; **all equivalent at 0.02–0.05**, smallest Holm p = 0.13, design resolves 0.018–0.025 | `reports/session28_architectural_baselines/` |
+| Share of the true-concept gap closed by architecture | **3.2%** (R50) / **10.3%** (DermLIP) — the gap is upstream of the label head | same (`h3`) |
+| Hybrid side channel vs black box | +0.0007 AUROC — the concept pathway is not losing recoverable information | same (X-1) |
+| External cohort (PH²): mediation cost | **−0.0264** [−0.0524, −0.0052] hard, −0.0127 soft; inside the 0.05 margin but **not zero** | `reports/session29_external_replication/` |
+| External cohort: rule head vs free head | −0.0025 [−0.0119, +0.0065] — the rule-form result travels | same |
+| External cohort: true-concept gap and encoding ceiling | **+0.0005** (vs +0.150 on Derm7pt); five-concept encoding = 21 profiles, **93.50%** ceiling | same (`census`) |
 | Raw-concept consistency of the analysed pool | **0** inconsistent profiles, ceiling 1.000 (v2.0 said 12.7%, which is the *pre-filter* rate) | `reports/session27_consistency_bound/` |
 | Encoding bound (3-level, shipped) | **97.38%** accuracy ceiling, 14 forced errors; binary collapse 85.96%, 75 forced errors | same |
 | True-concept reference vs that bound | 90.88% accuracy → **6.5 points below** the bound, so the oracle gap is estimation error | same |
@@ -88,11 +98,14 @@ The study separates three questions that are often conflated:
 matched decoys, n = 55), exact arithmetic closure of the trace (residuals ≤ 7.77×10⁻¹⁶), the H2/RQ2
 non-identifiability, and the blocked model-editing experiment (zero calls).
 
-**Corrections so far:** thirteen, registered in [`reports/session24_corrections.json`](reports/session24_corrections.json)
+**Corrections so far:** nineteen, registered in [`reports/session24_corrections.json`](reports/session24_corrections.json)
 — including one to this project's own audit (S24-C7), one about the delivered working tree (S24-C8),
-and five from revision 2.1 (S27-C1…C5: a wrong population for the inconsistency rate, `OR7` mislabelled
+five from revision 2.1 (S27-C1…C5: a wrong population for the inconsistency rate, `OR7` mislabelled
 as a ceiling, an arithmetic slip in the permutation count, a void pre-registered comparator, and a
-state-dependent test count).
+state-dependent test count), and five from revision 2.2: `S28-C1` (the ResNet-50 artifacts are
+reproducible to 3e-4, **not** bit-exact — the DermLIP arm is), `S29-C1` (the equivalence verdict is
+cohort-scoped), `S29-C2` (the concept-prediction attribution is scoped to fine encodings) and
+`S29-C3` (a decision rule that does not fit a positive-gap claim, kept as executed).
 
 ## 3. What is in this repository
 
@@ -116,6 +129,8 @@ state-dependent test count).
 | [`reports/session25_attribution/`](reports/session25_attribution/) | Attribution-convention analysis on the frozen C3 checkpoint |
 | [`reports/session26_metadata/`](reports/session26_metadata/) | Metadata audit of the Derm7pt directory prefix |
 | [`reports/session27_consistency_bound/`](reports/session27_consistency_bound/) | Rough-set replication, encoding ceilings, achievable-vs-measured accuracy, subset robustness, `FINDINGS.md` |
+| [`reports/session28_architectural_baselines/`](reports/session28_architectural_baselines/) | CEM, nonlinear, distilled and hybrid baselines on the identical folds; contrasts, gap closure, integrity gate |
+| [`reports/session29_external_replication/`](reports/session29_external_replication/) | PH² consistency check: provenance gate, contrasts, census, `FINDINGS.md` |
 | [`experiments/`](experiments/) | Fitted checkpoints and per-run outputs (large artifacts are selectively tracked) |
 | [`concepts/`](concepts/) | Concept banks, versioned agent logs, provenance |
 | [`tests/`](tests/) | 790 tests (788 passed, 2 skipped on a clean tree), including read-only evidence verifiers |

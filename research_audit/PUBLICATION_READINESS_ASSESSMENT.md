@@ -139,3 +139,41 @@ effect, and the gap decomposition rather than the theory itself.
 **Recommended submission posture.** ResNet-50 arm only if the licence is unresolved at submission;
 state the DermLIP arm as a second-encoder robustness check with features withheld; lead with the
 measurement, not with the LLM agent; keep the correction register as an appendix rather than a section.
+
+---
+
+## 9. Update after revision 2.2 (Sessions 28–29)
+
+**What the blocker list looks like now.** Of the six items in §4, one is closed and one is partly
+addressed:
+
+| §4 item | Status after 2.2 |
+|---|---|
+| No architectural baselines | **closed.** CEM, nonlinear head, distillation and a hybrid anchor fitted on the identical folds; all equivalent at 0.02–0.05, powered null (0.018–0.025). |
+| One dataset, no external validation | **partly addressed.** PH² consistency check (200 cases, five concepts): rule head replicates, mediation cost small but non-zero, true-concept gap absent. Not a replication test and not described as one. |
+| Licence for the DermLIP arm | unchanged |
+| 0.02 margin unresolved | unchanged |
+| Guideline-knowledge claim capped | unchanged |
+| Agent scope (one 3B model) | unchanged |
+
+**Does the venue assessment change? No — but the failure modes change.** A reviewer can no longer
+say "you did not compare against the architecture the field uses"; they will now say "your external
+cohort is 200 cases with 40 positives and cannot carry your second claim", and the manuscript concedes
+that in the abstract (§6.10). The paper is more defensible and no more novel: a powered null about
+architectures and a consistency check on a small external cohort are rigour, not contribution.
+
+**Most likely new reviewer objection.** "Your CEM is an adaptation, so the null may not hold for their
+training recipe." Pre-empted in §11.11 and in the protocol: the claim is scoped to head architecture
+given the frozen projection, which is the comparison the cost claim requires.
+
+**Second most likely.** "The PH² result conflates cohort, encoding granularity and bank size." The
+manuscript states the interpretation as the most parsimonious reading, not an identified effect; an
+examiner who wants it separated needs a third cohort with 7-point annotations, which does not exist
+publicly.
+
+**Submission posture, updated.** Unchanged in target (specialist venue: MICCAI iMIMIC / MIDL short, or
+a journal with major revision). Lead with the measurement and the two controls; present PH² as a
+scope-setting consistency check, never as external validation; keep the correction register as an
+appendix. If space is tight, §6.9 survives and §6.10 is the compressible one — but if §6.10 is cut,
+B1 must go back to being an unqualified equivalence claim, which is precisely the overstatement this
+project exists to avoid.

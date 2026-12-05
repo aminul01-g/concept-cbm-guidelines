@@ -49,6 +49,13 @@ AUTHORISED_REVISIONS = {
                        "correction count and session-27 report added; registered as S27-C6"),
             "registered_in": "reports/session24_corrections.json",
         },
+        {
+            "from": "eb532486c6bcfbca7ea2fde1b0de30b15dd638538e6a2a044b020d82d9cafc64",
+            "to": "c7f36360362952ed3b9371cf1963585a0088cf18ff4bfe1e9137e89f114fa5dc",
+            "reason": ("revision 2.2: architecture-control rows, external-cohort rows, correction "
+                       "count and session-28/29 report directories added; registered as S29-C4"),
+            "registered_in": "reports/session24_corrections.json",
+        },
     ],
 }
 
