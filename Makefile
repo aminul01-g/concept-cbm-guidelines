@@ -3,7 +3,7 @@
 
 PY := .venv/bin/python
 
-.PHONY: help verify figures manuscript pdf deck all session24 session25 session26 pdf-v2
+.PHONY: help verify figures figures-v2 manuscript pdf deck all session24 session25 session26 session27 pdf-v2
 
 help:
 	@echo "make verify      # run the full 790-test evidence suite"
@@ -22,6 +22,9 @@ verify:
 
 figures:
 	$(PY) scripts/render_final_figures.py
+
+figures-v2:
+	$(PY) scripts/build_v2_figures.py
 
 manuscript:
 	$(PY) scripts/build_manuscript.py
@@ -51,6 +54,9 @@ session26:
 
 pdf-v2:
 	$(PY) scripts/build_pdf.py --variant v2
+
+session27:
+	$(PY) scripts/session27_consistency_bound.py
 
 all: figures manuscript pdf deck
 	@echo "Final outputs: paper/manuscript.pdf, docs/defence/Concept_CBM_Defence_Presentation.pptx"

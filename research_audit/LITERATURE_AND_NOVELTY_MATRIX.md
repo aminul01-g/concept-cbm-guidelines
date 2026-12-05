@@ -111,3 +111,35 @@ This gap is:
   statement about the scan, not about the literature.
 - We do **not** claim that annotation noise is irrelevant (Nápoles et al. show it is not); we
   claim its effect is separable from head expressiveness, and we measure the separation.
+
+---
+
+## Update after revision 2.1 (Session 27)
+
+**Citation verification.** All five 2026 works that carry the novelty argument were retrieved directly
+in this session (arXiv abstract pages and the publisher record) and their titles, authors, venues and
+characterisations match the manuscript: Teso et al. (arXiv:2610.06285), Tapli et al. / CBM-Suite
+(arXiv:2603.05629, CVPR 2026), Schmalwasser et al. (arXiv:2606.30498, ECCV 2026), Kumar & Ahuja
+(arXiv:2504.10833, CVPR 2026), Nápoles et al. (*Scientific Reports* 16:26545,
+doi:10.1038/s41598-026-56927-2). The Nápoles Derm7pt+ metadata are public under MIT.
+
+**Correction to row 11's final column.** That cell said the Nápoles paper "is not cited in the current
+manuscript". That was true of v1.0 and is no longer true: revision 2.0 cites it in §3, §6 and §11, and
+revision 2.1 replicates its census in §6.8. The novelty risk it represented has changed shape rather
+than disappeared — it is now the paper we must position *against*, not one we failed to cite.
+
+**Refined gap statement.** The matrix's original gap was "nobody has measured the accuracy cost of
+concept mediation with the encoder held fixed, at power, with a declared margin". Revision 2.1 narrows
+it further and makes it more defensible:
+
+> The literature conflates three different ceilings on a concept bottleneck — the **annotation**
+> ceiling (label inconsistency in the raw criteria), the **encoding** ceiling (inconsistency created by
+> the discretisation the model consumes), and the **estimation** ceiling (what a fitted head actually
+> reaches). Published work establishes the first and treats it as the binding constraint. We show, on
+> the same benchmark, that after a concept-consistency filter the first ceiling is 100%, the second is
+> 97.38% for the shipped encoding (85.96% for a binary collapse), and the third is 90.88% — so the
+> binding constraint moves, and a paper that reports only the first can misattribute the gap.
+
+**What is still not claimed.** Rough-set theory; the Derm7pt+ benchmark; the discovery of annotation
+inconsistency; any AUROC ceiling; any method contribution. The gap is a *measurement and
+decomposition* gap, and it is the only one this project can defend.

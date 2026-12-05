@@ -425,3 +425,83 @@ accuracy cost is material does not. The revised contribution is therefore strong
 anticipated in one respect (there is a positive, decision-grade measurement to report) and weaker in
 another (there is no accuracy cost to explain, so the paper's contribution is a measurement and a
 decomposition rather than a resolution of a known trade-off).
+
+---
+
+## 13. Second audit pass (revision 2.1, Session 27)
+
+This section records an independent verification of the revision-2.0 claims and the new work in
+Session 27. Everything below was executed in this session unless marked otherwise.
+
+### 13.1 What was verified, and how
+
+| Check | Method | Result | Confidence |
+|---|---|---|---|
+| Session-24 headline contrasts reproduce | recomputed AUROC + 2000-draw case bootstrap from `oof_predictions_*.npz`, without reading `analysis_*.json`, then compared | all six declared contrasts reproduce **exactly** (max abs difference 0.0 at 4 d.p.) | very high |
+| Condition accuracies reproduce | recomputed from OOF predictions | `OR7` 0.9088, `C1L` 0.7914, `BB` 0.7740 (per-repeat means) | very high |
+| Test suite claims | `pytest tests/ -q -rs` on a clean tree | **788 passed, 2 skipped, 0 failed**; the two skips are working-tree comparisons (`tests/test_session8_evidence_package.py:446,462`) | very high |
+| 2026 citations exist and are characterised correctly | direct retrieval of the arXiv abstract pages and the publisher record | Teso et al. 2610.06285, Tapli et al. (CBM-Suite, CVPR 2026) 2603.05629, Schmalwasser et al. (ECCV 2026) 2606.30498, Kumar & Ahuja (CVPR 2026) 2504.10833, Nápoles et al. *Sci Rep* 16:26545 doi:10.1038/s41598-026-56927-2 — **all real, titles/authors/venues correct, characterisations consistent with the abstracts** | very high |
+| Published rough-set census | independent implementation from `meta/meta.csv` | 305 profiles / 50 inconsistent / 306 images / ceiling 0.9209 — **exact match** | very high |
+| Pipeline bit-exactness | **not re-run this session** | accepted from the Session-24 record (`reports/session24_powered/FINDINGS.md` §1); CPU cost is ~4 min per arm and the OOF-level reproduction above already controls the inferential chain | moderate (not re-derived) |
+
+**One claim in the previous report was wrong.** `FINAL_RESEARCH_ASSESSMENT.md` §F reported "790 passed,
+0 skipped" for the test suite. That figure is only reachable with a dirty working tree: two tests
+compare against the tree and skip when it is clean. On a clean checkout the figure is 788/2. Registered
+as `S27-C5`. It does not affect any scientific claim, but it is the kind of number a reader would check.
+
+### 13.2 What Session 27 established
+
+1. **The analysed pool is raw-consistent** (0 inconsistent profiles of 220; ceiling 1.000). The 12.7%
+   in v2.0 §11.4 is the *pre-filter* rate on the 609-case pool. This is a correction, and it favours
+   the methodology: the v1.0 filter had already achieved what Derm7pt+ later formalised.
+2. **The encoding sets a hard ceiling**: 97.38% under the shipped three-level encoding (13 inconsistent
+   profiles, 43 images, **14 forced errors**), 85.96% under a binary collapse (75 forced errors),
+   100% on raw criteria. Coarsening a concept partition can only merge equivalence classes, so this is
+   a theorem about the encoding, not an empirical accident.
+3. **The oracle gap is not annotation-bound**: `OR7` reaches 90.88% accuracy, 6.53 points *below* the
+   bound. Only 2.62 of its 9.12-point distance from 100% is uncloseable. v2.0's attribution of the
+   oracle gap to annotation noise is withdrawn.
+4. **The central equivalence is robust**: on the 491 level-consistent cases, `C1L−BB` +0.0041
+   [−0.0240, +0.0321] and `C3S−BB` +0.0094 [−0.0099, +0.0273]; no δ = 0.05 verdict changes. One δ =
+   0.02 verdict (`C3L−C1L`) weakens to inconclusive — disclosed.
+5. **A pre-registered comparator of our own was invalid**: the "realistic ceiling" (profile lookup,
+   0.8764) is beaten by `OR7` (0.9088), so it cannot be a bound. Rule voided (`S27-C4`), construction
+   retained only as a baseline. The protocol file was not edited.
+
+### 13.3 What the second pass changes in the contribution assessment
+
+The contribution is **stronger in rigour and narrower in claim** than revision 2.0 asserted:
+
+- Stronger: there is now an information-theoretic bound with a replication gate, a decomposition of
+  the oracle gap, and a sensitivity analysis on the consistency-filtered subset. That is the kind of
+  material a methods reviewer asks for, and it was produced without new data.
+- Narrower: `OR7` is a fitted reference, not a ceiling, so the paper cannot claim to have measured an
+  "annotation ceiling" in AUROC. No AUROC ceiling is claimed anywhere in revision 2.1.
+- Unchanged: one dataset, no new architecture, no external cohort. The bound is a contribution about
+  *measurement design*, not about dermoscopy.
+
+### 13.4 Residual threats after Session 27 (revised ranking)
+
+1. **One dataset, one label.** Unchanged; the bound makes the *within-dataset* story sharper and does
+   nothing for external validity.
+2. **No architectural baselines** (CEM, HybridCBM, CBM-Suite). Unchanged; still the largest gap to a
+   flagship venue.
+3. **Encoding bound is accuracy-only.** Rough-set consistency does not bound AUROC, and the paper's
+   primary claims are AUROC. The bound is therefore adjacent to, not underneath, the headline.
+4. **`OR7` remains a single fitted reference.** Its 6.5-point shortfall is not decomposed into
+   optimisation vs regularisation vs head-capacity contributions.
+5. **DermLIP licence** unresolved; the subset robustness analysis is ResNet-50 only for that reason.
+6. **The bound may be dataset-specific.** The 2.62-point encoding cost depends on the checklist's
+   granularity; other datasets may lose more or less. Reported on one dataset only.
+
+### 13.5 Confidence ledger for the new conclusions
+
+| Conclusion | Confidence | Basis |
+|---|---|---|
+| Published census replicates exactly | **Very high** | independent implementation, four independent quantities matched |
+| Analysed pool has 0 raw inconsistency | **Very high** | exact census + manifest before/after records agree |
+| Three-level encoding caps accuracy at 97.38% | **Very high** | theorem + measured partition |
+| `OR7` is 6.5 points below that bound | **High** | per-repeat means from committed OOF |
+| The oracle gap is not explained by annotation | **High** | follows from the two rows above |
+| Equivalence is robust to the 43 ambiguous cases | **High** | full harness re-run, 10 repeats |
+| Encoding granularity is a general ceiling-setting choice | **Medium** | one dataset, one label, one annotation layer |

@@ -171,3 +171,51 @@ guideline from a distractor."
 "Concept mediation is nearly free on this dataset; the encoder is what you pay for. And if you report a
 CBM faithfulness number, you must say which of three different things you measured — attribution,
 decision sufficiency, or reference convention — because they disagree."
+
+---
+
+## 10. Revision 2.1 — the encoding bound, and how to defend it
+
+**In one sentence.** The concepts a CBM consumes are not the raw annotations: they are an encoding,
+and that encoding can be shown to make some cases impossible, which caps accuracy at 97.38% on this
+pool and means the "annotation noise" story needs to be told more carefully than the literature
+usually tells it.
+
+**Question: what did you actually add in 2.1?**
+Three things, in ascending order of importance. First, an exact independent replication of the
+published rough-set census, which tells you the estimator is trustworthy before you use it. Second, a
+correction: our analysed pool has *no* raw-concept inconsistency — the 12.7% figure we had written was
+the pre-filter rate — so our own limitation statement was wrong, in our favour. Third, a new bound:
+the three-level encoding re-introduces 13 inconsistent profiles and 14 cases that **no** concept-only
+classifier can get right, so the hard ceiling is 97.38%, not 100%. A binary collapse would be 85.96%.
+
+**Question: why does that matter?**
+Because it changes where the blame goes. The true-concept head — a logistic model given the correct
+concepts — reaches 90.88%. That is 6.5 points *below* the ceiling. So when we say "the learned CBM
+trails the oracle by 0.15 AUROC", the oracle gap is mostly the head and the fold-wise estimation, not
+the annotations. And when a practitioner reports that a coarse concept encoding cost them accuracy,
+the honest attribution is the encoding, not the backbone.
+
+**Question: isn't 97.38% just 14 cases out of 534?**
+Yes — 2.6 points. That is the point: it is small enough to be invisible in a single-split experiment,
+and it is a theorem rather than an estimate. Small, exact, and previously unstated is more useful than
+large and unfalsifiable.
+
+**Question: what would a sceptic attack first?**
+That the bound is theirs, not ours — it is Nápoles et al.'s method applied to our pool. The defence is
+the framing: we claim the replication, the encoding effect, and the gap decomposition, not rough-set
+theory. The second attack is that the bound is an accuracy bound while our claims are AUROC; we say so
+ourselves and never use one to support the other. The third is that we replaced a failing
+pre-registered comparator; that is disclosed, the void rule is kept in the artifact, and no claim rests
+on the replacement.
+
+**Question: did you find another mistake of your own?**
+Yes — the comparator just mentioned. The pre-registered "realistic ceiling" (a profile-lookup rule) is
+beaten by the true-concept head, so it could not be a ceiling. That is registered as `S27-C4`. It is
+the third self-correction in this project, and the pattern is consistent: the errors we find are in our
+*auditing instruments*, not in the pipeline's arithmetic.
+
+**If asked "why should I trust this number?"**
+Because the same script reproduces the published census on 1,011 cases exactly, and then applies the
+identical estimator to 534 cases. The estimator is validated on someone else's published result before
+it is used on ours. That is the strongest form of methodological transfer available without new data.

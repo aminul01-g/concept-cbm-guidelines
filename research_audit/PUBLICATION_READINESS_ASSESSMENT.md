@@ -104,3 +104,38 @@ appendices.
   of rewriting will change that.
 
 The manuscript should say this in its own words rather than implying more.
+
+---
+
+## 8. Update after revision 2.1 (Session 27)
+
+**Readiness class: unchanged — "potentially suitable for a specialised peer-reviewed venue", still
+conditional.** Two of the three blockers named in §3 are now closed and one is not.
+
+| Blocker from §3 | Status after 2.1 |
+|---|---|
+| No figures for the new analysis | **closed** — `fig11`–`fig15`, each mapped to a JSON artifact in `paper/figures/SOURCES.md`, embedded at the passages they support, regenerable with `make figures-v2` |
+| The ceiling was misdescribed / a limitation was wrong about its own population | **closed** — corrected, with the published census replicated and the encoding bound measured (§6.8) |
+| DermLIP licence unresolved | **open** — unchanged, external dependency |
+| One dataset | **open** — unchanged, data dependency |
+| No architectural baselines | **open** — unchanged, scope |
+
+**What 2.1 adds to the submission case.** The paper now contains an information-theoretic bound with a
+replication gate, a decomposition of the oracle gap, and a sensitivity analysis on a
+consistency-filtered subset. For a methods-and-measurement venue (iMIMIC/AMIA-style workshop, MIDL
+short, a clinical-AI or explainability journal), that is a materially stronger package than revision
+2.0: it gives a reviewer something to check rather than something to believe.
+
+**What 2.1 does not fix.** It is still one dataset, one binary label, one annotation layer, no external
+cohort, no new architecture. The 0.02 AUROC margin is still unresolved and the paper still says so.
+Nothing here moves the work toward a flagship venue, and the honest target remains a specialist
+contribution.
+
+**Most likely new reviewer objection.** "The bound is an accuracy bound, your claims are AUROC." The
+manuscript pre-empts it in the abstract and in §6.8, and claims no AUROC ceiling. The second most
+likely: "the bound is Nápoles et al.'s". Answered by claiming the replication, the encoding-granularity
+effect, and the gap decomposition rather than the theory itself.
+
+**Recommended submission posture.** ResNet-50 arm only if the licence is unresolved at submission;
+state the DermLIP arm as a second-encoder robustness check with features withheld; lead with the
+measurement, not with the LLM agent; keep the correction register as an appendix rather than a section.

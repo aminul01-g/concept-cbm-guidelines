@@ -1,13 +1,13 @@
 # What Does a Concept Bottleneck Cost?
 
-**Guideline-conditioned concept bottlenecks — research repository, revision 2.0**
+**Guideline-conditioned concept bottlenecks — research repository, revision 2.1**
 **Candidate:** Aminul · **Date:** 5 December 2026
 
 A preregistered study of whether clinical-guideline conditioning plus LLM-agent editing
 improves a concept bottleneck model (CBM) for dermoscopic melanoma triage, and whether the
 resulting explanation traces are mechanistically faithful.
 
-> **The short answer (revision 2.0).** Measured properly, a concept bottleneck is **not** materially
+> **The short answer (revision 2.1).** Measured properly, a concept bottleneck is **not** materially
 > worse than a black box on this dataset: every bottleneck is *equivalent* to a black-box probe at a
 > 0.05 AUROC margin on 534 cases with repeated nested cross-validation. The factor that dominates is
 > the **encoder** (+0.087 to +0.109 AUROC, on every condition including the black box). A two-parameter
@@ -16,6 +16,13 @@ resulting explanation traces are mechanistically faithful.
 > explanation" result was a **sign convention in its audit**: corrected, the display agrees with
 > mechanism at 0.74 top-1, not 0.025. The LLM-agent component is a scoped negative — a 3B model
 > responds to some guideline, not to its content.
+>
+> **Revision 2.1 adds a hard bound.** A rough-set analysis (replicated exactly against Nápoles et al.,
+> *Sci Rep* 2026) shows the analysed pool contains **no** raw-concept inconsistency, and that the
+> three-level **encoding** the models consume caps any concept-only classifier at **97.38% accuracy**
+> (14 cases that cannot be classified correctly by any such model); a binary collapse would cap it at
+> 85.96%. The true-concept reference reaches 90.88%, i.e. 6.5 points *below* the bound, so the oracle
+> gap is estimation error rather than annotation noise. `OR7` is therefore a reference, not a ceiling.
 
 > **What changed and why.** An independent audit found the v1.0 conclusion rested on an 80-case
 > hold-out although 534 labelled cases were available, plus two errors in the project's own auditing.
@@ -55,7 +62,7 @@ The study separates three questions that are often conflated:
 3. **Is the evidence credible?** Frozen artifacts, preregistered rules, access counters, and
    independent re-derivation.
 
-## 2. Headline findings (revision 2.0)
+## 2. Headline findings (revision 2.1)
 
 | Finding | Value | Evidence |
 |---|---|---|
@@ -66,10 +73,14 @@ The study separates three questions that are often conflated:
 | Head family (linear → soft) | +0.005; within tolerance | S-8 |
 | Rule head (2 params) vs free head (28–52) | −0.0046 / −0.0015; equivalent at 0.02; log-loss −0.081 to −0.097 on a soft bottleneck | H-C1, S-3 |
 | Weight-permuted rule head | equivalent to the real rule — the weights, not the form, are undetectable | H-C3 |
-| Ceiling vs learned model | 0.9578 (true concepts) vs 0.8081 (R50) / 0.8958 (DermLIP) | `condition_metrics_*.csv` |
+| True-concept reference vs learned model | 0.9578 AUROC vs 0.8081 (R50) / 0.8958 (DermLIP) | `condition_metrics_*.csv` |
+| Raw-concept consistency of the analysed pool | **0** inconsistent profiles, ceiling 1.000 (v2.0 said 12.7%, which is the *pre-filter* rate) | `reports/session27_consistency_bound/` |
+| Encoding bound (3-level, shipped) | **97.38%** accuracy ceiling, 14 forced errors; binary collapse 85.96%, 75 forced errors | same |
+| True-concept reference vs that bound | 90.88% accuracy → **6.5 points below** the bound, so the oracle gap is estimation error | same |
+| Equivalence on the consistency-filtered subset | `C1L−BB` +0.0041, `C3S−BB` +0.0094; all δ = 0.05 verdicts unchanged | same |
 | Attribution agreement (corrected) | top-1 **0.7375**, mean Kendall τ **+0.533** (frozen record said 0.025 / −0.533) | `reports/session25_attribution/` |
 | Decision sufficiency | the displayed top-1 concept preserves the predicted class in 85–92.5% of cases; one concept suffices in 85–100% | same |
-| Label-permutation control | max AUROC 0.587 (R50) / 0.579 (DermLIP) over 60 null fits | `permutation_control_*.json` |
+| Label-permutation control | max AUROC 0.587 (R50) / 0.579 (DermLIP) over 55 null fits per encoder | `permutation_control_*.json` |
 | Agent guideline effect | +6.0 annotated concepts per draw, 10/10 draws, p = 0.00195 | frozen `concepts/edits_v2.jsonl` |
 | Agent content insensitivity | real vs matched-distractor guideline p = 0.4 | frozen `reports/agent_sensitivity.md` |
 
@@ -77,18 +88,21 @@ The study separates three questions that are often conflated:
 matched decoys, n = 55), exact arithmetic closure of the trace (residuals ≤ 7.77×10⁻¹⁶), the H2/RQ2
 non-identifiability, and the blocked model-editing experiment (zero calls).
 
-**Corrections so far:** eight, registered in [`reports/session24_corrections.json`](reports/session24_corrections.json)
-— including one to this project's own audit (S24-C7) and one about the delivered working tree (S24-C8).
+**Corrections so far:** thirteen, registered in [`reports/session24_corrections.json`](reports/session24_corrections.json)
+— including one to this project's own audit (S24-C7), one about the delivered working tree (S24-C8),
+and five from revision 2.1 (S27-C1…C5: a wrong population for the inconsistency rate, `OR7` mislabelled
+as a ceiling, an arithmetic slip in the permutation count, a void pre-registered comparator, and a
+state-dependent test count).
 
 ## 3. What is in this repository
 
 | Path | Contents |
 |---|---|
-| [`paper/manuscript_v2.pdf`](paper/manuscript_v2.pdf) | **Current** manuscript, revision 2.0 (powered decomposition, corrected audit) |
-| [`paper/manuscript_v2.md`](paper/manuscript_v2.md) | Editable source of revision 2.0 |
+| [`paper/manuscript_v2.pdf`](paper/manuscript_v2.pdf) | **Current** manuscript, revision 2.1 (powered decomposition, corrected audit, consistency bound) |
+| [`paper/manuscript_v2.md`](paper/manuscript_v2.md) | Editable source of revision 2.1 |
 | [`paper/manuscript.pdf`](paper/manuscript.pdf) | v1.0 defence manuscript (preserved; superseded claims) |
 | [`research_audit/`](research_audit/) | Independent audit, literature matrix, protocol, peer review, publication readiness, evaluation plan |
-| [`paper/figures/`](paper/figures/) | Figures F1–F10, each mapped to its source artifact in `SOURCES.md` |
+| [`paper/figures/`](paper/figures/) | Figures F1–F15, each mapped to its source artifact in `SOURCES.md` |
 | [`paper/claim_evidence_matrix.json`](paper/claim_evidence_matrix.json) | Claim-by-claim evidence status and permitted wording |
 | [`docs/defence/`](docs/defence/) | Revision-2 deck, v1.0 presentation, viva guide, explanation guide, speaking script, revision-2 update note |
 | [`docs/DEMONSTRATION_GUIDE.md`](docs/DEMONSTRATION_GUIDE.md) | Install, reproduce, demonstrate, troubleshoot |
@@ -101,6 +115,7 @@ non-identifiability, and the blocked model-editing experiment (zero calls).
 | [`reports/session24_powered/`](reports/session24_powered/) | Powered re-evaluation: out-of-fold predictions, contrasts, power, controls, `FINDINGS.md` |
 | [`reports/session25_attribution/`](reports/session25_attribution/) | Attribution-convention analysis on the frozen C3 checkpoint |
 | [`reports/session26_metadata/`](reports/session26_metadata/) | Metadata audit of the Derm7pt directory prefix |
+| [`reports/session27_consistency_bound/`](reports/session27_consistency_bound/) | Rough-set replication, encoding ceilings, achievable-vs-measured accuracy, subset robustness, `FINDINGS.md` |
 | [`experiments/`](experiments/) | Fitted checkpoints and per-run outputs (large artifacts are selectively tracked) |
 | [`concepts/`](concepts/) | Concept banks, versioned agent logs, provenance |
 | [`tests/`](tests/) | 790 tests (788 passed, 2 skipped on a clean tree), including read-only evidence verifiers |
