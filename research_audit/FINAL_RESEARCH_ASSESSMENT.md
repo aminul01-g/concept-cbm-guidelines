@@ -317,3 +317,23 @@ on this machine); no external cohort; no larger agent model.
    stays dataset-scoped.
 5. **Do not add more documentation.** The evidence-to-document ratio is the binding constraint on this
    repository now.
+
+## G′. Final GitHub state (replaces section G)
+
+| Field | Value |
+|---|---|
+| Repository | https://github.com/aminul01-g/concept-cbm-guidelines |
+| Visibility | **private**, unchanged (no visibility change was made or requested) |
+| Branch | `main` |
+| Evidence commit | `be895ca` — S27 analysis, protocol addendum, correction register, verifier registrations |
+| Manuscript/docs commit | `a9f137f` — manuscript 2.1, figures 11–15, audit trail, README, citation, Makefile |
+| Push | `8ccec31..a9f137f  main -> main` to `origin` |
+| History | preserved; no force-push, no rebase, no branch deletion, no history rewrite |
+| Frozen artifacts | unchanged (`reports/prospective_v2/`, `reports/adjudication_v2/`, `reports/session24_powered/`, `paper/manuscript.*`) |
+| Living-document digests | README successor `eb532486…` registered in both verifiers (`S27-C6`); the guards still fail on any unregistered change |
+| Working tree | clean after this record commit |
+| Excluded from version control | DermLIP feature caches (`data/features/derivatives/`), encoder weights |
+| Test suite | 790 passed / 0 skipped with a dirty tree; on a clean checkout 788 passed / 2 skipped, both skips being clean-tree comparisons in `tests/test_session8_evidence_package.py` |
+
+**Final commit:** the commit that carries this section. Its hash is in `git log -1` at the remote HEAD;
+recording it inside itself would be circular, so the two content commits above are named explicitly.
