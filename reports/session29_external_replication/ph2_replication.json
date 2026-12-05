@@ -1,0 +1,230 @@
+{
+  "protocol_sha256": "46ff5d5e8f7057f28d547443e4f8bfc2e741a335f583b80ff662a6c52d0ec17f",
+  "provenance": {
+    "n_rows": 200,
+    "n_images": 200,
+    "names_match": true,
+    "diagnosis_counts": {
+      "Common Nevus": 80,
+      "Atypical Nevus": 80,
+      "Melanoma": 40
+    },
+    "diagnosis_matches_published": true,
+    "codes_are_subset": true,
+    "observed_codes": [
+      "A",
+      "AT",
+      "P",
+      "T"
+    ],
+    "pass": true,
+    "files": {
+      "PH2_dataset.txt": "2cc2fdc28eb230d86b56d72a5aa710593d0861cf6564fa64f43a97a89070ccf4",
+      "PH2_simple_dataset.csv": "eca8cbb35d2569fd36a9d0bfa630c9e0987149277340337e6adae1f94b42cb33"
+    },
+    "image_digest": "25497c95b587112d",
+    "source": "github.com/vikaschouhan/PH2-dataset (JPEG re-encode of the official release)"
+  },
+  "census": {
+    "n_cases": 200,
+    "n_profiles": 21,
+    "n_inconsistent_profiles": 9,
+    "profile_rate": 0.42857142857142855,
+    "images_on_inconsistent": 82,
+    "image_rate": 0.41,
+    "ceiling": 0.935,
+    "forced_misclassifications": 13,
+    "max_profile_size": 46,
+    "n_singleton_profiles": 2
+  },
+  "census_function_check": {
+    "pool_inconsistent": 13,
+    "pool_ceiling": 0.9737827715355806,
+    "expected": "0 inconsistent profiles and ceiling 1.0 on the Session-27 pool"
+  },
+  "n_cases": 200,
+  "prevalence": 0.2,
+  "concept_mapping": {
+    "A": 0,
+    "T": 1,
+    "P": 1,
+    "AT": 2
+  },
+  "concepts": [
+    "pigment_network",
+    "dots_and_globules",
+    "streaks",
+    "regression_structures",
+    "blue_whitish_veil"
+  ],
+  "rule_thresholds_primary": {
+    "pigment_network": 2,
+    "dots_and_globules": 2,
+    "streaks": 2,
+    "regression_structures": 1,
+    "blue_whitish_veil": 1
+  },
+  "rule_thresholds_sensitivity": {
+    "pigment_network": 2,
+    "dots_and_globules": 2,
+    "streaks": 1,
+    "regression_structures": 1,
+    "blue_whitish_veil": 1
+  },
+  "conditions": {
+    "BB": {
+      "auroc": {
+        "point": 0.963125,
+        "low": 0.9291764539808017,
+        "high": 0.9870314783943641,
+        "se": 0.014795802752648442
+      },
+      "auroc_sd_across_repeats": 0.009251735948218348,
+      "accuracy_at_half": 0.92
+    },
+    "C1L5": {
+      "auroc": {
+        "point": 0.93671875,
+        "low": 0.8969540945429946,
+        "high": 0.9700053642010164,
+        "se": 0.018936070234160336
+      },
+      "auroc_sd_across_repeats": 0.016229253583421522,
+      "accuracy_at_half": 0.905
+    },
+    "C1S5": {
+      "auroc": {
+        "point": 0.95046875,
+        "low": 0.9183786783669683,
+        "high": 0.9772264036049202,
+        "se": 0.015314003768559991
+      },
+      "auroc_sd_across_repeats": 0.023022488863925716,
+      "accuracy_at_half": 0.81
+    },
+    "OR5": {
+      "auroc": {
+        "point": 0.9371875000000001,
+        "low": 0.8942155666457637,
+        "high": 0.9731555114620003,
+        "se": 0.020261601906409618
+      },
+      "auroc_sd_across_repeats": 0.004687528935095897,
+      "accuracy_at_half": 0.9
+    },
+    "R5": {
+      "auroc": {
+        "point": 0.93421875,
+        "low": 0.8946605477855478,
+        "high": 0.9668700717504163,
+        "se": 0.018677545064418426
+      },
+      "auroc_sd_across_repeats": 0.009093219008934332,
+      "accuracy_at_half": 0.9
+    },
+    "R5sens": {
+      "auroc": {
+        "point": 0.9296875,
+        "low": 0.8885329319955407,
+        "high": 0.965123547374164,
+        "se": 0.01966475609467769
+      },
+      "auroc_sd_across_repeats": 0.009241174468407979,
+      "accuracy_at_half": 0.895
+    }
+  },
+  "contrasts": {
+    "C1L5_minus_BB": {
+      "point": -0.026406249999999964,
+      "low": -0.052444975155565066,
+      "high": -0.005212168277343095,
+      "sd": 0.012008888145175969,
+      "frac_le_zero": 0.9945,
+      "n_boot": 2000,
+      "power": {
+        "detectable_at_80pct_power": 0.03364392089420282,
+        "cases_for_80pct_power_at_delta_0_05": 90.55307305083014,
+        "observed_cases": 200
+      }
+    },
+    "C1S5_minus_BB": {
+      "point": -0.012656250000000036,
+      "low": -0.03232628091037709,
+      "high": 0.006167198245118231,
+      "sd": 0.00976102461580222,
+      "frac_le_zero": 0.9015,
+      "n_boot": 2000,
+      "power": {
+        "detectable_at_80pct_power": 0.027346340148262264,
+        "cases_for_80pct_power_at_delta_0_05": 59.825785560356834,
+        "observed_cases": 200
+      }
+    },
+    "R5_minus_C1L5": {
+      "point": -0.0025000000000000577,
+      "low": -0.01194999428078695,
+      "high": 0.0064914420257161844,
+      "sd": 0.004650507668271164,
+      "frac_le_zero": 0.7045,
+      "n_boot": 2000,
+      "power": {
+        "detectable_at_80pct_power": 0.01302879252581347,
+        "cases_for_80pct_power_at_delta_0_05": 13.57995477445543,
+        "observed_cases": 200
+      }
+    },
+    "R5sens_minus_C1L5": {
+      "point": -0.007031250000000044,
+      "low": -0.020402408306993376,
+      "high": 0.004809982308111023,
+      "sd": 0.00643145230891536,
+      "frac_le_zero": 0.862,
+      "n_boot": 2000,
+      "power": {
+        "detectable_at_80pct_power": 0.01801826031687264,
+        "cases_for_80pct_power_at_delta_0_05": 25.972616387726983,
+        "observed_cases": 200
+      }
+    },
+    "OR5_minus_C1L5": {
+      "point": 0.00046875000000001776,
+      "low": -0.04778145572209612,
+      "high": 0.05219000204248381,
+      "sd": 0.025236231532924012,
+      "frac_le_zero": 0.4825,
+      "n_boot": 2000,
+      "power": {
+        "detectable_at_80pct_power": 0.07070144771916692,
+        "cases_for_80pct_power_at_delta_0_05": 399.8955767668874,
+        "observed_cases": 200
+      }
+    }
+  },
+  "verdicts": {
+    "C1L5_minus_BB": "consistent",
+    "C1S5_minus_BB": "consistent",
+    "R5_minus_C1L5": "consistent",
+    "R5sens_minus_C1L5": "descriptive",
+    "OR5_minus_C1L5": "consistent"
+  },
+  "derm7pt_reference": {
+    "C1L5_minus_BB": 0.0041,
+    "C1S5_minus_BB": 0.0094,
+    "R5_minus_C1L5": -0.0046,
+    "R5sens_minus_C1L5": null,
+    "OR5_minus_C1L5": 0.15
+  },
+  "concept_accuracy": {
+    "C1L5__r0": 0.755,
+    "C1L5__r1": 0.764,
+    "C1L5__r2": 0.77,
+    "C1L5__r3": 0.767,
+    "C1L5__r4": 0.7590000000000001,
+    "C1L5__r5": 0.7689999999999999,
+    "C1L5__r6": 0.77,
+    "C1L5__r7": 0.775,
+    "C1L5__r8": 0.765,
+    "C1L5__r9": 0.7700000000000001
+  },
+  "runtime_seconds": 87.0
+}
