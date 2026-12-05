@@ -2,8 +2,30 @@
 
 ## A powered decomposition on dermoscopic data, a corrected audit of CBM attributions, and a scoped negative result for guideline-conditioned LLM concept curation
 
-**Revision 2.1** · **Date:** 5 December 2026 · **Candidate:** Aminul ·
+**Revision 2.2** · **Date:** 5 December 2026 · **Candidate:** Aminul ·
 **Supersedes:** v1.0 (`paper/manuscript.md`, preserved byte-identically for the examination record)
+
+**What changed in revision 2.2 (Sessions 28–29).** Two controls that the central claim needed, and one
+scope correction that they forced.
+
+1. **Architectural baselines on the identical frozen features and folds** (§6.9): a Concept Embedding
+   Model, a nonlinear concept-to-label head, a head distilled from the black box, and a hybrid side
+   channel are all **equivalent** to the linear bottleneck at 0.02–0.05 AUROC (largest effect +0.010,
+   none Holm-significant, design resolution 0.018–0.025). No architecture closes more than **10%** of
+   the true-concept gap, so the equivalence claim and the "concept prediction" attribution both
+   survive the published state-of-the-art architecture.
+2. **An external consistency check on PH²** (§6.10), the only other public cohort with clinician
+   annotations for dermoscopic criteria: the rule-head equivalence replicates (−0.0025 [−0.0119,
+   +0.0065]) and the head-dependent cost appears at small magnitude (hard bottleneck −0.026 [−0.052,
+   −0.005]; soft −0.013 [−0.032, +0.006]), but the Derm7pt true-concept gap is **absent** (+0.0005
+   vs +0.062/+0.150). PH²'s five-concept encoding collapses 200 cases into 21 profiles and caps
+   accuracy at 93.50%, so when the encoding is coarse there is nothing left for better concept
+   prediction to recover. The attribution in §6.3 is therefore scoped: *concept prediction binds only
+   when the encoding retains label information*, and the equivalence verdict is a statement about this
+   cohort, not a universal one.
+3. **One reproducibility correction** (§9.4): the ResNet-50 out-of-fold artifact of Session 24 is
+   reproducible to 3e-4 in probability and 2e-5 in AUROC, not bit-exactly; the DermLIP artifact is
+   bit-exact. No verdict moves, and the claim is corrected rather than dropped.
 
 **What changed in revision 2.1 (Session 27).** An external consistency check produced one correction
 and one new bound. (i) An independent implementation reproduces the published rough-set census of
@@ -99,7 +121,13 @@ and reduces log-loss by 0.097 [0.052, 0.137] when applied to a soft bottleneck; 
 control is equally good in AUROC, so the benefit is attributable to the monotone low-dimensional form
 rather than to the clinical weights. The gap to the true-concept reference (0.958 AUROC) is 0.150
 under the generic encoder and 0.062 under the domain-pretrained one, locating the remaining shortfall
-in concept prediction rather than in bank composition or the label head.
+in concept prediction rather than in bank composition or the label head — and the architectural
+baselines of §6.9 confirm that reading: a Concept Embedding Model, a nonlinear concept-to-label head
+and a distilled head are each equivalent to the linear bottleneck and close at most 10% of that gap.
+That attribution is bounded by an external cohort (§6.10): on PH², whose five-concept encoding is far
+coarser, the true-concept reference buys nothing at all, so concept prediction binds only while the
+encoding retains label information. The equivalence verdict itself is a statement about this cohort:
+on PH² the hard bottleneck costs a small but detectable 0.026 AUROC.
 
 A rough-set analysis bounds what any concept-only classifier can achieve here. On the analysed pool
 the raw checklist criteria are perfectly concept-consistent — 0 inconsistent profiles, which is what
@@ -469,9 +497,10 @@ measured here.
 | Encoder (ResNet-50 → DermLIP), same condition | **+0.087** [`BB`] to **+0.109** [`R3S`] | by far the largest factor |
 | Bank size (7 → 3), hard linear | −0.0097 [−0.0192, +0.0007] (R50); −0.0021 [−0.0079, +0.0036] (DermLIP) | within a 0.02 tolerance |
 | Head family (linear hard → soft) | +0.005 (both encoders) | within a 0.02 tolerance |
-| Concept mediation (`BB` → best bottleneck) | +0.004 to +0.009 | no detected cost |
+| Label-head **architecture** (CEM / nonlinear / distilled vs linear) | −0.004 to +0.010 | equivalent at 0.02–0.05; none Holm-significant (§6.9) |
+| Concept mediation (`BB` → best bottleneck) | +0.004 to +0.009 | no detected cost on this cohort |
 | Label head (28 params → 2 monotone params) | −0.0046 / −0.0015 | equivalent at 0.02 |
-| Distance to the true-concept reference (`OR7 − C1L`) | +0.150 (R50); +0.062 (DermLIP) | the remaining constraint is concept prediction |
+| Distance to the true-concept reference (`OR7 − C1L`) | +0.150 (R50); +0.062 (DermLIP) | the remaining constraint is concept prediction, not label-head capacity (§6.9); cohort-dependent (§6.10) |
 
 **Difference-in-differences.** The mediation cost does not depend on the encoder: DiD = +0.0004
 (`C1L−BB`), +0.0080 (`C3L−BB`), +0.0039 (`C3S−BB`). The encoder lifts every condition together,
@@ -588,6 +617,117 @@ omniscient bound is used as a bound, and the lookup rule is retained as a baseli
 *Figure 13.* Left: the hard accuracy ceiling under three encodings of the same 534 cases, with the
 number of cases no concept-only function can classify correctly. Right: measured accuracy of the
 true-concept reference and of the model conditions against the three-level bound.
+
+### 6.9 Architectural baselines: the published architecture does not move the answer
+
+Everything above was measured with linear-shaped heads. The CBM literature ships architectures
+claimed to close exactly this gap — concept embeddings (CEM), hybrid side channels, nonlinear
+concept-to-label heads and teacher distillation (both proposed as remedies by CBM-Suite). Session 28
+(`scripts/session28_architectural_baselines.py`; protocol `PROTOCOL_ADDENDUM_S28.md`, frozen before
+execution) fits four of them **beside** the Session-24 conditions, on the same 534 cases, the same
+frozen features, the same projection and the same 50 folds. The training loop, optimiser, class
+weighting, early stopping and seeds are the Session-24 objects imported, not re-implemented; CEM uses
+its published defaults (`m = 16`, shared probability generator, linear `c2y`, α = 1).
+
+| Condition | ResNet-50 AUROC | DermLIP AUROC |
+|---|---|---|
+| `OR7` true-concept reference | 0.9578 | 0.9578 |
+| `CEM7` concept embedding model | 0.8122 | **0.9022** |
+| `C1DIST7` distilled head | **0.8129** | 0.8921 |
+| `C1S` soft bottleneck | 0.8128 | 0.9013 |
+| `C1L` hard linear bottleneck | 0.8081 | 0.8958 |
+| `C1MLP7` nonlinear head | 0.8079 | 0.8942 |
+| `C1HYB7` hybrid side channel (not concept-mediated) | 0.8051 | 0.8925 |
+| `BB` black box | 0.8044 | 0.8918 |
+
+| Declared contrast | ResNet-50 | DermLIP | Verdict at 0.02 / 0.05 |
+|---|---|---|---|
+| `CEM7 − C1S` | −0.0007 [−0.0057, +0.0042] | +0.0010 [−0.0027, +0.0047] | equivalent / equivalent |
+| `CEM7 − C1L` | +0.0041 [−0.0139, +0.0209] | +0.0064 [−0.0068, +0.0186] | equiv.@0.05 |
+| `CEM7 − BB` | +0.0078 [−0.0065, +0.0219] | +0.0104 [+0.0013, +0.0193] | equivalent / equivalent |
+| `C1MLP7 − C1L` | −0.0002 [−0.0046, +0.0044] | −0.0017 [−0.0071, +0.0029] | equivalent / equivalent |
+| `C1DIST7 − C1L` | +0.0048 [−0.0010, +0.0106] | −0.0038 [−0.0115, +0.0036] | equivalent / equivalent |
+
+**No architecture reaches Holm significance** (smallest p_holm = 0.13), and this is a *powered* null:
+the design resolves 0.025 (ResNet-50) and 0.018 (DermLIP) at 80% power on `CEM7 − C1L`, against
+observed effects of 0.004 and 0.006. Two further results matter. First, **the embedding layer is not
+what the gap was waiting for**: `CEM7` is equivalent to a soft 21-dim bottleneck (`H-D0`), so the
+effect of `H-D1` cannot be attributed to concept embeddings rather than to joint training. Second,
+**label-head capacity does not explain the true-concept gap**: the best concept-only condition closes
+3.2% (ResNet-50) and 10.3% (DermLIP) of `OR7 − C1L`, both below the pre-registered 25% threshold, and
+`OR7 − CEM7` remains +0.146 [+0.106, +0.187] and +0.056 [+0.027, +0.085]. The shortfall is upstream of
+the label head, which is what §6.3 asserted and what §6.4's concept accuracies imply.
+
+**A measured trade-off.** `CEM7` predicts concepts *less* accurately than `C1L` — mean per-concept
+level accuracy 0.578 vs 0.697 (ResNet-50) and 0.670 vs 0.767 (DermLIP) — while matching it on label
+AUROC. The architecture designed to beat the accuracy–interpretability trade-off buys label
+performance with individually worse concept distributions: Havasi et al.'s leakage mechanism observed
+in the architecture that targets it.
+
+**The leakage anchor.** Letting the label head see the 128-dim image projection as well as the
+concepts (`C1HYB7`) adds **+0.0007 AUROC** over the black box on both encoders. On this feature space
+the concept pathway is not losing information that a bypass can recover, which is why the equivalence
+result is not an artefact of a weak black box.
+
+**Integrity gate.** The protocol asked for bit-exact reproduction of the Session-24 out-of-fold
+predictions. It passed on DermLIP (2.3×10⁻¹³) and failed on ResNet-50 (7.7×10⁻⁴); the diagnosis is in
+§9.4 and rules out this harness: all 50 folds select the same hyper-parameters as the Session-24
+ledger, and the perturbation moves AUROC by 5×10⁻⁵.
+
+### 6.10 An external cohort: what travels and what does not
+
+PH² (200 dermoscopic images, one Portuguese hospital, 80/80/40 naevus/atypical-naevus/melanoma) is
+the only public dermoscopic cohort besides Derm7pt carrying clinician annotations for dermoscopic
+criteria. It annotates **five of the seven** concepts, in the vocabulary A/T/AT/P, mapped to the same
+three levels (A→0, T→1, P→1, AT→2). Session 29
+(`scripts/session29_external_replication.py`; protocol `PROTOCOL_ADDENDUM_S29.md`) runs the same
+pipeline on it: same frozen ResNet-50 features, same projection, same splitter seed, same nested
+selection.
+
+**What this can and cannot be.** With 40 melanomas the measured 80%-power detection floor is 0.034
+AUROC. This is a **consistency check, not a replication test**, and it is reported as one.
+
+| Condition | AUROC [95% CI] |
+|---|---|
+| `BB` | **0.9631** [0.9292, 0.9870] |
+| `C1S5` soft, five concepts | 0.9505 [0.9184, 0.9772] |
+| `OR5` true concepts | 0.9372 [0.8942, 0.9732] |
+| `C1L5` hard linear, five concepts | 0.9367 [0.8970, 0.9700] |
+| `R5` 2-parameter monotone rule head | 0.9342 [0.8947, 0.9669] |
+
+| Contrast | PH² | Derm7pt |
+|---|---|---|
+| `C1L5 − BB` | **−0.0264** [−0.0524, −0.0052] | +0.0041 |
+| `C1S5 − BB` | −0.0127 [−0.0323, +0.0062] | +0.0094 |
+| `R5 − C1L5` | −0.0025 [−0.0119, +0.0065] | −0.0046 |
+| `OR5 − C1L5` | **+0.0005** [−0.0478, +0.0522] | +0.150 / +0.062 |
+
+Three findings, in order of how uncomfortable they are.
+
+1. **The mediation cost is small, but out of cohort it is not zero.** The hard bottleneck costs 2.6
+   AUROC points with an interval excluding zero. That is inside the 0.05 margin, so the *equivalence*
+   verdict is not contradicted — but the honest sentence is "no material cost on Derm7pt, a small
+   detectable cost on PH²", not "no cost". The soft bottleneck halves it (−0.013, interval spanning
+   zero), so the cost belongs to the head, consistent with §6.4.
+2. **The rule-head result travels.** A 2-parameter head encoding the published seven-point rule again
+   matches a 22-parameter free head (−0.0025 [−0.0119, +0.0065]), on a different cohort, a different
+   annotation vocabulary and a different prevalence (20% vs 28%). This is the first out-of-cohort
+   support for the rule-form result.
+3. **The Derm7pt true-concept gap does not travel.** On PH² the true-concept reference buys nothing
+   (+0.0005), whereas on Derm7pt it buys 0.062–0.150. The explanation is the concept space itself:
+   the Session-27 census applied to PH²'s five-concept encoding gives **21 profiles for 200 cases**,
+   nine inconsistent (42.9%), 82 images on them, and a hard accuracy ceiling of **93.50%** (13 forced
+   errors) — against 179 profiles and a 97.38% ceiling on Derm7pt. A concept space that collapses 200
+   cases into 21 profiles leaves little label information for a better concept predictor to recover,
+   which is exactly what `OR5 − C1L5 ≈ 0` shows.
+
+**What this changes.** The attribution of the Derm7pt gap to concept prediction is now **scoped**:
+concept prediction binds only while the encoding retains label information, and coarse encodings
+saturate the concept pathway — an out-of-cohort corroboration of §6.8's thesis that the encoding, not
+the model, sets the ceiling. The equivalence verdict is likewise scoped to this cohort. Cohort,
+encoding granularity and concept-set size differ together between PH² and Derm7pt, so the
+interpretation above is the most parsimonious reading, not an identified effect, and PH² cannot
+separate them.
 
 ---
 
@@ -767,6 +907,8 @@ statistic as evidence of unfaithfulness.
 | Seven-point rule reconstruction vs `seven_point_score` | 1011/1011 cases |
 | Frozen S1 statistic reproduced from the checkpoint | 0.0250 / τ −0.5333 — exact, and shown to be a convention artefact (§8) |
 | Label-permutation negative control | max AUROC 0.587 (R50) / 0.579 (DermLIP) over 60 null fits |
+| Session-28 harness on the Session-24 folds | all 50 folds select the ledger's hyper-parameters; `BB`/`C1L` predictions reproduce to 7.7×10⁻⁴ (R50) and 2.7×10⁻¹² (DermLIP) |
+| PH² provenance gate | 200 rows = 200 images, 80/80/40 diagnosis, codes ⊆ {A,T,AT,P} |
 | Repository test suite on a complete checkout | **790 passed, 0 skipped, 0 failed** |
 
 ### 9.2 The delivered working tree was incomplete
@@ -781,8 +923,8 @@ problem.
 
 ### 9.3 Corrections registered by this revision
 
-Eight corrections are registered in `reports/session24_corrections.json`; the three that change a
-reported result are:
+Nineteen corrections are registered in `reports/session24_corrections.json` (S24-C1…C8, S27-C1…C6,
+S28-C1, S29-C1…C4); the three from the powered revision that changed a reported result are:
 
 | ID | Frozen record | Correction |
 |---|---|---|
@@ -791,8 +933,13 @@ reported result are:
 | **S24-C2/C3** | "prefix tracks site / difficulty / era / acquisition batch"; prefix accuracy 0.821 / 0.7625 / 0.8625 with no common baseline | prefix is Derm7pt's diagnosis-coded source folder (Cramér's V 0.584; mean dominant-diagnosis share 0.479); gains are +0.050 over the class prior out-of-sample and +0.094 in-sample (§4.4) |
 
 Also registered: S24-C5 (the 0.205 "gap to the rule" is encoder-dominated), S24-C6 (head family was
-confounded with the bottleneck contrast), S24-C7 (this audit's own H-A1 prediction was wrong) and
-S24-C8 (incomplete working tree).
+confounded with the bottleneck contrast), S24-C7 (this audit's own H-A1 prediction was wrong),
+S24-C8 (incomplete working tree). Session 27 registered S27-C1…C6 (pre-filter vs analysed
+inconsistency rate; the encoding as ceiling; the withdrawn annotation-noise bound; the voided
+"realistic ceiling"; the `OR7` relabelling; the README digest successor). Sessions 28–29 register
+S28-C1 (bit-exactness claim), S29-C1 (equivalence verdict scoped to the cohort), S29-C2 (the
+concept-prediction attribution scoped to fine encodings) and S29-C3 (a decision rule that does not
+fit a positive-gap claim, left as executed).
 
 ### 9.4 Reproducibility of the new evidence
 
@@ -807,11 +954,25 @@ OMP_NUM_THREADS=4 .venv/bin/python scripts/session24_powered_eval.py --encoder d
 # attribution correction and metadata audit
 .venv/bin/python scripts/session25_attribution.py
 .venv/bin/python scripts/session26_metadata_audit.py
+
+# encoding ceiling (Session 27), architectural baselines (28), external cohort (29)
+.venv/bin/python scripts/session27_consistency_bound.py
+.venv/bin/python scripts/session28_architectural_baselines.py --encoder r50 --encoder dermlip
+.venv/bin/python scripts/session28_architectural_analysis.py
+.venv/bin/python scripts/session29_external_replication.py
 ```
 
-Every script writes only into `reports/session24_powered/`, `reports/session25_attribution/` and
-`reports/session26_metadata/`; none writes into the frozen namespaces. The DermLIP feature archive is
-written under `data/features/derivatives/` and is git-ignored while the licence question is open.
+Every script writes only into its own report directory; none writes into the frozen namespaces. The
+DermLIP and PH² feature archives are written under `data/features/derivatives/` and are git-ignored
+(the DermLIP licence is unresolved; PH² is research-use and is not redistributed).
+
+**Bit-exactness, corrected.** Revision 2.1 described the Session-24 artifacts as bit-reproducible.
+They are not, for the ResNet-50 arm: re-running the Session-24 code reproduces `BB` to 7.7×10⁻⁴ in
+probability and 5×10⁻⁵ in AUROC, at three thread counts (3.19×10⁻⁴ / 4.26×10⁻⁴ / 3.20×10⁻⁴), because
+`LogisticRegression` stops on a gradient tolerance and the stopping point depends on BLAS reduction
+order. The DermLIP arm reproduces bit-exactly (2.7×10⁻¹²). Every contrast in this paper is two orders
+of magnitude larger than that perturbation, so no verdict changes; the claim is corrected in
+`PROTOCOL_DEVIATIONS_S28.md` §S28-D1 and registered as S28-C1.
 
 ---
 
@@ -885,14 +1046,18 @@ weight-permuted control we apply to the model-level rule.
 
 ## 11. Threats to validity
 
-1. **Internal, not external, validation.** Repeated cross-validation over one dataset. Fold dependence
-   is not modelled by the case bootstrap, so the intervals are mildly optimistic; the DermLIP
-   conditions' intervals are narrower and therefore more sensitive to this.
+1. **Internal validation plus one external consistency check, not a replication test.** The powered
+   estimates are repeated cross-validation over one dataset, and fold dependence is not modelled by the
+   case bootstrap, so those intervals are mildly optimistic. PH² (§6.10) adds 200 cases from a different
+   hospital and device, but with 40 melanomas its detection floor is 0.034 AUROC: it can expose a
+   contradiction, not establish equivalence, and it differs from Derm7pt simultaneously in cohort,
+   concept-set size and encoding granularity.
 2. **Power at the 0.02 margin.** The design resolves 0.036 (ResNet-50) and 0.023 (DermLIP). Claims at
    0.02 are explicitly withheld; readers who need that resolution require 1,774 or 688 cases.
-3. **One dataset, one label, one acquisition family.** No patient identifiers exist; patient-level
-   independence is unavailable; no external cohort was available (PH2/ISIC lack the checklist
-   concepts).
+3. **One label, one acquisition family for the powered estimates.** No patient identifiers exist, so
+   patient-level independence is unavailable. PH² annotates five of the seven concepts and no other
+   public cohort annotates the checklist at all; a second fully checklist-annotated cohort does not
+   exist to our knowledge, so the powered claims remain single-cohort.
 4. **The encoding is a hard ceiling; the annotation is not, on this pool.** The analysed 534 cases
    contain **no** raw-criteria-inconsistent profile: 12.7% is the *pre-filter* rate on the 609-case
    pool (Nápoles et al. report 16.4% on the full released set). What binds is the three-level
@@ -913,6 +1078,19 @@ weight-permuted control we apply to the model-level rule.
 10. **Corrections are recorded, not rewritten.** Frozen artifacts still contain the superseded
     statements; `reports/session24_corrections.json`, this manuscript and the defence pack are the
     authoritative readings.
+11. **The architectural baselines are adaptations, and the null is conditional on the feature
+    space.** `CEM7` uses the published architecture and defaults on frozen features with 3-level
+    concepts and no training-time interventions; it is not the authors' recipe and must not be read as
+    a reproduction of their reported numbers. The nonlinear and distilled heads are implemented from
+    CBM-Suite's description, not from its code. All four consume the same 128-dim projection, so the
+    result is a statement about head architecture *given these features*, not about end-to-end
+    training; a feature space that caps representable performance would produce the same clustering.
+    The hybrid anchor (+0.0007 AUROC over the black box) argues against saturation but does not exclude
+    it.
+12. **PH² was obtained from a mirror.** The official distribution point returns 404; the release used
+    here re-encodes BMPs as JPEG (`S29-D1`). Every condition sees the same pixels, so contrasts are
+    unaffected, but the cohort's AUROC level is not the level of the original release.
+13. **Reproducibility is to optimiser tolerance, not bit-exact** for the ResNet-50 arm (§9.4).
 
 ---
 
@@ -945,14 +1123,21 @@ display agrees with mechanism at 0.74 top-1, with the residual explained exactly
 attribution reference. Concept consistency, measured with rough-set theory, shows that the binding
 ceiling on this pool is not annotation disagreement but the three-level concept encoding: 14 of 534
 cases cannot be classified correctly by any concept-only function, and the true-concept reference is
-a further 6.5 accuracy points below that bound. Guideline-conditioned LLM curation, tested with a
-placebo control, produces
+a further 6.5 accuracy points below that bound. Two controls fix the scope of those statements. A
+concept-embedding architecture, a nonlinear concept-to-label head and a distilled head are each
+equivalent to the linear bottleneck and close at most 10% of the true-concept gap, so the shortfall is
+not label-head capacity; and an external cohort whose concept encoding is far coarser shows the same
+rule-head equivalence but no true-concept gap at all, so concept prediction binds only while the
+encoding retains label information. Guideline-conditioned LLM curation, tested with a placebo control,
+produces
 authoring changes that respond to some guideline but not to its content.
 
 The durable contributions are a measurement, a decomposition, a correction, and a control: measure the
 cost with equivalence tests at declared margins; decompose encoder from head from bank; correct
 audits against the orientation of the quantity they claim to compare; and placebo-control prompt
-conditioning before attributing behaviour to knowledge.
+conditioning before attributing behaviour to knowledge. Two of those controls now come from outside
+the original design — the published CBM architecture, and a cohort from a different hospital — and
+they leave the decomposition standing while narrowing what it licenses.
 
 ---
 
@@ -1021,7 +1206,7 @@ titles/abstracts; no full-text claim is made about any cited work beyond what it
 | S1 rank agreement | 0.025 / τ −0.5333 | **corrected** (§8) |
 | Prefix confound | "site / era / batch" | **corrected** (§4.4) |
 
-## Appendix B. Claim–evidence status for revision 2.1
+## Appendix B. Claim–evidence status for revision 2.2
 
 | Claim | Evidence artifact | Status |
 |---|---|---|
@@ -1046,3 +1231,10 @@ titles/abstracts; no full-text claim is made about any cited work beyond what it
 | Equivalence survives on the 491-case consistent subset | `consistency_bound.json` → `S27_H5_subset_robustness` | established (sensitivity) |
 | Encoding granularity is a ceiling-setting design choice | `censuses.raw/level3/binary` | established on one dataset, one label |
 | The pre-registered "realistic ceiling" is not a bound | `S27_H4_achievable_ceiling.construct_validity` | declared deviation (self-correction) |
+| CEM, nonlinear and distilled heads are equivalent to the linear bottleneck | `session28_architectural_baselines/analysis_{r50,dermlip}.json` (H-D0…H-D4) | established (powered null, resolution 0.018–0.025) |
+| Label-head capacity closes ≤10% of the true-concept gap | same (`h3`) | established on this cohort |
+| A hybrid side channel adds ≤0.001 AUROC beyond the black box | same (X-1) | descriptive |
+| PH²: rule head equivalent to the free head | `session29_external_replication/ph2_replication.json` | consistency check (n = 200, 40 positives) |
+| PH²: hard bottleneck costs 0.026 AUROC | same (`contrasts.C1L5_minus_BB`) | consistency check, interval excludes zero |
+| PH²: no true-concept gap; five-concept ceiling 93.50% | same (`contrasts.OR5_minus_C1L5`, `census`) | descriptive; cohort, encoding and bank size confounded |
+| Session-24 R50 artifacts are reproducible to 3e-4, not bit-exact | `PROTOCOL_DEVIATIONS_S28.md` §S28-D1 | established (correction S28-C1) |

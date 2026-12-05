@@ -484,8 +484,9 @@ The contribution is **stronger in rigour and narrower in claim** than revision 2
 
 1. **One dataset, one label.** Unchanged; the bound makes the *within-dataset* story sharper and does
    nothing for external validity.
-2. **No architectural baselines** (CEM, HybridCBM, CBM-Suite). Unchanged; still the largest gap to a
-   flagship venue.
+2. **Architectural baselines** (CEM, nonlinear head, distillation, hybrid) were run in Session 28 and
+   are reported in §14. Resolved as an objection; the result is a null, which does not by itself
+   raise the paper's novelty.
 3. **Encoding bound is accuracy-only.** Rough-set consistency does not bound AUROC, and the paper's
    primary claims are AUROC. The bound is therefore adjacent to, not underneath, the headline.
 4. **`OR7` remains a single fitted reference.** Its 6.5-point shortfall is not decomposed into
@@ -505,3 +506,96 @@ The contribution is **stronger in rigour and narrower in claim** than revision 2
 | The oracle gap is not explained by annotation | **High** | follows from the two rows above |
 | Equivalence is robust to the 43 ambiguous cases | **High** | full harness re-run, 10 repeats |
 | Encoding granularity is a general ceiling-setting choice | **Medium** | one dataset, one label, one annotation layer |
+
+---
+
+## 14. Third audit pass (revision 2.2, Sessions 28–29)
+
+Two things were asked of this revision: run the architectural baselines that could change a verdict,
+and replicate outside the cohort. Both were run under frozen protocols
+(`PROTOCOL_ADDENDUM_S28.md`, `PROTOCOL_ADDENDUM_S29.md`) with their deviations recorded separately
+(`PROTOCOL_DEVIATIONS_S28.md`, `PROTOCOL_DEVIATIONS_S29.md`). What follows is the audit view: what
+each result can and cannot carry.
+
+### 14.1 The architecture null is a *powered* null
+
+`CEM7`, `C1MLP7`, `C1DIST7` and `C1HYB7` were fitted beside the Session-24 conditions on the same 50
+folds, with the Session-24 training loop imported rather than re-implemented. Every declared contrast
+is equivalent at 0.02–0.05, the smallest Holm-adjusted p is 0.13, and the design resolves **0.025**
+(ResNet-50) and **0.018** (DermLIP) at 80% power — so "no architecture effect" is a measurement, not
+an absence of one. Two design details make the null informative rather than decorative:
+
+- `H-D0` (`CEM7 − C1S`) isolates the embedding layer from joint training: −0.0007 and +0.0010, both
+  equivalent at 0.02. Without it, `H-D1` could not distinguish "CEM helps" from "joint training helps".
+- The hybrid anchor (`C1HYB7 − BB` = +0.0007 on both encoders) shows that the black box is not
+  artificially weak: giving the label head a direct path to the same 128-dim features recovers nothing,
+  because the concepts already carry what the probe uses.
+
+**Caveat the audit insists on.** `CEM7` is an adaptation to fixed features and 3-level concepts, with
+no training-time interventions, and `C1MLP7`/`C1DIST7` are implemented from CBM-Suite's description
+rather than its code. A negative result about *these* implementations is not a negative result about
+all concept-embedding training recipes, and the paper says so in §11.11.
+
+### 14.2 The gap-closure number is the substantive result
+
+`OR7 − C1L` is +0.150 (R50) and +0.062 (DermLIP); the best concept-only architecture closes **3.2%**
+and **10.3%** of it. Both are under the 25% threshold declared before execution, so §6.3's
+attribution — the shortfall is upstream of the label head — survives the strongest available
+architecture test. This is the one place where the new experiment could have overturned a claim and
+did not.
+
+### 14.3 The external cohort is a consistency check, and is labelled as one
+
+PH² gives 200 cases and 40 melanomas. The measured detection floor for the mediation contrast is
+0.034 AUROC. The audit's reading:
+
+| Result | What it supports |
+|---|---|
+| `R5 − C1L5 = −0.0025 [−0.0119, +0.0065]` | the rule-form result travels; first out-of-cohort support for B4 |
+| `C1L5 − BB = −0.0264 [−0.0524, −0.0052]` | scopes B1: a small, detectable cost exists out of cohort; inside the 0.05 margin but not zero |
+| `OR5 − C1L5 = +0.0005 [−0.0478, +0.0522]` | scopes the §6.3 attribution: no true-concept gap when the encoding is coarse |
+| census: 21 profiles / 93.50% ceiling | an out-of-cohort instance of the Session-27 encoding thesis |
+
+**What the audit refuses.** It refuses "external validation" as a description: one cohort, one
+device, five of seven concepts, a different annotation vocabulary, JPEG re-encoded images, and 40
+positives. It also refuses the reverse move of treating PH²'s −0.026 as a refutation of the Derm7pt
+equivalence — it is inside the declared margin and the cohort cannot resolve 0.02 either. The honest
+formulation is the one in the manuscript: the equivalence verdict is cohort-scoped, the rule result
+replicates, and the concept-prediction attribution is conditional on encoding granularity.
+
+### 14.4 A reproducibility claim had to be corrected
+
+Session 28's integrity gate failed, and the failure was diagnosed before any result was inspected.
+The ResNet-50 Session-24 artifact is not bit-reproducible: Session 24's own code re-run gives max
+|Δp| = 3.26e-4, and three thread counts give 3.19e-4 / 4.26e-4 / 3.20e-4, none matching the file, while
+the DermLIP artifact reproduces to 2.3e-13. The cause is L-BFGS's gradient tolerance on an
+ill-conditioned projection. Materiality: 5e-5 AUROC. This is registered as `S28-C1` and the
+project's vocabulary changes from "bit-exact" to "reproducible to optimiser tolerance" for that arm.
+
+**Why this is reported as a finding rather than patched away.** It is exactly the kind of claim
+(audits love "bit-exact") that is easy to overstate, and it was overstated in revision 2.1.
+
+### 14.5 What remains, after this pass
+
+1. **A second fully checklist-annotated cohort does not exist to our knowledge.** PH² annotates five
+   of seven concepts and cannot carry the powered claims. *Blocker: data.*
+2. **A positive architectural result is absent.** All four architectures are equivalent; nothing here
+   is a method contribution. *Blocker: novelty, not effort.*
+3. **The 0.02 margin is still unresolved** (needs 1,774/688 cases). *Blocker: data size.*
+4. **The OR7 6.5-point shortfall is still not decomposed** into optimisation, regularisation and head
+   capacity. Architecture is now excluded as the explanation; the others are not separated.
+5. **DermLIP licence** unresolved; PH² redistribution not permitted.
+6. **PH² confounds cohort, encoding granularity and concept-set size.** The §6.10 interpretation is
+   the most parsimonious reading, not an identified effect.
+
+### 14.6 Confidence ledger
+
+| Conclusion | Confidence | Basis |
+|---|---|---|
+| No architecture effect on this pool at 0.02–0.05 | **High** | powered null, 50 folds, two encoders, Holm |
+| Label-head capacity does not explain the true-concept gap | **High** | ≤10% of the gap closed, pre-registered threshold |
+| CEM buys label AUROC with worse per-concept accuracy | **High** | 0.578 vs 0.697 / 0.670 vs 0.767, same folds |
+| Rule-head equivalence travels to PH² | **Medium-high** | same sign and magnitude, different cohort/vocabulary |
+| A small mediation cost exists out of cohort | **Medium** | interval excludes zero but 40 positives and one cohort |
+| Concept prediction binds only for fine encodings | **Medium** | coherent with S27, but cohort/encoding/size confounded |
+| Equivalence verdict is cohort-scoped | **High** as a scope statement | direct measurement of the PH² contrast |

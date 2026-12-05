@@ -86,13 +86,13 @@ COVER_V1 = """
 
 COVER_V2 = """
 <div class="cover">
-  <div class="kicker">Research manuscript · Revision 2.1</div>
+  <div class="kicker">Research manuscript · Revision 2.2</div>
   <h1 class="title">What Does a Concept Bottleneck Cost? A powered decomposition on dermoscopic data, a corrected audit of CBM attributions, and a scoped negative result for guideline-conditioned LLM concept curation</h1>
   <div class="meta">
     <strong>Candidate:</strong> Aminul<br>
-    <strong>Document:</strong> Research manuscript, revision 2.1 (supersedes v1.0 for claims; v1.0 is preserved)<br>
+    <strong>Document:</strong> Research manuscript, revision 2.2 (supersedes v2.1 for claims; v1.0 and v2.1 are preserved)<br>
     <strong>Date:</strong> 5 December 2026<br>
-    <strong>New evidence:</strong> <code>reports/session24_powered/</code>, <code>reports/session25_attribution/</code>, <code>reports/session26_metadata/</code><br>
+    <strong>New evidence:</strong> <code>reports/session24_powered/</code>, <code>reports/session25_attribution/</code>, <code>reports/session26_metadata/</code>, <code>reports/session27_consistency_bound/</code>, <code>reports/session28_architectural_baselines/</code>, <code>reports/session29_external_replication/</code><br>
     <strong>Protocol:</strong> <code>research_audit/EXPERIMENTAL_IMPROVEMENT_PLAN.md</code> (frozen before execution)
   </div>
   <div class="notice">
