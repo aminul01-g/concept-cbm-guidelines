@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: >-
+  Guideline-Conditioned Concept Bottleneck Models on Derm7pt:
+  An Audited Slim Edition (Sessions 30-36)
+message: "If you use this software, please cite it as below."
+abstract: >-
+  Audited slim edition of a concept bottleneck model measurement study on
+  Derm7pt: soft bottleneck vs black-box AUROC, folding-scheme effects, and a
+  label-dependently filtered analysis pool. No clinical use.
+authors:
+  - family-names: "Bhuiyan"
+    given-names: "Aminul Islam"
+repository-code: "https://github.com/aminul01-g/concept-cbm-guidelines"
+url: "https://github.com/aminul01-g/concept-cbm-guidelines"
+date-released: 2026-12-05
+keywords:
+  - concept bottleneck models
+  - Derm7pt
+  - explainable AI
+  - medical imaging
+  - reproducibility
