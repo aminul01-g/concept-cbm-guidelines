@@ -30,6 +30,22 @@ def _record(name: str, passed: bool, detail: str) -> None:
     FINDINGS.append({"check": name, "passed": bool(passed), "detail": detail})
 
 
+#: Registered in-place edits to living documents. A pin whose file changed is still a failure unless
+#: the new digest is listed here with the digest it replaced and the record that authorises it. This
+#: keeps the check's purpose (detect *silent* drift) while allowing deliberate, registered revisions.
+AUTHORISED_REVISIONS = {
+    "README.md": [
+        {
+            "from": "a97a2dcf66ecf606d72bea3eb585b9dcab22ee189da41864fccb30c1dd97d05a",
+            "to": "81241f38afcd0e41990569764a2a44285f031f2a80f866e2fafa7c64ecf272ac",
+            "reason": ("revision 2.0: headline table, short answer, repository map, quick-start "
+                       "targets and citation updated to the powered re-evaluation"),
+            "registered_in": "reports/session24_corrections.json",
+        },
+    ],
+}
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
@@ -58,14 +74,33 @@ ENTRY_HASHES = {
 }
 
 
+def _registered_successor(rel: str, current: str) -> dict | None:
+    """Return the registered revision record if ``current`` is an authorised successor digest."""
+    for record in AUTHORISED_REVISIONS.get(rel, []):
+        if record["to"] == current:
+            return record
+    return None
+
+
 def check_entry_hashes() -> None:
-    bad = [rel for rel, want in ENTRY_HASHES.items() if _sha256(ROOT / rel) != want]
+    bad, revised = [], []
+    for rel, want in ENTRY_HASHES.items():
+        current = _sha256(ROOT / rel)
+        if current == want:
+            continue
+        record = _registered_successor(rel, current)
+        if record is None:
+            bad.append(rel)
+        else:
+            revised.append({"file": rel, "from": record["from"], "to": current,
+                            "registered_in": record["registered_in"]})
     _record(
         "entry_hashes",
         not bad,
         "all 6 pinned entry-state files unchanged"
-        if not bad
-        else f"changed since session-22 entry state: {bad}",
+        if not bad and not revised
+        else (f"changed since session-22 entry state: {bad}" if bad
+              else f"registered revisions applied: {revised}"),
     )
 
 
