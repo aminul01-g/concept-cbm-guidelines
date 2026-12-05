@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>What Does a Concept Bottleneck Cost? — Revision 2.0</title>
+<title>What Does a Concept Bottleneck Cost? — Revision 2.1</title>
 <style>
 @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
 html { font-size: 10.2pt; }
@@ -40,11 +40,11 @@ a { color: #1f7a8c; text-decoration: none; }
 </style></head><body>
 
 <div class="cover">
-  <div class="kicker">Research manuscript · Revision 2.0</div>
+  <div class="kicker">Research manuscript · Revision 2.1</div>
   <h1 class="title">What Does a Concept Bottleneck Cost? A powered decomposition on dermoscopic data, a corrected audit of CBM attributions, and a scoped negative result for guideline-conditioned LLM concept curation</h1>
   <div class="meta">
     <strong>Candidate:</strong> Aminul<br>
-    <strong>Document:</strong> Research manuscript, revision 2.0 (supersedes v1.0 for claims; v1.0 is preserved)<br>
+    <strong>Document:</strong> Research manuscript, revision 2.1 (supersedes v1.0 for claims; v1.0 is preserved)<br>
     <strong>Date:</strong> 5 December 2026<br>
     <strong>New evidence:</strong> <code>reports/session24_powered/</code>, <code>reports/session25_attribution/</code>, <code>reports/session26_metadata/</code><br>
     <strong>Protocol:</strong> <code>research_audit/EXPERIMENTAL_IMPROVEMENT_PLAN.md</code> (frozen before execution)
@@ -57,7 +57,7 @@ a { color: #1f7a8c; text-decoration: none; }
   </div>
 </div>
 
-<div class="toc"><h2>Contents</h2><ol><li class=""><a href="#abstract">Abstract</a></li><li class=""><a href="#1-introduction">1. Introduction</a></li><li class=""><a href="#2-questions-hypotheses-and-decision-rules">2. Questions, hypotheses, and decision rules</a></li><li class=""><a href="#3-related-work">3. Related work</a></li><li class=""><a href="#4-data-population-and-the-corrections-that-govern-this-revision">4. Data, population, and the corrections that govern this revision</a></li><li class="lvl3"><a href="#4-1-dataset-and-label">4.1 Dataset and label</a></li><li class="lvl3"><a href="#4-2-why-534-and-not-80">4.2 Why 534 and not 80</a></li><li class="lvl3"><a href="#4-3-rule-provenance">4.3 Rule provenance</a></li><li class="lvl3"><a href="#4-4-correction-what-the-prefix-is-v1-0-5-11-3">4.4 Correction: what the "prefix" is (v1.0 §5/§11.3)</a></li><li class="lvl3"><a href="#4-5-corrected-status-of-the-original-hypotheses">4.5 Corrected status of the original hypotheses</a></li><li class=""><a href="#5-methods">5. Methods</a></li><li class="lvl3"><a href="#5-1-conditions">5.1 Conditions</a></li><li class="lvl3"><a href="#5-2-the-rule-structured-monotone-head">5.2 The rule-structured monotone head</a></li><li class="lvl3"><a href="#5-3-encoders">5.3 Encoders</a></li><li class="lvl3"><a href="#5-4-cross-validation-and-nested-selection">5.4 Cross-validation and nested selection</a></li><li class="lvl3"><a href="#5-5-statistics">5.5 Statistics</a></li><li class="lvl3"><a href="#5-6-controls">5.6 Controls</a></li><li class=""><a href="#6-results-the-cost-of-concept-mediation">6. Results: the cost of concept mediation</a></li><li class="lvl3"><a href="#6-1-the-ladder">6.1 The ladder</a></li><li class="lvl3"><a href="#6-2-the-central-contrast-is-there-a-cost">6.2 The central contrast: is there a cost?</a></li><li class="lvl3"><a href="#6-3-decomposition">6.3 Decomposition</a></li><li class="lvl3"><a href="#6-4-concept-accuracy-decouples-from-label-auroc">6.4 Concept accuracy decouples from label AUROC</a></li><li class="lvl3"><a href="#6-5-controls">6.5 Controls</a></li><li class="lvl3"><a href="#6-6-reconciliation-with-the-frozen-80-case-result">6.6 Reconciliation with the frozen 80-case result</a></li><li class="lvl3"><a href="#6-7-margin-calibration-and-repeat-level-robustness">6.7 Margin calibration and repeat-level robustness</a></li><li class=""><a href="#7-guideline-conditioning-prompt-level-and-model-level">7. Guideline conditioning: prompt-level and model-level</a></li><li class="lvl3"><a href="#7-1-prompt-level-conditioning-a-scoped-negative-with-a-placebo-control">7.1 Prompt-level conditioning: a scoped negative with a placebo control</a></li><li class="lvl3"><a href="#7-2-model-level-conditioning-the-rule-structured-head">7.2 Model-level conditioning: the rule-structured head</a></li><li class=""><a href="#8-correcting-the-attribution-audit">8. Correcting the attribution audit</a></li><li class="lvl3"><a href="#8-1-what-v1-0-reported">8.1 What v1.0 reported</a></li><li class="lvl3"><a href="#8-2-the-defect">8.2 The defect</a></li><li class="lvl3"><a href="#8-3-why-the-residual-26-is-not-a-mystery">8.3 Why the residual 26% is not a mystery</a></li><li class="lvl3"><a href="#8-4-attribution-faithfulness-is-not-decision-faithfulness">8.4 Attribution faithfulness is not decision faithfulness</a></li><li class="lvl3"><a href="#8-5-what-survives-from-v1-0-s-faithfulness-audit">8.5 What survives from v1.0's faithfulness audit</a></li><li class=""><a href="#9-reproduction-controls-and-the-correction-register">9. Reproduction, controls, and the correction register</a></li><li class="lvl3"><a href="#9-1-what-was-re-verified-in-this-revision">9.1 What was re-verified in this revision</a></li><li class="lvl3"><a href="#9-2-the-delivered-working-tree-was-incomplete">9.2 The delivered working tree was incomplete</a></li><li class="lvl3"><a href="#9-3-corrections-registered-by-this-revision">9.3 Corrections registered by this revision</a></li><li class="lvl3"><a href="#9-4-reproducibility-of-the-new-evidence">9.4 Reproducibility of the new evidence</a></li><li class=""><a href="#10-discussion">10. Discussion</a></li><li class="lvl3"><a href="#10-1-the-headline-result-is-an-absence-and-absences-need-power">10.1 The headline result is an absence, and absences need power</a></li><li class="lvl3"><a href="#10-2-guideline-conditioning-text-versus-structure">10.2 Guideline conditioning: text versus structure</a></li><li class="lvl3"><a href="#10-3-attribution-exactness-faithfulness-and-the-object-confusion">10.3 Attribution: exactness, faithfulness, and the object confusion</a></li><li class="lvl3"><a href="#10-4-what-the-llm-component-contributes">10.4 What the LLM component contributes</a></li><li class=""><a href="#11-threats-to-validity">11. Threats to validity</a></li><li class=""><a href="#12-ethics-licence-and-responsible-use">12. Ethics, licence, and responsible use</a></li><li class=""><a href="#13-conclusion">13. Conclusion</a></li><li class=""><a href="#14-references">14. References</a></li><li class=""><a href="#appendix-a-the-frozen-v1-0-findings-retained">Appendix A. The frozen v1.0 findings, retained</a></li><li class=""><a href="#appendix-b-claim-evidence-status-for-revision-2-0">Appendix B. Claim–evidence status for revision 2.0</a></li></ol></div>
+<div class="toc"><h2>Contents</h2><ol><li class=""><a href="#abstract">Abstract</a></li><li class=""><a href="#1-introduction">1. Introduction</a></li><li class=""><a href="#2-questions-hypotheses-and-decision-rules">2. Questions, hypotheses, and decision rules</a></li><li class=""><a href="#3-related-work">3. Related work</a></li><li class=""><a href="#4-data-population-and-the-corrections-that-govern-this-revision">4. Data, population, and the corrections that govern this revision</a></li><li class="lvl3"><a href="#4-1-dataset-and-label">4.1 Dataset and label</a></li><li class="lvl3"><a href="#4-2-why-534-and-not-80">4.2 Why 534 and not 80</a></li><li class="lvl3"><a href="#4-3-rule-provenance">4.3 Rule provenance</a></li><li class="lvl3"><a href="#4-4-correction-what-the-prefix-is-v1-0-5-11-3">4.4 Correction: what the "prefix" is (v1.0 §5/§11.3)</a></li><li class="lvl3"><a href="#4-5-corrected-status-of-the-original-hypotheses">4.5 Corrected status of the original hypotheses</a></li><li class=""><a href="#5-methods">5. Methods</a></li><li class="lvl3"><a href="#5-1-conditions">5.1 Conditions</a></li><li class="lvl3"><a href="#5-2-the-rule-structured-monotone-head">5.2 The rule-structured monotone head</a></li><li class="lvl3"><a href="#5-3-encoders">5.3 Encoders</a></li><li class="lvl3"><a href="#5-4-cross-validation-and-nested-selection">5.4 Cross-validation and nested selection</a></li><li class="lvl3"><a href="#5-5-statistics">5.5 Statistics</a></li><li class="lvl3"><a href="#5-6-controls">5.6 Controls</a></li><li class=""><a href="#6-results-the-cost-of-concept-mediation">6. Results: the cost of concept mediation</a></li><li class="lvl3"><a href="#6-1-the-ladder">6.1 The ladder</a></li><li class="lvl3"><a href="#6-2-the-central-contrast-is-there-a-cost">6.2 The central contrast: is there a cost?</a></li><li class="lvl3"><a href="#6-3-decomposition">6.3 Decomposition</a></li><li class="lvl3"><a href="#6-4-concept-accuracy-decouples-from-label-auroc">6.4 Concept accuracy decouples from label AUROC</a></li><li class="lvl3"><a href="#6-5-controls">6.5 Controls</a></li><li class="lvl3"><a href="#6-6-reconciliation-with-the-frozen-80-case-result">6.6 Reconciliation with the frozen 80-case result</a></li><li class="lvl3"><a href="#6-7-margin-calibration-and-repeat-level-robustness">6.7 Margin calibration and repeat-level robustness</a></li><li class="lvl3"><a href="#6-8-the-encoding-not-the-annotation-sets-the-ceiling">6.8 The encoding, not the annotation, sets the ceiling</a></li><li class=""><a href="#7-guideline-conditioning-prompt-level-and-model-level">7. Guideline conditioning: prompt-level and model-level</a></li><li class="lvl3"><a href="#7-1-prompt-level-conditioning-a-scoped-negative-with-a-placebo-control">7.1 Prompt-level conditioning: a scoped negative with a placebo control</a></li><li class="lvl3"><a href="#7-2-model-level-conditioning-the-rule-structured-head">7.2 Model-level conditioning: the rule-structured head</a></li><li class=""><a href="#8-correcting-the-attribution-audit">8. Correcting the attribution audit</a></li><li class="lvl3"><a href="#8-1-what-v1-0-reported">8.1 What v1.0 reported</a></li><li class="lvl3"><a href="#8-2-the-defect">8.2 The defect</a></li><li class="lvl3"><a href="#8-3-why-the-residual-26-is-not-a-mystery">8.3 Why the residual 26% is not a mystery</a></li><li class="lvl3"><a href="#8-4-attribution-faithfulness-is-not-decision-faithfulness">8.4 Attribution faithfulness is not decision faithfulness</a></li><li class="lvl3"><a href="#8-5-what-survives-from-v1-0-s-faithfulness-audit">8.5 What survives from v1.0's faithfulness audit</a></li><li class=""><a href="#9-reproduction-controls-and-the-correction-register">9. Reproduction, controls, and the correction register</a></li><li class="lvl3"><a href="#9-1-what-was-re-verified-in-this-revision">9.1 What was re-verified in this revision</a></li><li class="lvl3"><a href="#9-2-the-delivered-working-tree-was-incomplete">9.2 The delivered working tree was incomplete</a></li><li class="lvl3"><a href="#9-3-corrections-registered-by-this-revision">9.3 Corrections registered by this revision</a></li><li class="lvl3"><a href="#9-4-reproducibility-of-the-new-evidence">9.4 Reproducibility of the new evidence</a></li><li class=""><a href="#10-discussion">10. Discussion</a></li><li class="lvl3"><a href="#10-1-the-headline-result-is-an-absence-and-absences-need-power">10.1 The headline result is an absence, and absences need power</a></li><li class="lvl3"><a href="#10-2-guideline-conditioning-text-versus-structure">10.2 Guideline conditioning: text versus structure</a></li><li class="lvl3"><a href="#10-3-attribution-exactness-faithfulness-and-the-object-confusion">10.3 Attribution: exactness, faithfulness, and the object confusion</a></li><li class="lvl3"><a href="#10-4-what-the-llm-component-contributes">10.4 What the LLM component contributes</a></li><li class=""><a href="#11-threats-to-validity">11. Threats to validity</a></li><li class=""><a href="#12-ethics-licence-and-responsible-use">12. Ethics, licence, and responsible use</a></li><li class=""><a href="#13-conclusion">13. Conclusion</a></li><li class=""><a href="#14-references">14. References</a></li><li class=""><a href="#appendix-a-the-frozen-v1-0-findings-retained">Appendix A. The frozen v1.0 findings, retained</a></li><li class=""><a href="#appendix-b-claim-evidence-status-for-revision-2-1">Appendix B. Claim–evidence status for revision 2.1</a></li></ol></div>
 <h2 id="abstract">Abstract</h2>
 <p>Concept bottleneck models (CBMs) promise predictions that are explainable through human-defined
 concepts, and the literature routinely reports an "accuracy cost" of the bottleneck — usually as a
@@ -79,9 +79,16 @@ the mediation cost: +0.000 to +0.008). Reducing the bank from seven concepts to 
 concepts is equivalent to a 28-parameter free head (+0.005/−0.005 AUROC, both within a 0.02 margin)
 and reduces log-loss by 0.097 [0.052, 0.137] when applied to a soft bottleneck; a weight-permuted
 control is equally good in AUROC, so the benefit is attributable to the monotone low-dimensional form
-rather than to the clinical weights. The gap to the annotation ceiling (0.958) is 0.150 under the
-generic encoder and 0.062 under the domain-pretrained one, locating the remaining shortfall in concept
-prediction rather than in bank composition or the label head.</p>
+rather than to the clinical weights. The gap to the true-concept reference (0.958 AUROC) is 0.150
+under the generic encoder and 0.062 under the domain-pretrained one, locating the remaining shortfall
+in concept prediction rather than in bank composition or the label head.</p>
+<p>A rough-set analysis bounds what any concept-only classifier can achieve here. On the analysed pool
+the raw checklist criteria are perfectly concept-consistent — 0 inconsistent profiles, which is what
+the v1.0 case filter achieved — but the three-level encoding re-introduces inconsistency and caps
+accuracy at <strong>97.38%</strong>: 14 cases that no function of the encoded concepts can classify correctly. A
+binary collapse of the same annotations would cap it at 85.96%. The true-concept reference reaches
+90.88% accuracy, 6.5 points below that bound, so what remains of the oracle gap is estimation error,
+not annotation disagreement. <strong>The encoding, not the model and not the annotation, sets the ceiling.</strong></p>
 <p>We additionally correct an auditing error that we had ourselves committed. A previously reported
 "unfaithfulness" result — displayed concept rank agreeing with mechanism at 0.025 with τ = −0.53 —
 compares a supporting-contribution ranking against the <em>post-masking</em> change in the logit, which is
@@ -225,14 +232,17 @@ in the audit, and that <em>decision</em> (sufficient-subset) faithfulness is a d
 as Teso et al. predict.</p>
 <p><strong>The Derm7pt benchmark.</strong> Kawahara et al. (2019) released the data with seven-point-checklist
 annotations. Nápoles, Grau and Salgueiro (Sci Rep 2026) characterise concept-label inconsistency —
-50 of 305 profiles (16.4%, 30.3% of images), a hard-CBM ceiling of 92.1% — and release Derm7pt+, a
-filtered benchmark evaluated across 19 backbones. They conclude that <strong>annotation noise rather than
-backbone capacity is the binding constraint</strong>. Our results reconcile with theirs rather than
-contradicting them: annotation noise sets the <em>ceiling</em> (we measure 0.958 with perfect concepts on our
-split), and the encoder sets <em>how close a learned model gets to that ceiling</em> (0.808 for a generic
-frozen encoder, 0.896 for a domain-pretrained one, on identical cases). The two claims are about
-different quantities, and separating them is exactly what a fixed-encoder, fixed-concept-set,
-adequately-powered design can do.</p>
+50 of 305 profiles (16.4%, 30.3% of images), a hard-CBM ceiling of 92.1% on the raw criteria — and
+release Derm7pt+, a filtered benchmark evaluated across 19 backbones. They conclude that <strong>annotation
+noise rather than backbone capacity is the binding constraint</strong>. We replicate their census exactly
+(§6.8), and then separate three quantities that their framing does not distinguish: the <em>raw</em>
+annotation ceiling (1.000 on our filtered pool, 0.921 on the unfiltered data), the ceiling imposed by
+the <em>encoding</em> the model consumes (0.974 for our three-level encoding, 0.860 for a binary collapse),
+and the accuracy a <em>fitted</em> model reaches (0.909 for a head on true concepts, 0.774–0.808 for model
+conditions). Only the first is annotation noise; the second is a design choice; the third is
+estimation error. The reconciliation is therefore narrower than v2.0 claimed: Nápoles et al. are
+right that annotation inconsistency caps the raw benchmark, and we show that on a filtered benchmark
+the binding cap moves to the encoding.</p>
 <p><strong>Monotone and rule-structured models.</strong> Monotonicity constraints on classifiers are long established
 (Kotłowski and Słowiński, ICML 2009; Altendorf et al., 2012) and have recently been used to remove
 directionally wrong learned relations in clinical risk models at no cost to discrimination (Abbas et
@@ -412,7 +422,7 @@ inside each fold.</p>
 </tr>
 <tr>
 <td><code>OR7</code>, <code>OR3</code></td>
-<td>label head on <strong>true</strong> concept levels (annotation ceiling; not deployable)</td>
+<td>label head on <strong>true</strong> concept levels — a fitted <em>reference</em>, not a bound (not deployable)</td>
 <td>52 / 28</td>
 </tr>
 <tr>
@@ -484,12 +494,12 @@ values are reported to full precision with no floor.</p>
 <td>0.9533</td>
 </tr>
 <tr>
-<td><code>OR7</code> (ceiling: true 7 concepts)</td>
+<td><code>OR7</code> (true-concept reference, 7)</td>
 <td>0.9578</td>
 <td>0.9578</td>
 </tr>
 <tr>
-<td><code>OR3</code> (ceiling: true 3 concepts)</td>
+<td><code>OR3</code> (true-concept reference, 3)</td>
 <td>0.9364</td>
 <td>0.9364</td>
 </tr>
@@ -540,7 +550,12 @@ values are reported to full precision with no floor.</p>
 </tr>
 </tbody>
 </table>
-<p>The ceiling conditions are identical across encoders, as they must be: they consume annotations only.</p>
+<p>The true-concept references are identical across encoders, as they must be: they consume annotations
+only. They are fitted label heads, not bounds; the information-theoretic bound is in §6.8.</p>
+<p><img alt="AUROC by condition and encoder" src="figures/fig12_auroc_by_condition.png" /></p>
+<p><em class="figcap">Figure 12.</em> Conditions on identical frozen features and identical folds (repeat-averaged OOF,
+n = 534). The two reference conditions sit above the dotted rule; the encoder shifts an entire block
+of conditions upward, including the black box.</p>
 <h3 id="6-2-the-central-contrast-is-there-a-cost">6.2 The central contrast: is there a cost?</h3>
 <table>
 <thead>
@@ -633,7 +648,7 @@ measured here.</p>
 <td>equivalent at 0.02</td>
 </tr>
 <tr>
-<td>Distance to annotation ceiling (<code>OR7 − C1L</code>)</td>
+<td>Distance to the true-concept reference (<code>OR7 − C1L</code>)</td>
 <td>+0.150 (R50); +0.062 (DermLIP)</td>
 <td>the remaining constraint is concept prediction</td>
 </tr>
@@ -642,6 +657,13 @@ measured here.</p>
 <p><strong>Difference-in-differences.</strong> The mediation cost does not depend on the encoder: DiD = +0.0004
 (<code>C1L−BB</code>), +0.0080 (<code>C3L−BB</code>), +0.0039 (<code>C3S−BB</code>). The encoder lifts every condition together,
 including the black box, so it is not a concept-layer effect.</p>
+<p><img alt="Contrast forest plot" src="figures/fig11_contrast_forest.png" /></p>
+<p><em class="figcap">Figure 11.</em> Every declared contrast with its paired 95% interval, both encoders, against the
+declared margins. Circles are contrasts that pass equivalence at δ = 0.05.</p>
+<p><img alt="Encoder transfer" src="figures/fig14_encoder_transfer.png" /></p>
+<p><em class="figcap">Figure 14.</em> The same conditions under two frozen encoders. The domain-pretrained encoder raises
+every condition by +0.082 to +0.109 AUROC, while the difference-in-differences on the mediation cost
+stays at 0.000–0.008.</p>
 <h3 id="6-4-concept-accuracy-decouples-from-label-auroc">6.4 Concept accuracy decouples from label AUROC</h3>
 <p>Mean per-concept level accuracy: <code>C1L</code> <strong>0.701</strong> (ResNet-50) and <strong>0.759</strong> (DermLIP); <code>C3L</code> 0.669 and
 0.723; <code>C1S</code> <strong>0.590</strong> and 0.680; <code>C3S</code> 0.589 and 0.679. The soft bottlenecks are <em>less accurate per
@@ -652,8 +674,8 @@ than an assumption. Any statement about "concept quality" in a CBM paper must na
 produced the concepts.</p>
 <h3 id="6-5-controls">6.5 Controls</h3>
 <p>The label-permutation control collapses every condition to chance: the maximum AUROC over
-5 permutations × 12 conditions is <strong>0.587</strong> (ResNet-50) and <strong>0.579</strong> (DermLIP), consistent with the
-maximum of 60 null draws at n = 534 (null SE ≈ 0.027). No condition retains signal under permuted
+5 permutations × 11 conditions is <strong>0.587</strong> (ResNet-50) and <strong>0.579</strong> (DermLIP), consistent with the
+maximum of 55 null draws at n = 534 (null SE ≈ 0.027). No condition retains signal under permuted
 labels.</p>
 <h3 id="6-6-reconciliation-with-the-frozen-80-case-result">6.6 Reconciliation with the frozen 80-case result</h3>
 <p>The frozen <code>C3 − C0 = −0.0477 [−0.119, +0.0107]</code> is inside the interval of the powered estimate
@@ -678,6 +700,83 @@ discrepancy is worth naming: <code>C3S−BB</code> is −0.0069 [−0.0134, −0
 at the pooled level, because averaging predictions across repeats is itself a mild ensemble that
 favours the less stable condition. The soft-bottleneck point estimates should be read with that in
 mind; the equivalence verdicts are unaffected.</p>
+<h3 id="6-8-the-encoding-not-the-annotation-sets-the-ceiling">6.8 The encoding, not the annotation, sets the ceiling</h3>
+<p>Session 27 (<code>scripts/session27_consistency_bound.py</code>; protocol
+<code>research_audit/PROTOCOL_ADDENDUM_S27.md</code>, frozen before execution) applies rough-set theory to the
+same population. The CBM literature asks whether concepts or backbones bind; on this pool the answer
+depends on a third thing — how the concepts are encoded.</p>
+<p><strong>Replication first.</strong> An independent implementation reproduces the published census of Nápoles et
+al. exactly on all 1,011 released cases: 305 unique profiles, 50 inconsistent (16.4%), 306 images on
+them (30.3%), hard ceiling 92.09%. The estimator is trusted before it is applied to our pool.</p>
+<p><strong>The analysed pool has no raw inconsistency.</strong> The v1.0 strategy-C filter removed every case on a
+raw-criteria-inconsistent profile while retaining all melanoma cases. On the 534 analysed cases the
+census is: 220 profiles, <strong>0</strong> inconsistent, raw ceiling <strong>1.000</strong>. The 12.7% figure is the
+pre-filter rate on the 609-case pool, not a property of the analysed population; §11.4 now says so.</p>
+<p><strong>The encoding re-imposes a ceiling.</strong> The models do not consume raw criteria, they consume a
+three-level encoding. Coarsening a partition can only merge equivalence classes, and merged classes
+can be label-conflicted:</p>
+<table>
+<thead>
+<tr>
+<th>Encoding</th>
+<th>Profiles</th>
+<th>Inconsistent</th>
+<th>Images on them</th>
+<th>Hard ceiling</th>
+<th>Forced errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw criteria</td>
+<td>220</td>
+<td>0</td>
+<td>0</td>
+<td>100.00%</td>
+<td>0</td>
+</tr>
+<tr>
+<td>three-level (shipped)</td>
+<td>179</td>
+<td>13</td>
+<td>43</td>
+<td><strong>97.38%</strong></td>
+<td>14</td>
+</tr>
+<tr>
+<td>binary collapse</td>
+<td>79</td>
+<td>32</td>
+<td>376</td>
+<td><strong>85.96%</strong></td>
+<td>75</td>
+</tr>
+</tbody>
+</table>
+<p>The 14 forced errors are a theorem, not an estimate: all cases on a profile must receive that
+profile's single label, so no function of the encoded concepts can exceed 97.38% accuracy on this
+pool. Concept granularity is therefore a ceiling-setting design choice, and a coarse encoding can
+impose an accuracy cost that is easily misattributed to the backbone — the same confounding this
+paper documents for encoder and head, one level down.</p>
+<p><strong>How much of the oracle gap is irreducible.</strong> Per-repeat mean accuracy over the ten repeats
+(ResNet-50): <code>OR7</code> 0.9088, <code>C1L</code> 0.7914, <code>BB</code> 0.7740. <code>OR7</code> sits <strong>6.5 points below</strong> the 97.38%
+bound, so only 2.6 of the 9.1 points separating it from 100% are mathematically uncloseable; the
+remaining 6.5 are estimation error in the head. The v2.0 statement that annotation noise "bounds
+every ceiling, including the 0.958 oracle" is accordingly withdrawn: the 0.958 is the AUROC of a
+fitted reference, and the measured accuracy bound is a different object that does not bind it.</p>
+<p><strong>Robustness.</strong> Re-running the Session-24 harness on the 491 cases that are level-consistent gives
+<code>C1L − BB</code> +0.0041 [−0.0240, +0.0321], <code>C3S − BB</code> +0.0094 [−0.0099, +0.0273] and <code>C3L − C1L</code>
+−0.0101 [−0.0209, +0.0011]. Every point estimate moves by less than 0.006 relative to the full pool,
+every δ = 0.05 verdict is unchanged, and the 0.02 verdict for bank size weakens to "inconclusive" on
+8% fewer cases. The central claim does not depend on the ambiguous cases.</p>
+<p><strong>One self-correction.</strong> The addendum pre-registered a "realistic ceiling" defined as the training
+folds' majority label per profile. <code>OR7</code> beats it (0.9088 vs 0.8764, +3.2 points), and a quantity a
+fitted model can beat is not a bound. The pre-registered decision rule is recorded as void; only the
+omniscient bound is used as a bound, and the lookup rule is retained as a baseline.</p>
+<p><img alt="Ceiling by encoding" src="figures/fig13_encoding_ceiling.png" /></p>
+<p><em class="figcap">Figure 13.</em> Left: the hard accuracy ceiling under three encodings of the same 534 cases, with the
+number of cases no concept-only function can classify correctly. Right: measured accuracy of the
+true-concept reference and of the model conditions against the three-level bound.</p>
 <hr />
 <h2 id="7-guideline-conditioning-prompt-level-and-model-level">7. Guideline conditioning: prompt-level and model-level</h2>
 <h3 id="7-1-prompt-level-conditioning-a-scoped-negative-with-a-placebo-control">7.1 Prompt-level conditioning: a scoped negative with a placebo control</h3>
@@ -825,6 +924,11 @@ checkpoint, the same 80 cases and the same display give</p>
 </tr>
 </tbody>
 </table>
+<p><img alt="Attribution orientation and decision sufficiency" src="figures/fig15_attribution_orientation.png" /></p>
+<p><em class="figcap">Figure 15.</em> Left: top-1 agreement under the frozen convention, the corrected orientation, and two
+reference choices — the disagreement is the reference, not the mechanism. Right: the distribution of
+the smallest concept subset that preserves the predicted class, by reference; one concept suffices in
+85–100% of cases.</p>
 <h3 id="8-3-why-the-residual-26-is-not-a-mystery">8.3 Why the residual 26% is not a mystery</h3>
 <p>The two quantities are not the same function. The shipped display ranks by
 <code>W_j·p_j + b/K</code> (absolute decomposition); a removal effect ranks by <code>W_j·(p_j − r)</code>. Their difference
@@ -1092,9 +1196,12 @@ weight-permuted control we apply to the model-level rule.</p>
 <li><strong>One dataset, one label, one acquisition family.</strong> No patient identifiers exist; patient-level
    independence is unavailable; no external cohort was available (PH2/ISIC lack the checklist
    concepts).</li>
-<li><strong>Annotation noise is a hard ceiling.</strong> The concept layer is internally inconsistent for 12.7% of
-   profiles on this pool (Nápoles et al. report 16.4% on the full released set). Every ceiling,
-   including the 0.958 oracle, is bounded by that.</li>
+<li><strong>The encoding is a hard ceiling; the annotation is not, on this pool.</strong> The analysed 534 cases
+   contain <strong>no</strong> raw-criteria-inconsistent profile: 12.7% is the <em>pre-filter</em> rate on the 609-case
+   pool (Nápoles et al. report 16.4% on the full released set). What binds is the three-level
+   encoding, which caps any concept-only classifier at 97.38% accuracy through 14 forced errors
+   (§6.8). The 0.958 <code>OR7</code> value is an AUROC of a fitted reference, not a bound, and <code>OR7</code> reaches
+   90.88% accuracy against that 97.38% cap — so the oracle gap is estimation error, not annotation.</li>
 <li><strong>Strategy-C selection.</strong> 75 benign cases removed by a declared asymmetric rule; all magnitudes are
    specific to the filtered pool, with the unfiltered re-report retained as a sensitivity analysis.</li>
 <li><strong>Soft bottlenecks are CPU-nondeterministic.</strong> Mitigated by five seeds per fold and ten repeats;
@@ -1133,7 +1240,11 @@ a free 28-parameter label head and better calibrated on a soft bottleneck, thoug
 control shows the benefit comes from the constraint's form rather than its clinical content. And the
 project's own most striking faithfulness finding turned out to be a sign convention: corrected, the
 display agrees with mechanism at 0.74 top-1, with the residual explained exactly by the choice of
-attribution reference. Guideline-conditioned LLM curation, tested with a placebo control, produces
+attribution reference. Concept consistency, measured with rough-set theory, shows that the binding
+ceiling on this pool is not annotation disagreement but the three-level concept encoding: 14 of 534
+cases cannot be classified correctly by any concept-only function, and the true-concept reference is
+a further 6.5 accuracy points below that bound. Guideline-conditioned LLM curation, tested with a
+placebo control, produces
 authoring changes that respond to some guideline but not to its content.</p>
 <p>The durable contributions are a measurement, a decomposition, a correction, and a control: measure the
 cost with equivalence tests at declared margins; decompose encoder from head from bank; correct
@@ -1252,7 +1363,7 @@ titles/abstracts; no full-text claim is made about any cited work beyond what it
 </tr>
 </tbody>
 </table>
-<h2 id="appendix-b-claim-evidence-status-for-revision-2-0">Appendix B. Claim–evidence status for revision 2.0</h2>
+<h2 id="appendix-b-claim-evidence-status-for-revision-2-1">Appendix B. Claim–evidence status for revision 2.1</h2>
 <table>
 <thead>
 <tr>
@@ -1331,6 +1442,41 @@ titles/abstracts; no full-text claim is made about any cited work beyond what it
 <td>No leakage in the new pipeline</td>
 <td><code>permutation_control_*.json</code></td>
 <td>established (negative control)</td>
+</tr>
+<tr>
+<td>Published rough-set census replicates (305/50/306/92.1%)</td>
+<td><code>consistency_bound.json</code> → <code>S27_H1_replication</code></td>
+<td>established (independent implementation)</td>
+</tr>
+<tr>
+<td>Analysed pool has 0 raw-inconsistent profiles; raw ceiling 1.000</td>
+<td><code>consistency_bound.json</code> → <code>censuses.raw</code></td>
+<td>established (exact census)</td>
+</tr>
+<tr>
+<td>Three-level encoding caps accuracy at 97.38% (14 forced errors)</td>
+<td><code>consistency_bound.json</code> → <code>censuses.level3</code></td>
+<td>established (bound)</td>
+</tr>
+<tr>
+<td><code>OR7</code> is 6.5 points below that bound</td>
+<td><code>consistency_bound.json</code> → <code>S27_H4_achievable_ceiling</code></td>
+<td>established (descriptive)</td>
+</tr>
+<tr>
+<td>Equivalence survives on the 491-case consistent subset</td>
+<td><code>consistency_bound.json</code> → <code>S27_H5_subset_robustness</code></td>
+<td>established (sensitivity)</td>
+</tr>
+<tr>
+<td>Encoding granularity is a ceiling-setting design choice</td>
+<td><code>censuses.raw/level3/binary</code></td>
+<td>established on one dataset, one label</td>
+</tr>
+<tr>
+<td>The pre-registered "realistic ceiling" is not a bound</td>
+<td><code>S27_H4_achievable_ceiling.construct_validity</code></td>
+<td>declared deviation (self-correction)</td>
 </tr>
 </tbody>
 </table>

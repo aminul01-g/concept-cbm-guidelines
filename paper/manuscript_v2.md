@@ -2,8 +2,19 @@
 
 ## A powered decomposition on dermoscopic data, a corrected audit of CBM attributions, and a scoped negative result for guideline-conditioned LLM concept curation
 
-**Revision 2.0** · **Date:** 5 December 2026 · **Candidate:** Aminul ·
+**Revision 2.1** · **Date:** 5 December 2026 · **Candidate:** Aminul ·
 **Supersedes:** v1.0 (`paper/manuscript.md`, preserved byte-identically for the examination record)
+
+**What changed in revision 2.1 (Session 27).** An external consistency check produced one correction
+and one new bound. (i) An independent implementation reproduces the published rough-set census of
+Derm7pt exactly (305 profiles, 50 inconsistent, 306 images, 92.1% ceiling). (ii) Applied to the
+analysable pool, the same estimator shows **no** raw-concept inconsistency: v2.0's "12.7%" is the
+*pre-filter* rate, and the limitation is restated. (iii) The three-level encoding the models consume
+re-introduces inconsistency and caps any concept-only classifier at **97.38% accuracy** (14 forced
+errors); a binary collapse would cap it at 85.96%. (iv) `OR7` is relabelled a fitted **true-concept
+reference**, not a ceiling — it sits 6.5 points *below* that bound, so the residual oracle gap is
+estimation error, not annotation noise. (v) The central equivalence is unchanged on the 491-case
+consistency-filtered subset. Figures fig11–fig15 are added.
 
 ---
 
@@ -86,9 +97,17 @@ Encoding the published seven-point clinical rule as a **2-parameter monotone lab
 concepts is equivalent to a 28-parameter free head (+0.005/−0.005 AUROC, both within a 0.02 margin)
 and reduces log-loss by 0.097 [0.052, 0.137] when applied to a soft bottleneck; a weight-permuted
 control is equally good in AUROC, so the benefit is attributable to the monotone low-dimensional form
-rather than to the clinical weights. The gap to the annotation ceiling (0.958) is 0.150 under the
-generic encoder and 0.062 under the domain-pretrained one, locating the remaining shortfall in concept
-prediction rather than in bank composition or the label head.
+rather than to the clinical weights. The gap to the true-concept reference (0.958 AUROC) is 0.150
+under the generic encoder and 0.062 under the domain-pretrained one, locating the remaining shortfall
+in concept prediction rather than in bank composition or the label head.
+
+A rough-set analysis bounds what any concept-only classifier can achieve here. On the analysed pool
+the raw checklist criteria are perfectly concept-consistent — 0 inconsistent profiles, which is what
+the v1.0 case filter achieved — but the three-level encoding re-introduces inconsistency and caps
+accuracy at **97.38%**: 14 cases that no function of the encoded concepts can classify correctly. A
+binary collapse of the same annotations would cap it at 85.96%. The true-concept reference reaches
+90.88% accuracy, 6.5 points below that bound, so what remains of the oracle gap is estimation error,
+not annotation disagreement. **The encoding, not the model and not the annotation, sets the ceiling.**
 
 We additionally correct an auditing error that we had ourselves committed. A previously reported
 "unfaithfulness" result — displayed concept rank agreeing with mechanism at 0.025 with τ = −0.53 —
@@ -218,14 +237,17 @@ as Teso et al. predict.
 
 **The Derm7pt benchmark.** Kawahara et al. (2019) released the data with seven-point-checklist
 annotations. Nápoles, Grau and Salgueiro (Sci Rep 2026) characterise concept-label inconsistency —
-50 of 305 profiles (16.4%, 30.3% of images), a hard-CBM ceiling of 92.1% — and release Derm7pt+, a
-filtered benchmark evaluated across 19 backbones. They conclude that **annotation noise rather than
-backbone capacity is the binding constraint**. Our results reconcile with theirs rather than
-contradicting them: annotation noise sets the *ceiling* (we measure 0.958 with perfect concepts on our
-split), and the encoder sets *how close a learned model gets to that ceiling* (0.808 for a generic
-frozen encoder, 0.896 for a domain-pretrained one, on identical cases). The two claims are about
-different quantities, and separating them is exactly what a fixed-encoder, fixed-concept-set,
-adequately-powered design can do.
+50 of 305 profiles (16.4%, 30.3% of images), a hard-CBM ceiling of 92.1% on the raw criteria — and
+release Derm7pt+, a filtered benchmark evaluated across 19 backbones. They conclude that **annotation
+noise rather than backbone capacity is the binding constraint**. We replicate their census exactly
+(§6.8), and then separate three quantities that their framing does not distinguish: the *raw*
+annotation ceiling (1.000 on our filtered pool, 0.921 on the unfiltered data), the ceiling imposed by
+the *encoding* the model consumes (0.974 for our three-level encoding, 0.860 for a binary collapse),
+and the accuracy a *fitted* model reaches (0.909 for a head on true concepts, 0.774–0.808 for model
+conditions). Only the first is annotation noise; the second is a design choice; the third is
+estimation error. The reconciliation is therefore narrower than v2.0 claimed: Nápoles et al. are
+right that annotation inconsistency caps the raw benchmark, and we show that on a filtered benchmark
+the binding cap moves to the encoding.
 
 **Monotone and rule-structured models.** Monotonicity constraints on classifiers are long established
 (Kotłowski and Słowiński, ICML 2009; Altendorf et al., 2012) and have recently been used to remove
@@ -329,7 +351,7 @@ inside each fold.
 | `R7`, `R3` | **2-parameter monotone rule head** on `C1L`'s / `C3L`'s predicted concept distributions | 2 |
 | `R3S` | rule head on `C3S`'s soft bottleneck distributions | 2 |
 | `R3perm` | rule head with the seven-point weights randomly reassigned across the three concepts (ten permutations, seeded) | 2 |
-| `OR7`, `OR3` | label head on **true** concept levels (annotation ceiling; not deployable) | 52 / 28 |
+| `OR7`, `OR3` | label head on **true** concept levels — a fitted *reference*, not a bound (not deployable) | 52 / 28 |
 | `RULE` | the dataset's own `seven_point_score` (annotations; no learning) | 0 |
 
 ### 5.2 The rule-structured monotone head
@@ -394,8 +416,8 @@ All values are AUROC on repeat-averaged out-of-fold predictions over 534 cases; 
 | Condition | ResNet-50 | DermLIP |
 |---|---|---|
 | `RULE` (dataset's seven-point score) | 0.9533 | 0.9533 |
-| `OR7` (ceiling: true 7 concepts) | 0.9578 | 0.9578 |
-| `OR3` (ceiling: true 3 concepts) | 0.9364 | 0.9364 |
+| `OR7` (true-concept reference, 7) | 0.9578 | 0.9578 |
+| `OR3` (true-concept reference, 3) | 0.9364 | 0.9364 |
 | `C1S` (soft, 7) | 0.8128 | 0.9013 |
 | `R7` (rule head, 7) | 0.8125 | 0.8941 |
 | `C1L` (hard linear, 7) | 0.8081 | 0.8958 |
@@ -406,7 +428,14 @@ All values are AUROC on repeat-averaged out-of-fold predictions over 534 cases; 
 | `R3` (rule head, 3) | 0.7938 | 0.8923 |
 | `R3S` (rule head on soft, 3) | 0.7904 | 0.8994 |
 
-The ceiling conditions are identical across encoders, as they must be: they consume annotations only.
+The true-concept references are identical across encoders, as they must be: they consume annotations
+only. They are fitted label heads, not bounds; the information-theoretic bound is in §6.8.
+
+![AUROC by condition and encoder](figures/fig12_auroc_by_condition.png)
+
+*Figure 12.* Conditions on identical frozen features and identical folds (repeat-averaged OOF,
+n = 534). The two reference conditions sit above the dotted rule; the encoder shifts an entire block
+of conditions upward, including the black box.
 
 ### 6.2 The central contrast: is there a cost?
 
@@ -442,11 +471,22 @@ measured here.
 | Head family (linear hard → soft) | +0.005 (both encoders) | within a 0.02 tolerance |
 | Concept mediation (`BB` → best bottleneck) | +0.004 to +0.009 | no detected cost |
 | Label head (28 params → 2 monotone params) | −0.0046 / −0.0015 | equivalent at 0.02 |
-| Distance to annotation ceiling (`OR7 − C1L`) | +0.150 (R50); +0.062 (DermLIP) | the remaining constraint is concept prediction |
+| Distance to the true-concept reference (`OR7 − C1L`) | +0.150 (R50); +0.062 (DermLIP) | the remaining constraint is concept prediction |
 
 **Difference-in-differences.** The mediation cost does not depend on the encoder: DiD = +0.0004
 (`C1L−BB`), +0.0080 (`C3L−BB`), +0.0039 (`C3S−BB`). The encoder lifts every condition together,
 including the black box, so it is not a concept-layer effect.
+
+![Contrast forest plot](figures/fig11_contrast_forest.png)
+
+*Figure 11.* Every declared contrast with its paired 95% interval, both encoders, against the
+declared margins. Circles are contrasts that pass equivalence at δ = 0.05.
+
+![Encoder transfer](figures/fig14_encoder_transfer.png)
+
+*Figure 14.* The same conditions under two frozen encoders. The domain-pretrained encoder raises
+every condition by +0.082 to +0.109 AUROC, while the difference-in-differences on the mediation cost
+stays at 0.000–0.008.
 
 ### 6.4 Concept accuracy decouples from label AUROC
 
@@ -461,8 +501,8 @@ produced the concepts.
 ### 6.5 Controls
 
 The label-permutation control collapses every condition to chance: the maximum AUROC over
-5 permutations × 12 conditions is **0.587** (ResNet-50) and **0.579** (DermLIP), consistent with the
-maximum of 60 null draws at n = 534 (null SE ≈ 0.027). No condition retains signal under permuted
+5 permutations × 11 conditions is **0.587** (ResNet-50) and **0.579** (DermLIP), consistent with the
+maximum of 55 null draws at n = 534 (null SE ≈ 0.027). No condition retains signal under permuted
 labels.
 
 ### 6.6 Reconciliation with the frozen 80-case result
@@ -492,6 +532,62 @@ discrepancy is worth naming: `C3S−BB` is −0.0069 [−0.0134, −0.0004] at t
 at the pooled level, because averaging predictions across repeats is itself a mild ensemble that
 favours the less stable condition. The soft-bottleneck point estimates should be read with that in
 mind; the equivalence verdicts are unaffected.
+
+### 6.8 The encoding, not the annotation, sets the ceiling
+
+Session 27 (`scripts/session27_consistency_bound.py`; protocol
+`research_audit/PROTOCOL_ADDENDUM_S27.md`, frozen before execution) applies rough-set theory to the
+same population. The CBM literature asks whether concepts or backbones bind; on this pool the answer
+depends on a third thing — how the concepts are encoded.
+
+**Replication first.** An independent implementation reproduces the published census of Nápoles et
+al. exactly on all 1,011 released cases: 305 unique profiles, 50 inconsistent (16.4%), 306 images on
+them (30.3%), hard ceiling 92.09%. The estimator is trusted before it is applied to our pool.
+
+**The analysed pool has no raw inconsistency.** The v1.0 strategy-C filter removed every case on a
+raw-criteria-inconsistent profile while retaining all melanoma cases. On the 534 analysed cases the
+census is: 220 profiles, **0** inconsistent, raw ceiling **1.000**. The 12.7% figure is the
+pre-filter rate on the 609-case pool, not a property of the analysed population; §11.4 now says so.
+
+**The encoding re-imposes a ceiling.** The models do not consume raw criteria, they consume a
+three-level encoding. Coarsening a partition can only merge equivalence classes, and merged classes
+can be label-conflicted:
+
+| Encoding | Profiles | Inconsistent | Images on them | Hard ceiling | Forced errors |
+|---|---|---|---|---|---|
+| raw criteria | 220 | 0 | 0 | 100.00% | 0 |
+| three-level (shipped) | 179 | 13 | 43 | **97.38%** | 14 |
+| binary collapse | 79 | 32 | 376 | **85.96%** | 75 |
+
+The 14 forced errors are a theorem, not an estimate: all cases on a profile must receive that
+profile's single label, so no function of the encoded concepts can exceed 97.38% accuracy on this
+pool. Concept granularity is therefore a ceiling-setting design choice, and a coarse encoding can
+impose an accuracy cost that is easily misattributed to the backbone — the same confounding this
+paper documents for encoder and head, one level down.
+
+**How much of the oracle gap is irreducible.** Per-repeat mean accuracy over the ten repeats
+(ResNet-50): `OR7` 0.9088, `C1L` 0.7914, `BB` 0.7740. `OR7` sits **6.5 points below** the 97.38%
+bound, so only 2.6 of the 9.1 points separating it from 100% are mathematically uncloseable; the
+remaining 6.5 are estimation error in the head. The v2.0 statement that annotation noise "bounds
+every ceiling, including the 0.958 oracle" is accordingly withdrawn: the 0.958 is the AUROC of a
+fitted reference, and the measured accuracy bound is a different object that does not bind it.
+
+**Robustness.** Re-running the Session-24 harness on the 491 cases that are level-consistent gives
+`C1L − BB` +0.0041 [−0.0240, +0.0321], `C3S − BB` +0.0094 [−0.0099, +0.0273] and `C3L − C1L`
+−0.0101 [−0.0209, +0.0011]. Every point estimate moves by less than 0.006 relative to the full pool,
+every δ = 0.05 verdict is unchanged, and the 0.02 verdict for bank size weakens to "inconclusive" on
+8% fewer cases. The central claim does not depend on the ambiguous cases.
+
+**One self-correction.** The addendum pre-registered a "realistic ceiling" defined as the training
+folds' majority label per profile. `OR7` beats it (0.9088 vs 0.8764, +3.2 points), and a quantity a
+fitted model can beat is not a bound. The pre-registered decision rule is recorded as void; only the
+omniscient bound is used as a bound, and the lookup rule is retained as a baseline.
+
+![Ceiling by encoding](figures/fig13_encoding_ceiling.png)
+
+*Figure 13.* Left: the hard accuracy ceiling under three encodings of the same 534 cases, with the
+number of cases no concept-only function can classify correctly. Right: measured accuracy of the
+true-concept reference and of the model conditions against the three-level bound.
 
 ---
 
@@ -583,6 +679,13 @@ checkpoint, the same 80 cases and the same display give
 |---|---|---|
 | top-1 agreement with mechanism | 0.0250 | **0.7375** |
 | mean Kendall τ | −0.5333 | **+0.5333** |
+
+![Attribution orientation and decision sufficiency](figures/fig15_attribution_orientation.png)
+
+*Figure 15.* Left: top-1 agreement under the frozen convention, the corrected orientation, and two
+reference choices — the disagreement is the reference, not the mechanism. Right: the distribution of
+the smallest concept subset that preserves the predicted class, by reference; one concept suffices in
+85–100% of cases.
 
 ### 8.3 Why the residual 26% is not a mystery
 
@@ -790,9 +893,12 @@ weight-permuted control we apply to the model-level rule.
 3. **One dataset, one label, one acquisition family.** No patient identifiers exist; patient-level
    independence is unavailable; no external cohort was available (PH2/ISIC lack the checklist
    concepts).
-4. **Annotation noise is a hard ceiling.** The concept layer is internally inconsistent for 12.7% of
-   profiles on this pool (Nápoles et al. report 16.4% on the full released set). Every ceiling,
-   including the 0.958 oracle, is bounded by that.
+4. **The encoding is a hard ceiling; the annotation is not, on this pool.** The analysed 534 cases
+   contain **no** raw-criteria-inconsistent profile: 12.7% is the *pre-filter* rate on the 609-case
+   pool (Nápoles et al. report 16.4% on the full released set). What binds is the three-level
+   encoding, which caps any concept-only classifier at 97.38% accuracy through 14 forced errors
+   (§6.8). The 0.958 `OR7` value is an AUROC of a fitted reference, not a bound, and `OR7` reaches
+   90.88% accuracy against that 97.38% cap — so the oracle gap is estimation error, not annotation.
 5. **Strategy-C selection.** 75 benign cases removed by a declared asymmetric rule; all magnitudes are
    specific to the filtered pool, with the unfiltered re-report retained as a sensitivity analysis.
 6. **Soft bottlenecks are CPU-nondeterministic.** Mitigated by five seeds per fold and ten repeats;
@@ -836,7 +942,11 @@ a free 28-parameter label head and better calibrated on a soft bottleneck, thoug
 control shows the benefit comes from the constraint's form rather than its clinical content. And the
 project's own most striking faithfulness finding turned out to be a sign convention: corrected, the
 display agrees with mechanism at 0.74 top-1, with the residual explained exactly by the choice of
-attribution reference. Guideline-conditioned LLM curation, tested with a placebo control, produces
+attribution reference. Concept consistency, measured with rough-set theory, shows that the binding
+ceiling on this pool is not annotation disagreement but the three-level concept encoding: 14 of 534
+cases cannot be classified correctly by any concept-only function, and the true-concept reference is
+a further 6.5 accuracy points below that bound. Guideline-conditioned LLM curation, tested with a
+placebo control, produces
 authoring changes that respond to some guideline but not to its content.
 
 The durable contributions are a measurement, a decomposition, a correction, and a control: measure the
@@ -911,7 +1021,7 @@ titles/abstracts; no full-text claim is made about any cited work beyond what it
 | S1 rank agreement | 0.025 / τ −0.5333 | **corrected** (§8) |
 | Prefix confound | "site / era / batch" | **corrected** (§4.4) |
 
-## Appendix B. Claim–evidence status for revision 2.0
+## Appendix B. Claim–evidence status for revision 2.1
 
 | Claim | Evidence artifact | Status |
 |---|---|---|
@@ -929,3 +1039,10 @@ titles/abstracts; no full-text claim is made about any cited work beyond what it
 | Prefix is a diagnosis-coded folder | `metadata_audit.json` | established |
 | Agent content insensitivity | frozen `reports/agent_sensitivity.md` | established at n = 10, one model |
 | No leakage in the new pipeline | `permutation_control_*.json` | established (negative control) |
+| Published rough-set census replicates (305/50/306/92.1%) | `consistency_bound.json` → `S27_H1_replication` | established (independent implementation) |
+| Analysed pool has 0 raw-inconsistent profiles; raw ceiling 1.000 | `consistency_bound.json` → `censuses.raw` | established (exact census) |
+| Three-level encoding caps accuracy at 97.38% (14 forced errors) | `consistency_bound.json` → `censuses.level3` | established (bound) |
+| `OR7` is 6.5 points below that bound | `consistency_bound.json` → `S27_H4_achievable_ceiling` | established (descriptive) |
+| Equivalence survives on the 491-case consistent subset | `consistency_bound.json` → `S27_H5_subset_robustness` | established (sensitivity) |
+| Encoding granularity is a ceiling-setting design choice | `censuses.raw/level3/binary` | established on one dataset, one label |
+| The pre-registered "realistic ceiling" is not a bound | `S27_H4_achievable_ceiling.construct_validity` | declared deviation (self-correction) |

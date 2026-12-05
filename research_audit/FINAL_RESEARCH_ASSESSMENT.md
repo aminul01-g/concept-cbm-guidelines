@@ -57,7 +57,7 @@ correction*.
 |---|---|---|---|
 | B1 | On Derm7pt, a hard or soft concept bottleneck is **equivalent to a black-box probe on identical frozen features at a 0.05 AUROC margin** (Δ = +0.004), for two independent encoders | `reports/session24_powered/analysis_r50.json`, `analysis_dermlip.json` | strong: paired, nested, 534 cases, declared margins, two variance models, permutation control |
 | B2 | The **encoder dominates** every concept-layer choice by an order of magnitude: +0.087 to +0.109 AUROC on all conditions, with the mediation-cost DiD ≈ 0 | `cross_encoder.json` | strong |
-| B3 | **Annotation noise sets the ceiling** (0.958 with true concepts) while the encoder sets the distance to it (0.808 → 0.896) — which reconciles two published diagnoses that read as contradictory | `condition_metrics_*.csv`, §3, §6.3 | strong as measurement; the reconciliation is an interpretation |
+| B3 | **Three ceilings are distinct**: annotation (0 on the analysed pool), encoding (**97.38%** accuracy, a theorem), estimation (`OR7` reaches 90.88%, i.e. 6.5 points below the bound) — and the encoder sets how far a learned model gets | `condition_metrics_*.csv`, `reports/session27_consistency_bound/`, §6.3, §6.8 | strong as measurement; supersedes the v2.0 claim that annotation noise binds the oracle gap |
 | B4 | A **2-parameter monotone head encoding the published clinical rule** matches a 28–52-parameter free head within a 0.02 margin, and improves log-loss by 0.081–0.097 on a soft bottleneck | `analysis_*.json` H-C1, S-3 | strong for the equivalence; the calibration gain is a real trade with ≤0.018 AUROC |
 | B5 | The **clinical weights carry no detectable signal**: a weight-permuted control is equivalent in AUROC | `analysis_*.json` H-C3, S-7 | strong as a null; it caps the "guideline knowledge" claim |
 | B6 | A previously reported **"unfaithful explanation" result was a sign convention**; corrected, agreement is 0.7375/τ +0.533, and the residual is the per-concept reference constant | `attribution_results.json` | strong: both orientations reproduced from one checkpoint |
@@ -166,7 +166,9 @@ this report; `paper/manuscript_v2.md|.pdf|.html`; `docs/defence/REVISION_2_UPDAT
 **Verification performed:** frozen pipeline reproduced bit-exactly (0.745233 / 0.700229 / 0.697178);
 rule reconstruction 1011/1011; checkpoint rebuilt (|ΔAUROC| 2.7×10⁻⁷); frozen S1 statistic reproduced
 (0.0250 / −0.5333) and corrected (0.7375 / +0.5333); permutation controls clean; test suite
-**790 passed, 0 skipped, 0 failed**.
+**788 passed, 2 skipped, 0 failed** on a clean tree (two tests compare against the working tree and skip
+when it is clean; with uncommitted changes the same suite reports 790/0 — the earlier "790 passed"
+figure was state-dependent, registered as `S27-C5`).
 
 **Not verified:** the PPTX could not be rendered visually (no LibreOffice/Chromium-to-image path for
 PPTX on this machine); layout was produced with the same helpers as the working v1.0 deck, but the
@@ -216,3 +218,102 @@ slides have not been eyeballed. The manuscript PDF was regenerated and its page 
 
 **What not to do next:** more documentation, more slides, or another finalisation pass. The bottleneck
 on this project is now evidence, not presentation.
+
+---
+
+# Revision 2.1 addendum (Session 27)
+
+**Date:** 2026-12-05. **Scope:** this addendum supersedes sections A, B, C, F and H where they conflict
+with what follows, and it replaces section G's git state. The revision-2.0 text is retained above as the
+record of what was believed at that point.
+
+## A′. Did the second pass add research, or more documentation?
+
+It added research, and it also corrected two of its own documents. Of the seven things produced:
+
+| # | Work | Kind |
+|---|---|---|
+| 1 | Independent replication of the published rough-set census (305/50/306/92.1%) | verification |
+| 2 | Measured census of the analysed pool (0 inconsistent profiles) | **correction** of v2.0 §11.4 |
+| 3 | Encoding-granularity ceiling (100.00% → 97.38% → 85.96%, 0/14/75 forced errors) | **new measurement** |
+| 4 | Oracle-gap decomposition (2.62 points irreducible, 6.53 estimation) | **new measurement** |
+| 5 | Full-harness robustness run on the 491 level-consistent cases | new experiment |
+| 6 | Five publication figures from committed artifacts | presentation (was a real blocker) |
+| 7 | Correction of a void pre-registered comparator (`S27-C4`) | self-correction |
+
+No new data, no new model. What changed is that the paper now states a bound it can prove, instead of
+attributing an oracle gap to a mechanism it had not measured.
+
+## B′. The contribution after 2.1
+
+Established, in addition to B1–B9:
+
+| # | Contribution | Evidence | Strength |
+|---|---|---|---|
+| B10 | The published Derm7pt inconsistency census **replicates exactly** under independent implementation | `consistency_bound.json` → `S27_H1_replication` | strong (four independent quantities) |
+| B11 | After the study's own consistency filter the raw-concept ceiling is **100%**, so v2.0's "12.7% on this pool" was the pre-filter rate | `S27_H2_H3_pool` | strong (exact census) |
+| B12 | The **encoding** sets a hard ceiling: 97.38% for the shipped 3-level encoding (14 forced errors), 85.96% for a binary collapse; no model or dataset change can recover those cases | `censuses.level3/binary` | strong (theorem + measurement) |
+| B13 | The **oracle gap is estimation, not annotation**: `OR7` reaches 90.88% against a 97.38% bound | `S27_H4_achievable_ceiling` | strong as measurement |
+| B14 | The central AUROC equivalence is **robust** to the 43 level-ambiguous cases | `S27_H5_subset_robustness` | strong (full re-run) |
+
+Demoted or withdrawn:
+
+- "Annotation noise sets the ceiling (0.958 with true concepts)" — **withdrawn**. 0.958 is the AUROC of a
+  fitted reference, not a bound; the measured accuracy bound is 97.38%, and `OR7` sits below it.
+- "12.7% of profiles on this pool are inconsistent" — **wrong population**, corrected to 0% on 534
+  cases / 12.7% on the 609 pre-filter cases.
+
+Still not claimed: any AUROC ceiling, any new method, any external validity.
+
+## C′. Publishability
+
+**Unchanged classification: promising, specialist-venue candidate, not a flagship paper.** Two of the
+three blockers identified in revision 2.0 are now closed (figures; the misdescribed ceiling), and the
+third (DermLIP licence) is external. One dataset, one label and no architectural baselines remain, and
+none of them can be fixed with the available data and compute.
+
+## D′. Competitiveness
+
+- **Novelty:** unchanged overall. The measurement is now sharper (a theorem-backed bound) but it is an
+  application of a published method to a filtered pool, not a new method.
+- **Rigour:** improved. The paper now contains a replication gate, a bound, a decomposition, and a
+  sensitivity analysis — and three declared self-corrections instead of two.
+- **Scope:** unchanged and narrow.
+- No percentile is asserted, and none should be inferred.
+
+## F′. What was implemented
+
+| Kind | Item |
+|---|---|
+| New code | `scripts/session27_consistency_bound.py` (census replication, encoding ceilings, fold-wise achievable accuracy, subset re-run), `scripts/build_v2_figures.py` (five figures) |
+| New evidence | `reports/session27_consistency_bound/consistency_bound.json`, `oof_predictions_r50_consistent.npz`, `FINDINGS.md` |
+| New protocol | `research_audit/PROTOCOL_ADDENDUM_S27.md` (frozen before execution; digest recorded in the artifact) |
+| New figures | `paper/figures/fig11`–`fig15`, mapped in `SOURCES.md`; `make figures-v2` |
+| Manuscript | revision 2.1: new §6.8, corrected abstract/§3/§5.1/§6.1/§6.3/§6.5/§11.4/§13/Appendix B, five figures embedded, rebuilt PDF (31 pages) |
+| Register | `reports/session24_corrections.json` extended from 8 to 13 entries (`S27-C1`…`S27-C5`) |
+| Audit trail | audit §13, peer review round 2, defence §10, readiness §8, literature update, README, Makefile |
+| Frozen artifacts | untouched: v1.0 manuscript, `reports/prospective_v2/`, `reports/adjudication_v2/`, `reports/session24_powered/` |
+
+**Verification actually performed this session:** six declared contrasts recomputed from raw OOF
+predictions and matched the artifacts exactly (max abs difference 0.0); condition accuracies recomputed;
+788 passed / 2 skipped / 0 failed on a clean tree; five 2026 citations retrieved and confirmed real;
+published census replicated exactly; S27 executed end-to-end; PDF rebuilt and a page containing a figure
+inspected visually; five figures visually inspected and two rendering defects fixed.
+
+**Not done:** the bit-exact pipeline reproduction was not re-run (accepted from the Session-24 record,
+and the OOF-level reproduction above controls the inference); PPTX not re-rendered (no LibreOffice path
+on this machine); no external cohort; no larger agent model.
+
+## H′. What should happen next (revised, by scientific value)
+
+1. **Architectural baselines** (CBM-Suite / HybridCBM / CEM) on the same frozen features and folds. This
+   is now the single largest gap to a venue that expects a method comparison. It is also the only item
+   that could change a verdict rather than refine one.
+2. **Decompose the 6.5-point estimation gap**: is it head capacity, regularisation, or the fold-wise
+   fitting of a linear head on 9-d one-hot inputs? Cheap to test with a richer head on true concepts.
+3. **Resolve the DermLIP licence**, or submit with the ResNet-50 arm and the second encoder as a
+   withheld-feature robustness check.
+4. **External replication** on a second concept-annotated dermoscopy cohort; without it, every claim
+   stays dataset-scoped.
+5. **Do not add more documentation.** The evidence-to-document ratio is the binding constraint on this
+   repository now.

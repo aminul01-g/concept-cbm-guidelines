@@ -237,3 +237,81 @@ DermLIP extraction needs the gated snapshot.
 a correction attached. It is not defensible as a *method* contribution, and the reviewers would
 reject it at a venue that expects a new architecture. Two items (5, 13) cannot be closed within this
 project and are recorded as such.
+
+---
+
+## Round 2 — adversarial review of revision 2.1 (Session 27 material)
+
+The new material was reviewed as a hostile reviewer would review an added section, not as an
+improvement. Each objection is stated in the reviewer's voice.
+
+**R2-1 (Novelty) — "A rough-set consistency census is not new and not yours."**
+*Concern:* the bound is the obvious application of Nápoles et al. (2026) to your own pool; the method
+is theirs and the data are theirs.
+*Evidence:* `research_audit/LITERATURE_AND_NOVELTY_MATRIX.md` row 11; `consistency_bound.json`.
+*Severity:* high for a novelty claim, low for a measurement claim.
+*Resolution:* accepted and scoped. The paper claims: (i) an **exact replication** of a published
+census by an independent implementation, (ii) the **encoding-granularity** effect (raw 100.00% →
+3-level 97.38% → binary 85.96%), which no cited paper measures, and (iii) the decomposition of the
+oracle gap (2.6 points irreducible, 6.5 estimation). It does **not** claim rough-set theory, the
+Derm7pt+ benchmark, or the discovery of annotation inconsistency. The section is framed as a bound,
+not a discovery.
+
+**R2-2 (Method) — "Your bound does not bound what you claim."**
+*Concern:* your headline claims are AUROC; your bound is an accuracy ceiling. You cannot use one to
+support the other.
+*Evidence:* the census is over label-consistency, which constrains 0–1 accuracy only.
+*Severity:* high if unaddressed; fatal if the bound were used to support the AUROC equivalence.
+*Resolution:* resolved by scope. The manuscript states twice (abstract, §6.8) that no AUROC ceiling is
+claimed, and the bound is used only for (i) the accuracy decomposition and (ii) the argument that
+annotation noise does not explain the oracle gap. The AUROC equivalence stands on its own TOST.
+
+**R2-3 (Method) — "The 'ceiling' you tested against was chosen after seeing that it failed."**
+*Concern:* the pre-registered comparator (profile lookup) was replaced by the omniscient bound after
+the lookup was beaten.
+*Evidence:* `S27_H4_achievable_ceiling.construct_validity`, `decision_rule_status = VOID`.
+*Severity:* medium. This is exactly the p-hacking shape, even though nothing was tuned to a favourable
+result.
+*Resolution:* **partly resolved.** The substitution is defensible in principle — an omniscient bound is
+a theorem, so it is admissible regardless of outcomes — but the sequence of events is disclosed in the
+protocol deviation (`S27-C4`), in §6.8, and here. The void rule is retained in the artifact rather
+than deleted. A reviewer may still discount the 6.5-point decomposition; the paper's central claim does
+not depend on it.
+
+**R2-4 (Statistics) — "The subset robustness analysis is underpowered on purpose."**
+*Concern:* 491 cases instead of 534, and one δ = 0.02 verdict flips to inconclusive; the flip is
+buried in a sensitivity paragraph.
+*Evidence:* `S27_H5_subset_robustness`; `C3L−C1L` −0.0101 [−0.0209, +0.0011].
+*Severity:* low-medium.
+*Resolution:* disclosed in §6.8 with the exact interval and the reason (43 fewer cases widen the
+interval by 0.0017). The δ = 0.05 verdicts — which are the paper's claims — are unchanged. The
+sensitivity analysis is not used to strengthen any claim.
+
+**R2-5 (Generality) — "Encoding granularity will matter differently elsewhere."**
+*Concern:* the 2.62-point encoding cost is a property of this checklist's granularity; on another
+concept set it could be 0.2 or 20 points.
+*Evidence:* one dataset, one concept layer, one label.
+*Severity:* medium for generalisation; none for the within-dataset claim.
+*Resolution:* accepted and stated (§11.4, audit §13.4 item 6). The transferable claim is the
+*mechanism* — coarsening a partition can only lower the ceiling — not the magnitude.
+
+**R2-6 (Completeness) — "Still no CEM, HybridCBM or CBM-Suite baseline."**
+*Concern:* unchanged from round 1; a fixed-encoder decomposition does not substitute for comparing
+against the architectures the field uses.
+*Evidence:* literature matrix; §11.
+*Severity:* high for a flagship venue.
+*Resolution:* **unresolved.** Recorded as the primary roadmap item; not fixable within the current
+artifact set without new fitting runs and, for CEM, a probabilistic bottleneck implementation.
+
+**R2-7 (Presentation) — "The paper had no figures for its main evidence."**
+*Concern:* round 1's version had five new numeric results and zero new figures.
+*Evidence:* `paper/figures/fig11`–`fig15`, `SOURCES.md`, `scripts/build_v2_figures.py`.
+*Severity:* medium.
+*Resolution:* **resolved.** Five figures, each mapped to a committed artifact, embedded at the passages
+they support, and regenerable from JSON with one command. The figures were visually inspected for
+overlap and legibility after two rendering defects were found and fixed.
+
+**Net effect of round 2.** One new high-severity objection (R2-1, novelty of the bound) is answered by
+narrowing the claim; one (R2-3) is answered only by disclosure; one (R2-6) remains unresolved. The
+paper's central claim is unchanged and its evidence base is larger. The reviewer would still not call
+this a method contribution.

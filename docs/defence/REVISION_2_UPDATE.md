@@ -61,3 +61,24 @@ labelled cases and corrected the record; the current manuscript is revision 2.0.
 - Do not say "the explanations are faithful" without naming which of the three objects you mean.
 - Do not say "the v1.0 paper was wrong" — say which estimate was under-powered, and that both are
   reported.
+
+---
+
+## 6. Revision 2.1 (Session 27) — slide-level note
+
+**One new slide's worth of content**, and one corrected limitation. If the deck is presented as-is, the
+speaker must say the correction verbally; the deck itself still says "revision 2.0" and that is not
+wrong, only incomplete.
+
+| Topic | Say this | Do not say this |
+|---|---|---|
+| Pool consistency | "Our analysed pool has **no** raw-concept inconsistency — our own filter removed those cases; the 12.7% figure in the 2.0 write-up was the pre-filter rate." | "Our pool is 12.7% inconsistent." |
+| The ceiling | "The three-level encoding we feed the model caps any concept-only classifier at **97.38%** accuracy — 14 cases are impossible. A binary encoding would cap it at 86%." | "Annotation noise caps our model." |
+| `OR7` | "`OR7` is a fitted head on true concepts, so it is a *reference*, not a ceiling. It reaches 90.88%, 6.5 points below the bound." | "`OR7` is the ceiling." |
+| The external check | "We reproduce Nápoles et al.'s published census exactly before using their estimator on our pool. That is the validation gate." | "We invented a new bound." |
+| If asked about the self-correction | "The comparator I pre-registered for the oracle gap turned out not to be an upper bound — the true-concept head beat it — so I voided the rule and kept the record." | Silence, or presenting the 6.5-point decomposition as pre-registered. |
+
+**Deck status.** The existing `Revision2_Defence_Deck.pptx` is accurate for revision 2.0's claims and
+does not contain a false statement about 2.1; it simply lacks §6.8. Regenerating the PPTX was not
+possible on this machine (no LibreOffice render path), so the update note carries the delta instead of a
+rebuilt deck. Do not present the "annotation noise" limitation slide without the verbal correction above.
