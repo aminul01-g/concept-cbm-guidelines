@@ -419,3 +419,20 @@ measurement study, competitive at specialist venues, not at flagship ones.
    annotators and an IRR estimate) would do more for this paper than any further analysis of Derm7pt.
 3. **Cut to a 9-page specialist submission** using §6.2–6.3, §6.8–6.10 and §8, with the register as an
    appendix.
+
+## G″. Final GitHub state after revision 2.2
+
+| Item | Value |
+|---|---|
+| Remote / branch | `https://github.com/aminul01-g/concept-cbm-guidelines.git`, `main`, **private** |
+| Evidence commit | `cd0d0d4` — protocols, deviations, three scripts, both report directories |
+| Manuscript/docs commit | `488091d` — revision 2.2 manuscript (md/html/pdf, 34 pages), register at 19 entries, five audit documents, README successor digest |
+| Push | `083f0c8..488091d main -> main`; `HEAD == origin/main`; working tree clean |
+| Tests on the clean tree | **788 passed, 2 skipped** (the two skips are the clean-tree guards, which unskip when the tree is dirty: 790 pass there) |
+| Not written into history | PH² images (144 MB, git-ignored, research-use only) and both encoders' feature caches (`data/features/` is ignored) |
+
+**What a new reader should open, in order:** `README.md` (2.2 headline rows) →
+`paper/manuscript_v2.pdf` §6.2–6.3, §6.8–6.10 → `reports/session28_architectural_baselines/FINDINGS.md` →
+`reports/session29_external_replication/FINDINGS.md` → `research_audit/PROTOCOL_DEVIATIONS_S28.md`
+(because a promise that fails is more informative than one that holds) →
+`reports/session24_corrections.json` (19 entries, five of them from this revision).
