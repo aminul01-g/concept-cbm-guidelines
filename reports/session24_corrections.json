@@ -1,0 +1,83 @@
+{
+  "schema": "claim_corrections/v1",
+  "session": "24-26",
+  "created": "2026-12-05",
+  "scope": "corrections produced by the independent scientific audit and the powered re-evaluation. The frozen v2 evidence base and the v1.0 manuscript are preserved byte-identically; each entry states the frozen record, the correction, and the artifact that carries it.",
+  "entries": [
+    {
+      "id": "S24-C1",
+      "severity": "high",
+      "frozen_record": "reports/session21_faithfulness_results.json: s1 top1_agreement_displayed_vs_mask = 0.025, mean_kendall_tau_displayed_vs_mask = -0.5333; manuscript v1.0 §8 and §10.3 describe this as a presentational property that bounds the trace's use",
+      "defect": "sign convention. scripts/session21_faithfulness.py:214 defines the mask effect as logit(masked) - logit(original), i.e. the change measured AFTER masking to the neutral level. The shipped display ranks concepts by their supporting contribution to the target-class logit. The two orderings are opposite by construction, so the reported agreement compares 'the most supporting concept' with 'the concept whose masking raises the logit most'.",
+      "correction": "s1_corrected_orientation: top1 = 0.7375, mean Kendall tau = +0.5333 (scripts/session25_attribution.py, reports/session25_attribution/attribution_results.json). The two orientations agree on top-1 in 0/80 cases, which is the tell that they are opposite rather than merely different.",
+      "residual": "0.7375 is not 1.0. The remaining disagreement is explained analytically: the shipped display is an absolute logit decomposition, the removal effect is reference-relative, and the two differ by the per-concept constant W_j . r_j + b/K, reproduced to 1e-16.",
+      "artifacts": ["reports/session25_attribution/attribution_results.json", "scripts/session25_attribution.py"],
+      "affects": ["manuscript §8", "manuscript §10.3", "manuscript §13", "README headline", "defence deck faithfulness slide"]
+    },
+    {
+      "id": "S24-C2",
+      "severity": "high",
+      "frozen_record": "manuscript v1.0 §5 and §11.3: 'the prefix tracks something clinically meaningful (site, difficulty, era, or acquisition batch)'; 'the effective sample size is smaller than the case count'",
+      "defect": "unverified interpretation of a metadata column. The first path component of the derm column is Derm7pt's diagnosis-coded source directory.",
+      "correction": "measured: 35 prefixes (34 in the pool), 9 (10) single-class; mean dominant-diagnosis share within a prefix 0.479, maximum 14 distinct diagnoses in one prefix; Cramer's V against the binary label 0.584; information about the label 0.265 of 0.810 bits; Cramer's V against the official split 0.195. It is a coarse diagnosis-family code, not a patient identifier and not a documented site or acquisition batch. Patient-level independence remains unavailable (no identifier exists).",
+      "residual": "within-prefix image similarity is not excluded by this analysis; it is simply not measured by prefix accuracy.",
+      "artifacts": ["reports/session26_metadata/metadata_audit.json", "reports/session26_metadata/prefix_summary.csv", "scripts/session26_metadata_audit.py"],
+      "affects": ["manuscript §5", "manuscript §11.3", "docs/LIMITATIONS_AND_DEFENCE_RISKS.md §2", "S-f re-description"]
+    },
+    {
+      "id": "S24-C3",
+      "severity": "medium",
+      "frozen_record": "manuscript v1.0 §5 / §11.3 quote prefix-only majority accuracy as 0.821 in-sample, 0.7625 train-derived out-of-sample and 0.8625 (Session 22, source unidentified) without a common baseline",
+      "defect": "three incomparable figures, none compared to the class prior, which is the correct reference for a label-correlated metadata rule with a 25-28% prevalence",
+      "correction": "out-of-sample on the 80 test cases: 0.7625 vs a class prior of 0.7125 (+0.050); in-sample over the 534-case pool: 0.8146 vs 0.7210 (+0.094); in-sample over the 1011 released cases: 0.8210 vs 0.7507 (+0.070). The gain is real and modest, not a leakage magnitude.",
+      "artifacts": ["reports/session26_metadata/metadata_audit.json"],
+      "affects": ["manuscript §5", "manuscript §11.3"]
+    },
+    {
+      "id": "S24-C4",
+      "severity": "high",
+      "frozen_record": "manuscript v1.0 §7.2 / RQ1: 'C3 - C0 = -0.0477 [-0.119, +0.0107]; the bottleneck is statistically indistinguishable from the black-box probe on 80 cases'; abstract and conclusion treat the premise as unsupported",
+      "defect": "the contrast was estimated once, on the 80-case primary test split, with a CI half-width of 0.065 against effects of interest of 0.02-0.05. The repository held 534 labelled cases; the question was never asked at adequate power.",
+      "correction": "repeated nested 5-fold cross-validation x 10 repeats over all 534 cases: C1L - BB = +0.0037 [-0.0212, +0.0295] (R50 encoder) and +0.0040 [-0.0115, +0.0204] (DermLIP). Both are equivalent at a 0.05 AUROC margin; the 0.02 margin is not resolved by this design (it needs ~1,774 / ~688 cases respectively) and no claim is made about it. The frozen point estimate is within the interval of the new estimate and is consistent with noise.",
+      "residual": "internal cross-validation is not external validation; fold dependence is not modelled by the case bootstrap.",
+      "artifacts": ["reports/session24_powered/analysis_r50.json", "reports/session24_powered/analysis_dermlip.json", "reports/session24_powered/FINDINGS.md"],
+      "affects": ["manuscript abstract", "manuscript §7.2", "manuscript §10.1", "manuscript §13", "README headline table", "defence deck results slides", "viva guide"]
+    },
+    {
+      "id": "S24-C5",
+      "severity": "medium",
+      "frozen_record": "manuscript v1.0: 'every learned bottleneck trails the dataset's own seven-point rule by about 0.205 AUROC'",
+      "defect": "the figure is arithmetically correct for the frozen 80-case comparison but attributes to concept mediation a gap that is dominated by the encoder, and it compares a single-split point estimate to a rule with no interval",
+      "correction": "pooled over 534 cases: rule 0.9533; annotation ceiling OR7 0.9578; C1L 0.8081 (R50) and 0.8958 (DermLIP). The gap to the rule is 0.145 (R50) and 0.058 (DermLIP); the gap to the ceiling is 0.150 and 0.062. The remaining shortfall is concept prediction, not bank composition or the label head.",
+      "artifacts": ["reports/session24_powered/FINDINGS.md", "reports/session24_powered/cross_encoder.json"],
+      "affects": ["manuscript §7.6", "manuscript §10.1", "README headline"]
+    },
+    {
+      "id": "S24-C6",
+      "severity": "medium",
+      "frozen_record": "manuscript v1.0 §4.2/§7.2 compares C3 (linear hard) against C0 (linear probe) as the bottleneck-vs-black-box contrast, and reports neural conditions separately",
+      "defect": "head family (linear hard vs soft Kx3) is confounded with the bottleneck/black-box contrast; the two head families differ by 0.04 AUROC in the frozen table, comparable to the contrast being interpreted",
+      "correction": "isolated at power: linear vs soft = +0.005 (R50) and +0.005 (DermLIP), both within tolerance; the encoder effect (+0.087 to +0.109) exceeds every bank and head effect. Mean per-concept accuracy decouples from label AUROC (0.701/0.759 linear vs 0.590/0.680 soft), so concept-quality claims must name the head.",
+      "artifacts": ["reports/session24_powered/analysis_r50.json", "reports/session24_powered/cross_encoder.json"],
+      "affects": ["manuscript §7", "manuscript §10"]
+    },
+    {
+      "id": "S24-C7",
+      "severity": "low",
+      "self_correction": true,
+      "frozen_record": "research_audit/INDEPENDENT_SCIENTIFIC_AUDIT.md §2.3 (finding A-3) and the pre-execution hypothesis H-A1 predicted a hard-bottleneck cost above 0.02 AUROC",
+      "defect": "the audit over-read the frozen n=80 point estimate as an estimate of the same quantity the powered design would measure",
+      "correction": "H-A1 was not confirmed: the observed difference is +0.0037 and equivalence at 0.05 holds. Recorded in the audit §12 and in the protocol's deviation log.",
+      "artifacts": ["research_audit/INDEPENDENT_SCIENTIFIC_AUDIT.md §12", "research_audit/EXPERIMENTAL_IMPROVEMENT_PLAN.md §10"],
+      "affects": ["audit conclusions", "peer-review document"]
+    },
+    {
+      "id": "S24-C8",
+      "severity": "medium",
+      "frozen_record": "the delivered working tree: 89 tracked files absent (all reports/session19*, paper/session23*, docs/*, root summary*.md)",
+      "defect": "the repository as handed over did not pass its own test suite in that state (40 failed, 9 errors, all missing-file errors)",
+      "correction": "git checkout -- . restores the tree; the suite then reports 790 passed, 0 skipped, 0 failed. No scientific artifact changed; recorded so that future 'final' runs are made on a complete tree.",
+      "affects": ["docs/FINAL_COMPLETION_REPORT.md", "delivery record"]
+    }
+  ]
+}
