@@ -1,0 +1,18 @@
+# Raw data inputs — research-use data, regenerated/downloaded locally,
+# never committed (see README "Data" and the slim-edition commit notes).
+data/Derm7pt/
+data/PH2/
+data/features/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*~
