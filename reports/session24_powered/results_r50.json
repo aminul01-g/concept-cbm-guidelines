@@ -1,0 +1,4235 @@
+{
+  "ledger": {
+    "encoder": "r50",
+    "runtime_seconds": 249.9,
+    "protocol_sha256": "a01c27a33d35b795e274e1896dfac8c00652ebab5353f4a75e20d2866a67d69b",
+    "inputs": {
+      "pool_grouped_2f96901420cb_resnet50_lvl3_af9820c4.npz": "5a877e822ea2c97fef09556a2f6c77e17fbcba4ce66578e628384af60d2473fe"
+    },
+    "conditions": [
+      "BB",
+      "C1L",
+      "C1S",
+      "C3L",
+      "C3S",
+      "OR3",
+      "OR7",
+      "R3",
+      "R3S",
+      "R3perm",
+      "R7"
+    ],
+    "n_splits": 5,
+    "n_repeats": 10,
+    "fold_seed_base": 20261205,
+    "inner_splits": 3,
+    "c_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "neural_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_pca": 128
+  },
+  "concept_accuracy": {
+    "C1L__r0": 0.6967654986522911,
+    "C3L__r0": 0.6698113207547169,
+    "C1S__r0": 0.5363881401617251,
+    "C3S__r0": 0.5440251572327044,
+    "C1L__r1": 0.7223719676549866,
+    "C3L__r1": 0.6792452830188679,
+    "C1S__r1": 0.6037735849056604,
+    "C3S__r1": 0.5880503144654088,
+    "C1L__r2": 0.6900269541778976,
+    "C3L__r2": 0.6761006289308176,
+    "C1S__r2": 0.5983827493261455,
+    "C3S__r2": 0.6069182389937107,
+    "C1L__r3": 0.6967654986522911,
+    "C3L__r3": 0.6572327044025157,
+    "C1S__r3": 0.5727762803234502,
+    "C3S__r3": 0.5817610062893082,
+    "C1L__r4": 0.6900269541778976,
+    "C3L__r4": 0.660377358490566,
+    "C1S__r4": 0.6118598382749326,
+    "C3S__r4": 0.5911949685534591,
+    "C1L__r5": 0.6940700808625337,
+    "C3L__r5": 0.6729559748427673,
+    "C1S__r5": 0.6172506738544474,
+    "C3S__r5": 0.6194968553459119,
+    "C1L__r6": 0.692722371967655,
+    "C3L__r6": 0.6289308176100629,
+    "C1S__r6": 0.5714285714285714,
+    "C3S__r6": 0.5440251572327044,
+    "C1L__r7": 0.6981132075471698,
+    "C3L__r7": 0.6352201257861635,
+    "C1S__r7": 0.5956873315363881,
+    "C3S__r7": 0.5849056603773585,
+    "C1L__r8": 0.7129380053908356,
+    "C3L__r8": 0.6949685534591195,
+    "C1S__r8": 0.5862533692722371,
+    "C3S__r8": 0.6163522012578616,
+    "C1L__r9": 0.7183288409703504,
+    "C3L__r9": 0.7138364779874213,
+    "C1S__r9": 0.6078167115902965,
+    "C3S__r9": 0.6163522012578616
+  },
+  "hyperparams": [
+    {
+      "repeat": 0,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4204255768257337,
+        "b": -4.540600705042521,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 2.05418200336723,
+        "b": -3.8641684277825195,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.9335711723737103,
+        "b": -5.548565381645942,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3270188470207074,
+        "b": -4.297708112430676,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.774318123056107,
+        "b": -3.5034735916473414,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.6827793509616065,
+        "b": -4.8605162169924725,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3346100000972156,
+        "b": -4.234743096387349,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.841407069888862,
+        "b": -3.4433367596705993,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.6887985372200884,
+        "b": -4.8869266207909305,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.464888968019007,
+        "b": -4.716801367226499,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9810593544175419,
+        "b": -3.8521361901624807,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8300327442477802,
+        "b": -5.27076974418755,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 0,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.558675605466937,
+        "b": -4.779473402561738,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 2.0650696055794118,
+        "b": -3.7196278445161592,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.6620685306823322,
+        "b": -4.876410757470251,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.614451153607355,
+        "b": -4.950885845679258,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 2.127835166519687,
+        "b": -3.831949022629335,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8273194997696354,
+        "b": -5.195725839183822,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.343840378097913,
+        "b": -4.330729948795178,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.936723985816365,
+        "b": -3.7016501362384058,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7559349440840233,
+        "b": -5.044923478086701,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3797863462692754,
+        "b": -4.372133594014798,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.800940563455889,
+        "b": -3.505400501368825,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.6850860238629408,
+        "b": -4.8543151234178366,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4116829980081262,
+        "b": -4.478970933776048,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8497935153244898,
+        "b": -3.4986156308411194,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.6789881657227206,
+        "b": -4.865021798274285,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 1,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3568478229352698,
+        "b": -4.394142885984224,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9766960551874795,
+        "b": -3.7757128980777255,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.9891247454173036,
+        "b": -5.601278855973967,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3754570313990873,
+        "b": -4.4187340257640635,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8989514211145124,
+        "b": -3.6427737523443136,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7328598989709392,
+        "b": -5.068382425293936,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.5862049793151918,
+        "b": -4.948104269136559,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 2.170659257437283,
+        "b": -3.943241493741959,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8360405464993665,
+        "b": -5.268672456742846,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3640017579606762,
+        "b": -4.266627559151499,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8819034096958167,
+        "b": -3.5049166806423386,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7170164137038408,
+        "b": -5.031120697891473,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3412786671144645,
+        "b": -4.360605050528864,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8044110889105518,
+        "b": -3.544901906544468,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7644203117806125,
+        "b": -5.096816043933794,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 2,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.314729822155761,
+        "b": -4.229103199020287,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8481118383304187,
+        "b": -3.5251398090752115,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7140068028734257,
+        "b": -4.807113106392918,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4605684553379912,
+        "b": -4.6279416191864655,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8813154083907135,
+        "b": -3.6601240793528507,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8953658472874695,
+        "b": -5.485505881564267,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.5163147093104896,
+        "b": -4.7696044091301015,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 2.121997681071001,
+        "b": -3.8941251125271568,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 2.018070710656109,
+        "b": -5.749543203983753,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3486608780059364,
+        "b": -4.325934441656884,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.858829061316386,
+        "b": -3.5650723037603953,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.795783266680997,
+        "b": -5.1251717517537525,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.424547678151803,
+        "b": -4.455761847249513,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.867166861301225,
+        "b": -3.5351677608951926,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8440723026054058,
+        "b": -5.252545598230274,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 3,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3985442405251158,
+        "b": -4.463130201240283,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9824898258380526,
+        "b": -3.693883029757163,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.787830919452076,
+        "b": -5.138873198857659,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4421927035988338,
+        "b": -4.576973882271779,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9818448670092321,
+        "b": -3.743495807212415,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7631805773531926,
+        "b": -5.180435095118656,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3165219817955187,
+        "b": -4.2495073112378785,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.7326072003423354,
+        "b": -3.358031966721174,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8055419717420396,
+        "b": -5.126517652001833,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.5271937648622225,
+        "b": -4.850729932275631,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 2.0352521985697027,
+        "b": -3.797521618805742,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7446300825416892,
+        "b": -4.978880943605248,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4021317894518808,
+        "b": -4.377081799411082,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9985356889895236,
+        "b": -3.704530652992632,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.610766128132583,
+        "b": -4.754718496415293,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 4,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3078098199415564,
+        "b": -4.1798506614592466,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8213304486792385,
+        "b": -3.5223823793372664,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7545431985752113,
+        "b": -5.080499970242229,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 5,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3208827554776736,
+        "b": -4.221776613697652,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9728753031286361,
+        "b": -3.6543567707167877,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.9478242842997675,
+        "b": -5.592819902344794,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 5,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.51063850089194,
+        "b": -4.761439390260636,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.907944178961556,
+        "b": -3.586382645638659,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.6683011165197592,
+        "b": -4.872266760337521,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 5,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.440802319027898,
+        "b": -4.6337628081518565,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8927058423470353,
+        "b": -3.6525737378760725,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 2.1091263793512716,
+        "b": -6.020096125767314,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 5,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.406382876999524,
+        "b": -4.446435849447771,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8414426775829724,
+        "b": -3.5300540660938484,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.624693526015536,
+        "b": -4.72904205761079,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 5,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3664163361207788,
+        "b": -4.319575180815822,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9130444219081064,
+        "b": -3.650303271626961,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7393429208146673,
+        "b": -5.047332525551213,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 6,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.440514788336082,
+        "b": -4.625864461452056,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.870398274158767,
+        "b": -3.690020723621188,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7136058122175843,
+        "b": -5.093600473496162,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 6,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4506241781214309,
+        "b": -4.44596393138651,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9553432313688668,
+        "b": -3.5954101502515843,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.6775616619557205,
+        "b": -4.845247701192707,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 6,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.241781267982442,
+        "b": -4.074304976783358,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.770685048405911,
+        "b": -3.429329396867591,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8398529809528925,
+        "b": -5.243545834745511,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 6,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4230307283286474,
+        "b": -4.503066177960114,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9056904528884513,
+        "b": -3.5785733925092744,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.9863880486987942,
+        "b": -5.515238698409154,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 6,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.5198601759158843,
+        "b": -4.790473072616849,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 2.0939263227559763,
+        "b": -3.862538886152875,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 2.1493674357710786,
+        "b": -6.037467622393399,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 7,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4861297506468614,
+        "b": -4.635244899669899,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9288783286578943,
+        "b": -3.6363155761924872,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.691666238655136,
+        "b": -4.96725602537193,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 7,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4367306891976295,
+        "b": -4.64970525223373,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9433087078834173,
+        "b": -3.767561136457641,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.657714305007662,
+        "b": -4.96357719371845,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 7,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.364698233330693,
+        "b": -4.439091094265974,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8943964288460382,
+        "b": -3.689202478009971,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.850308268711149,
+        "b": -5.330169501674441,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 7,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.2955846188746654,
+        "b": -4.181211681511831,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.7856522525950123,
+        "b": -3.403980952583212,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.6630574810387468,
+        "b": -4.839805168720459,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 7,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4548641750522822,
+        "b": -4.48330319132504,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.966682231806104,
+        "b": -3.5797046366134375,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8969218373957264,
+        "b": -5.41025552900706,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 8,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3597932464736373,
+        "b": -4.398293262208746,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8599155680464683,
+        "b": -3.5554963644760402,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.802640826513833,
+        "b": -5.239810237785837,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 8,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.5558069157358887,
+        "b": -4.892249011583624,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 2.0434713037130896,
+        "b": -3.845401854432135,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 2.0556489921616787,
+        "b": -5.949018118146323,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 8,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3663670387700426,
+        "b": -4.279348974523461,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 2.0464318839546154,
+        "b": -3.7520429869468623,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8383453681459012,
+        "b": -5.22617844506234,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 8,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3231835758078943,
+        "b": -4.215801960494066,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.7534784147755487,
+        "b": -3.3793861843865205,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.518486092211124,
+        "b": -4.470213563921336,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 8,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4411095580653035,
+        "b": -4.610856108857101,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9451411563813292,
+        "b": -3.7059607919546638,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8427044034745546,
+        "b": -5.18543189197155,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 9,
+      "fold": 0,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.5642489934594286,
+        "b": -4.731748498778661,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9545284746468496,
+        "b": -3.5928970767939896,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.7279698909421708,
+        "b": -4.972135820729723,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 9,
+      "fold": 1,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.4231376759859906,
+        "b": -4.546629797398101,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9453774928916576,
+        "b": -3.733956133461592,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 2.035029380780624,
+        "b": -5.7336206736806545,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 9,
+      "fold": 2,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.343691696300745,
+        "b": -4.262604947459513,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9502492577303374,
+        "b": -3.643742667287939,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.5526185912620536,
+        "b": -4.523331734954271,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 9,
+      "fold": 3,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.3767765661604856,
+        "b": -4.484012774976824,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 10.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.8050538772058997,
+        "b": -3.526647393713066,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8659254204156468,
+        "b": -5.359812340307681,
+        "n_label_params": 2
+      }
+    },
+    {
+      "repeat": 9,
+      "fold": 4,
+      "BB": {
+        "C_label": 0.01,
+        "n_pca": 128
+      },
+      "C1L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "n_label_params": 22
+      },
+      "R7": {
+        "a": 1.2762957165605704,
+        "b": -4.1641565428069,
+        "n_label_params": 2
+      },
+      "C3L": {
+        "C_concept": 0.01,
+        "C_label": 1.0,
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "n_label_params": 10
+      },
+      "R3": {
+        "a": 1.9074474800833818,
+        "b": -3.5994036784948977,
+        "n_label_params": 2
+      },
+      "R3perm": {
+        "n_permutations": 10,
+        "n_label_params": 2
+      },
+      "C1S": {
+        "bank": [
+          "pigment_network",
+          "streaks",
+          "pigmentation",
+          "regression_structures",
+          "dots_and_globules",
+          "blue_whitish_veil",
+          "vascular_structures"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "C3S": {
+        "bank": [
+          "pigment_network",
+          "dots_and_globules",
+          "blue_whitish_veil"
+        ],
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "R3S": {
+        "a": 1.8486129716075357,
+        "b": -5.269711418547725,
+        "n_label_params": 2
+      }
+    }
+  ]
+}
