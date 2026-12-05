@@ -37,3 +37,6 @@ scratch/
 *.pth
 *.ckpt
 *.onnx
+
+# DermLIP-derived feature caches (licence unresolved: research use only, never redistributed)
+data/features/derivatives/

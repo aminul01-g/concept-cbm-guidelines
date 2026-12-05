@@ -13,10 +13,20 @@ from pathlib import Path
 
 import markdown
 
+import argparse
+
 ROOT = Path(__file__).resolve().parents[1]
-MD = ROOT / "paper" / "manuscript.md"
-HTML = ROOT / "paper" / "manuscript.html"
-PDF = ROOT / "paper" / "manuscript.pdf"
+#: Defaults keep the v1.0 defence manuscript reproducible byte-for-byte; ``--variant v2`` renders
+#: revision 2.0 without touching the v1.0 outputs.
+VARIANTS = {
+    "v1": (ROOT / "paper" / "manuscript.md", ROOT / "paper" / "manuscript.html",
+           ROOT / "paper" / "manuscript.pdf",
+           "Guideline-Conditioned Concept Bottleneck Models — Final Defence Manuscript"),
+    "v2": (ROOT / "paper" / "manuscript_v2.md", ROOT / "paper" / "manuscript_v2.html",
+           ROOT / "paper" / "manuscript_v2.pdf",
+           "What Does a Concept Bottleneck Cost? — Revision 2.0"),
+}
+MD, HTML, PDF, TITLE = VARIANTS["v1"]
 
 CSS = """
 @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
@@ -56,7 +66,7 @@ a { color: #1f7a8c; text-decoration: none; }
 .figcap { font-size: 8.6pt; color: #486581; text-align: center; margin-top: -1mm; }
 """
 
-COVER = """
+COVER_V1 = """
 <div class="cover">
   <div class="kicker">Final-Year Research Project · Defence Edition</div>
   <h1 class="title">Guideline-Conditioned, LLM-Agent-Edited Concept Bottleneck Models with Faithfulness Audits for Explainable Lesion Triage</h1>
@@ -74,6 +84,26 @@ COVER = """
 </div>
 """
 
+COVER_V2 = """
+<div class="cover">
+  <div class="kicker">Research manuscript · Revision 2.0</div>
+  <h1 class="title">What Does a Concept Bottleneck Cost? A powered decomposition on dermoscopic data, a corrected audit of CBM attributions, and a scoped negative result for guideline-conditioned LLM concept curation</h1>
+  <div class="meta">
+    <strong>Candidate:</strong> Aminul<br>
+    <strong>Document:</strong> Research manuscript, revision 2.0 (supersedes v1.0 for claims; v1.0 is preserved)<br>
+    <strong>Date:</strong> 5 December 2026<br>
+    <strong>New evidence:</strong> <code>reports/session24_powered/</code>, <code>reports/session25_attribution/</code>, <code>reports/session26_metadata/</code><br>
+    <strong>Protocol:</strong> <code>research_audit/EXPERIMENTAL_IMPROVEMENT_PLAN.md</code> (frozen before execution)
+  </div>
+  <div class="notice">
+    <strong>Status.</strong> Methodological manuscript on one public dataset. Not a clinical,
+    deployment, or regulatory artifact. The DermLIP redistribution question (§12) must be resolved or
+    formally disclosed before any public release, and the redundant encoder arm may be dropped if it
+    is not.
+  </div>
+</div>
+"""
+
 
 def build_toc(html_body: str) -> str:
     items = []
@@ -86,6 +116,11 @@ def build_toc(html_body: str) -> str:
 
 
 def main() -> None:
+    global MD, HTML, PDF, TITLE
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--variant", choices=sorted(VARIANTS), default="v1")
+    args = parser.parse_args()
+    MD, HTML, PDF, TITLE = VARIANTS[args.variant]
     text = MD.read_text(encoding="utf-8")
     # The title and status block: keep the first H1 as the document title, and treat the
     # cover separately.  Strip the duplicated H1 from the body.
@@ -107,9 +142,9 @@ def main() -> None:
 
     html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Guideline-Conditioned Concept Bottleneck Models — Final Defence Manuscript</title>
+<title>{TITLE}</title>
 <style>{CSS}</style></head><body>
-{COVER}
+{COVER_V2 if args.variant == 'v2' else COVER_V1}
 {toc}
 {body}
 </body></html>"""
