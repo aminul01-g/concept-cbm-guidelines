@@ -258,3 +258,36 @@ through this mapping. No commit in this push carries a Codebuff trailer.
 This push-state commit follows them; the remote HEAD tree after it is unchanged
 (documentation only). A standalone `README.md` (explicit project README, owner
 request) was added in the immediately following commit; the tree is then 51 files.
+
+---
+
+## Addendum — 2026-12-05: authorship-unifying history rewrite
+
+All commits on `main` were rewritten so that every commit's author and
+committer is the single maintainer identity
+`aminul01-g <aminulamin0001@gmail.com>` (previously: 17 commits by the local
+`Concept CBM Study <study@localhost>` identity, 2 web merges under the GitHub
+account/web identity). No trees were altered (HEAD tree identical before and
+after: `734340f71651f5ba7166137f08a0a2711324f261`), and commit messages/dates
+are preserved. Co-author trailers are stripped by construction of the rewrite
+(none were present in the pre-rewrite history).
+
+Pre-rewrite → current mapping for SHAs cited in this file and the README
+(full mapping was generated during the rewrite):
+
+| Pre-rewrite | Current |
+|---|---|
+| `e9ae20f79e003705a851ca3d53eafc5f1e382524` | `97dfb19dfe2052aa28c71a8a268140f1f327c0b6` |
+| `7ea0299560cc57dc6be2e3e2a4ffa1e76b2ac8d7` | `e157abff212c9fec4594967c828f05abae7ff31d` |
+| `ddf13d37623f7dd9c507bbe1f0e237dd2726a5b4` | `1b6b2d50e7e97cd2c1c164fb7aa32f5b054b4ab2` |
+| `5a2591d3ab8cf729e7825628e0bd9499d755b1a3` | `387e819d4b0c733b4523c3134b6734b5a4d99dc7` |
+| `6a6d9700c300a82e5a4ca3e97be0fa5026496a49` | `9065a1fe9032950cfd99a373eeb2b133de3309e3` |
+| `ef1510102c82ba701c388a770b535faf209ccb92` | `7714eabe9a4d1b370e6ffadc8ab8a9f3f85bcf12` |
+| `7d2adc95b8c4b7c60f73e334f6051c9e1f34986d` | `b9ea7d7e28e68734d911138d4b1c337b41e943b1` |
+| `a50efcb05927a1a88b3a9e2f2c8a0b399407cd35` | `637d84b46b260e6fc6d3517e862fdb7fc0b3bc58` |
+
+`88c155447…` and `488091d…` cited in earlier layers are not ancestors of
+current `main` (superseded by `e9ae20f` before this rewrite — see the
+push-state note above). Per the convention already used in this file, SHAs in
+earlier layers remain historical identifiers; the table above is the mapping.
+Local clones made before 2026-12-05 must be re-cloned or hard-reset.

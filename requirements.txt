@@ -1,0 +1,12 @@
+# Rerun environment for the verified results (Python 3.12.13)
+# Versions as recorded in experiments/prefix_grouped_cv_encoding/results_v2.json
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+
+# Session 36 feature extraction only (extract_clip_features.py).
+# Not pinned by the audit; install current releases as needed:
+# torch
+# open_clip_torch
