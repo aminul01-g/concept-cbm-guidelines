@@ -1,0 +1,4 @@
+# Canonical identity for commits made under the local study identity.
+# The 2026-10-10 remediation series used "Concept CBM Study <study@localhost>";
+# map it to the GitHub-linked identity so history shows a single author.
+aminul01-g <aminulamin0001@gmail.com> Concept CBM Study <study@localhost>
