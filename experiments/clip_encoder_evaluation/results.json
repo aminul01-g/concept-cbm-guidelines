@@ -1,0 +1,40 @@
+{
+ "session": 36,
+ "title": "Licence-clean CLIP ViT-B/16 encoder substitution evaluation",
+ "encoder": "open_clip ViT-B-16 pretrained=openai force_quick_gelu=True (open_clip 4.2.2, torch 2.15.0+cpu)",
+ "grouped_cv_10x5": {
+  "BB": {
+   "mean": 0.8243353961474765,
+   "sd": 0.007677908325993089
+  },
+  "CBM3-S": {
+   "mean": 0.8225050117667567,
+   "sd": 0.00952460186504058
+  },
+  "CBM3-L": {
+   "mean": 0.7592033469885819,
+   "sd": 0.02097547548033282
+  }
+ },
+ "refs_grouped_s30v2": {
+  "r50": {
+   "BB": 0.7673,
+   "CBM3-S": 0.763
+  },
+  "dermlip": {
+   "BB": 0.8752,
+   "CBM3-S": 0.8821
+  }
+ },
+ "transfer_derm_to_ph2": {
+  "BB": 0.8221875,
+  "CBM5-S": 0.7725,
+  "CBM5-L": 0.76859375
+ },
+ "refs_transfer_s31_r50": {
+  "BB": 0.8081,
+  "CBM5-S": 0.81,
+  "CBM5-L": 0.7389
+ },
+ "runtime_seconds": 24.2
+}

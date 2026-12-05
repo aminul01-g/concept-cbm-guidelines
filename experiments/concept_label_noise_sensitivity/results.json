@@ -1,0 +1,32 @@
+{
+ "session": 35,
+ "title": "Annotation-noise value-of-information",
+ "design": "grouped 5-fold seed777000, ResNet-50, soft CBM3; train-noise (CBM) and test-noise (oracle) arms",
+ "rows": [
+  {
+   "noise_rate": 0.0,
+   "cbm3_soft_auroc_train_noisy": 0.7812,
+   "oracle3_auroc_test_noisy": 0.9411,
+   "concept_accuracy_noisy_trained": 0.6697
+  },
+  {
+   "noise_rate": 0.05,
+   "cbm3_soft_auroc_train_noisy": 0.7633,
+   "oracle3_auroc_test_noisy": 0.9308,
+   "concept_accuracy_noisy_trained": 0.6438
+  },
+  {
+   "noise_rate": 0.1,
+   "cbm3_soft_auroc_train_noisy": 0.7466,
+   "oracle3_auroc_test_noisy": 0.907,
+   "concept_accuracy_noisy_trained": 0.6399
+  },
+  {
+   "noise_rate": 0.2,
+   "cbm3_soft_auroc_train_noisy": 0.7366,
+   "oracle3_auroc_test_noisy": 0.82,
+   "concept_accuracy_noisy_trained": 0.6188
+  }
+ ],
+ "runtime_seconds": 18.8
+}
