@@ -1,7 +1,0 @@
-condition,concept_accuracy,concept_f1_macro,majority_baseline_accuracy,n_recovered
-C-Rule,,,,75
-oracle,,,,75
-C0,,,,75
-C1,0.638095,0.379388,0.704762,75
-C3,0.52,0.331951,0.653333,75
-C4,0.638095,0.379388,0.704762,75

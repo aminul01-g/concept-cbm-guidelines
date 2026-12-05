@@ -1,3 +1,0 @@
-{
- "5c5ea20006371203433790ae59649196daaccdf25a20d7d2c6e0e4a91c6fef32": "{\n  \"select\": [\"pigment_network\", \"streaks\", \"dots_and_globules\", \"blue_whitish_veil\", \"regression_structures\"],\n  \"reject\": [\n    {\n      \"name\": \"pigmentation\",\n      \"reason\": \"Already covered by 'pigment_network'\"\n    },\n    {\n      \"name\": \"vascular_structures\",\n      \"reason\": \"Already covered by 'blue_whitish_veil' as it is explicitly mentioned\"\n    }\n  ]\n}"
-}
