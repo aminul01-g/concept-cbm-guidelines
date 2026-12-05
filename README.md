@@ -1,26 +1,39 @@
-# Guideline-Conditioned Concept Bottleneck Models with Faithfulness Audits
+# What Does a Concept Bottleneck Cost?
 
-**Final-year research project — defence edition**
+**Guideline-conditioned concept bottlenecks — research repository, revision 2.0**
 **Candidate:** Aminul · **Date:** 5 December 2026
 
 A preregistered study of whether clinical-guideline conditioning plus LLM-agent editing
 improves a concept bottleneck model (CBM) for dermoscopic melanoma triage, and whether the
 resulting explanation traces are mechanistically faithful.
 
-> **The short answer.** The central premise is **not supported**. The guideline-conditioned,
-> agent-edited bank did not show a supported advantage over simpler alternatives: the primary
-> hypothesis is not identifiable, classification is not distinguishable from a black-box probe,
-> and the agent responds to *some* guideline rather than to its *content*. Three scoped findings
-> survived preregistration: a domain-pretrained encoder effect, an intervention-faithfulness
-> effect, and a pruning/compactness effect. The study's durable contribution is the method —
-> preregistration, frozen evidence, access counters, and an independent audit whose corrections
-> remain visible.
+> **The short answer (revision 2.0).** Measured properly, a concept bottleneck is **not** materially
+> worse than a black box on this dataset: every bottleneck is *equivalent* to a black-box probe at a
+> 0.05 AUROC margin on 534 cases with repeated nested cross-validation. The factor that dominates is
+> the **encoder** (+0.087 to +0.109 AUROC, on every condition including the black box). A two-parameter
+> monotone head that encodes the published seven-point rule matches a 52-parameter learned head with no
+> AUROC loss and better calibration on a soft bottleneck. And the project's own "unfaithful
+> explanation" result was a **sign convention in its audit**: corrected, the display agrees with
+> mechanism at 0.74 top-1, not 0.025. The LLM-agent component is a scoped negative — a 3B model
+> responds to some guideline, not to its content.
 
-This README is the entry point for the **final, organised repository**. The full research
-narrative is in [`paper/manuscript.pdf`](paper/manuscript.pdf); the defence materials are in
-[`docs/defence/`](docs/defence/); the reproduction guide is
-[`docs/DEMONSTRATION_GUIDE.md`](docs/DEMONSTRATION_GUIDE.md). The previous long-form engineering
-log is preserved at [`docs/HISTORICAL_README.md`](docs/HISTORICAL_README.md).
+> **What changed and why.** An independent audit found the v1.0 conclusion rested on an 80-case
+> hold-out although 534 labelled cases were available, plus two errors in the project's own auditing.
+> Revision 2.0 re-asks the question at power, corrects the record, and keeps every frozen artifact.
+> Start with [`paper/manuscript_v2.pdf`](paper/manuscript_v2.pdf) and
+> [`research_audit/INDEPENDENT_SCIENTIFIC_AUDIT.md`](research_audit/INDEPENDENT_SCIENTIFIC_AUDIT.md).
+
+This README is the entry point for the repository. The **current** research narrative is
+[`paper/manuscript_v2.pdf`](paper/manuscript_v2.pdf) (editable source
+[`paper/manuscript_v2.md`](paper/manuscript_v2.md)); the v1.0 defence manuscript
+[`paper/manuscript.pdf`](paper/manuscript.pdf) is preserved unchanged as the examination record for
+the original hypotheses, and readers must treat its superseded claims as superseded
+(`reports/session24_corrections.json`). The independent audit that motivated revision 2.0 is
+[`research_audit/INDEPENDENT_SCIENTIFIC_AUDIT.md`](research_audit/INDEPENDENT_SCIENTIFIC_AUDIT.md).
+Defence materials are in [`docs/defence/`](docs/defence/) — use
+[`Revision2_Defence_Deck.pptx`](docs/defence/Revision2_Defence_Deck.pptx) for the current claims.
+The reproduction guide is [`docs/DEMONSTRATION_GUIDE.md`](docs/DEMONSTRATION_GUIDE.md); the
+long-form engineering log is [`docs/HISTORICAL_README.md`](docs/HISTORICAL_README.md).
 
 ---
 
@@ -42,43 +55,42 @@ The study separates three questions that are often conflated:
 3. **Is the evidence credible?** Frozen artifacts, preregistered rules, access counters, and
    independent re-derivation.
 
-## 2. Headline findings
+## 2. Headline findings (revision 2.0)
 
-| Element | Verdict | Evidence |
+| Finding | Value | Evidence |
 |---|---|---|
-| H1: CBM non-inferior to black box | **Not testable** — margin withdrawn before testing | descriptive C3−C0 = −0.0477 [−0.119, +0.0107] |
-| H2: guideline agent editing improves the bank | **Not identifiable** — three factors confounded; C2's bank is empty | §7.2 of the manuscript |
-| H3 / RQ3: ground-truth concept corrections beat matched decoys | **Confirmed** | +0.2816 [+0.1622, +0.4042], n = 55 |
-| H4 / RQ4: validation-driven pruning preserves performance within tolerance | **Confirmed as a reduction, not equivalence** | −0.0034 [−0.0489, +0.0377]; coverage 1.000 → 0.429 |
-| H5: every displayed element traces to a stored output | **Inconclusive** — the manual half was never defined | arithmetic half confirmed |
-| RQ1: edited bank approaches black-box AUROC | **Inconclusive (precision)** | C3 0.6972 vs C0 0.7452 |
-| RQ2: edited bank beats fixed and unconstrained banks | **Not identifiable** | C2 empty; C3 vs C2 confounded |
-| RQ5: trace is reproducible and faithful | **Not confirmed** | computational half 80/80; manual audit undefined |
+| Cost of concept mediation, ResNet-50 | **+0.0037** AUROC [−0.0212, +0.0295]; **equivalent at 0.05**, unresolved at 0.02 | `reports/session24_powered/analysis_r50.json` |
+| Cost of concept mediation, DermLIP | **+0.0040** [−0.0115, +0.0204]; equivalent at 0.05 | `reports/session24_powered/analysis_dermlip.json` |
+| Encoder swap (ResNet-50 → DermLIP) | **+0.087 to +0.109** AUROC on every condition; mediation-cost DiD ≈ 0 | `reports/session24_powered/cross_encoder.json` |
+| Bank 7 → 3 concepts | −0.0097 [−0.0192, +0.0007]; equivalent at 0.02 | H-B1 |
+| Head family (linear → soft) | +0.005; within tolerance | S-8 |
+| Rule head (2 params) vs free head (28–52) | −0.0046 / −0.0015; equivalent at 0.02; log-loss −0.081 to −0.097 on a soft bottleneck | H-C1, S-3 |
+| Weight-permuted rule head | equivalent to the real rule — the weights, not the form, are undetectable | H-C3 |
+| Ceiling vs learned model | 0.9578 (true concepts) vs 0.8081 (R50) / 0.8958 (DermLIP) | `condition_metrics_*.csv` |
+| Attribution agreement (corrected) | top-1 **0.7375**, mean Kendall τ **+0.533** (frozen record said 0.025 / −0.533) | `reports/session25_attribution/` |
+| Decision sufficiency | the displayed top-1 concept preserves the predicted class in 85–92.5% of cases; one concept suffices in 85–100% | same |
+| Label-permutation control | max AUROC 0.587 (R50) / 0.579 (DermLIP) over 60 null fits | `permutation_control_*.json` |
+| Agent guideline effect | +6.0 annotated concepts per draw, 10/10 draws, p = 0.00195 | frozen `concepts/edits_v2.jsonl` |
+| Agent content insensitivity | real vs matched-distractor guideline p = 0.4 | frozen `reports/agent_sensitivity.md` |
 
-**Scoped positives.**
+**Still true from v1.0 and untouched:** the intervention endpoint (+0.2816 log-loss improvement over
+matched decoys, n = 55), exact arithmetic closure of the trace (residuals ≤ 7.77×10⁻¹⁶), the H2/RQ2
+non-identifiability, and the blocked model-editing experiment (zero calls).
 
-- **Encoder follow-up (E3).** A frozen domain-pretrained DermLIP ViT-B/16 improved mean
-  per-concept accuracy by **+0.104167** (95% CI [+0.054167, +0.162500]) against a bit-exact
-  ResNet-50 control. One encoder, one dataset, no fine-tuning.
-- **Intervention faithfulness (H3/RQ3).** Corrective ground-truth concept interventions beat
-  count-matched decoys by **+0.2816** log-loss improvement under an exact null. The mechanism is
-  confirmed; the preregistered practical threshold is resolved in only 1 of 10 conditions.
-- **Pruning compactness (H4/RQ4).** Seven concepts to three changed AUROC by **−0.0034**; the
-  interval is too wide for an equivalence claim, and guideline coverage falls from 1.000 to 0.429.
-
-**The most robust negative fact.** Every learned bottleneck trails the dataset's own seven-point
-rule by about **0.205 AUROC** (0.9443 vs ≈0.70–0.74). The shortfall is upstream, in concept
-prediction and representation, not in bank composition.
+**Corrections so far:** eight, registered in [`reports/session24_corrections.json`](reports/session24_corrections.json)
+— including one to this project's own audit (S24-C7) and one about the delivered working tree (S24-C8).
 
 ## 3. What is in this repository
 
 | Path | Contents |
 |---|---|
-| [`paper/manuscript.pdf`](paper/manuscript.pdf) | Final defence manuscript (30 pages, 10 figures, full references) |
-| [`paper/manuscript.md`](paper/manuscript.md) | Editable manuscript source |
+| [`paper/manuscript_v2.pdf`](paper/manuscript_v2.pdf) | **Current** manuscript, revision 2.0 (powered decomposition, corrected audit) |
+| [`paper/manuscript_v2.md`](paper/manuscript_v2.md) | Editable source of revision 2.0 |
+| [`paper/manuscript.pdf`](paper/manuscript.pdf) | v1.0 defence manuscript (preserved; superseded claims) |
+| [`research_audit/`](research_audit/) | Independent audit, literature matrix, protocol, peer review, publication readiness, evaluation plan |
 | [`paper/figures/`](paper/figures/) | Figures F1–F10, each mapped to its source artifact in `SOURCES.md` |
 | [`paper/claim_evidence_matrix.json`](paper/claim_evidence_matrix.json) | Claim-by-claim evidence status and permitted wording |
-| [`docs/defence/`](docs/defence/) | Presentation (PPTX), viva guide, explanation guide, speaking script |
+| [`docs/defence/`](docs/defence/) | Revision-2 deck, v1.0 presentation, viva guide, explanation guide, speaking script, revision-2 update note |
 | [`docs/DEMONSTRATION_GUIDE.md`](docs/DEMONSTRATION_GUIDE.md) | Install, reproduce, demonstrate, troubleshoot |
 | [`docs/FINAL_COMPLETION_REPORT.md`](docs/FINAL_COMPLETION_REPORT.md) | What was completed, what changed, and what remains |
 | [`docs/LIMITATIONS_AND_DEFENCE_RISKS.md`](docs/LIMITATIONS_AND_DEFENCE_RISKS.md) | Limitations and the questions they invite |
@@ -86,6 +98,9 @@ prediction and representation, not in bank composition.
 | [`scripts/`](scripts/) | Reproduction, audits, figure rendering, manuscript and deck builders |
 | [`configs/`](configs/) | Preregistration, conditions, guidelines, prospective configuration |
 | [`reports/`](reports/) | Frozen evidence base, adjudication, audits, deviation register |
+| [`reports/session24_powered/`](reports/session24_powered/) | Powered re-evaluation: out-of-fold predictions, contrasts, power, controls, `FINDINGS.md` |
+| [`reports/session25_attribution/`](reports/session25_attribution/) | Attribution-convention analysis on the frozen C3 checkpoint |
+| [`reports/session26_metadata/`](reports/session26_metadata/) | Metadata audit of the Derm7pt directory prefix |
 | [`experiments/`](experiments/) | Fitted checkpoints and per-run outputs (large artifacts are selectively tracked) |
 | [`concepts/`](concepts/) | Concept banks, versioned agent logs, provenance |
 | [`tests/`](tests/) | 790 tests (788 passed, 2 skipped on a clean tree), including read-only evidence verifiers |
@@ -135,7 +150,21 @@ frozen artifacts (`scripts/session18_consolidation_verify.py`,
 Outputs: `paper/figures/*.png`, `paper/manuscript.md`, `paper/manuscript.pdf`,
 `docs/defence/Concept_CBM_Defence_Presentation.pptx`.
 
-### 4.4 Reproduce the study
+### 4.4 Re-run the revision-2 evidence (fast, CPU-only)
+
+```bash
+make session24        # powered re-evaluation, both encoders (~8 min total), plus analysis + controls
+make session24-controls
+make session25        # attribution-convention analysis on the frozen checkpoint
+make session26        # metadata audit of the directory prefix
+make pdf-v2           # rebuild paper/manuscript_v2.pdf
+```
+
+These write only into `reports/session24_powered/`, `reports/session25_attribution/` and
+`reports/session26_metadata/`; the frozen v2 namespaces are never touched. DermLIP features are
+cached under `data/features/derivatives/` and are git-ignored (licence unresolved).
+
+### 4.5 Reproduce the study
 
 The study is expensive to re-run (feature extraction, 10 seeds, neural conditions, agent calls).
 The full recipe, the frozen-artifact checks, and the expected outputs are in
@@ -179,11 +208,12 @@ builders (4.3), not a full retrain.
 
 ```bibtex
 @misc{aminul2026conceptcbm,
-  title  = {Guideline-Conditioned, LLM-Agent-Edited Concept Bottleneck Models with
-            Faithfulness Audits for Explainable Lesion Triage},
+  title  = {What Does a Concept Bottleneck Cost? A Powered Decomposition on Dermoscopic Data,
+            a Corrected Audit of CBM Attributions, and a Scoped Negative Result for
+            Guideline-Conditioned LLM Concept Curation},
   author = {Aminul},
   year   = {2026},
-  note   = {Final-year research project, defence edition},
+  note   = {Revision 2.0. Supersedes the v1.0 guideline-conditioned CBM study for all claims},
   url    = {https://github.com/aminul01-g/concept-cbm-guidelines}
 }
 ```

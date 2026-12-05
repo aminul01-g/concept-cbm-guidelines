@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it using the metadata below."
-title: "Guideline-Conditioned, LLM-Agent-Edited Concept Bottleneck Models with Faithfulness Audits for Explainable Lesion Triage"
+title: "What Does a Concept Bottleneck Cost? A Powered Decomposition on Dermoscopic Data, a Corrected Audit of CBM Attributions, and a Scoped Negative Result for Guideline-Conditioned LLM Concept Curation"
 type: software
 authors:
   - family-names: "Aminul"
@@ -8,18 +8,22 @@ authors:
     alias: "aminul01-g"
 year: 2026
 date-released: "2026-12-05"
-version: "1.0.0"
+version: "2.0.0"
 license: "CC-BY-NC-4.0"
 url: "https://github.com/aminul01-g/concept-cbm-guidelines"
 repository-code: "https://github.com/aminul01-g/concept-cbm-guidelines"
 abstract: >-
-  A preregistered study of guideline-conditioned, LLM-agent-edited concept bottleneck models for
-  dermoscopic melanoma triage. The central premise is not supported: the primary contrast is not
-  identifiable, classification is not distinguished from a black-box probe, and the agent
-  responds to some guideline rather than its content. Three scoped findings survive: a
-  domain-pretrained encoder effect, an intervention-faithfulness effect, and a pruning
-  compactness effect. The work contributes the negative result, the audit method, and a corrected
-  evidence base.
+  Revision 2.0. A powered, preregistered decomposition of the accuracy cost of concept mediation on
+  Derm7pt (534 cases, repeated nested cross-validation, two frozen encoders, four head families,
+  equivalence tests at 0.02 and 0.05 AUROC margins). A hard or soft concept bottleneck is equivalent
+  to a black-box probe on identical features at a 0.05 margin; the encoder is the dominant factor
+  (+0.087 to +0.109 AUROC); a two-parameter monotone head encoding the published seven-point rule
+  matches a 52-parameter learned head with no AUROC loss and better calibration on a soft bottleneck,
+  though a weight-permuted control shows the weights themselves are undetectable. The revision also
+  corrects an error in the project's own faithfulness audit: the previously reported rank
+  "unfaithfulness" (top-1 agreement 0.025) was a sign convention; corrected it is 0.7375. A
+  guideline-conditioned 3B LLM agent responds to some guideline but not to its content (real vs
+  matched distractor p = 0.4).
 keywords:
   - concept bottleneck models
   - explainability
@@ -30,3 +34,6 @@ keywords:
   - faithfulness
   - preregistered negative results
   - reproducibility
+  - equivalence testing
+  - monotonic constraints
+  - attribution faithfulness

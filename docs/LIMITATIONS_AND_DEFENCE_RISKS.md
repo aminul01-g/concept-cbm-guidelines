@@ -1,5 +1,10 @@
 # Limitations and defence risks
 
+> **Revision 2.0 note.** Sections 1 and 2 below are updated to the powered re-evaluation. Everything
+> else remains valid unless marked. The authoritative technical register for revision 2.0 is §11 of
+> `paper/manuscript_v2.md`; corrections are registered in `reports/session24_corrections.json`, and
+> the slide-level map is `docs/defence/REVISION_2_UPDATE.md`.
+
 This document lists every limitation that could be raised in the viva, the risk it poses, and the
 answer the evidence supports. It is deliberately blunt. The manuscript's §11 is the authoritative
 technical register; this is the defence-facing companion.
@@ -20,34 +25,45 @@ Do not read this document during the viva. Rehearse the answers.
 
 ## 1. Sample size and statistical power
 
-**Risk:** "Eighty test cases cannot support any conclusion."
+**Risk:** "Eighty test cases cannot support any conclusion." (v1.0) — and its successor: "Your
+powered design still cannot resolve a two-point margin."
 
-**Mitigation:** The study makes no equivalence or non-inferiority claim. The H1 margin was
-withdrawn before testing. Intervals are reported in full. The most robust negative finding — the
-0.205 AUROC gap to the dataset's own rule — is a large point estimate, not a marginal interval
-result. E3 and H3 have their own power disclosures.
+**Mitigation (revision 2.0).** The central classification question was re-asked on all **534**
+labelled cases with repeated nested 5-fold cross-validation (10 repeats), paired equivalence tests at
+0.02 and 0.05, a declared family with Holm correction, and a measured power statement. The design
+resolves **0.036 AUROC** (ResNet-50) and **0.023** (DermLIP) at 80% power; a 0.02 margin needs 1,774
+or 688 cases and **is not claimed**. The 0.05 margin is resolved and passed, and it corresponds to
+1.4–4.7 balanced-accuracy points at 28% prevalence. A label-permutation control (60 null fits) shows
+the pipeline manufactures no signal. Both variance models (case bootstrap; t-interval over repeats)
+agree on every 0.05 verdict.
 
-**Answer:** "Eighty cases limit precision, not direction. That is why I withdrew the H1 margin and
-report intervals rather than equivalence. The gap to the rule is about 0.2 AUROC, roughly three
-times the interval width, and it has survived every audit."
+**Answer:** "The v1.0 interval was ±0.065 because it used 80 cases. I re-ran it on 534 with paired
+equivalence tests: the difference is +0.004 and it is equivalent at a five-point margin, which is
+about three balanced-accuracy points here. I do not claim a two-point margin — that needs about 1,774
+cases and I say so in the abstract."
 
-**Residual risk:** medium. Do not claim any small difference is real.
+**Residual risk:** low for the 0.05 claim; **medium** for any reader who wants a 0.02 claim.
 
 ---
 
 ## 2. No patient identifiers and prefix confounding
 
-**Risk:** "Your test cases are not independent; the effective sample is smaller than 80."
+**Risk:** "Your test cases are not independent; the effective sample is smaller than you think."
 
-**Mitigation:** The study states that patient-level independence is **unavailable**, not
-established. Directory prefixes carry label signal: 34 prefixes, 10 single-class; 80/80 test cases
-share a prefix with train; prefix-only majority accuracy is 0.821 in-sample and 0.7625
-train-derived out-of-sample. A prefix-cluster bootstrap is reported as sensitivity. S-f uses
-prefix-disjoint folds.
+**Mitigation (revision 2.0).** Patient-level independence is **unavailable**: no patient identifier
+exists in the release. The directory prefix is **Derm7pt's diagnosis-coded source folder** — 35
+prefixes (34 in the pool), 9 (10) single-class, mean dominant-diagnosis share 0.479, Cramér's V 0.584
+against the label — not a site, era or acquisition batch. It carries label information because it is
+a coarse diagnosis code. The honest comparison is with the class prior: prefix-majority accuracy is
+**0.7625 vs 0.7125** out-of-sample (+0.050) and 0.8146 vs 0.7210 in-sample (+0.094). No condition
+sees the path, so this is not an image-only leakage channel. S-f's "prefix-disjoint" folds are
+therefore a **class-proxy-grouped** partition (fold melanoma rates 0.232–0.365), not an independence
+control, and revision 2.0 re-describes it as such.
 
-**Answer:** "There is no patient identifier in the released data, so I cannot establish
-patient-level independence. I disclose that, and I report a prefix-cluster sensitivity analysis.
-The effective sample is smaller than 80, which pushes the AUROCs together rather than apart."
+**Answer:** "There is no patient identifier, so patient-level independence cannot be established and
+I say so. The prefix is the dataset's diagnosis folder, not a patient or site ID: it beats the class
+prior by five accuracy points out-of-sample, which is real but modest. I stopped using it as an
+independence control, because grouping by a diagnosis code is grouping by a label proxy."
 
 **Residual risk:** medium-high. Do not claim population-level generalisation.
 
