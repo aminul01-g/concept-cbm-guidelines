@@ -181,8 +181,8 @@ slides have not been eyeballed. The manuscript PDF was regenerated and its page 
 | Repository | https://github.com/aminul01-g/concept-cbm-guidelines |
 | Visibility | **private** (unchanged) |
 | Branch | `main` |
-| Content commits | `aa8ae1c` session24 · `4f5037a` session25 · `89b6c9c` session26 · `ce766fe` audit documents · `08ceb4a` manuscript v2 · `ffe4d5b` revision-2 deck · `1fb5992` make/repro · `e37e07a` registered-document pins · `57072ea` README/citation/limitations |
-| Push status | pushed to `origin/main` (`ddf13d3..57072ea`), then this documentation commit |
+| Content commits | `aa8ae1c` session24 · `4f5037a` session25 · `89b6c9c` session26 · `ce766fe` audit documents · `08ceb4a` manuscript v2 · `ffe4d5b` revision-2 deck · `1fb5992` make/repro · `e37e07a` registered-document pins · `57072ea` README/citation/limitations · `aded962` assessment record · `6b48ae2` rebuilt PDF |
+| Push status | pushed to `origin/main`; final commit `6b48ae2` (this record: `aded962`) |
 | Frozen-artifact digests | unchanged; the session-22 and session-23A verifiers pass with a registered revision for `README.md` |
 | History | preserved; no force-push, no rebase, no history rewrite; all prior commits intact |
 | Frozen artifacts | unchanged (`reports/adjudication_v2/`, `reports/prospective_v2/`, `experiments/prospective_v2/`) |
