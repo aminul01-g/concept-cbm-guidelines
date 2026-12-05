@@ -256,4 +256,5 @@ through this mapping. No commit in this push carries a Codebuff trailer.
 `ef1510102c82ba701c388a770b535faf209ccb92` (notebook/HTML/PNG),
 `7d2adc95b8c4b7c60f73e334f6051c9e1f34986d` (tree replacement; HEAD tree = 50 files).
 This push-state commit follows them; the remote HEAD tree after it is unchanged
-(documentation only).
+(documentation only). A standalone `README.md` (explicit project README, owner
+request) was added in the immediately following commit; the tree is then 51 files.
