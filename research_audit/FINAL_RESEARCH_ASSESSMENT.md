@@ -249,5 +249,11 @@ through this mapping. No commit in this push carries a Codebuff trailer.
   strings in the audit (2) and a rename note in the preregistration; defence HTML
   regenerated from the final notebook.
 
-**Push state:** recorded in the following audit commit (this addendum's own commit
-cannot contain its own SHA).
+**Push state (2026-12-05):** pushed to `main` on top of the rewritten base
+`e9ae20f79e003705a851ca3d53eafc5f1e382524`. Content commits:
+`5a2591d3ab8cf729e7825628e0bd9499d755b1a3` (experiments),
+`6a6d9700c300a82e5a4ca3e97be0fa5026496a49` (audit docs),
+`ef1510102c82ba701c388a770b535faf209ccb92` (notebook/HTML/PNG),
+`7d2adc95b8c4b7c60f73e334f6051c9e1f34986d` (tree replacement; HEAD tree = 50 files).
+This push-state commit follows them; the remote HEAD tree after it is unchanged
+(documentation only).
