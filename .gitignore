@@ -20,6 +20,9 @@ id_rsa*
 /Derm7pt.zip
 /data/Derm7pt/
 /data/features/
+# PH2 (external replication, Session 29): third-party images under PH2 research-use terms;
+# obtained from a mirror, never redistributed with this repository.
+/data/PH2/
 
 # Scratch produced by ad-hoc analysis, not by the pipeline.
 *.tmp
