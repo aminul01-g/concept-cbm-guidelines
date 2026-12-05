@@ -1,0 +1,344 @@
+{
+  "identifiable": {
+    "n_prefixes_released": 35,
+    "n_prefixes_pool": 34,
+    "single_class_prefixes_released": 9,
+    "single_class_prefixes_pool": 10,
+    "mean_dominant_diagnosis_share": 0.4785295679425819,
+    "prefix_with_exactly_one_diagnosis": 1,
+    "cramers_v_prefix_vs_diagnosis": 0.3211570735222025,
+    "cramers_v_prefix_vs_binary_label": 0.5843928085579259,
+    "cramers_v_prefix_vs_official_split": 0.1954992659182074,
+    "entropy_bits_binary_label": 0.8101002176475073,
+    "conditional_entropy_bits_label_given_prefix": 0.5452526278513617,
+    "diagnoses_per_prefix_max": 14,
+    "information_gain_bits_label_prefix": 0.26484758979614553
+  },
+  "baselines": {
+    "prefix_majority_out_of_sample_test": 0.7625,
+    "class_prior_test": 0.7125,
+    "prefix_majority_in_sample_pool": 0.8146067415730337,
+    "class_prior_pool": 0.7209737827715356,
+    "prefix_majority_in_sample_released": 0.820969337289812,
+    "class_prior_released": 0.7507418397626113,
+    "test_cases_sharing_train_prefix": 1.0,
+    "gain_over_class_prior_test": 0.04999999999999993,
+    "gain_over_class_prior_pool": 0.09363295880149813
+  },
+  "s_f_grouping": {
+    "fold_holdout_rates": [
+      0.245,
+      0.365,
+      0.312,
+      0.252,
+      0.232
+    ],
+    "fold_holdout_rate_spread": 0.13244047619047616,
+    "pool_prevalence": 0.27902621722846443,
+    "n_prefixes": 34,
+    "prefixes_all_melanoma": [
+      "FCl",
+      "Gbl",
+      "Gdl",
+      "NAL"
+    ],
+    "prefixes_zero_melanoma": [
+      "A2l",
+      "A3l",
+      "Adl",
+      "NCL",
+      "NDL",
+      "NEL"
+    ],
+    "prefixes_leaking_into_train": 0,
+    "note": "the partition is genuinely prefix-disjoint, but because a prefix is a diagnosis code, holding prefixes out also holds out class structure: the fold melanoma rate varies across folds, which is what a class-aware grouping would do. It is therefore neither a patient-level independence control nor a neutral re-partition."
+  },
+  "encoding_reconstruction": {
+    "cases": 1011,
+    "exact_matches": 1011,
+    "agreement": 1.0
+  },
+  "per_prefix": [
+    {
+      "prefix": "Ael",
+      "n": 47,
+      "melanoma_rate": 0.14893617021276595,
+      "n_diagnoses": 14,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.3191489361702128
+    },
+    {
+      "prefix": "NGL",
+      "n": 44,
+      "melanoma_rate": 0.5227272727272727,
+      "n_diagnoses": 10,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.22727272727272727
+    },
+    {
+      "prefix": "Gzl",
+      "n": 42,
+      "melanoma_rate": 0.23809523809523808,
+      "n_diagnoses": 14,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.3333333333333333
+    },
+    {
+      "prefix": "Ggl",
+      "n": 42,
+      "melanoma_rate": 0.14285714285714285,
+      "n_diagnoses": 14,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.21428571428571427
+    },
+    {
+      "prefix": "NML",
+      "n": 42,
+      "melanoma_rate": 0.16666666666666666,
+      "n_diagnoses": 13,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.21428571428571427
+    },
+    {
+      "prefix": "Fhl",
+      "n": 42,
+      "melanoma_rate": 0.023809523809523808,
+      "n_diagnoses": 8,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.5714285714285714
+    },
+    {
+      "prefix": "NIL",
+      "n": 40,
+      "melanoma_rate": 0.45,
+      "n_diagnoses": 6,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.425
+    },
+    {
+      "prefix": "NEL",
+      "n": 38,
+      "melanoma_rate": 0.0,
+      "n_diagnoses": 7,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.42105263157894735
+    },
+    {
+      "prefix": "NDL",
+      "n": 38,
+      "melanoma_rate": 0.0,
+      "n_diagnoses": 5,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.4473684210526316
+    },
+    {
+      "prefix": "A3l",
+      "n": 38,
+      "melanoma_rate": 0.0,
+      "n_diagnoses": 7,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.6052631578947368
+    },
+    {
+      "prefix": "Gal",
+      "n": 38,
+      "melanoma_rate": 0.2894736842105263,
+      "n_diagnoses": 13,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.3157894736842105
+    },
+    {
+      "prefix": "FBL",
+      "n": 38,
+      "melanoma_rate": 0.18421052631578946,
+      "n_diagnoses": 8,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.6578947368421053
+    },
+    {
+      "prefix": "NBL",
+      "n": 37,
+      "melanoma_rate": 0.7837837837837838,
+      "n_diagnoses": 8,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.21621621621621623
+    },
+    {
+      "prefix": "FCL",
+      "n": 37,
+      "melanoma_rate": 0.35135135135135137,
+      "n_diagnoses": 8,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.5945945945945946
+    },
+    {
+      "prefix": "A2l",
+      "n": 36,
+      "melanoma_rate": 0.0,
+      "n_diagnoses": 4,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.8888888888888888
+    },
+    {
+      "prefix": "NLL",
+      "n": 35,
+      "melanoma_rate": 0.08571428571428572,
+      "n_diagnoses": 5,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.6571428571428571
+    },
+    {
+      "prefix": "Adl",
+      "n": 35,
+      "melanoma_rate": 0.11428571428571428,
+      "n_diagnoses": 11,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.5428571428571428
+    },
+    {
+      "prefix": "Fgl",
+      "n": 33,
+      "melanoma_rate": 0.24242424242424243,
+      "n_diagnoses": 10,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.42424242424242425
+    },
+    {
+      "prefix": "Fll",
+      "n": 32,
+      "melanoma_rate": 0.5,
+      "n_diagnoses": 7,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.40625
+    },
+    {
+      "prefix": "NAL",
+      "n": 32,
+      "melanoma_rate": 1.0,
+      "n_diagnoses": 3,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.5
+    },
+    {
+      "prefix": "A1l",
+      "n": 30,
+      "melanoma_rate": 0.06666666666666667,
+      "n_diagnoses": 4,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.6666666666666666
+    },
+    {
+      "prefix": "NCL",
+      "n": 30,
+      "melanoma_rate": 0.0,
+      "n_diagnoses": 3,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.7333333333333333
+    },
+    {
+      "prefix": "NFL",
+      "n": 30,
+      "melanoma_rate": 0.13333333333333333,
+      "n_diagnoses": 12,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.4
+    },
+    {
+      "prefix": "New",
+      "n": 27,
+      "melanoma_rate": 0.4074074074074074,
+      "n_diagnoses": 8,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.3333333333333333
+    },
+    {
+      "prefix": "FFL",
+      "n": 25,
+      "melanoma_rate": 0.2,
+      "n_diagnoses": 9,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.48
+    },
+    {
+      "prefix": "FEL",
+      "n": 22,
+      "melanoma_rate": 0.045454545454545456,
+      "n_diagnoses": 4,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.7727272727272727
+    },
+    {
+      "prefix": "FAL",
+      "n": 21,
+      "melanoma_rate": 0.19047619047619047,
+      "n_diagnoses": 8,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.5714285714285714
+    },
+    {
+      "prefix": "FDL",
+      "n": 20,
+      "melanoma_rate": 0.2,
+      "n_diagnoses": 10,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.25
+    },
+    {
+      "prefix": "Fil",
+      "n": 14,
+      "melanoma_rate": 0.5714285714285714,
+      "n_diagnoses": 8,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.21428571428571427
+    },
+    {
+      "prefix": "Gdl",
+      "n": 9,
+      "melanoma_rate": 0.8888888888888888,
+      "n_diagnoses": 4,
+      "n_splits": 3,
+      "dominant_diagnosis_share": 0.4444444444444444
+    },
+    {
+      "prefix": "Gcl",
+      "n": 6,
+      "melanoma_rate": 0.8333333333333334,
+      "n_diagnoses": 5,
+      "n_splits": 2,
+      "dominant_diagnosis_share": 0.3333333333333333
+    },
+    {
+      "prefix": "NHL",
+      "n": 5,
+      "melanoma_rate": 0.4,
+      "n_diagnoses": 4,
+      "n_splits": 2,
+      "dominant_diagnosis_share": 0.4
+    },
+    {
+      "prefix": "Fml",
+      "n": 3,
+      "melanoma_rate": 0.0,
+      "n_diagnoses": 2,
+      "n_splits": 2,
+      "dominant_diagnosis_share": 0.6666666666666666
+    },
+    {
+      "prefix": "Gbl",
+      "n": 2,
+      "melanoma_rate": 1.0,
+      "n_diagnoses": 2,
+      "n_splits": 1,
+      "dominant_diagnosis_share": 0.5
+    },
+    {
+      "prefix": "FCl",
+      "n": 1,
+      "melanoma_rate": 1.0,
+      "n_diagnoses": 1,
+      "n_splits": 1,
+      "dominant_diagnosis_share": 1.0
+    }
+  ],
+  "conclusion": "The first path component of the derm column is Derm7pt's diagnosis-coded source directory, not a patient, site, acquisition-batch or era identifier. It carries label information because it is a coarse diagnosis code; the relevant comparison is therefore against the class-prior baseline, not against chance, and a prefix-disjoint fold is a partially class-disjoint fold rather than an independence control."
+}
