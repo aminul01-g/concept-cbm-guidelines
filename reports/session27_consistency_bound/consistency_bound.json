@@ -1,0 +1,438 @@
+{
+  "session": "session27",
+  "generated": "2026-12-05 05:10:36.176793+00:00",
+  "protocol": {
+    "path": "research_audit/PROTOCOL_ADDENDUM_S27.md",
+    "sha256": "96dd91b6737c1e8f10ac2c439b37684c694a46021725a81712335ed23b964a72"
+  },
+  "inputs": {
+    "meta.csv": "471199fb86bcc97cd1521bcc4255bb3f9c563e2ed0ad3ff836392d81a3ed9d3b",
+    "primary_splits.csv": "5bfae41ba0e96953ca97c7c7045c46f76349f4b5589c921ab5438a58bbcbad1e",
+    "pool_grouped_2f96901420cb_resnet50_lvl3_af9820c4.npz": "5a877e822ea2c97fef09556a2f6c77e17fbcba4ce66578e628384af60d2473fe",
+    "oof_predictions_r50.npz": "71a6c6d086107525fbc482fd18a1634aa01b7020519ea7f9f2fc293660427c0b"
+  },
+  "S27_H1_replication": {
+    "published": {
+      "n_cases": 1011,
+      "n_profiles": 305,
+      "n_inconsistent_profiles": 50,
+      "profile_rate": 0.164,
+      "images_on_inconsistent": 306,
+      "image_rate": 0.303,
+      "ceiling": 0.921
+    },
+    "observed": {
+      "n_cases": 1011,
+      "n_profiles": 305,
+      "n_inconsistent_profiles": 50,
+      "profile_rate": 0.16393442622950818,
+      "images_on_inconsistent": 306,
+      "image_rate": 0.3026706231454006,
+      "ceiling": 0.9208704253214639,
+      "forced_misclassifications": 80,
+      "max_profile_size": 86,
+      "n_singleton_profiles": 174
+    },
+    "checks": {
+      "n_profiles": true,
+      "n_inconsistent_profiles": true,
+      "images_on_inconsistent": true,
+      "ceiling": true
+    },
+    "pass": true
+  },
+  "S27_H2_H3_pool": {
+    "censuses": {
+      "raw": {
+        "n_cases": 534,
+        "n_profiles": 220,
+        "n_inconsistent_profiles": 0,
+        "profile_rate": 0.0,
+        "images_on_inconsistent": 0,
+        "image_rate": 0.0,
+        "ceiling": 1.0,
+        "forced_misclassifications": 0,
+        "max_profile_size": 55,
+        "n_singleton_profiles": 135
+      },
+      "level3": {
+        "n_cases": 534,
+        "n_profiles": 179,
+        "n_inconsistent_profiles": 13,
+        "profile_rate": 0.07262569832402235,
+        "images_on_inconsistent": 43,
+        "image_rate": 0.08052434456928839,
+        "ceiling": 0.9737827715355806,
+        "forced_misclassifications": 14,
+        "max_profile_size": 55,
+        "n_singleton_profiles": 93
+      },
+      "binary": {
+        "n_cases": 534,
+        "n_profiles": 79,
+        "n_inconsistent_profiles": 32,
+        "profile_rate": 0.4050632911392405,
+        "images_on_inconsistent": 376,
+        "image_rate": 0.704119850187266,
+        "ceiling": 0.8595505617977528,
+        "forced_misclassifications": 75,
+        "max_profile_size": 82,
+        "n_singleton_profiles": 19
+      }
+    },
+    "level_consistent_subset": {
+      "n_cases": 491,
+      "melanoma": 128,
+      "prevalence": 0.2606924643584521,
+      "n_excluded": 43
+    },
+    "manifest_pre_filter": {
+      "profiles_total": 220,
+      "profiles_inconsistent": 28,
+      "profile_rate": 0.1273,
+      "images_on_inconsistent_profiles": 143,
+      "image_rate": 0.2348,
+      "hard_bottleneck_ceiling": 0.9294,
+      "forced_misclassifications": 43
+    },
+    "manifest_post_filter": {
+      "profiles_total": 220,
+      "profiles_inconsistent": 0,
+      "profile_rate": 0.0,
+      "images_on_inconsistent_profiles": 0,
+      "image_rate": 0.0,
+      "hard_bottleneck_ceiling": 1.0,
+      "forced_misclassifications": 0
+    },
+    "verdict": "manuscript claim of 12.7% on the analysed pool is WRONG: 12.7% is the pre-filter rate on 609 cases; the analysed 534-case pool has 0 raw-inconsistent images"
+  },
+  "S27_H4_achievable_ceiling": {
+    "achievable": {
+      "per_repeat": [
+        {
+          "repeat": 0,
+          "profile_lookup_accuracy": 0.8782401692823134,
+          "theoretical_ceiling": 0.9868982542761418
+        },
+        {
+          "repeat": 1,
+          "profile_lookup_accuracy": 0.8689120084641158,
+          "theoretical_ceiling": 0.9943748897901605
+        },
+        {
+          "repeat": 2,
+          "profile_lookup_accuracy": 0.8801622288837947,
+          "theoretical_ceiling": 0.988749779580321
+        },
+        {
+          "repeat": 3,
+          "profile_lookup_accuracy": 0.8689472756127667,
+          "theoretical_ceiling": 0.9887674131546464
+        },
+        {
+          "repeat": 4,
+          "profile_lookup_accuracy": 0.8839181802151297,
+          "theoretical_ceiling": 0.9906365720331511
+        },
+        {
+          "repeat": 5,
+          "profile_lookup_accuracy": 0.8839181802151297,
+          "theoretical_ceiling": 0.9868629871274907
+        },
+        {
+          "repeat": 6,
+          "profile_lookup_accuracy": 0.8838300123435021,
+          "theoretical_ceiling": 0.9906013048845
+        },
+        {
+          "repeat": 7,
+          "profile_lookup_accuracy": 0.8689649091870922,
+          "theoretical_ceiling": 0.9925057309116557
+        },
+        {
+          "repeat": 8,
+          "profile_lookup_accuracy": 0.8764768118497619,
+          "theoretical_ceiling": 0.9868806207018161
+        },
+        {
+          "repeat": 9,
+          "profile_lookup_accuracy": 0.8707988009169458,
+          "theoretical_ceiling": 0.9943925233644858
+        }
+      ],
+      "profile_lookup_mean": 0.8764168576970551,
+      "profile_lookup_sd": 0.0065324992913130455,
+      "theoretical_mean": 0.9900670075824369,
+      "theoretical_sd": 0.00293842410286206,
+      "n_repeats": 10,
+      "n_splits": 5,
+      "fold_seed_base": 20261205
+    },
+    "measured": {
+      "BB": {
+        "accuracy_mean": 0.7739700374531835,
+        "accuracy_sd": 0.011168126520997681,
+        "auroc_mean": 0.793391440773991,
+        "per_repeat_accuracy": [
+          0.7752808988764045,
+          0.7734082397003745,
+          0.7621722846441947,
+          0.7696629213483146,
+          0.7752808988764045,
+          0.7602996254681648,
+          0.7715355805243446,
+          0.7734082397003745,
+          0.8014981273408239,
+          0.7771535580524345
+        ]
+      },
+      "C1L": {
+        "accuracy_mean": 0.7913857677902623,
+        "accuracy_sd": 0.008290615588456408,
+        "auroc_mean": 0.7962695023097708,
+        "per_repeat_accuracy": [
+          0.7865168539325843,
+          0.7883895131086143,
+          0.8014981273408239,
+          0.8014981273408239,
+          0.795880149812734,
+          0.7940074906367042,
+          0.7865168539325843,
+          0.7940074906367042,
+          0.7734082397003745,
+          0.7921348314606742
+        ]
+      },
+      "C1S": {
+        "accuracy_mean": 0.7460674157303371,
+        "accuracy_sd": 0.012552870881647348,
+        "auroc_mean": 0.7921799006362764,
+        "per_repeat_accuracy": [
+          0.7228464419475655,
+          0.7397003745318352,
+          0.7340823970037453,
+          0.7471910112359551,
+          0.7621722846441947,
+          0.7546816479400749,
+          0.7621722846441947,
+          0.7378277153558053,
+          0.7490636704119851,
+          0.7509363295880149
+        ]
+      },
+      "C3L": {
+        "accuracy_mean": 0.7807116104868913,
+        "accuracy_sd": 0.01107704241250216,
+        "auroc_mean": 0.78477120195241,
+        "per_repeat_accuracy": [
+          0.7734082397003745,
+          0.7827715355805244,
+          0.797752808988764,
+          0.795880149812734,
+          0.7846441947565543,
+          0.7827715355805244,
+          0.7602996254681648,
+          0.7790262172284644,
+          0.7790262172284644,
+          0.7715355805243446
+        ]
+      },
+      "C3S": {
+        "accuracy_mean": 0.7312734082397003,
+        "accuracy_sd": 0.006965016730468618,
+        "auroc_mean": 0.7864708445916501,
+        "per_repeat_accuracy": [
+          0.7172284644194756,
+          0.7322097378277154,
+          0.7284644194756554,
+          0.7397003745318352,
+          0.7322097378277154,
+          0.7284644194756554,
+          0.7415730337078652,
+          0.7303370786516854,
+          0.7359550561797753,
+          0.7265917602996255
+        ]
+      },
+      "OR3": {
+        "accuracy_mean": 0.9061797752808989,
+        "accuracy_sd": 0.001862226453205535,
+        "auroc_mean": 0.9415340364333653,
+        "per_repeat_accuracy": [
+          0.9082397003745318,
+          0.9063670411985019,
+          0.9044943820224719,
+          0.9063670411985019,
+          0.9063670411985019,
+          0.9082397003745318,
+          0.9063670411985019,
+          0.9044943820224719,
+          0.9082397003745318,
+          0.9026217228464419
+        ]
+      },
+      "OR7": {
+        "accuracy_mean": 0.9088014981273409,
+        "accuracy_sd": 0.004505638559954715,
+        "auroc_mean": 0.9571280397454893,
+        "per_repeat_accuracy": [
+          0.900749063670412,
+          0.9082397003745318,
+          0.9063670411985019,
+          0.9138576779026217,
+          0.9119850187265918,
+          0.9044943820224719,
+          0.9101123595505618,
+          0.9157303370786517,
+          0.9101123595505618,
+          0.9063670411985019
+        ]
+      },
+      "R3": {
+        "accuracy_mean": 0.7726591760299626,
+        "accuracy_sd": 0.010188367422273765,
+        "auroc_mean": 0.7803695633225834,
+        "per_repeat_accuracy": [
+          0.7752808988764045,
+          0.7808988764044944,
+          0.7808988764044944,
+          0.7808988764044944,
+          0.7846441947565543,
+          0.7790262172284644,
+          0.7621722846441947,
+          0.7602996254681648,
+          0.7584269662921348,
+          0.7640449438202247
+        ]
+      },
+      "R3S": {
+        "accuracy_mean": 0.7602996254681648,
+        "accuracy_sd": 0.010919385570871338,
+        "auroc_mean": 0.7650501176675674,
+        "per_repeat_accuracy": [
+          0.7584269662921348,
+          0.7490636704119851,
+          0.7677902621722846,
+          0.7621722846441947,
+          0.7677902621722846,
+          0.7715355805243446,
+          0.7528089887640449,
+          0.7715355805243446,
+          0.7640449438202247,
+          0.7378277153558053
+        ]
+      },
+      "R3perm": {
+        "accuracy_mean": 0.7794007490636704,
+        "accuracy_sd": 0.0068265783343282645,
+        "auroc_mean": 0.787621371916674,
+        "per_repeat_accuracy": [
+          0.7846441947565543,
+          0.7752808988764045,
+          0.7827715355805244,
+          0.7827715355805244,
+          0.7827715355805244,
+          0.7883895131086143,
+          0.7640449438202247,
+          0.7771535580524345,
+          0.7752808988764045,
+          0.7808988764044944
+        ]
+      },
+      "R7": {
+        "accuracy_mean": 0.7930711610486891,
+        "accuracy_sd": 0.00679511268947476,
+        "auroc_mean": 0.8015532118887825,
+        "per_repeat_accuracy": [
+          0.7883895131086143,
+          0.7902621722846442,
+          0.795880149812734,
+          0.7883895131086143,
+          0.8052434456928839,
+          0.8033707865168539,
+          0.7902621722846442,
+          0.7865168539325843,
+          0.7865168539325843,
+          0.795880149812734
+        ]
+      }
+    },
+    "or7_minus_profile_lookup": 0.03238464043028577,
+    "or7_below_theoretical_bound": 0.08126550945509603,
+    "construct_validity": {
+      "lookup_is_an_upper_bound": false,
+      "note": "A profile-lookup rule is an estimator, not an optimum. OR7 exceeds it, so the addendum's 'realistic ceiling' construction is invalid as a bound; the pre-registered decision rule is VOID and is reported as a deviation. Only the omniscient quantity is treated as a bound, and it is compared descriptively."
+    },
+    "decision_rule_status": "VOID — comparator failed its own validity check",
+    "verdict": "OR7 reaches 0.9088 against an omniscient bound of 0.9901 (+0.0813 below); it exceeds the profile-lookup baseline by +0.0324. The gap to 1.000 is therefore partly irreducible (encoding inconsistency) and partly not claimed."
+  },
+  "S27_H5_subset_robustness": {
+    "encoder": "r50",
+    "subset": "level-consistent (491 of 534)",
+    "n_cases": 491,
+    "n_repeats": 10,
+    "runtime_seconds": 243.2,
+    "contrasts": {
+      "H-A1": {
+        "left": "C1L",
+        "right": "BB",
+        "point": 0.004067665289256284,
+        "low": -0.023987112479663536,
+        "high": 0.03209387518448235,
+        "sd": 0.014208456196744546,
+        "frac_le_zero": 0.391,
+        "n_boot": 2000,
+        "verdicts": {
+          "delta_0.02": "inconclusive at 0.02",
+          "delta_0.05": "equivalent at 0.05"
+        },
+        "tost_p_delta_0_02": [
+          0.051,
+          0.1215
+        ],
+        "auroc_left": 0.8192148760330579,
+        "auroc_right": 0.8151472107438016
+      },
+      "H-A2": {
+        "left": "C3S",
+        "right": "BB",
+        "point": 0.009362086776859568,
+        "low": -0.009929793742250236,
+        "high": 0.02729318803703493,
+        "sd": 0.009471805329561926,
+        "frac_le_zero": 0.161,
+        "n_boot": 2000,
+        "verdicts": {
+          "delta_0.02": "inconclusive at 0.02",
+          "delta_0.05": "equivalent at 0.05"
+        },
+        "tost_p_delta_0_02": [
+          0.001,
+          0.127
+        ],
+        "auroc_left": 0.8245092975206612,
+        "auroc_right": 0.8151472107438016
+      },
+      "H-B1": {
+        "left": "C3L",
+        "right": "C1L",
+        "point": -0.01007231404958664,
+        "low": -0.02093371380403446,
+        "high": 0.0011150261943457277,
+        "sd": 0.005678592646155341,
+        "frac_le_zero": 0.9625,
+        "n_boot": 2000,
+        "verdicts": {
+          "delta_0.02": "inconclusive at 0.02",
+          "delta_0.05": "equivalent at 0.05"
+        },
+        "tost_p_delta_0_02": [
+          0.0355,
+          0.0
+        ],
+        "auroc_left": 0.8091425619834712,
+        "auroc_right": 0.8192148760330579
+      }
+    }
+  }
+}

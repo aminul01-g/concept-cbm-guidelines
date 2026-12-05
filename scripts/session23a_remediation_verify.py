@@ -46,6 +46,13 @@ AUTHORISED_REVISIONS = {
                        "targets and citation updated to the powered re-evaluation"),
             "registered_in": "reports/session24_corrections.json",
         },
+        {
+            "from": "81241f38afcd0e41990569764a2a44285f031f2a80f866e2fafa7c64ecf272ac",
+            "to": "eb532486c6bcfbca7ea2fde1b0de30b15dd638538e6a2a044b020d82d9cafc64",
+            "reason": ("revision 2.1: encoding bound, corrected inconsistency figure, findings table, "
+                       "correction count and session-27 report added; registered as S27-C6"),
+            "registered_in": "reports/session24_corrections.json",
+        },
     ],
 }
 
